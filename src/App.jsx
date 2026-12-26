@@ -433,7 +433,7 @@ export default function App() {
               </div>
             )}
 
-            <div key={activeTab} className={tabExiting ? 'gq-fade-out' : 'gq-fade-up'}>
+            <div key={activeTab} className={tabExiting ? 'gq-fade-out' : 'gq-tab-in'}>
               {activeTab === 'cartelera' && (
                 <CarteleraTab
                   cartelera={filteredData.cartelera}

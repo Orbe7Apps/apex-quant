@@ -482,11 +482,73 @@ body {
   animation: gqFadeUp var(--gq-fade-dur) var(--gq-ease-out) both;
 }
 .gq-stagger > *:nth-child(1) { animation-delay: 0ms; }
-.gq-stagger > *:nth-child(2) { animation-delay: 50ms; }
-.gq-stagger > *:nth-child(3) { animation-delay: 100ms; }
-.gq-stagger > *:nth-child(4) { animation-delay: 150ms; }
-.gq-stagger > *:nth-child(5) { animation-delay: 200ms; }
-.gq-stagger > *:nth-child(6) { animation-delay: 250ms; }
+.gq-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.gq-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.gq-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.gq-stagger > *:nth-child(5) { animation-delay: 160ms; }
+.gq-stagger > *:nth-child(6) { animation-delay: 200ms; }
+.gq-stagger > *:nth-child(7) { animation-delay: 235ms; }
+.gq-stagger > *:nth-child(8) { animation-delay: 270ms; }
+.gq-stagger > *:nth-child(9) { animation-delay: 300ms; }
+.gq-stagger > *:nth-child(10) { animation-delay: 330ms; }
+.gq-stagger > *:nth-child(11) { animation-delay: 355ms; }
+.gq-stagger > *:nth-child(12) { animation-delay: 380ms; }
+
+@keyframes gqTabIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gq-tab-in {
+  animation: gqTabIn var(--gq-fade-dur) var(--gq-ease-out) both;
+}
+
+/* Despliegue suave tipo acordeón (60fps con grid-template-rows) */
+.gq-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s var(--gq-ease-out),
+    opacity 0.24s ease;
+}
+
+.gq-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.gq-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Feedback táctil suave tipo iOS en botones y filas */
+.gq-tap {
+  transition:
+    transform 0.16s var(--gq-ease-out),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.gq-tap:active {
+  transform: scale(0.97);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 .gq-live-dot {
   animation: gqLivePing 1.8s ease-in-out infinite;
@@ -494,6 +556,7 @@ body {
 
 [data-motion="reducida"] .gq-fade-up,
 [data-motion="reducida"] .gq-fade-out,
+[data-motion="reducida"] .gq-tab-in,
 [data-motion="reducida"] .gq-modal-in,
 [data-motion="reducida"] .gq-modal-out,
 [data-motion="reducida"] .gq-sheet-in,
@@ -513,7 +576,9 @@ body {
 [data-motion="reducida"] .gq-skeleton,
 [data-motion="reducida"] .gq-scan-bar,
 [data-motion="reducida"] .gq-stagger > *,
-[data-motion="reducida"] .gq-live-dot {
+[data-motion="reducida"] .gq-live-dot,
+[data-motion="reducida"] .gq-collapse,
+[data-motion="reducida"] .gq-tap {
   animation: none !important;
   transition-duration: 0.01s !important;
 }
@@ -521,6 +586,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .gq-fade-up,
   .gq-fade-out,
+  .gq-tab-in,
   .gq-modal-in,
   .gq-modal-out,
   .gq-sheet-in,
@@ -540,7 +606,9 @@ body {
   .gq-skeleton,
   .gq-scan-bar,
   .gq-stagger > *,
-  .gq-live-dot {
+  .gq-live-dot,
+  .gq-collapse,
+  .gq-tap {
     animation: none !important;
     transition-duration: 0.01s !important;
   }

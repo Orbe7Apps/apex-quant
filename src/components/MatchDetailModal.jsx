@@ -12,10 +12,10 @@ function getAppliedRules(match, picks, trampaInfo) {
   rules.push(trampaInfo
     ? { label: 'Bloqueo · Trampa', desc: 'Excluido por alto ruido, paridad o fatiga.', tone: 'rose' }
     : { label: 'Pre-partido ok', desc: 'Superó filtro oficial VET.', tone: 'emerald' })
-  if (allText.includes('1x') || allText.includes('x2') || allText.includes('dnb')) rules.push({ label: 'Localía (1X/X2/DNB)', desc: 'Cobertura ante empate.', tone: 'cyan' })
+  if (allText.includes('1x') || allText.includes('x2') || allText.includes('dnb')) rules.push({ label: 'Localía 1X/X2', desc: 'Cobertura ante empate.', tone: 'cyan' })
   if (allText.includes('1h') || allText.includes('mitad')) rules.push({ label: 'Protección 1H', desc: 'Evita desplomes del 4.° cuarto.', tone: 'amber' })
   if (allText.includes('-1.5') || allText.includes('bloque bajo') || allText.includes('más de 1.5')) rules.push({ label: 'Veto al -1.5', desc: 'Líneas más seguras.', tone: 'cyan' })
-  if (match?.deporte === 'futbol') rules.push({ label: 'Fútbol Europeo', desc: 'Alcance exclusivo Europa.', tone: 'cyan' })
+  if (match?.deporte === 'futbol') rules.push({ label: 'Europa', desc: 'Alcance exclusivo Europa.', tone: 'cyan' })
   return rules
 }
 
@@ -988,7 +988,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         key={st.name}
         type="button"
         onClick={() => setExpandedStat((prev) => (prev === st.name ? null : st.name))}
-        className={`block w-full rounded-xl px-2 py-2 text-left transition ${
+        className={`gq-tap block w-full rounded-xl px-2 py-2 text-left ${
           isExpanded ? 'gq-row' : 'hover:bg-white/[0.04]'
         }`}
       >
@@ -1015,13 +1015,17 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             />
           </div>
         )}
-        {isExpanded && sum !== null && (
-          <div className="gq-fade-up mt-1.5 flex items-center justify-between text-[9.5px] font-mono-num text-slate-400">
-            <span className="text-[#7DD3FC]">{Math.round(hPct)}% del total</span>
-            <span>
-              {diff === 0 ? 'Empatado' : diff > 0 ? `+${diff} ${local?.corto || 'LOC'}` : `+${Math.abs(diff)} ${visitante?.corto || 'VIS'}`}
-            </span>
-            <span className="text-amber-300">{Math.round(aPct)}% del total</span>
+        {sum !== null && (
+          <div className="gq-collapse" data-open={isExpanded ? 'true' : 'false'}>
+            <div className="gq-collapse-inner">
+              <div className="mt-1.5 flex items-center justify-between text-[9.5px] font-mono-num text-slate-400">
+                <span className="text-[#7DD3FC]">{Math.round(hPct)}% del total</span>
+                <span>
+                  {diff === 0 ? 'Empatado' : diff > 0 ? `+${diff} ${local?.corto || 'LOC'}` : `+${Math.abs(diff)} ${visitante?.corto || 'VIS'}`}
+                </span>
+                <span className="text-amber-300">{Math.round(aPct)}% del total</span>
+              </div>
+            </div>
           </div>
         )}
       </button>
@@ -1483,34 +1487,39 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             </div>
           </div>
 
-          {/* Goles / eventos clave en 2 columnas: local (izquierda cian) vs visita (derecha ámbar) */}
+          {/* Goles / eventos clave: 1 columna amplia si anotó solo un equipo, 2 columnas si anotaron ambos */}
           {liveStats?.keyEvents?.length > 0 && (() => {
             const homeEvs = liveStats.keyEvents.filter((ev) => ev.side !== 'away').slice(0, 4)
             const awayEvs = liveStats.keyEvents.filter((ev) => ev.side === 'away').slice(0, 4)
+            const bothScored = homeEvs.length > 0 && awayEvs.length > 0
             return (
-              <div className="mt-2.5 grid grid-cols-2 gap-3 px-1 text-[10px]">
-                <div className="space-y-0.5 text-left">
-                  {homeEvs.map((ev, i) => (
-                    <div key={`hdr-h-${i}`} className="flex items-center gap-1 truncate font-mono-num">
-                      <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                      <span className={`truncate font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-[#7DD3FC]'}`}>
-                        {ev.player}
-                      </span>
-                      <span className="shrink-0 text-slate-400">{ev.minute}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="space-y-0.5 text-right">
-                  {awayEvs.map((ev, i) => (
-                    <div key={`hdr-a-${i}`} className="flex items-center justify-end gap-1 truncate font-mono-num">
-                      <span className="shrink-0 text-slate-400">{ev.minute}</span>
-                      <span className={`truncate font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-amber-300'}`}>
-                        {ev.player}
-                      </span>
-                      <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                    </div>
-                  ))}
-                </div>
+              <div className={`mt-2.5 grid gap-3 px-1 text-[10px] ${bothScored ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {homeEvs.length > 0 && (
+                  <div className={`space-y-0.5 ${bothScored ? 'text-left' : 'flex flex-col items-center'}`}>
+                    {homeEvs.map((ev, i) => (
+                      <div key={`hdr-h-${i}`} className="flex items-center gap-1 whitespace-nowrap font-mono-num">
+                        <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                        <span className={`font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-[#7DD3FC]'}`}>
+                          {ev.player}
+                        </span>
+                        <span className="shrink-0 text-slate-400">{ev.minute}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {awayEvs.length > 0 && (
+                  <div className={`space-y-0.5 ${bothScored ? 'text-right' : 'flex flex-col items-center'}`}>
+                    {awayEvs.map((ev, i) => (
+                      <div key={`hdr-a-${i}`} className="flex items-center gap-1 whitespace-nowrap font-mono-num">
+                        <span className="shrink-0 text-slate-400">{ev.minute}</span>
+                        <span className={`font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-amber-300'}`}>
+                          {ev.player}
+                        </span>
+                        <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )
           })()}
@@ -1550,7 +1559,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         {/* Contenido */}
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
-            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
+            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-stagger space-y-2.5'}>
               {/* 1. BENTO WIDE: Momentum Wave */}
               <BentoMomentumWave
                 title={momentumData.title}
@@ -1743,22 +1752,22 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {/* 5. Parciales compactos (solo si hay períodos reales) */}
               {liveStats?.live?.periods?.length > 0 && (
                 liveStats.live.periods.length <= 2 ? (
-                  <div className="gq-card flex items-center justify-between gap-2 rounded-2xl px-3 py-2">
-                    <span className="shrink-0 text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
+                  <div className="gq-card grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl px-3 py-2">
+                    <span className="justify-self-start text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
                       Parciales
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center justify-center gap-1.5">
                       {liveStats.live.periods.map((pd) => (
                         <span
                           key={pd.label}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/25 px-2.5 py-0.5 text-[10.5px]"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-black/25 px-2.5 py-0.5 text-[10.5px]"
                         >
                           <span className="font-semibold text-slate-400">{pd.label}</span>
                           <span className="font-mono-num font-bold text-white">{pd.home}-{pd.away}</span>
                         </span>
                       ))}
                     </div>
-                    <span className="shrink-0 text-[9px] font-semibold uppercase tracking-wider text-slate-500">
+                    <span className="justify-self-end text-[9px] font-semibold uppercase tracking-wider text-slate-500">
                       {isLiveNow ? 'Auto 30s' : 'Final'}
                     </span>
                   </div>
@@ -1793,7 +1802,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               )}
 
-              {/* 7. Línea de referencia y forma compacta */}
+              {/* 7. Línea de referencia y forma compacta (centrada) */}
               {(liveStats?.odds || match?.linea || liveStats?.homeRecords?.length > 0 || liveStats?.awayRecords?.length > 0) && (
                 <div className="grid grid-cols-2 gap-2">
                   {[
@@ -1812,22 +1821,22 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       last: liveStats?.lastFive?.find((g) => g.team?.toLowerCase().includes((visitante?.nombre || '').toLowerCase().split(' ')[0])) || (liveStats?.lastFive?.length > 1 ? liveStats.lastFive[1] : null),
                     },
                   ].map((col) => (
-                    <div key={col.side} className="gq-card rounded-2xl p-2.5">
-                      <div className="flex items-center justify-between gap-1">
+                    <div key={col.side} className="gq-card flex flex-col items-center rounded-2xl p-2.5 text-center">
+                      <div className="flex max-w-full items-center justify-center gap-1">
                         <p className="truncate text-[10.5px] font-bold text-white">{col.team}</p>
                         {col.rank && (
-                          <span className={`font-mono-num text-[9.5px] font-bold ${col.side === 'away' ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
+                          <span className={`font-mono-num shrink-0 text-[9.5px] font-bold ${col.side === 'away' ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
                             {col.rank}
                           </span>
                         )}
                       </div>
                       {col.records.length > 0 && (
-                        <p className="mt-1 font-mono-num text-[10px] text-slate-400">
+                        <p className="mt-0.5 truncate font-mono-num text-[10px] text-slate-400">
                           {col.records.slice(0, 2).join(' · ')}
                         </p>
                       )}
                       {col.last?.games?.length > 0 && (
-                        <div className="mt-1.5 flex items-center gap-1">
+                        <div className="mt-1.5 flex items-center justify-center gap-1">
                           {col.last.games.slice(0, 5).map((g, i) => (
                             <ResultPill key={`${col.side}-rf-${i}`} r={g.result} />
                           ))}
@@ -1843,19 +1852,19 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <button
                   type="button"
                   onClick={() => switchModalTab('stats')}
-                  className="gq-card flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition hover:bg-white/[0.06] active:scale-[0.99]"
+                  className="gq-card gq-tap flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left hover:bg-white/[0.06]"
                 >
-                  <span className="inline-flex items-center gap-2 text-[11.5px] font-bold text-white">
-                    <BarChart2 className="h-3.5 w-3.5 text-[#38BDF8]" />
+                  <span className="inline-flex items-center gap-2 whitespace-nowrap text-[11.5px] font-bold text-white">
+                    <BarChart2 className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
                     Explorar las {allStatsRows.length} estadísticas
                   </span>
-                  <span className="font-mono-num text-[11px] font-bold text-[#7DD3FC]">Ver →</span>
+                  <span className="shrink-0 whitespace-nowrap font-mono-num text-[11px] font-bold text-[#7DD3FC]">Ver →</span>
                 </button>
               )}
 
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
+              <div className="no-scrollbar flex flex-nowrap items-center justify-center gap-1.5 overflow-x-auto pt-0.5">
                 {rules.map((r) => (
-                  <span key={r.label} className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${TONE_MAP[r.tone] || TONE_MAP.cyan}`}>
+                  <span key={r.label} className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-semibold ${TONE_MAP[r.tone] || TONE_MAP.cyan}`}>
                     <CheckCircle2 className="h-3 w-3 shrink-0" />{r.label}
                   </span>
                 ))}

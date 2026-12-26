@@ -168,7 +168,7 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
                             type="button"
                             onClick={(e) => toggleNote(noteKey, e)}
                             aria-expanded={noteOpen}
-                            className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.05] px-1.5 py-0.2 text-[9.5px] font-semibold text-slate-300 transition hover:bg-white/12 hover:text-white"
+                            className="gq-tap inline-flex shrink-0 items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.05] px-1.5 py-0.2 text-[9.5px] font-semibold text-slate-300 hover:bg-white/12 hover:text-white"
                           >
                             <span>{noteOpen ? 'Ocultar' : 'Nota'}</span>
                             <ChevronDown
@@ -190,10 +190,14 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
                   </div>
                 </div>
 
-                {sel.nota && noteOpen && (
-                  <p className="gq-row gq-fade-up rounded-xl px-3 py-2 text-[11.5px] leading-relaxed text-slate-200/90">
-                    {sel.nota}
-                  </p>
+                {sel.nota && (
+                  <div className="gq-collapse" data-open={noteOpen ? 'true' : 'false'}>
+                    <div className="gq-collapse-inner">
+                      <p className="gq-row rounded-xl px-3 py-2 text-[11.5px] leading-relaxed text-slate-200/90">
+                        {sel.nota}
+                      </p>
+                    </div>
+                  </div>
                 )}
 
                 <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
