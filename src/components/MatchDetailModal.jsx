@@ -158,7 +158,7 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
   }, [])
 
   return (
-    <div className="relative overflow-hidden gq-card rounded-2xl px-3 pt-2.5 pb-2">
+    <div className="relative overflow-hidden px-1 py-3">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
         <span className="text-[#7DD3FC]">{homeLabel}</span>
         <span>Proyección del duelo</span>
@@ -228,7 +228,7 @@ function MiniCompareRing({ label, homeVal, awayVal, homeColor = '#38BDF8', awayC
   const hp = (hv / (hv + av)) * 100
   const trackColor = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)'
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-white/8 bg-black/15 px-2 py-2 text-center">
+    <div className="flex flex-col items-center px-2 py-2.5 text-center">
       <div className="relative h-12 w-12">
         <svg viewBox="0 0 44 44" className="h-full w-full -rotate-90">
           <circle cx="22" cy="22" r="17" fill="none" stroke={trackColor} strokeWidth="4" />
@@ -327,7 +327,7 @@ function BentoMomentumWave({
   const activeMarker = activeIdx !== null ? markers[activeIdx] : null
 
   return (
-    <div className="gq-card rounded-2xl p-3">
+    <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
@@ -522,7 +522,7 @@ function BentoDoubleRing({
   const R_IN = 31
 
   return (
-    <div className="gq-card flex h-full flex-col justify-between rounded-2xl p-3">
+    <div className="flex h-full flex-col justify-between border-t border-white/[0.07] px-1 pt-4 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
           {title}
@@ -604,7 +604,7 @@ function BentoDotMatrix({
   const dimBg = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.10)'
 
   return (
-    <div className="gq-card flex flex-1 flex-col justify-between rounded-2xl p-3">
+    <div className="flex flex-1 flex-col justify-between border-t border-white/[0.07] px-1 pt-3 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
         <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
@@ -673,7 +673,7 @@ function BentoMiniSparkline({
   const awayBars = makeBars(a, 2.1)
 
   return (
-    <div className="gq-card flex flex-1 flex-col justify-between rounded-2xl p-3">
+    <div className="flex flex-1 flex-col justify-between border-t border-white/[0.07] px-1 pt-3 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
         <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
@@ -1738,7 +1738,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {statsLoading && !liveStats ? (
                 <>
                   {/* Skeleton con altura fija para evitar saltos bruscos al cargar ESPN */}
-                  <div className="gq-card rounded-2xl p-3">
+                  <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
                     <div className="mb-2 flex items-center justify-between">
                       <div className="gq-skeleton h-3 w-36 rounded-full" />
                       <div className="gq-skeleton h-3 w-14 rounded-full" />
@@ -1751,7 +1751,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
-                    <div className="gq-card flex h-[218px] flex-col justify-between rounded-2xl p-3">
+                    <div className="flex h-[218px] flex-col justify-between border-t border-white/[0.07] px-1 pt-4">
                       <div className="space-y-1.5">
                         <div className="gq-skeleton h-2.5 w-16 rounded-full" />
                         <div className="gq-skeleton h-4 w-24 rounded-full" />
@@ -1763,11 +1763,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       </div>
                     </div>
                     <div className="flex flex-col gap-2.5">
-                      <div className="gq-card flex h-[104px] flex-col justify-between rounded-2xl p-3">
+                      <div className="flex h-[104px] flex-col justify-between border-t border-white/[0.07] px-1 pt-3">
                         <div className="gq-skeleton h-3 w-20 rounded-full" />
                         <div className="gq-skeleton h-8 w-full rounded-lg" />
                       </div>
-                      <div className="gq-card flex h-[104px] flex-col justify-between rounded-2xl p-3">
+                      <div className="flex h-[104px] flex-col justify-between border-t border-white/[0.07] px-1 pt-3">
                         <div className="gq-skeleton h-3 w-16 rounded-full" />
                         <div className="gq-skeleton h-8 w-full rounded-lg" />
                       </div>
@@ -1808,7 +1808,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 return (
                   <div
                     key={`hero-${activeCat}-${spotlight.abbr}`}
-                    className="gq-spotlight-in relative overflow-hidden rounded-3xl border shadow-lg"
+                    className="gq-spotlight-in relative -mx-3.5 overflow-hidden px-3.5"
                     style={bgStyle}
                   >
                     <span
@@ -1927,7 +1927,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         isLight={isLightTheme}
                       />
                     ) : (
-                      <div className="gq-card flex flex-1 flex-col justify-center rounded-2xl p-3">
+                      <div className="flex flex-1 flex-col justify-center border-t border-white/[0.07] px-1 pt-3 pb-2">
                         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">FORMA</p>
                         <div className="mt-2 flex items-center justify-between gap-1">
                           <div className="flex gap-1">{formHome.slice(-5).map((r, i) => <FormOrb key={`bh-${i}`} r={r} />)}</div>
@@ -1948,7 +1948,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         isLight={isLightTheme}
                       />
                     ) : (
-                      <div className="gq-card flex flex-1 flex-col justify-center rounded-2xl p-3">
+                      <div className="flex flex-1 flex-col justify-center border-t border-white/[0.07] px-1 pt-3 pb-2">
                         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
                           {liveStats?.odds?.overUnder != null ? 'LÍNEA O/U' : 'ESTADO'}
                         </p>
@@ -1969,7 +1969,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   {picks.map((p, idx) => {
                     const light = getTrafficLight(p.probabilidad)
                     return (
-                      <div key={`${p.boleto}-${idx}`} className="gq-card space-y-2 rounded-2xl p-3">
+                      <div key={`${p.boleto}-${idx}`} className="space-y-2 border-t border-white/[0.07] px-1 pt-4 pb-2">
                         <div className="flex items-center justify-between gap-2">
                           <span className={`truncate text-[10.5px] font-bold ${p.color}`}>{p.boleto}</span>
                           <span className={`shrink-0 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono-num text-[10px] font-bold ${light.bg} ${light.border} ${light.text}`}>
@@ -1987,7 +1987,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           </p>
                         )}
                         {p.edge && (
-                          <p className="rounded-xl border border-emerald-400/20 bg-emerald-500/[0.07] px-2.5 py-1.5 text-[11px] leading-snug text-emerald-100/90">
+                          <p className="border-l-2 border-emerald-400/50 pl-2.5 py-0.5 text-[11.5px] leading-snug text-emerald-100/90">
                             <strong className="text-emerald-300">Edge:</strong> {p.edge}
                           </p>
                         )}
@@ -1999,7 +1999,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
               {/* 4b. Tabla limpia Apple Sports · Líneas del partido (photo-4.jpg) */}
               {liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder != null || liveStats.odds.spread != null) && (
-                <div className="gq-card rounded-[22px] px-4 py-3.5">
+                <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
                   <div className="mb-2.5 flex items-center justify-between gap-2">
                     <h4 className="text-[13px] font-extrabold tracking-tight text-white">
                       Líneas de mercado
@@ -2028,7 +2028,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {/* 5. Parciales compactos (solo si hay períodos reales) */}
               {liveStats?.live?.periods?.length > 0 && (
                 liveStats.live.periods.length <= 2 ? (
-                  <div className="gq-card grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl px-3 py-2">
+                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t border-white/[0.07] px-1 pt-4 pb-2">
                     <span className="justify-self-start text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
                       Parciales
                     </span>
@@ -2048,14 +2048,14 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     </span>
                   </div>
                 ) : (
-                  <div className="gq-card rounded-2xl px-3 py-2">
+                  <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
                     <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
                       <span>Parciales</span>
                       <span>{isLiveNow ? 'En vivo · auto 30s' : 'Final'}</span>
                     </div>
                     <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${liveStats.live.periods.length}, minmax(0, 1fr))` }}>
                       {liveStats.live.periods.map((pd) => (
-                        <div key={pd.label} className="rounded-xl border border-white/6 bg-black/25 px-1.5 py-1 text-center">
+                        <div key={pd.label} className="px-1.5 py-1 text-center">
                           <p className="text-[9px] font-semibold text-slate-400">{pd.label}</p>
                           <p className="font-mono-num text-[11px] font-bold text-white">{pd.home}-{pd.away}</p>
                         </div>
@@ -2097,7 +2097,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       last: liveStats?.lastFive?.find((g) => g.team?.toLowerCase().includes((visitante?.nombre || '').toLowerCase().split(' ')[0])) || (liveStats?.lastFive?.length > 1 ? liveStats.lastFive[1] : null),
                     },
                   ].map((col) => (
-                    <div key={col.side} className="gq-card flex flex-col items-center rounded-2xl p-2.5 text-center">
+                    <div key={col.side} className="flex flex-col items-center border-t border-white/[0.07] px-1 pt-4 pb-2 text-center">
                       <div className="flex max-w-full items-center justify-center gap-1">
                         <p className="truncate text-[10.5px] font-bold text-white">{col.team}</p>
                         {col.rank && (
@@ -2128,7 +2128,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <button
                   type="button"
                   onClick={() => switchModalTab('stats')}
-                  className="gq-card gq-tap flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-left hover:bg-white/[0.06]"
+                  className="gq-tap flex w-full items-center justify-between border-t border-white/[0.07] px-1 py-4 text-left hover:bg-white/[0.03]"
                 >
                   <span className="inline-flex items-center gap-2.5 whitespace-nowrap text-[13px] font-bold text-white">
                     <BarChart2 className="h-4 w-4 shrink-0 text-[#38BDF8]" />
@@ -2153,7 +2153,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           {modalTab === 'stats' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
               {statsLoading ? (
-                <div className="space-y-2.5 gq-card rounded-2xl p-3.5">
+                <div className="space-y-2.5 border-t border-white/[0.07] px-1 pt-4">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[#7DD3FC]">
                     <span className="inline-flex items-center gap-2"><Loader2 className="h-3.5 w-3.5 animate-spin" />Cargando métricas…</span>
                     <span className="font-mono-num text-[9.5px] uppercase text-slate-400">DATA</span>
@@ -2169,7 +2169,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   {/* Arco radial dual con los colores reales de cada equipo */}
                   {liveStats.predictor && (
                     <div
-                      className="overflow-hidden rounded-[24px] border border-white/[0.08] p-1"
+                      className="-mx-3.5 overflow-hidden px-3.5 py-2"
                       style={{
                         backgroundImage: isLightTheme
                           ? `radial-gradient(circle at 12% 20%, ${homeGlow}14 0%, transparent 55%), radial-gradient(circle at 88% 20%, ${awayGlow}14 0%, transparent 55%)`
@@ -2225,7 +2225,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     const homeDomPct = Math.round((homeWins / totalWins) * 100)
                     return (
                       <div
-                        className="gq-card rounded-[24px] p-3.5"
+                        className="border-t border-white/[0.07] px-1 pt-5 pb-2"
                         style={{
                           backgroundImage: isLightTheme
                             ? undefined
@@ -2303,7 +2303,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         return (
                           <div
                             key={group.team}
-                            className="gq-card rounded-[24px] p-3.5"
+                            className="border-t border-white/[0.07] px-1 pt-5 pb-2"
                             style={{
                               backgroundImage: isLightTheme
                                 ? undefined
@@ -2318,7 +2318,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                 <div
                                   key={`${group.team}-l-${i}`}
                                   style={{ animationDelay: `${i * 55}ms` }}
-                                  className="gq-player-rise flex items-center gap-2.5 rounded-2xl border border-white/[0.06] bg-black/25 p-2"
+                                  className="gq-player-rise flex items-center gap-2.5 py-2 border-b border-white/[0.05] last:border-b-0"
                                 >
                                   <PlayerVisual item={item} side={isAway ? 'away' : 'home'} size="sm" isLight={isLightTheme} teamColor={gColor} />
                                   <div className="min-w-0 flex-1">
@@ -2352,7 +2352,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         return (
                           <div
                             key={group.team}
-                            className="gq-card rounded-[24px] p-3"
+                            className="border-t border-white/[0.07] px-1 pt-4 pb-2"
                             style={{
                               backgroundImage: isLightTheme
                                 ? undefined
@@ -2380,14 +2380,14 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   )}
 
                   {!liveStats.predictor && liveStats.stats.length === 0 && liveStats.lastFive.length === 0 && !liveStats.leaders?.length && (
-                    <p className="gq-card rounded-2xl px-4 py-5 text-center text-xs text-slate-400">
+                    <p className="px-2 py-6 text-center text-xs text-zinc-400">
                       <Activity className="mx-auto mb-1 h-4 w-4 text-slate-500" />
                       Sin estadísticas extendidas disponibles.
                     </p>
                   )}
                 </>
               ) : (
-                <p className="gq-card rounded-2xl px-4 py-5 text-center text-xs text-slate-400">
+                <p className="px-2 py-6 text-center text-xs text-zinc-400">
                   No hay estadísticas extendidas disponibles.
                 </p>
               )}
@@ -2397,7 +2397,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           {modalTab === 'bajas' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
               {statsLoading ? (
-                <div className="space-y-2 gq-card rounded-2xl p-3.5">
+                <div className="space-y-2 border-t border-white/[0.07] px-1 pt-4">
                   <div className="gq-skeleton h-6 rounded-xl" />
                   <div className="gq-skeleton h-6 rounded-xl" />
                 </div>
@@ -2433,7 +2433,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       </div>
                     </div>
                   ) : (
-                    <p className="gq-card rounded-2xl px-4 py-4 text-center text-xs text-slate-400">
+                    <p className="px-2 py-5 text-center text-xs text-zinc-400">
                       Sin bajas reportadas por ahora.
                     </p>
                   )}
