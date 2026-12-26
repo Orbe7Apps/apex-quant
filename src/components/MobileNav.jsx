@@ -151,7 +151,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
         className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
         aria-label="Navegación móvil"
       >
-        <div className="pointer-events-auto relative mx-auto max-w-md rounded-full border border-white/[0.12] bg-[#080F1E]/88 p-1.5 shadow-[0_14px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl">
+        <div className="pointer-events-auto relative mx-auto max-w-md rounded-full border border-white/[0.12] bg-[#141417]/90 p-1.5 shadow-[0_14px_42px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-2xl">
           {(() => {
             const primaryIdx = PRIMARY_TABS.findIndex((t) =>
               t.matchIds ? t.matchIds.includes(activeTab) : t.id === activeTab,

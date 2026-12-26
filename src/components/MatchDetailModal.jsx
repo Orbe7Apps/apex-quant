@@ -1062,55 +1062,57 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         key={st.name}
         type="button"
         onClick={() => setExpandedStat((prev) => (prev === st.name ? null : st.name))}
-        className={`gq-tap block w-full rounded-xl px-2 py-2 text-left ${
-          isExpanded ? 'gq-row' : 'hover:bg-white/[0.04]'
+        className={`gq-tap block w-full rounded-xl px-2 py-2.5 text-left transition-colors ${
+          isExpanded ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'
         }`}
       >
-        <div className="flex items-center justify-between gap-2 text-[11.5px]">
-          <span
-            className={`font-mono-num min-w-[44px] text-left ${homeLeads ? 'font-black' : 'font-medium text-slate-300'}`}
-            style={homeLeads ? { color: isLightTheme ? '#0F172A' : homeGlow } : undefined}
-          >
-            {st.home}
-          </span>
-          <span className="truncate text-center text-[10.5px] font-semibold text-slate-300/90">
+        <div className="flex items-center gap-3">
+          <span className="w-[104px] shrink-0 truncate text-[12px] font-medium text-zinc-400">
             {st.label}
           </span>
-          <span
-            className={`font-mono-num min-w-[44px] text-right ${awayLeads ? 'font-black' : 'font-medium text-slate-300'}`}
-            style={awayLeads ? { color: isLightTheme ? '#0F172A' : awayGlow } : undefined}
-          >
-            {st.away}
-          </span>
-        </div>
-        {sum !== null && (
-          <div className="relative mt-1.5 flex h-[6px] w-full gap-[3px] overflow-hidden rounded-full bg-white/[0.06]">
-            <div
-              className="gq-bar-grow rounded-l-full"
-              style={{
-                width: `${hPct}%`,
-                background: `linear-gradient(90deg, ${homeGlow}88, ${homeGlow})`,
-                opacity: homeLeads ? 1 : 0.35,
-                animationDelay: delay,
-              }}
-            />
-            <div
-              className="gq-bar-grow-right rounded-r-full"
-              style={{
-                width: `${aPct}%`,
-                background: `linear-gradient(90deg, ${awayGlow}, ${awayGlow}88)`,
-                opacity: awayLeads ? 1 : 0.35,
-                animationDelay: delay,
-              }}
-            />
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex items-baseline justify-between gap-2 font-mono-num text-[12.5px]">
+              <span
+                className={homeLeads ? 'font-black' : 'font-semibold text-zinc-400'}
+                style={homeLeads ? { color: isLightTheme ? '#0F172A' : '#FFFFFF' } : undefined}
+              >
+                {st.home}
+              </span>
+              <span
+                className={awayLeads ? 'font-black' : 'font-semibold text-zinc-400'}
+                style={awayLeads ? { color: isLightTheme ? '#0F172A' : '#FFFFFF' } : undefined}
+              >
+                {st.away}
+              </span>
+            </div>
+            {sum !== null && (
+              <div className="relative flex h-[7px] w-full gap-[2px] overflow-hidden rounded-full bg-white/[0.09]">
+                <div
+                  className="gq-bar-grow rounded-l-full"
+                  style={{
+                    width: `${hPct}%`,
+                    backgroundColor: homeLeads ? homeGlow : 'rgba(255,255,255,0.22)',
+                    animationDelay: delay,
+                  }}
+                />
+                <div
+                  className="gq-bar-grow-right rounded-r-full"
+                  style={{
+                    width: `${aPct}%`,
+                    backgroundColor: awayLeads ? awayGlow : 'rgba(255,255,255,0.22)',
+                    animationDelay: delay,
+                  }}
+                />
+              </div>
+            )}
           </div>
-        )}
+        </div>
         {sum !== null && (
           <div className="gq-collapse" data-open={isExpanded ? 'true' : 'false'}>
             <div className="gq-collapse-inner">
-              <div className="mt-1.5 flex items-center justify-between text-[9.5px] font-mono-num text-slate-400">
+              <div className="mt-2 flex items-center justify-between pl-[116px] text-[10px] font-mono-num text-zinc-400">
                 <span style={{ color: isLightTheme ? '#0369A1' : homeGlow }}>{Math.round(hPct)}%</span>
-                <span className="font-semibold text-slate-300">
+                <span className="font-semibold text-zinc-300">
                   {diff === 0 ? 'Empatado' : diff > 0 ? `+${diff} ${local?.corto || 'LOC'}` : `+${Math.abs(diff)} ${visitante?.corto || 'VIS'}`}
                 </span>
                 <span style={{ color: isLightTheme ? '#B45309' : awayGlow }}>{Math.round(aPct)}%</span>
@@ -1486,26 +1488,26 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     >
       <div
         ref={scrollRef}
-        className={`gq-scrollbar relative max-h-[88vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/12 bg-gradient-to-b from-[#0A1324] via-[#070E1C] to-[#050A14] shadow-[0_-16px_54px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.10)] sm:max-h-[88vh] sm:rounded-[26px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
+        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[32px] border border-white/[0.10] bg-[#09090B] shadow-[0_-20px_60px_rgba(0,0,0,0.88)] sm:max-h-[88vh] sm:rounded-[28px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header Apple Sports con foto real de estadio + aura dual de colores de equipo */}
-        <div className="sticky top-0 z-20 overflow-hidden border-b border-white/[0.08] bg-[#081020]/94 px-4 pt-2 pb-0 backdrop-blur-xl">
+        {/* Header Apple Sports Obsidian con foto real de estadio + aura dual */}
+        <div className="sticky top-0 z-20 overflow-hidden bg-[#09090B]/92 px-4 pt-2.5 pb-3 backdrop-blur-2xl">
           {venuePhoto?.url && (
             <>
               <img
                 src={venuePhoto.url}
                 alt={venuePhoto.title || 'Estadio'}
                 loading="lazy"
-                className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-[0.28] transition-opacity duration-700"
+                className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-[0.34] transition-opacity duration-700"
               />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background: isLightTheme
-                    ? 'linear-gradient(180deg, rgba(248,250,252,0.72) 0%, rgba(248,250,252,0.9) 100%)'
-                    : 'linear-gradient(180deg, rgba(6,12,24,0.58) 0%, rgba(6,12,24,0.88) 78%, rgba(6,12,24,0.98) 100%)',
+                    ? 'linear-gradient(180deg, rgba(248,250,252,0.72) 0%, rgba(248,250,252,0.96) 100%)'
+                    : 'linear-gradient(180deg, rgba(9,9,11,0.45) 0%, rgba(9,9,11,0.82) 72%, rgba(9,9,11,1) 100%)',
                 }}
               />
             </>
@@ -1515,12 +1517,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             className="gq-aura-drift pointer-events-none absolute inset-0"
             style={{
               background: isLightTheme
-                ? `radial-gradient(circle at 12% 18%, ${homeGlow}26 0%, transparent 48%), radial-gradient(circle at 88% 18%, ${awayGlow}24 0%, transparent 48%)`
-                : `radial-gradient(circle at 12% 18%, ${homeGlow}4D 0%, transparent 52%), radial-gradient(circle at 88% 18%, ${awayGlow}48 0%, transparent 52%)`,
+                ? `radial-gradient(circle at 12% 18%, ${homeGlow}26 0%, transparent 50%), radial-gradient(circle at 88% 18%, ${awayGlow}24 0%, transparent 50%)`
+                : `radial-gradient(circle at 10% 10%, ${homeGlow}52 0%, transparent 52%), radial-gradient(circle at 90% 10%, ${awayGlow}4D 0%, transparent 52%)`,
             }}
           />
           <div className="relative z-10">
-          <div className="mx-auto mb-1.5 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
+          <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-white/25 sm:hidden" />
 
           {/* Barra superior limpia y cómoda al pulgar */}
           <div className="flex items-center justify-between gap-2">
@@ -1601,9 +1603,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   {isLiveNow && <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />}
                   {isLiveNow ? (liveStats?.live?.detail || 'LIVE') : 'FT'}
                 </span>
-                <div className="flex items-center gap-2 font-mono-num text-[38px] font-extrabold leading-none tracking-tight text-white">
+                <div className="flex items-center gap-2 font-mono-num text-[46px] font-black leading-none tracking-tight text-white">
                   <span>{liveStats.live.scoreHome}</span>
-                  <span className="text-[20px] font-normal text-slate-500">:</span>
+                  <span className="text-[22px] font-light text-zinc-500">:</span>
                   <span>{liveStats.live.scoreAway}</span>
                 </div>
                 <span className="mt-1.5 text-[9.5px] font-bold uppercase tracking-[0.18em] text-slate-400">
@@ -1693,8 +1695,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             )
           })()}
 
-          {/* Pestañas minimalistas con subrayado cyan — cómodas al pulgar */}
-          <div className="relative mt-3 grid grid-cols-3">
+          {/* Pestañas tipo cápsula Apple Sports / photo-1.jpg */}
+          <div className="mt-4 flex items-center gap-2">
             {tabList.map((t) => {
               const active = modalTab === t.id
               return (
@@ -1702,26 +1704,29 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   key={t.id}
                   type="button"
                   onClick={() => switchModalTab(t.id)}
-                  className={`gq-tap relative flex items-center justify-center gap-1.5 pb-3 pt-2 text-[13px] font-bold transition-colors ${
-                    active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                  className={`gq-tap flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-[13px] font-extrabold tracking-tight transition-all ${
+                    active
+                      ? isLightTheme
+                        ? 'bg-slate-900 text-white shadow-sm'
+                        : 'bg-white text-black shadow-[0_6px_20px_rgba(255,255,255,0.18)]'
+                      : isLightTheme
+                        ? 'bg-slate-900/[0.06] text-slate-600 hover:bg-slate-900/[0.12]'
+                        : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
                   }`}
                 >
                   <span>{t.label}</span>
                   {t.count > 0 && (
-                    <span className={`font-mono-num text-[11px] ${active ? 'text-[#7DD3FC]' : 'text-slate-500'}`}>
+                    <span className={`font-mono-num text-[11px] font-bold ${
+                      active
+                        ? isLightTheme ? 'text-slate-300' : 'text-black/55'
+                        : 'text-zinc-500'
+                    }`}>
                       {t.count}
                     </span>
                   )}
                 </button>
               )
             })}
-            <div
-              className="gq-seg-indicator pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.65)]"
-              style={{
-                width: `${100 / tabList.length}%`,
-                transform: `translateX(${activeTabIdx * 100}%)`,
-              }}
-            />
           </div>
           </div>
         </div>

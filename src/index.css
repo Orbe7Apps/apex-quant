@@ -36,23 +36,23 @@
   --gq-fade-dur: 0.38s;
   --gq-backdrop-dur: 0.34s;
 
-  /* Sistema Liquid Glass minimalista · 3 niveles */
+  /* Sistema Apple Sports Obsidian · 3 niveles */
   /* Nivel 1: Tarjeta / contenedor principal */
-  --gq-glass-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
-  --gq-glass-card-border: rgba(255, 255, 255, 0.075);
-  --gq-glass-card-border-hover: rgba(255, 255, 255, 0.14);
-  --gq-glass-card-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --gq-glass-card-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --gq-glass-card-blur: 14px;
+  --gq-glass-card-bg: rgba(24, 24, 27, 0.88);
+  --gq-glass-card-border: rgba(255, 255, 255, 0.08);
+  --gq-glass-card-border-hover: rgba(255, 255, 255, 0.16);
+  --gq-glass-card-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --gq-glass-card-shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --gq-glass-card-blur: 18px;
 
   /* Nivel 2: Fila interna / sub-panel */
-  --gq-glass-row-bg: rgba(255, 255, 255, 0.025);
-  --gq-glass-row-hover: rgba(255, 255, 255, 0.05);
-  --gq-glass-row-border: rgba(255, 255, 255, 0.055);
+  --gq-glass-row-bg: rgba(255, 255, 255, 0.04);
+  --gq-glass-row-hover: rgba(255, 255, 255, 0.075);
+  --gq-glass-row-border: rgba(255, 255, 255, 0.06);
 
   /* Nivel 3: Cápsula / badge / pill */
-  --gq-glass-pill-bg: rgba(255, 255, 255, 0.055);
-  --gq-glass-pill-border: rgba(255, 255, 255, 0.09);
+  --gq-glass-pill-bg: rgba(255, 255, 255, 0.08);
+  --gq-glass-pill-border: rgba(255, 255, 255, 0.11);
   --gq-glass-pill-shadow: none;
 }
 
@@ -133,12 +133,10 @@ button, a, input, select {
 
 body {
   font-family: var(--font-sans);
-  background-color: #060B17;
+  background-color: #000000;
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -12%, rgba(var(--gq-accent-rgb), 0.14), transparent 65%),
-    radial-gradient(circle at 10% 35%, rgba(var(--gq-accent-2-rgb), 0.06), transparent 42%),
-    radial-gradient(circle at 92% 70%, rgba(var(--gq-accent-rgb), 0.05), transparent 44%),
-    linear-gradient(180deg, #060B17 0%, #081021 55%, #050914 100%);
+    radial-gradient(ellipse 85% 42% at 50% -14%, rgba(var(--gq-accent-rgb), 0.16), transparent 64%),
+    linear-gradient(180deg, #050507 0%, #09090B 55%, #000000 100%);
   background-attachment: fixed;
   min-height: 100vh;
   transition: background-image 0.35s ease;

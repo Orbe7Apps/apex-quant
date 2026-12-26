@@ -82,21 +82,11 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
     trampa: 'radial-gradient(circle at 8% 0%, rgba(244,63,94,0.24) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(190,18,60,0.14) 0%, transparent 50%)',
   }[variant]
 
-  const bigProb = ticket?.probConjunta != null ? Math.round(Number(ticket.probConjunta)) : null
-
   return (
     <div
       className="gq-card relative overflow-hidden rounded-[26px]"
       style={theme === 'dark' ? { backgroundImage: auraBg } : undefined}
     >
-      {bigProb !== null && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-3 right-3 select-none font-mono-num text-[68px] font-black leading-none tracking-tighter text-white opacity-[0.045]"
-        >
-          {bigProb}%
-        </span>
-      )}
       <div className="relative z-10 flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${style.dot} shadow-[0_0_10px_currentColor]`} />
@@ -232,9 +222,9 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
         )}
       </div>
 
-      <div className="relative flex items-center justify-between gap-2 border-t border-dashed border-white/[0.14] bg-black/20 px-4 py-3 text-[11px] text-slate-400 sm:px-5">
-        <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 rounded-full bg-[#040914] ring-1 ring-white/[0.06]" />
-        <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 h-4 w-4 rounded-full bg-[#040914] ring-1 ring-white/[0.06]" />
+      <div className="relative flex items-center justify-between gap-2 border-t border-dashed border-white/[0.14] bg-black/25 px-4 py-3 text-[11px] text-slate-400 sm:px-5">
+        <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 rounded-full bg-[#060608] ring-1 ring-white/[0.08]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 h-4 w-4 rounded-full bg-[#060608] ring-1 ring-white/[0.08]" />
         <span className="truncate font-medium tracking-wide text-slate-300/80">Toca un partido para análisis</span>
         <span className={`shrink-0 whitespace-nowrap rounded-full bg-white/[0.06] px-2.5 py-1 font-mono-num text-[11px] font-extrabold ${style.accentText}`}>
           Conjunta {formatPct(ticket.probConjunta)}
