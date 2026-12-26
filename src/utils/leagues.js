@@ -34,7 +34,7 @@ export const LEAGUE_GROUPS = [
   {
     id: 'arabe',
     label: 'Liga Árabe',
-    icon: '🇸🇦',
+    icon: '',
     defaultOn: false,
     leagues: [
       { name: 'Saudi Pro League', slug: 'ksa.1', deporte: 'futbol', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2488.png', logoDark: 'https://a.espncdn.com/i/leaguelogos/soccer/500-dark/2488.png' },
@@ -43,7 +43,7 @@ export const LEAGUE_GROUPS = [
   {
     id: 'america',
     label: 'América',
-    icon: '🌎',
+    icon: '',
     defaultOn: false,
     leagues: [
       { name: 'Liga MX', slug: 'mex.1', deporte: 'futbol', logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/22.png', logoDark: 'https://a.espncdn.com/i/leaguelogos/soccer/500-dark/22.png' },
@@ -57,7 +57,7 @@ export const LEAGUE_GROUPS = [
   {
     id: 'nba',
     label: 'Baloncesto',
-    icon: '🏀',
+    icon: '',
     defaultOn: true,
     leagues: [
       { name: 'NBA', slug: 'nba', deporte: 'nba', logo: 'https://a.espncdn.com/i/teamlogos/leagues/500/nba.png', logoDark: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500-dark/nba.png&w=500&h=500&transparent=true' },

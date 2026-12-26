@@ -324,20 +324,25 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </p>
         </div>
 
-        <div className="inline-flex rounded-full border border-white/12 bg-white/5 p-1 backdrop-blur-xl">
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              onClick={() => setFiltro(f)}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                filtro === f
-                  ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              {f}
-            </button>
-          ))}
+        <div className="flex w-full items-center gap-1 border-b border-white/[0.08] sm:w-auto">
+          {FILTERS.map((f) => {
+            const active = filtro === f
+            return (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFiltro(f)}
+                className={`gq-tap relative flex-1 whitespace-nowrap px-3 pb-2.5 pt-1.5 text-[12.5px] font-bold transition-colors sm:flex-none sm:text-[13px] ${
+                  active ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+                }`}
+              >
+                {f}
+                {active && (
+                  <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8]" />
+                )}
+              </button>
+            )
+          })}
         </div>
       </div>
 

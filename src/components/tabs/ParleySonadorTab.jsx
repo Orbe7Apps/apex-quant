@@ -165,40 +165,33 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
         </div>
       </div>
 
-      {/* Selector compacto con indicador deslizante */}
-      <div className="flex justify-center">
-        <div className="w-full max-w-sm rounded-full border border-white/12 bg-white/[0.05] p-1 backdrop-blur-xl">
-          <div className="relative grid grid-cols-2">
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                isCombo
-                  ? 'bg-rose-500/30 ring-1 ring-rose-400/40 shadow-[0_0_16px_rgba(244,63,94,0.28)]'
-                  : 'bg-purple-500/28 ring-1 ring-purple-400/40 shadow-[0_0_16px_rgba(168,85,247,0.28)]'
-              }`}
-              style={{ transform: `translateX(${isCombo ? 100 : 0}%)` }}
-            />
-            <button
-              type="button"
-              onClick={() => switchMode('estandar')}
-              className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-semibold transition-colors duration-200 ${
-                !isCombo ? 'text-purple-100' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Estándar ({units.toFixed(2)} U)
-            </button>
-            <button
-              type="button"
-              onClick={() => switchMode('sgp')}
-              className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-semibold transition-colors duration-200 ${
-                isCombo ? 'text-rose-100' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Flame className="h-3.5 w-3.5" />
-              SGP ({comboUnits.toFixed(2)} U)
-            </button>
-          </div>
+      {/* Selector frameless con subrayado (Apple Sports) */}
+      <div className="border-b border-white/[0.08]">
+        <div className="grid grid-cols-2 sm:mx-auto sm:max-w-md">
+          <button
+            type="button"
+            onClick={() => switchMode('estandar')}
+            className={`gq-tap relative inline-flex items-center justify-center gap-1.5 pb-3 pt-1.5 text-[13px] font-bold transition-colors ${
+              !isCombo ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+            }`}
+          >
+            <Sparkles className="h-4 w-4" />
+            <span>Estándar</span>
+            <span className="font-mono-num text-[11px] font-semibold text-slate-400">({units.toFixed(2)} U)</span>
+            {!isCombo && <span className="absolute bottom-0 left-4 right-4 h-[2.5px] rounded-full bg-purple-400" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => switchMode('sgp')}
+            className={`gq-tap relative inline-flex items-center justify-center gap-1.5 pb-3 pt-1.5 text-[13px] font-bold transition-colors ${
+              isCombo ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+            }`}
+          >
+            <Flame className="h-4 w-4" />
+            <span>SGP</span>
+            <span className="font-mono-num text-[11px] font-semibold text-slate-400">({comboUnits.toFixed(2)} U)</span>
+            {isCombo && <span className="absolute bottom-0 left-4 right-4 h-[2.5px] rounded-full bg-rose-400" />}
+          </button>
         </div>
       </div>
 

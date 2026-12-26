@@ -471,7 +471,11 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                         key={`${match.id}-ev-${i}`}
                         className="inline-flex items-center gap-1 font-mono-num font-semibold text-slate-200"
                       >
-                        <span>{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                        {ev.kind === 'red' ? (
+                          <span className="h-2.5 w-2 rounded-[2px] bg-rose-500" aria-hidden="true" />
+                        ) : (
+                          <span className={`h-2 w-2 rounded-full ${ev.side === 'away' ? 'bg-[#F59E0B]' : 'bg-[#38BDF8]'}`} aria-hidden="true" />
+                        )}
                         <span className={ev.side === 'away' ? 'text-amber-300' : 'text-[#7DD3FC]'}>{ev.player}</span>
                         <span className="text-slate-400">{ev.minute}</span>
                       </span>

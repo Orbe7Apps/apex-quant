@@ -203,7 +203,7 @@ function getTicketStatus(evaluations) {
   if (evaluations.some((e) => e.status === 'live')) return { key: 'live', label: 'EN CURSO' }
   if (evaluations.some((e) => e.status === 'pending')) return { key: 'pending', label: 'PENDIENTE' }
   if (evaluations.some((e) => e.status === 'manual')) return { key: 'manual', label: 'POR CONFIRMAR' }
-  return { key: 'win', label: 'SE DIO ✅' }
+  return { key: 'win', label: 'SE DIO' }
 }
 
 function LegBadge({ evaluation }) {

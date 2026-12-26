@@ -52,31 +52,6 @@ export function Logo({ sport = 'default', size = 44 }) {
         />
         <circle cx="32" cy="23" r="2.2" fill="#FFFFFF" fillOpacity="0.92" />
       </svg>
-
-      {sport === 'futbol' && (
-        <span
-          className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border bg-[#07131F] text-[10px]"
-          style={{
-            borderColor: 'var(--gq-accent)',
-            boxShadow: '0 0 8px rgba(var(--gq-accent-rgb), 0.6)',
-          }}
-          title="Fútbol Europeo"
-        >
-          ⚽
-        </span>
-      )}
-      {sport === 'nba' && (
-        <span
-          className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border bg-[#07131F] text-[10px]"
-          style={{
-            borderColor: 'var(--gq-accent)',
-            boxShadow: '0 0 8px rgba(var(--gq-accent-rgb), 0.6)',
-          }}
-          title="NBA"
-        >
-          🏀
-        </span>
-      )}
     </div>
   )
 }

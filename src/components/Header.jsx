@@ -8,13 +8,11 @@ export function Header({
   loading,
   activeTab,
 }) {
-  const logoSport = activeTab === 'futbol' ? 'futbol' : activeTab === 'nba' ? 'nba' : 'default'
-
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#060B17]/82 pt-[calc(env(safe-area-inset-top)+0.6rem)] backdrop-blur-2xl md:pt-0">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-2.5">
         <div className="flex min-w-0 items-center gap-2.5">
-          <Logo sport={logoSport} size={30} />
+          <Logo size={30} />
           <div className="min-w-0 leading-tight">
             <h1 className="truncate text-[16px] font-bold tracking-tight text-white sm:text-[17px]">
               Apex <span style={{ color: 'var(--gq-accent-light)' }}>Quant</span>

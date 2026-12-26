@@ -461,9 +461,11 @@ function BentoMomentumWave({
                 />
                 <text
                   x={mx}
-                  y={badgeY + 3.1}
+                  y={badgeY + 3.2}
                   textAnchor="middle"
-                  fontSize="8.6"
+                  fontSize="9"
+                  fill={dotColor}
+                  fontWeight="900"
                 >
                   {m.icon || '●'}
                 </text>
@@ -1168,7 +1170,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         pct: Math.min(0.97, Math.max(0.03, Math.min(90, ev.min) / 90)),
         side: ev.side,
         kind: ev.kind,
-        icon: ev.kind === 'red' ? '🟥' : '⚽',
+        icon: ev.kind === 'red' ? '■' : '●',
         label: `${ev.minute} ${ev.player}`,
         tag: ev.side === 'away' ? (visitante?.corto || 'VIS') : (local?.corto || 'LOC'),
       }))
@@ -1571,9 +1573,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       key={`hdr-ev-${i}`}
                       className="grid grid-cols-[auto_42px_minmax(0,1fr)_auto] items-center gap-x-2"
                     >
-                      <span className="inline-flex items-center gap-1">
-                        <span className={`h-1.5 w-1.5 rounded-full ${dotCls}`} />
-                        <span className="text-[10px] leading-none">{isRed ? '🟥' : '⚽'}</span>
+                      <span className="inline-flex items-center">
+                        {isRed ? (
+                          <span className="h-2.5 w-2 rounded-[2px] bg-rose-500" aria-hidden="true" />
+                        ) : (
+                          <span className={`h-2 w-2 rounded-full ${dotCls}`} aria-hidden="true" />
+                        )}
                       </span>
                       <span className="font-mono-num text-right text-[10px] text-slate-400">
                         {ev.minute}
@@ -1669,7 +1674,119 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </>
               ) : (
                 <>
-              {/* 1. BENTO WIDE: Momentum Wave */}
+              {/* 1. HERO MVP / LÍDER DEL DUELO (arriba del todo como photo-1.jpg) */}
+              {hasStarDuel && (() => {
+                const hVal = parseStatNum(homeStar?.mainValue || homeStar?.value) || 0
+                const aVal = parseStatNum(awayStar?.mainValue || awayStar?.value) || 0
+                const homeLeads = hVal >= aVal && Boolean(homeStar)
+                const spotlight = homeLeads
+                  ? { item: homeStar, side: 'home', abbr: local?.corto || 'LOC', team: local?.nombre || 'Local', glow: homeGlow, rival: awayStar, rivalAbbr: visitante?.corto || 'VIS' }
+                  : { item: awayStar, side: 'away', abbr: visitante?.corto || 'VIS', team: visitante?.nombre || 'Visita', glow: awayGlow, rival: homeStar, rivalAbbr: local?.corto || 'LOC' }
+                const catShort = (cat) => {
+                  const cLow = String(cat || '').toLowerCase()
+                  return cLow === 'puntos' ? 'PTS'
+                    : cLow === 'rebotes' ? 'REB'
+                      : cLow === 'asistencias' ? 'AST'
+                        : cLow.includes('tiros') || cLow.includes('shot') ? 'Tiros'
+                          : cLow.includes('pases') || cLow.includes('pass') ? 'Pases'
+                            : cLow.includes('defens') || cLow.includes('interven') || cLow.includes('tackle') ? 'Def.'
+                              : cLow.includes('recupera') || cLow.includes('steal') ? 'Robos'
+                                : cat
+                }
+                const bgStyle = isLightTheme
+                  ? {
+                      background: `linear-gradient(125deg, ${spotlight.glow}26 0%, rgba(255,255,255,0.94) 56%, ${spotlight.glow}18 100%)`,
+                      borderColor: `${spotlight.glow}3D`,
+                    }
+                  : {
+                      background: `linear-gradient(125deg, ${spotlight.glow}52 0%, ${spotlight.glow}1F 48%, rgba(8,16,32,0.94) 100%)`,
+                      borderColor: `${spotlight.glow}45`,
+                    }
+
+                return (
+                  <div
+                    key={`hero-${activeCat}-${spotlight.abbr}`}
+                    className="gq-spotlight-in relative overflow-hidden rounded-3xl border shadow-lg"
+                    style={bgStyle}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-2 -top-2 select-none font-mono-num text-[76px] font-black leading-none opacity-[0.09] text-white"
+                    >
+                      {spotlight.item?.mainValue || spotlight.item?.value || ''}
+                    </span>
+
+                    <div className="relative grid grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)] items-end gap-2 px-4 pt-3.5 pb-0">
+                      <div className="min-w-0 pb-3.5">
+                        <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-300/90">
+                          {isFinal ? 'MVP · ' : 'Líder · '}{catShort(activeCat)}
+                        </p>
+                        <p className="mt-1 truncate text-[19px] font-black leading-[1.08] tracking-tight text-white">
+                          {spotlight.item?.player || '—'}
+                        </p>
+                        <p className="mt-0.5 font-mono-num text-[11px] font-bold uppercase tracking-wide text-slate-300/80">
+                          {spotlight.abbr}{spotlight.item?.position ? ` · ${spotlight.item.position}` : ''}
+                        </p>
+
+                        <div className="mt-3 flex items-end gap-3">
+                          <div>
+                            <p className="font-mono-num text-[34px] font-black leading-none text-white">
+                              {spotlight.item?.mainValue || spotlight.item?.value || '—'}
+                            </p>
+                            <p className="mt-0.5 text-[9.5px] font-bold uppercase tracking-wider text-slate-300/80">
+                              {catShort(activeCat)}
+                            </p>
+                          </div>
+                          {spotlight.rival && (
+                            <div className="border-l border-white/15 pl-3">
+                              <p className="font-mono-num text-[16px] font-extrabold leading-none text-slate-200">
+                                {spotlight.rival.mainValue || spotlight.rival.value || '—'}
+                              </p>
+                              <p className="mt-0.5 truncate text-[10px] font-semibold text-slate-400">
+                                {spotlight.rivalAbbr} · {String(spotlight.rival.player || '').split(' ').slice(-1)[0]}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="gq-hero-pop flex items-end justify-center">
+                        <PlayerVisual
+                          item={spotlight.item}
+                          side={spotlight.side}
+                          size="hero"
+                          isLight={isLightTheme}
+                          teamColor={spotlight.glow}
+                        />
+                      </div>
+                    </div>
+
+                    {duelCats.length > 1 && (
+                      <div className="flex gap-1.5 border-t border-white/[0.08] bg-black/20 px-3 py-2.5">
+                        {duelCats.map((cat, idx) => {
+                          const active = idx === safeDuelIdx
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              onClick={() => setDuelIdx(idx)}
+                              className={`gq-tap flex-1 rounded-xl py-2.5 text-[12px] font-extrabold uppercase tracking-wide ${
+                                active
+                                  ? 'bg-white text-slate-950 shadow-sm'
+                                  : 'bg-white/[0.08] text-slate-200 hover:bg-white/[0.15]'
+                              }`}
+                            >
+                              {catShort(cat)}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              })()}
+
+              {/* 2. BENTO WIDE: Momentum Wave */}
               <BentoMomentumWave
                 title={momentumData.title}
                 subtitle={momentumData.subtitle}
@@ -1682,7 +1799,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 progressPct={momentumData.progressPct}
               />
 
-              {/* 2. BENTO ASIMÉTRICO 2 COLUMNAS: DoubleRing + (DotMatrix / MiniSparkline) */}
+              {/* 3. BENTO ASIMÉTRICO 2 COLUMNAS: DoubleRing + (DotMatrix / MiniSparkline) */}
               {(bentoTiles.ring || bentoTiles.dot || bentoTiles.spark) && (
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="min-w-0">
@@ -1743,120 +1860,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   </div>
                 </div>
               )}
-
-              {/* 3. HERO MVP / LÍDER DEL DUELO (con foto grande del jugador y gradiente del equipo) */}
-              {hasStarDuel && (() => {
-                const hVal = parseStatNum(homeStar?.mainValue || homeStar?.value) || 0
-                const aVal = parseStatNum(awayStar?.mainValue || awayStar?.value) || 0
-                const homeLeads = hVal >= aVal && Boolean(homeStar)
-                const spotlight = homeLeads
-                  ? { item: homeStar, side: 'home', abbr: local?.corto || 'LOC', team: local?.nombre || 'Local', glow: homeGlow, rival: awayStar, rivalAbbr: visitante?.corto || 'VIS' }
-                  : { item: awayStar, side: 'away', abbr: visitante?.corto || 'VIS', team: visitante?.nombre || 'Visita', glow: awayGlow, rival: homeStar, rivalAbbr: local?.corto || 'LOC' }
-                const catShort = (cat) => {
-                  const cLow = String(cat || '').toLowerCase()
-                  return cLow === 'puntos' ? 'PTS'
-                    : cLow === 'rebotes' ? 'REB'
-                      : cLow === 'asistencias' ? 'AST'
-                        : cLow.includes('tiros') || cLow.includes('shot') ? 'Tiros'
-                          : cLow.includes('pases') || cLow.includes('pass') ? 'Pases'
-                            : cLow.includes('defens') || cLow.includes('interven') || cLow.includes('tackle') ? 'Def.'
-                              : cLow.includes('recupera') || cLow.includes('steal') ? 'Robos'
-                                : cat
-                }
-                const bgStyle = isLightTheme
-                  ? {
-                      background: `linear-gradient(125deg, ${spotlight.glow}22 0%, rgba(255,255,255,0.92) 56%, ${spotlight.glow}14 100%)`,
-                      borderColor: `${spotlight.glow}38`,
-                    }
-                  : {
-                      background: `linear-gradient(125deg, ${spotlight.glow}45 0%, ${spotlight.glow}1A 48%, rgba(8,16,32,0.92) 100%)`,
-                      borderColor: `${spotlight.glow}42`,
-                    }
-
-                return (
-                  <div
-                    key={`hero-${activeCat}-${spotlight.abbr}`}
-                    className="gq-spotlight-in relative overflow-hidden rounded-3xl border shadow-lg"
-                    style={bgStyle}
-                  >
-                    {/* Marca de agua sutil detrás del jugador */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-2 -top-2 select-none font-mono-num text-[76px] font-black leading-none opacity-[0.08] text-white"
-                    >
-                      {spotlight.item?.mainValue || spotlight.item?.value || ''}
-                    </span>
-
-                    <div className="relative grid grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)] items-end gap-2 px-4 pt-3.5 pb-0">
-                      <div className="min-w-0 pb-3.5">
-                        <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-300/90">
-                          {isFinal ? 'MVP · ' : 'Líder · '}{catShort(activeCat)}
-                        </p>
-                        <p className="mt-1 truncate text-[19px] font-black leading-[1.08] tracking-tight text-white">
-                          {spotlight.item?.player || '—'}
-                        </p>
-                        <p className="mt-0.5 font-mono-num text-[11px] font-bold uppercase tracking-wide text-slate-300/80">
-                          {spotlight.abbr}{spotlight.item?.position ? ` · ${spotlight.item.position}` : ''}
-                        </p>
-
-                        <div className="mt-3 flex items-end gap-3">
-                          <div>
-                            <p className="font-mono-num text-[32px] font-black leading-none text-white">
-                              {spotlight.item?.mainValue || spotlight.item?.value || '—'}
-                            </p>
-                            <p className="mt-0.5 text-[9.5px] font-bold uppercase tracking-wider text-slate-300/80">
-                              {catShort(activeCat)}
-                            </p>
-                          </div>
-                          {spotlight.rival && (
-                            <div className="border-l border-white/15 pl-3">
-                              <p className="font-mono-num text-[15px] font-extrabold leading-none text-slate-200">
-                                {spotlight.rival.mainValue || spotlight.rival.value || '—'}
-                              </p>
-                              <p className="mt-0.5 truncate text-[9.5px] font-semibold text-slate-400">
-                                {spotlight.rivalAbbr} · {String(spotlight.rival.player || '').split(' ').slice(-1)[0]}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="gq-hero-pop flex items-end justify-center">
-                        <PlayerVisual
-                          item={spotlight.item}
-                          side={spotlight.side}
-                          size="hero"
-                          isLight={isLightTheme}
-                          teamColor={spotlight.glow}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Botones grandes y cómodos para cambiar categoría/estrella */}
-                    {duelCats.length > 1 && (
-                      <div className="flex gap-1.5 border-t border-white/[0.08] bg-black/20 px-3 py-2.5">
-                        {duelCats.map((cat, idx) => {
-                          const active = idx === safeDuelIdx
-                          return (
-                            <button
-                              key={cat}
-                              type="button"
-                              onClick={() => setDuelIdx(idx)}
-                              className={`gq-tap flex-1 rounded-xl py-2.5 text-[12px] font-extrabold uppercase tracking-wide ${
-                                active
-                                  ? 'bg-white text-slate-950 shadow-sm'
-                                  : 'bg-white/[0.07] text-slate-200 hover:bg-white/[0.14]'
-                              }`}
-                            >
-                              {catShort(cat)}
-                            </button>
-                          )
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )
-              })()}
 
               {/* 4. Picks del modelo (con análisis completo preservado) */}
               {picks.length > 0 && (

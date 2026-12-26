@@ -453,7 +453,7 @@ export default function App() {
                 <SportTicketsView
                   title="Fútbol"
                   shortSport="FÚTBOL"
-                  icon="⚽"
+                  icon={<SoccerBallIcon className="h-5 w-5 text-[#38BDF8]" />}
                   data={filteredData.futbol}
                   fecha={data.fecha || data.jornada}
                   theme={prefs.theme}
@@ -468,7 +468,7 @@ export default function App() {
                 <SportTicketsView
                   title="Basket"
                   shortSport="NBA"
-                  icon="🏀"
+                  icon={<Dribbble className="h-5 w-5 text-amber-400" />}
                   data={filteredData.nba}
                   fecha={data.fecha || data.jornada}
                   theme={prefs.theme}
