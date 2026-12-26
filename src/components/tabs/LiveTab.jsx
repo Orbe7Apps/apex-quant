@@ -421,7 +421,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                 <button
                   type="button"
                   onClick={() => onSelectMatch?.(match.id)}
-                  className="flex w-full items-center justify-between gap-3 border-b border-white/6 px-4 py-3 text-left transition hover:bg-white/[0.03]"
+                  className="gq-tap flex w-full items-center justify-between gap-3 border-b border-white/6 px-4 py-3 text-left hover:bg-white/[0.04]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <MatchupBadges local={match.local} visitante={match.visitante} size="sm" />

@@ -504,7 +504,7 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono-num shrink-0 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10.5px] font-semibold text-slate-300">
+                  <span className="gq-dark-pill font-mono-num shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-semibold text-slate-300">
                     {m.horaVet || 'TBD'}
                   </span>
                 </div>

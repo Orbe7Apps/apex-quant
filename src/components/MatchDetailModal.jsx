@@ -157,7 +157,7 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
   }, [])
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/8 bg-white/[0.035] px-3 pt-2.5 pb-2">
+    <div className="relative overflow-hidden gq-card rounded-2xl px-3 pt-2.5 pb-2">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
         <span className="text-[#7DD3FC]">{homeLabel}</span>
         <span>Proyección del duelo</span>
@@ -1976,7 +1976,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           {modalTab === 'stats' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
               {statsLoading ? (
-                <div className="space-y-2.5 rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+                <div className="space-y-2.5 gq-card rounded-2xl p-3.5">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[#7DD3FC]">
                     <span className="inline-flex items-center gap-2"><Loader2 className="h-3.5 w-3.5 animate-spin" />Cargando métricas…</span>
                     <span className="font-mono-num text-[9.5px] uppercase text-slate-400">DATA</span>
@@ -2077,7 +2077,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       {liveStats.leaders.map((group) => {
                         const isAway = group.side === 'away'
                         return (
-                          <div key={group.team} className="rounded-2xl border border-white/8 bg-white/[0.035] p-3">
+                          <div key={group.team} className="gq-card rounded-2xl p-3">
                             <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wide text-slate-200">
                               <Trophy className="h-3 w-3 text-amber-400" /> {group.team}
                             </p>
@@ -2113,7 +2113,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   {liveStats.lastFive.length > 0 && (
                     <div className="grid gap-2 sm:grid-cols-2">
                       {liveStats.lastFive.map((group) => (
-                        <div key={group.team} className="rounded-2xl border border-white/8 bg-white/[0.035] p-2.5">
+                        <div key={group.team} className="gq-card rounded-2xl p-2.5">
                           <div className="mb-1.5 flex items-center justify-between">
                             <p className="text-[10.5px] font-bold text-slate-200">{group.team}</p>
                             <div className="flex gap-1">
@@ -2134,14 +2134,14 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   )}
 
                   {!liveStats.predictor && liveStats.stats.length === 0 && liveStats.lastFive.length === 0 && !liveStats.leaders?.length && (
-                    <p className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-5 text-center text-xs text-slate-400">
+                    <p className="gq-card rounded-2xl px-4 py-5 text-center text-xs text-slate-400">
                       <Activity className="mx-auto mb-1 h-4 w-4 text-slate-500" />
                       Sin estadísticas extendidas disponibles.
                     </p>
                   )}
                 </>
               ) : (
-                <p className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-5 text-center text-xs text-slate-400">
+                <p className="gq-card rounded-2xl px-4 py-5 text-center text-xs text-slate-400">
                   No hay estadísticas extendidas disponibles.
                 </p>
               )}
@@ -2151,7 +2151,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           {modalTab === 'bajas' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
               {statsLoading ? (
-                <div className="space-y-2 rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+                <div className="space-y-2 gq-card rounded-2xl p-3.5">
                   <div className="gq-skeleton h-6 rounded-xl" />
                   <div className="gq-skeleton h-6 rounded-xl" />
                 </div>
@@ -2187,7 +2187,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       </div>
                     </div>
                   ) : (
-                    <p className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-4 text-center text-xs text-slate-400">
+                    <p className="gq-card rounded-2xl px-4 py-4 text-center text-xs text-slate-400">
                       Sin bajas reportadas por ahora.
                     </p>
                   )}

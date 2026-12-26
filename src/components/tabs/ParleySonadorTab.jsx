@@ -215,7 +215,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
       <div className={modeExiting ? 'gq-fade-out space-y-3.5' : hasSwitchedMode ? 'gq-fade-up space-y-3.5' : 'space-y-3.5'}>
         {!isCombo ? (
           <>
-            <div className="flex flex-wrap items-center justify-center gap-4 rounded-full border border-white/8 bg-white/[0.03] px-4 py-2 text-[10.5px] font-medium text-slate-300 backdrop-blur-xl">
+            <div className="gq-dark-pill flex flex-wrap items-center justify-center gap-4 rounded-full px-4 py-2 text-[10.5px] font-medium text-slate-300">
               <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-400" />Alta 70%+</span>
               <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-amber-400" />Media 55–69%</span>
               <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-orange-400" />Valor 45–54%</span>

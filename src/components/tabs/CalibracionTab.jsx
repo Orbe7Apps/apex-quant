@@ -1005,7 +1005,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
               return (
                 <article
                   key={key}
-                  className="overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03] transition hover:border-white/14"
+                  className="gq-row overflow-hidden rounded-2xl"
                 >
                   <button
                     type="button"

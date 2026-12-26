@@ -130,7 +130,7 @@ export function AjustesSheet({
 
         <div className="space-y-4 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           {/* Apariencia Oscuro / Claro */}
-          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+          <section className="gq-card rounded-2xl p-3.5">
             <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-white">
               {prefs.theme === 'light' ? (
                 <Sun className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
@@ -164,7 +164,7 @@ export function AjustesSheet({
           </section>
 
           {/* Mi Banca (1 U = 1%) */}
-          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+          <section className="gq-card rounded-2xl p-3.5">
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-white">
                 <Wallet className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
@@ -215,7 +215,7 @@ export function AjustesSheet({
           </section>
 
           {/* Ligas y competiciones */}
-          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5 space-y-2.5">
+          <section className="gq-card rounded-2xl p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-white">
                 <Globe className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
@@ -302,7 +302,7 @@ export function AjustesSheet({
           </section>
 
           {/* Tema de color */}
-          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+          <section className="gq-card rounded-2xl p-3.5">
             <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-white">
               <Palette className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
               <span>Color principal</span>
@@ -338,7 +338,7 @@ export function AjustesSheet({
           </section>
 
           {/* Tipografía de números */}
-          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+          <section className="gq-card rounded-2xl p-3.5">
             <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-white">
               <Type className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
               <span>Tipografía de números</span>
@@ -378,7 +378,7 @@ export function AjustesSheet({
           </section>
 
           {/* Animaciones y densidad */}
-          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5 space-y-3.5">
+          <section className="gq-card rounded-2xl p-3.5 space-y-3.5">
             <div>
               <div className="mb-2 flex items-center gap-2 text-xs font-bold text-white">
                 <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
