@@ -359,7 +359,11 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     })
     .filter((g) => g.items.length > 0)
 
-  const venue = j.gameInfo?.venue?.fullName || ''
+  const venueObj = j.gameInfo?.venue || {}
+  const venue = venueObj.fullName || ''
+  const venueCity = venueObj.address?.city || ''
+  const venueCountry = venueObj.address?.country || ''
+  const venueImage = venueObj.images?.[0]?.href || ''
 
   const lastFive = (j.lastFiveGames || [])
     .map((entry) => ({
@@ -403,6 +407,9 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
   const parsed = {
     sport: mapping.sport,
     venue,
+    venueCity,
+    venueCountry,
+    venueImage,
     live,
     keyEvents,
     stats,

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { X, ChevronLeft, ShieldAlert, Clock, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
+import { X, ChevronLeft, ShieldAlert, Clock, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap, Sun, Cloud, CloudRain, Snowflake, CloudLightning, Wind } from 'lucide-react'
 import { TeamBadge } from './TeamBadge'
 import { LeagueBadge } from './LeagueBadge'
 import { getTrafficLight } from '../utils/format'
 import { fetchMatchDetails } from '../utils/espnStats'
+import { fetchVenuePhoto, fetchVenueWeather } from '../utils/venueApis'
 import { optImg } from '../utils/imgOpt'
 
 function getAppliedRules(match, picks, trampaInfo) {
@@ -709,7 +710,18 @@ function BentoMiniSparkline({
 }
 
 function safeGlowColor(hex, fallback) {
-  return /^#[0-9a-fA-F]{6}$/.test(String(hex || '')) ? hex : fallback
+  const s = String(hex || '')
+  if (!/^#[0-9a-fA-F]{6}$/.test(s)) return fallback
+  const r = parseInt(s.slice(1, 3), 16)
+  const g = parseInt(s.slice(3, 5), 16)
+  const b = parseInt(s.slice(5, 7), 16)
+  // Relative luminance (0..255). Lift dark colors (e.g. Aston Villa claret, navy, black)
+  // while preserving their hue so stat numbers and bars pop cleanly on dark UI.
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  if (lum >= 115) return s
+  const lift = lum < 25 ? 0.62 : (132 - lum) / 220
+  const mix = (c) => Math.min(255, Math.round(c + (255 - c) * Math.max(0.28, Math.min(0.65, lift))))
+  return `#${[mix(r), mix(g), mix(b)].map((c) => c.toString(16).padStart(2, '0')).join('')}`
 }
 
 function parseStatNum(raw) {
@@ -799,6 +811,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const [statFilter, setStatFilter] = useState('todas')
   const [expandedStat, setExpandedStat] = useState(null)
   const [showAllQuickStats, setShowAllQuickStats] = useState(false)
+  const [venuePhoto, setVenuePhoto] = useState(null)
+  const [venueWeather, setVenueWeather] = useState(null)
   const closeTimerRef = React.useRef(null)
   const tabTimerRef = React.useRef(null)
   const scrollRef = React.useRef(null)
@@ -953,6 +967,41 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     }
   }, [open, partidoId, hasStarDuel, duelUrlsKey])
 
+  useEffect(() => {
+    if (!open || !match) {
+      setVenuePhoto(null)
+      setVenueWeather(null)
+      return
+    }
+    let cancelled = false
+    const vName = liveStats?.venue || ''
+    const vCity = liveStats?.venueCity || ''
+    const vImg = liveStats?.venueImage || ''
+    const isOutdoor = !['basket', 'nba'].includes(String(match?.deporte || '').toLowerCase())
+
+    if (vImg) {
+      setVenuePhoto({ url: vImg, title: vName, source: 'espn' })
+    } else if (vName) {
+      fetchVenuePhoto(vName, local?.nombre || '').then((res) => {
+        if (!cancelled) setVenuePhoto(res)
+      })
+    } else {
+      setVenuePhoto(null)
+    }
+
+    if (isOutdoor && vCity) {
+      fetchVenueWeather(vCity).then((res) => {
+        if (!cancelled) setVenueWeather(res)
+      })
+    } else {
+      setVenueWeather(null)
+    }
+
+    return () => {
+      cancelled = true
+    }
+  }, [open, partidoId, liveStats?.venue, liveStats?.venueCity, liveStats?.venueImage, match?.deporte, local?.nombre])
+
   if (!open || !partidoId || !data) return null
   const rules = getAppliedRules(match, picks, trampaInfo)
   const isBasketSport = String(match?.deporte || '').toLowerCase() === 'nba' || String(liga || '').toUpperCase() === 'NBA'
@@ -1018,25 +1067,41 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         }`}
       >
         <div className="flex items-center justify-between gap-2 text-[11.5px]">
-          <span className={`font-mono-num min-w-[44px] text-left ${homeLeads ? 'font-extrabold text-[#7DD3FC]' : 'font-medium text-slate-300'}`}>
+          <span
+            className={`font-mono-num min-w-[44px] text-left ${homeLeads ? 'font-black' : 'font-medium text-slate-300'}`}
+            style={homeLeads ? { color: isLightTheme ? '#0F172A' : homeGlow } : undefined}
+          >
             {st.home}
           </span>
-          <span className="truncate text-center text-[10.5px] font-medium text-slate-400">
+          <span className="truncate text-center text-[10.5px] font-semibold text-slate-300/90">
             {st.label}
           </span>
-          <span className={`font-mono-num min-w-[44px] text-right ${awayLeads ? 'font-extrabold text-amber-300' : 'font-medium text-slate-300'}`}>
+          <span
+            className={`font-mono-num min-w-[44px] text-right ${awayLeads ? 'font-black' : 'font-medium text-slate-300'}`}
+            style={awayLeads ? { color: isLightTheme ? '#0F172A' : awayGlow } : undefined}
+          >
             {st.away}
           </span>
         </div>
         {sum !== null && (
-          <div className="relative mt-1.5 flex h-[5px] w-full gap-0.5 overflow-hidden rounded-full bg-white/[0.07]">
+          <div className="relative mt-1.5 flex h-[6px] w-full gap-[3px] overflow-hidden rounded-full bg-white/[0.06]">
             <div
-              className="gq-bar-grow rounded-l-full bg-[#38BDF8]"
-              style={{ width: `${hPct}%`, opacity: homeLeads ? 1 : 0.45, animationDelay: delay }}
+              className="gq-bar-grow rounded-l-full"
+              style={{
+                width: `${hPct}%`,
+                background: `linear-gradient(90deg, ${homeGlow}88, ${homeGlow})`,
+                opacity: homeLeads ? 1 : 0.35,
+                animationDelay: delay,
+              }}
             />
             <div
-              className="gq-bar-grow-right rounded-r-full bg-[#F59E0B]"
-              style={{ width: `${aPct}%`, opacity: awayLeads ? 1 : 0.45, animationDelay: delay }}
+              className="gq-bar-grow-right rounded-r-full"
+              style={{
+                width: `${aPct}%`,
+                background: `linear-gradient(90deg, ${awayGlow}, ${awayGlow}88)`,
+                opacity: awayLeads ? 1 : 0.35,
+                animationDelay: delay,
+              }}
             />
           </div>
         )}
@@ -1044,11 +1109,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           <div className="gq-collapse" data-open={isExpanded ? 'true' : 'false'}>
             <div className="gq-collapse-inner">
               <div className="mt-1.5 flex items-center justify-between text-[9.5px] font-mono-num text-slate-400">
-                <span className="text-[#7DD3FC]">{Math.round(hPct)}% del total</span>
-                <span>
+                <span style={{ color: isLightTheme ? '#0369A1' : homeGlow }}>{Math.round(hPct)}%</span>
+                <span className="font-semibold text-slate-300">
                   {diff === 0 ? 'Empatado' : diff > 0 ? `+${diff} ${local?.corto || 'LOC'}` : `+${Math.abs(diff)} ${visitante?.corto || 'VIS'}`}
                 </span>
-                <span className="text-amber-300">{Math.round(aPct)}% del total</span>
+                <span style={{ color: isLightTheme ? '#B45309' : awayGlow }}>{Math.round(aPct)}%</span>
               </div>
             </div>
           </div>
@@ -1424,15 +1489,34 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         className={`gq-scrollbar relative max-h-[88vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/12 bg-gradient-to-b from-[#0A1324] via-[#070E1C] to-[#050A14] shadow-[0_-16px_54px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.10)] sm:max-h-[88vh] sm:rounded-[26px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header Apple Sports con aura dual de los colores reales de cada equipo */}
+        {/* Header Apple Sports con foto real de estadio + aura dual de colores de equipo */}
         <div className="sticky top-0 z-20 overflow-hidden border-b border-white/[0.08] bg-[#081020]/94 px-4 pt-2 pb-0 backdrop-blur-xl">
+          {venuePhoto?.url && (
+            <>
+              <img
+                src={venuePhoto.url}
+                alt={venuePhoto.title || 'Estadio'}
+                loading="lazy"
+                className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-[0.28] transition-opacity duration-700"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background: isLightTheme
+                    ? 'linear-gradient(180deg, rgba(248,250,252,0.72) 0%, rgba(248,250,252,0.9) 100%)'
+                    : 'linear-gradient(180deg, rgba(6,12,24,0.58) 0%, rgba(6,12,24,0.88) 78%, rgba(6,12,24,0.98) 100%)',
+                }}
+              />
+            </>
+          )}
           <div
             aria-hidden="true"
             className="gq-aura-drift pointer-events-none absolute inset-0"
             style={{
               background: isLightTheme
                 ? `radial-gradient(circle at 12% 18%, ${homeGlow}26 0%, transparent 48%), radial-gradient(circle at 88% 18%, ${awayGlow}24 0%, transparent 48%)`
-                : `radial-gradient(circle at 12% 18%, ${homeGlow}42 0%, transparent 50%), radial-gradient(circle at 88% 18%, ${awayGlow}3D 0%, transparent 50%)`,
+                : `radial-gradient(circle at 12% 18%, ${homeGlow}4D 0%, transparent 52%), radial-gradient(circle at 88% 18%, ${awayGlow}48 0%, transparent 52%)`,
             }}
           />
           <div className="relative z-10">
@@ -1443,7 +1527,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             <button
               type="button"
               onClick={handleClose}
-              className="gq-tap flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-slate-200 hover:bg-white/[0.12] hover:text-white"
+              className="gq-tap flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-slate-200 backdrop-blur-md hover:bg-white/[0.15] hover:text-white"
               aria-label="Volver"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -1453,12 +1537,25 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               <p className="truncate text-[12px] font-extrabold uppercase tracking-[0.14em] text-white">
                 {liga}
               </p>
-              <p className="truncate text-[10px] text-slate-400">
+              <p className="truncate text-[10px] text-slate-300/90">
                 {[
                   liveStats?.venue || match?.contexto || (isLiveNow ? 'En vivo' : isFinal ? 'Finalizado' : 'Pre-partido'),
                   match?.horaVet ? match.horaVet.replace(' VET', '') : null,
                 ].filter(Boolean).join(' · ')}
               </p>
+              {venueWeather && (
+                <div className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-0.5 text-[9.5px] font-semibold text-slate-200 ring-1 ring-white/10 backdrop-blur-md">
+                  {venueWeather.kind === 'clear' ? <Sun className="h-3 w-3 text-amber-300" />
+                    : venueWeather.kind === 'rain' ? <CloudRain className="h-3 w-3 text-sky-300" />
+                      : venueWeather.kind === 'snow' ? <Snowflake className="h-3 w-3 text-cyan-200" />
+                        : venueWeather.kind === 'storm' ? <CloudLightning className="h-3 w-3 text-amber-300" />
+                          : <Cloud className="h-3 w-3 text-slate-300" />}
+                  <span className="font-mono-num font-bold text-white">{venueWeather.tempC}°C</span>
+                  <span className="text-slate-400">·</span>
+                  <Wind className="h-2.5 w-2.5 text-slate-400" />
+                  <span className="font-mono-num">{venueWeather.windKmh} km/h</span>
+                </div>
+              )}
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5">
@@ -2036,20 +2133,29 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               ) : liveStats ? (
                 <>
-                  {/* Arco radial dual de probabilidad */}
+                  {/* Arco radial dual con los colores reales de cada equipo */}
                   {liveStats.predictor && (
-                    <DualArcGauge
-                      homePct={liveStats.predictor.home}
-                      awayPct={liveStats.predictor.away}
-                      homeLabel={local?.corto || 'LOC'}
-                      awayLabel={visitante?.corto || 'VIS'}
-                      homeColor={isLightTheme ? '#0284C7' : '#38BDF8'}
-                      awayColor="#F59E0B"
-                      isLight={isLightTheme}
-                    />
+                    <div
+                      className="overflow-hidden rounded-[24px] border border-white/[0.08] p-1"
+                      style={{
+                        backgroundImage: isLightTheme
+                          ? `radial-gradient(circle at 12% 20%, ${homeGlow}14 0%, transparent 55%), radial-gradient(circle at 88% 20%, ${awayGlow}14 0%, transparent 55%)`
+                          : `radial-gradient(circle at 12% 20%, ${homeGlow}26 0%, transparent 58%), radial-gradient(circle at 88% 20%, ${awayGlow}24 0%, transparent 58%)`,
+                      }}
+                    >
+                      <DualArcGauge
+                        homePct={liveStats.predictor.home}
+                        awayPct={liveStats.predictor.away}
+                        homeLabel={local?.corto || 'LOC'}
+                        awayLabel={visitante?.corto || 'VIS'}
+                        homeColor={homeGlow}
+                        awayColor={awayGlow}
+                        isLight={isLightTheme}
+                      />
+                    </div>
                   )}
 
-                  {/* Anillos bento de porcentajes clave */}
+                  {/* Anillos bento de porcentajes clave con colores del duelo */}
                   {pctRings.length > 0 && (
                     <div className={`grid gap-2 ${pctRings.length === 1 ? 'grid-cols-1' : pctRings.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
                       {pctRings.map((s) => (
@@ -2058,40 +2164,73 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           label={s.label}
                           homeVal={s.home}
                           awayVal={s.away}
-                          homeColor={isLightTheme ? '#0284C7' : '#38BDF8'}
-                          awayColor="#F59E0B"
+                          homeColor={homeGlow}
+                          awayColor={awayGlow}
                           isLight={isLightTheme}
                         />
                       ))}
                     </div>
                   )}
 
-                  {/* Explorador interactivo de estadísticas por categoría */}
+                  {/* Explorador interactivo de estadísticas con pestañas subrayadas */}
                   {allStatsRows.length > 0 && (() => {
                     const visibleRows =
                       statFilter === 'todas'
                         ? allStatsRows
                         : allStatsRows.filter((s) => getStatCategory(s.name) === statFilter)
+                    const homeWins = allStatsRows.filter((s) => {
+                      const h = parseStatNum(s.home)
+                      const a = parseStatNum(s.away)
+                      return h !== null && a !== null && h > a
+                    }).length
+                    const awayWins = allStatsRows.filter((s) => {
+                      const h = parseStatNum(s.home)
+                      const a = parseStatNum(s.away)
+                      return h !== null && a !== null && a > h
+                    }).length
+                    const totalWins = Math.max(1, homeWins + awayWins)
+                    const homeDomPct = Math.round((homeWins / totalWins) * 100)
                     return (
-                      <div className="gq-card rounded-2xl p-3">
-                        <div className="mb-2 flex items-center justify-between gap-2 px-1">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                      <div
+                        className="gq-card rounded-[24px] p-3.5"
+                        style={{
+                          backgroundImage: isLightTheme
+                            ? undefined
+                            : `radial-gradient(circle at 0% 0%, ${homeGlow}1C 0%, transparent 45%), radial-gradient(circle at 100% 100%, ${awayGlow}1A 0%, transparent 45%)`,
+                        }}
+                      >
+                        <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
+                          <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-200">
                             {liveStats?.live?.state === 'in'
-                              ? 'En vivo'
+                              ? 'Dominio en vivo'
                               : liveStats?.live?.state === 'post'
-                                ? 'Finales'
+                                ? 'Balance final'
                                 : 'Comparativa'}
-                            <span className="ml-1.5 font-mono-num text-slate-500">
+                            <span className="ml-1.5 font-mono-num text-slate-400">
                               {visibleRows.length}
                             </span>
                           </p>
-                          <span className="text-[9.5px] text-slate-500">
-                            Toca una fila para detalle
-                          </span>
+                          <div className="flex items-center gap-1.5 font-mono-num text-[10px] font-bold">
+                            <span style={{ color: isLightTheme ? '#0F172A' : homeGlow }}>{local?.corto || 'LOC'} {homeWins}</span>
+                            <span className="text-slate-500">·</span>
+                            <span style={{ color: isLightTheme ? '#0F172A' : awayGlow }}>{awayWins} {visitante?.corto || 'VIS'}</span>
+                          </div>
+                        </div>
+
+                        {/* Medidor rápido de dominio global */}
+                        <div className="mb-3 flex h-1.5 w-full gap-1 overflow-hidden rounded-full bg-white/[0.06]">
+                          <div
+                            className="gq-bar-grow rounded-l-full"
+                            style={{ width: `${homeDomPct}%`, backgroundColor: homeGlow }}
+                          />
+                          <div
+                            className="gq-bar-grow-right rounded-r-full"
+                            style={{ width: `${100 - homeDomPct}%`, backgroundColor: awayGlow }}
+                          />
                         </div>
 
                         {availableStatCats.length > 2 && (
-                          <div className="mb-2.5 flex flex-wrap gap-1">
+                          <div className="mb-2.5 flex items-center gap-4 overflow-x-auto border-b border-white/[0.07] px-0.5 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                             {availableStatCats.map((cat) => {
                               const active = statFilter === cat.id
                               return (
@@ -2099,20 +2238,24 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                   key={cat.id}
                                   type="button"
                                   onClick={() => setStatFilter(cat.id)}
-                                  className={`gq-tap rounded-full px-3.5 py-2 text-[11.5px] font-bold ${
-                                    active
-                                      ? 'bg-[#00C8FF]/20 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
-                                      : 'bg-white/[0.05] text-slate-400 hover:text-white'
+                                  className={`gq-tap relative shrink-0 pb-2 text-[11.5px] font-bold transition-colors ${
+                                    active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
                                   }`}
                                 >
                                   {cat.label}
+                                  {active && (
+                                    <span
+                                      className="absolute inset-x-0 bottom-0 h-[2px] rounded-full"
+                                      style={{ backgroundColor: homeGlow }}
+                                    />
+                                  )}
                                 </button>
                               )
                             })}
                           </div>
                         )}
 
-                        <div className="divide-y divide-white/[0.04]">
+                        <div className="divide-y divide-white/[0.05]">
                           {visibleRows.map((st, idx) => renderStatRow(st, idx))}
                         </div>
                       </div>
@@ -2120,28 +2263,40 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   })()}
 
                   {liveStats?.leaders?.length > 0 && (
-                    <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="grid gap-2.5 sm:grid-cols-2">
                       {liveStats.leaders.map((group) => {
                         const isAway = group.side === 'away'
+                        const gColor = isAway ? awayGlow : homeGlow
                         return (
-                          <div key={group.team} className="gq-card rounded-2xl p-3">
-                            <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wide text-slate-200">
-                              <Trophy className="h-3 w-3 text-amber-400" /> {group.team}
+                          <div
+                            key={group.team}
+                            className="gq-card rounded-[24px] p-3.5"
+                            style={{
+                              backgroundImage: isLightTheme
+                                ? undefined
+                                : `radial-gradient(circle at 90% 8%, ${gColor}26 0%, transparent 60%)`,
+                            }}
+                          >
+                            <p className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-100">
+                              <Trophy className="h-3 w-3" style={{ color: gColor }} /> {group.team}
                             </p>
                             <div className="space-y-1.5">
                               {group.items.map((item, i) => (
                                 <div
                                   key={`${group.team}-l-${i}`}
                                   style={{ animationDelay: `${i * 55}ms` }}
-                                  className="gq-player-rise flex items-center gap-2 rounded-xl border border-white/6 bg-black/20 p-1.5"
+                                  className="gq-player-rise flex items-center gap-2.5 rounded-2xl border border-white/[0.06] bg-black/25 p-2"
                                 >
-                                  <PlayerVisual item={item} side={isAway ? 'away' : 'home'} size="sm" isLight={isLightTheme} />
+                                  <PlayerVisual item={item} side={isAway ? 'away' : 'home'} size="sm" isLight={isLightTheme} teamColor={gColor} />
                                   <div className="min-w-0 flex-1">
-                                    <p className="truncate text-[10.5px] font-bold leading-tight text-white">{item.player}</p>
-                                    <p className="truncate text-[9px] text-slate-400">{item.category}</p>
+                                    <p className="truncate text-[11px] font-bold leading-tight text-white">{item.player}</p>
+                                    <p className="truncate text-[9px] font-medium text-slate-400">{item.category}</p>
                                   </div>
                                   <div className="shrink-0 text-right">
-                                    <p className={`font-mono-num text-[12px] font-extrabold leading-none ${isAway ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
+                                    <p
+                                      className="font-mono-num text-[13px] font-black leading-none"
+                                      style={{ color: isLightTheme ? '#0F172A' : gColor }}
+                                    >
                                       {item.mainValue || item.value}
                                     </p>
                                     {item.subValue && (
@@ -2158,25 +2313,36 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   )}
 
                   {liveStats.lastFive.length > 0 && (
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {liveStats.lastFive.map((group) => (
-                        <div key={group.team} className="gq-card rounded-2xl p-2.5">
-                          <div className="mb-1.5 flex items-center justify-between">
-                            <p className="text-[10.5px] font-bold text-slate-200">{group.team}</p>
-                            <div className="flex gap-1">
-                              {group.games.map((g, i) => <ResultPill key={`${group.team}-p-${i}`} r={g.result} />)}
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {liveStats.lastFive.map((group, gi) => {
+                        const gColor = gi === 0 ? homeGlow : awayGlow
+                        return (
+                          <div
+                            key={group.team}
+                            className="gq-card rounded-[24px] p-3"
+                            style={{
+                              backgroundImage: isLightTheme
+                                ? undefined
+                                : `radial-gradient(circle at 8% 10%, ${gColor}20 0%, transparent 60%)`,
+                            }}
+                          >
+                            <div className="mb-2 flex items-center justify-between gap-2">
+                              <p className="truncate text-[11px] font-extrabold text-slate-100">{group.team}</p>
+                              <div className="flex gap-1">
+                                {group.games.map((g, i) => <ResultPill key={`${group.team}-p-${i}`} r={g.result} />)}
+                              </div>
+                            </div>
+                            <div className="space-y-1">
+                              {group.games.slice(0, 3).map((g, i) => (
+                                <div key={`${group.team}-${i}`} className="flex items-center justify-between text-[10.5px] text-slate-400">
+                                  <span>{g.homeAway === 'V' ? '@' : 'vs'} {g.opponent}</span>
+                                  <span className="font-mono-num font-bold text-slate-200">{g.score}</span>
+                                </div>
+                              ))}
                             </div>
                           </div>
-                          <div className="space-y-1">
-                            {group.games.slice(0, 3).map((g, i) => (
-                              <div key={`${group.team}-${i}`} className="flex items-center justify-between text-[10.5px] text-slate-400">
-                                <span>{g.homeAway === 'V' ? '@' : 'vs'} {g.opponent}</span>
-                                <span className="font-mono-num font-semibold text-slate-200">{g.score}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
+                        )
+                      })}
                     </div>
                   )}
 
