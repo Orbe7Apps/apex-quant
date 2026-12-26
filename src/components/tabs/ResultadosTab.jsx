@@ -535,24 +535,36 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="flex items-center justify-center gap-2 text-lg font-extrabold uppercase tracking-wide text-white sm:justify-start sm:text-xl">
-            <CalendarDays className="h-5 w-5 text-[#00C8FF]" />
-            Resultados de Parleys
+          <h2 className="text-[22px] font-black tracking-tight text-white sm:text-2xl">
+            Resultados
           </h2>
+          {lastCheckedAt && (
+            <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300/90">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              <span>Verificado ESPN</span>
+              <span className="font-mono-num text-slate-400">
+                · {lastCheckedAt.toLocaleTimeString('es-VE', {
+                  timeZone: 'America/Caracas',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                })}
+              </span>
+            </p>
+          )}
         </div>
 
-        <div className="flex items-center justify-center gap-2 sm:justify-end">
+        <div className="flex items-center gap-2">
           {historial.length > 0 && (
             <select
               value={selectedFecha}
               onChange={(e) => setSelectedFecha(e.target.value)}
-              className="font-mono-num rounded-full border border-white/12 bg-white/6 px-3.5 py-2 text-xs font-semibold text-white outline-none backdrop-blur-xl focus:border-[#38BDF8]"
+              className="gq-dark-pill font-mono-num rounded-2xl px-3.5 py-2.5 text-[12px] font-bold text-white outline-none focus:border-[#38BDF8]"
             >
               {historial.map((h) => (
                 <option key={h.fecha} value={h.fecha} className="bg-[#0B1426] text-white">
-                  {h.fecha} {h.auditado ? '· Auditado' : '· En seguimiento'}
+                  {h.fecha} {h.auditado ? '· Auditado' : '· En curso'}
                 </option>
               ))}
             </select>
@@ -560,70 +572,49 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
           <button
             onClick={() => fetchScores(selectedFecha)}
             disabled={loadingScores || !selectedFecha}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3.5 text-xs font-semibold text-slate-200 backdrop-blur-xl transition hover:border-[#38BDF8]/40 hover:text-[#7DD3FC] disabled:opacity-50"
+            className="gq-dark-pill gq-tap inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-slate-200 hover:text-[#7DD3FC] disabled:opacity-45"
             title="Refrescar marcadores oficiales en vivo"
+            aria-label="Actualizar"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loadingScores ? 'animate-spin' : ''}`} />
-            Actualizar
+            <RefreshCw className={`h-4 w-4 ${loadingScores ? 'animate-spin' : ''}`} />
           </button>
         </div>
       </div>
 
-      {lastCheckedAt && (
-        <div className="flex justify-center sm:justify-start">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-500/[0.08] px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
-            <ShieldCheck className="h-3 w-3 shrink-0" />
-            <span>Verificado ESPN</span>
-            <span className="text-emerald-200/70">·</span>
-            <span className="font-mono-num text-emerald-100/90">
-              {lastCheckedAt.toLocaleTimeString('es-VE', {
-                timeZone: 'America/Caracas',
-                hour: 'numeric',
-                minute: '2-digit',
-              })}{' '}
-              VET
-            </span>
-          </span>
-        </div>
-      )}
-
       {!loading && snapshot && ticketEntries.length > 0 && (
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex justify-center sm:justify-start">
-            <div className="inline-flex max-w-full flex-nowrap items-center rounded-full border border-white/12 bg-white/5 p-1 backdrop-blur-xl">
-              {[
-                { id: 'todos', label: 'Todos', count: statusCounts.todos },
-                { id: 'win', label: 'Ganadas', count: statusCounts.win },
-                { id: 'loss', label: 'Falladas', count: statusCounts.loss },
-                { id: 'live', label: 'Curso', count: statusCounts.live },
-              ].map((item) => {
-                const active = statusFiltro === item.id
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setStatusFiltro(item.id)}
-                    className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
-                      active
-                        ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    <span
-                      className={`font-mono-num text-[9.5px] ${
-                        active ? 'text-[#BAE6FD]' : 'text-slate-500'
-                      }`}
-                    >
+        <div className="space-y-3">
+          <div className="grid grid-cols-4 border-b border-white/[0.08]">
+            {[
+              { id: 'todos', label: 'Todos', count: statusCounts.todos },
+              { id: 'win', label: 'Ganadas', count: statusCounts.win },
+              { id: 'loss', label: 'Falladas', count: statusCounts.loss },
+              { id: 'live', label: 'Curso', count: statusCounts.live },
+            ].map((item) => {
+              const active = statusFiltro === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setStatusFiltro(item.id)}
+                  className={`gq-tap relative inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12.5px] font-bold transition-colors sm:text-[13.5px] ${
+                    active ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {item.count > 0 && (
+                    <span className={`font-mono-num text-[10px] ${active ? 'text-[#7DD3FC]' : 'text-slate-600'}`}>
                       {item.count}
                     </span>
-                  </button>
-                )
-              })}
-            </div>
+                  )}
+                  {active && (
+                    <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8]" />
+                  )}
+                </button>
+              )
+            })}
           </div>
 
-          <div className="relative w-full sm:w-64">
+          <div className="relative w-full">
             <input
               type="text"
               value={searchQuery}

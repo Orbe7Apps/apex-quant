@@ -94,13 +94,13 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
                 aria-label="Compartir boleto como imagen"
                 aria-expanded={shareMenuOpen}
                 title="Compartir como imagen"
-                className={`inline-flex h-7 w-7 items-center justify-center rounded-full border transition active:scale-95 disabled:opacity-50 ${
+                className={`gq-tap inline-flex h-9 w-9 items-center justify-center rounded-xl disabled:opacity-50 ${
                   shareMenuOpen
-                    ? 'border-[#38BDF8]/45 bg-[#00C8FF]/18 text-[#7DD3FC]'
-                    : 'border-white/12 bg-white/[0.05] text-slate-300 hover:border-white/25 hover:text-white'
+                    ? 'bg-[#00C8FF]/20 text-[#7DD3FC]'
+                    : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white'
                 }`}
               >
-                <Share2 className="h-3.5 w-3.5" />
+                <Share2 className="h-4 w-4" />
               </button>
               {shareMenuOpen && (
                 <div className="absolute right-0 top-9 z-20 flex items-center gap-1 rounded-full border border-white/15 bg-[#0B1526]/95 p-1 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-xl">
@@ -281,16 +281,15 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
 
       {!isPending && (
         <>
-      {/* Tira compacta de resumen de la jornada */}
-      <div className="flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/8 bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-medium text-slate-300 backdrop-blur-xl sm:justify-start">
+      {/* Línea editorial limpia sin caja */}
+      <div className="flex items-center gap-3 px-0.5 text-[12px] font-medium text-slate-400">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
           <strong className="font-mono-num text-white">{totalPicks}</strong> {totalPicks === 1 ? 'jugada' : 'jugadas'}
         </span>
-        <span className="text-white/15">•</span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-          <strong className="font-mono-num text-rose-200">{totalTrampas}</strong> {totalTrampas === 1 ? 'trampa' : 'trampas'}
+          <strong className="font-mono-num text-rose-300">{totalTrampas}</strong> {totalTrampas === 1 ? 'trampa' : 'trampas'}
         </span>
       </div>
 

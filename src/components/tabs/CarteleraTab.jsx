@@ -339,8 +339,8 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
           )}
         </div>
 
-        <div className="flex w-full flex-nowrap items-center justify-center gap-1.5 sm:w-auto sm:justify-end sm:gap-2">
-          <div className="inline-flex shrink-0 rounded-full border border-white/12 bg-white/5 p-1 backdrop-blur-xl">
+        <div className="flex w-full items-center justify-between gap-2 border-b border-white/[0.08]">
+          <div className="grid flex-1 grid-cols-4">
             {[
               { id: 'todos', label: 'Todos' },
               { id: 'futbol', label: 'Fútbol' },
@@ -352,55 +352,56 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => setDeporteFiltro(item.id)}
-                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
+                  className={`gq-tap relative inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12.5px] font-bold transition-colors sm:text-[13.5px] ${
                     active
-                      ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                      ? 'text-white'
                       : count === 0
-                        ? 'text-slate-500 hover:text-slate-300'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'text-slate-600 hover:text-slate-400'
+                        : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span
-                    className={`font-mono-num text-[9.5px] ${
-                      active ? 'text-[#7DD3FC]/90' : 'text-slate-500'
-                    }`}
-                  >
-                    {count}
-                  </span>
+                  {active && (
+                    <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8]" />
+                  )}
                 </button>
               )
             })}
           </div>
 
-          <button
-            onClick={() => setSoloPrepartido((v) => !v)}
-            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur-xl transition sm:gap-1.5 sm:px-3 sm:text-xs ${
-              soloPrepartido
-                ? 'border-[#38BDF8]/40 bg-[#00C8FF]/18 text-[#7DD3FC]'
-                : 'border-white/12 bg-white/5 text-slate-300 hover:border-white/20'
-            }`}
-          >
-            <Filter className="h-3 w-3 shrink-0" />
-            <span className="sm:hidden">Pre</span>
-            <span className="hidden sm:inline">Solo pre</span>
-          </button>
+          <div className="flex shrink-0 items-center gap-1 pb-1.5">
+            <button
+              type="button"
+              onClick={() => setSoloPrepartido((v) => !v)}
+              className={`gq-tap inline-flex h-8 items-center gap-1 rounded-xl px-2.5 text-[11px] font-bold ${
+                soloPrepartido
+                  ? 'bg-[#38BDF8]/18 text-[#7DD3FC]'
+                  : 'text-slate-400 hover:bg-white/[0.06] hover:text-white'
+              }`}
+              title="Solo pre-partido"
+            >
+              <Filter className="h-3.5 w-3.5 shrink-0" />
+              <span>Pre</span>
+            </button>
 
-          <button
-            onClick={refreshLiveStatus}
-            disabled={refreshing}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-slate-300 backdrop-blur-xl transition hover:border-[#38BDF8]/40 hover:text-[#7DD3FC] disabled:opacity-50"
-            title="Actualizar estado en vivo"
-            aria-label="Actualizar estado en vivo"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-[#38BDF8]' : ''}`} />
-          </button>
+            <button
+              type="button"
+              onClick={refreshLiveStatus}
+              disabled={refreshing}
+              className="gq-tap inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-white/[0.06] hover:text-[#7DD3FC] disabled:opacity-45"
+              title="Actualizar estado en vivo"
+              aria-label="Actualizar estado en vivo"
+            >
+              <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin text-[#38BDF8]' : ''}`} />
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Barra de progreso en espacio fijo (sin saltar el layout al actualizar) */}
-      <div className="relative !mt-2 h-[2px] w-full overflow-hidden rounded-full bg-transparent">
+      <div className="relative !mt-1 h-[2px] w-full overflow-hidden rounded-full bg-transparent">
         <div
           className={`gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent transition-opacity duration-200 ${
             refreshing ? 'opacity-100' : 'opacity-0'
@@ -408,25 +409,25 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
         />
       </div>
 
-      {/* Buscador rápido por equipo, ciudad o liga */}
-      <div className="relative !mt-2">
+      {/* Buscador limpio minimalista */}
+      <div className="relative !mt-1.5">
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Buscar equipo, ciudad o liga..."
           aria-label="Buscar equipo, ciudad o liga"
-          className="w-full rounded-full border border-white/12 bg-white/[0.045] py-2 pl-9 pr-9 text-xs text-white placeholder-slate-400 backdrop-blur-xl transition focus:border-[#38BDF8]/45 focus:outline-none sm:text-[12.5px]"
+          className="w-full rounded-2xl border border-white/[0.07] bg-white/[0.04] py-2.5 pl-10 pr-10 text-[13px] text-white placeholder-slate-500 transition focus:border-[#38BDF8]/40 focus:outline-none"
         />
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-500" />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery('')}
             aria-label="Limpiar búsqueda"
-            className="absolute right-2.5 top-1/2 z-10 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-slate-300 transition hover:bg-white/20 hover:text-white"
+            className="gq-tap absolute right-2.5 top-1/2 z-10 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white"
           >
-            <X className="h-3 w-3" />
+            <X className="h-3.5 w-3.5" />
           </button>
         )}
       </div>
@@ -521,20 +522,20 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
         if (items.length === 0) return null
 
         return (
-          <section key={group.key} className="gq-card overflow-hidden rounded-[22px]">
-            <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
-              <div className="flex items-center gap-2.5">
+          <section key={group.key} className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <div className="flex items-center gap-2">
                 <SportIcon sport={group.key} />
-                <h3 className="text-[13.5px] font-bold tracking-tight text-white sm:text-[15px]">
+                <h3 className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
                   {group.label}
                 </h3>
               </div>
-              <span className="gq-dark-pill font-mono-num rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-300">
+              <span className="font-mono-num text-[11px] font-bold text-slate-500">
                 {items.length}
               </span>
             </div>
 
-            <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
+            <div className="space-y-2.5">
               {items.map((match) => {
                 const isTrampa = match.filtro === 'trampa'
                 const isPick = Boolean(pickMatchIds?.has(match.id))
@@ -589,13 +590,13 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                     key={match.id}
                     type="button"
                     onClick={() => onSelectMatch?.(match.id)}
-                    className={`gq-tap relative flex w-full flex-col overflow-hidden rounded-2xl px-3 py-3.5 text-left sm:px-4 ${
+                    className={`gq-card gq-tap relative flex w-full flex-col overflow-hidden rounded-2xl px-3.5 py-3.5 text-left sm:px-4 ${
                       isTrampa
-                        ? 'hover:bg-rose-500/[0.08]'
+                        ? 'border-rose-500/20 hover:bg-rose-500/[0.06]'
                         : isLive
-                          ? 'bg-[#00C8FF]/[0.05] hover:bg-[#00C8FF]/[0.09]'
+                          ? 'border-[#38BDF8]/25 hover:bg-[#00C8FF]/[0.06]'
                           : isFinal
-                            ? 'opacity-72 hover:opacity-100'
+                            ? 'opacity-78 hover:opacity-100'
                             : 'hover:bg-white/[0.05]'
                     }`}
                     style={

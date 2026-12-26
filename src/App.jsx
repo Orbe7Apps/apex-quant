@@ -380,19 +380,16 @@ export default function App() {
         ) : data ? (
           <>
             {data.cicloActual && (
-              <div className="mb-3.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center text-[11px] text-slate-400 sm:justify-between sm:text-left">
-                <div className="inline-flex min-w-0 items-center gap-1.5">
-                  <Info className="h-3 w-3 shrink-0 text-[#38BDF8]/80" />
-                  <span className="truncate">{data.cicloActual}</span>
-                </div>
+              <div className="mb-3 flex items-center justify-between gap-2 px-0.5 text-[11px] text-slate-400">
+                <span className="truncate font-medium">{data.cicloActual}</span>
                 {data.actualizadoEn && (() => {
                   const dt = new Date(data.actualizadoEn)
                   if (Number.isNaN(dt.getTime())) return null
                   const hora = dt.toLocaleTimeString('es-VE', { timeZone: 'America/Caracas', hour: '2-digit', minute: '2-digit' })
                   return (
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono-num text-[10px] text-slate-300">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono-num text-[10.5px] font-semibold text-slate-400">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      {hora} VET
+                      {hora}
                     </span>
                   )
                 })()}
@@ -400,8 +397,8 @@ export default function App() {
             )}
 
             {BOLETOS_IDS.includes(activeTab) && (
-              <div className="mb-4">
-                <div className="gq-dark-pill grid w-full grid-cols-3 gap-1 rounded-2xl p-1 sm:mx-auto sm:max-w-md">
+              <div className="mb-5 border-b border-white/[0.08]">
+                <div className="grid grid-cols-3 sm:mx-auto sm:max-w-md">
                   {BOLETOS_SUBTABS.map((sub) => {
                     const SubIcon = sub.icon
                     const active = activeTab === sub.id
@@ -411,16 +408,23 @@ export default function App() {
                         key={sub.id}
                         type="button"
                         onClick={() => handleSelectTab(sub.id)}
-                        className={`gq-tap inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-[12.5px] font-bold ${
+                        className={`gq-tap relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap pb-3 pt-1.5 text-[13.5px] font-bold transition-colors ${
                           active
                             ? isPurple
-                              ? 'bg-[#7C3AED]/30 text-purple-100 ring-1 ring-purple-400/40'
-                              : 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
-                            : 'text-slate-400 hover:text-white'
+                              ? 'text-purple-200'
+                              : 'text-white'
+                            : 'text-slate-500 hover:text-slate-200'
                         }`}
                       >
                         <SubIcon className="h-4 w-4 shrink-0" />
                         <span>{sub.label}</span>
+                        {active && (
+                          <span
+                            className={`absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full ${
+                              isPurple ? 'bg-purple-400' : 'bg-[#38BDF8]'
+                            }`}
+                          />
+                        )}
                       </button>
                     )
                   })}
