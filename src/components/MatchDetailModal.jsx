@@ -270,11 +270,12 @@ function BentoMomentumWave({
   title = 'MOMENTUM DEL PARTIDO',
   points = [],
   markers = [],
-  axisLabels = ["0'", "15'", "30'", "45'", 'HT', "60'", "75'", "90'"],
+  axisLabels = ["0'", "15'", "30'", 'HT', "60'", "75'", "90'"],
   homeLabel = 'LOC',
   awayLabel = 'VIS',
   isLight = false,
   subtitle = '',
+  progressPct = 1,
 }) {
   const [drawn, setDrawn] = React.useState(false)
   const [activeIdx, setActiveIdx] = React.useState(null)
@@ -289,6 +290,9 @@ function BentoMomentumWave({
   const H = 96
   const MID = 48
   const AMP = 36
+  const clampedProgress = Math.max(0.02, Math.min(1, Number(progressPct) || 1))
+  const isPartial = clampedProgress < 0.99
+  const liveX = clampedProgress * W
   const count = safePoints.length
   const coords = safePoints.map((v, i) => ({
     x: (i / Math.max(1, count - 1)) * W,
@@ -361,7 +365,7 @@ function BentoMomentumWave({
               <rect
                 x="0"
                 y="0"
-                width={drawn ? W : 0}
+                width={drawn ? liveX : 0}
                 height={H + 10}
                 style={{ transition: 'width 420ms cubic-bezier(0.22, 1, 0.36, 1)' }}
               />
@@ -387,7 +391,7 @@ function BentoMomentumWave({
           {/* Baseline */}
           <line x1="0" y1={MID} x2={W} y2={MID} stroke={baseColor} strokeWidth="1" />
 
-          {/* Clipped dual-color wave */}
+          {/* Clipped dual-color wave (strictly up to current minute when live) */}
           <g clipPath={`url(#clip-draw-${uid})`}>
             <g clipPath={`url(#clip-top-${uid})`}>
               <path d={areaPath} fill={`url(#wave-up-${uid})`} />
@@ -398,6 +402,29 @@ function BentoMomentumWave({
               <path d={linePath} fill="none" stroke="#F59E0B" strokeWidth="2.1" strokeLinecap="round" />
             </g>
           </g>
+
+          {/* Subtle live cursor line marking the exact current minute */}
+          {isPartial && (
+            <g>
+              <line
+                x1={liveX}
+                y1="10"
+                x2={liveX}
+                y2={H - 6}
+                stroke={isLight ? 'rgba(2,132,199,0.55)' : 'rgba(56,189,248,0.65)'}
+                strokeWidth="1.2"
+                strokeDasharray="3 2"
+              />
+              <circle
+                cx={liveX}
+                cy={MID}
+                r="3.2"
+                fill="#38BDF8"
+                stroke={isLight ? '#FFFFFF' : '#081020'}
+                strokeWidth="1.2"
+              />
+            </g>
+          )}
 
           {/* Real event markers (goals / red cards / period peaks) — local arriba (cian), visita abajo (ámbar) */}
           {markers.map((m, idx) => {
@@ -1100,13 +1127,28 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
       const baseBias = Math.max(-0.55, Math.min(0.55, possBias + shotBias))
 
       const parseMin = (str) => {
-        const m = String(str || '').match(/(\d+)/)
-        return m ? Math.min(95, Math.max(1, parseInt(m[1], 10))) : 45
+        const s = String(str || '').trim().toUpperCase()
+        if (s === 'HT' || s === 'MT' || s.includes('DESC')) return 45
+        const m = s.match(/(\d+)\s*(?:'|\+)?\s*(?:\+\s*(\d+))?/)
+        if (!m) return 45
+        const base = parseInt(m[1], 10)
+        const extra = m[2] ? parseInt(m[2], 10) * 0.01 : 0
+        return Math.min(90.99, Math.max(0.5, base + extra))
       }
-      const evs = events.map((ev) => ({
-        ...ev,
-        min: parseMin(ev.minute),
-      }))
+      const evs = events
+        .map((ev) => ({
+          ...ev,
+          min: parseMin(ev.minute),
+        }))
+        .sort((a, b) => a.min - b.min)
+
+      const detailRaw = String(liveStats?.live?.detail || '').trim().toUpperCase()
+      const currentMin = isLiveNow
+        ? (detailRaw === 'HT' || detailRaw === 'MT' || detailRaw.includes('DESC')
+            ? 45
+            : parseMin(detailRaw))
+        : 90
+      const progressPct = isLiveNow ? Math.max(0.05, Math.min(1, currentMin / 90)) : 1
 
       // 13 control points from 0' to 90'
       const pts = Array.from({ length: 13 }).map((_, idx) => {
@@ -1123,7 +1165,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
       })
 
       const markers = evs.slice(0, 6).map((ev) => ({
-        pct: Math.min(0.96, Math.max(0.04, ev.min / 95)),
+        pct: Math.min(0.97, Math.max(0.03, Math.min(90, ev.min) / 90)),
         side: ev.side,
         kind: ev.kind,
         icon: ev.kind === 'red' ? '🟥' : '⚽',
@@ -1135,8 +1177,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         title: 'MOMENTUM DEL PARTIDO',
         subtitle: isLiveNow ? (liveStats?.live?.detail || 'EN VIVO') : '90\' FINAL',
         points: pts,
-        axisLabels: ["0'", "15'", "30'", "45'", 'HT', "60'", "75'", "90'"],
+        axisLabels: ["0'", "15'", "30'", 'HT', "60'", "75'", "90'"],
         markers,
+        progressPct,
       }
     }
 
@@ -1161,8 +1204,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         ? ['TIP', 'Q1', 'Q2', 'MT', 'Q3', 'Q4']
         : isBaseballSport
           ? ['1°', '3°', '5°', '7°', '9°']
-          : ['PRE', '15\'', '30\'', 'HT', '60\'', '90\''],
+          : ['PRE', "15'", "30'", 'HT', "60'", "90'"],
       markers: [],
+      progressPct: 1,
     }
   }
 
@@ -1483,39 +1527,66 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             </div>
           </div>
 
-          {/* Goles / eventos clave: 1 columna amplia si anotó solo un equipo, 2 columnas si anotaron ambos */}
+          {/* Goles / eventos clave en orden cronológico estricto y formato consistente */}
           {liveStats?.keyEvents?.length > 0 && (() => {
-            const homeEvs = liveStats.keyEvents.filter((ev) => ev.side !== 'away').slice(0, 4)
-            const awayEvs = liveStats.keyEvents.filter((ev) => ev.side === 'away').slice(0, 4)
-            const bothScored = homeEvs.length > 0 && awayEvs.length > 0
+            const parseGoalMin = (str) => {
+              const s = String(str || '').trim().toUpperCase()
+              if (s === 'HT' || s === 'MT') return 45
+              const m = s.match(/(\d+)\s*(?:'|\+)?\s*(?:\+\s*(\d+))?/)
+              if (!m) return 999
+              return parseInt(m[1], 10) + (m[2] ? parseInt(m[2], 10) * 0.01 : 0)
+            }
+            const sortedEvs = [...liveStats.keyEvents]
+              .sort((a, b) => parseGoalMin(a.minute) - parseGoalMin(b.minute))
+              .slice(0, 6)
+            const homeCount = sortedEvs.filter((ev) => ev.side !== 'away').length
+            const awayCount = sortedEvs.filter((ev) => ev.side === 'away').length
+            const bothScored = homeCount > 0 && awayCount > 0
+
+            if (!bothScored) {
+              const isAwayOnly = awayCount > 0
+              return (
+                <div className="mt-2.5 flex flex-col items-center gap-0.5 px-1 text-[10px]">
+                  {sortedEvs.map((ev, i) => (
+                    <div key={`hdr-s-${i}`} className="flex items-center gap-1.5 whitespace-nowrap font-mono-num">
+                      <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                      <span className={`font-semibold ${ev.kind === 'red' ? 'text-rose-300' : isAwayOnly ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
+                        {ev.player}
+                      </span>
+                      <span className="shrink-0 text-slate-400">{ev.minute}</span>
+                    </div>
+                  ))}
+                </div>
+              )
+            }
+
             return (
-              <div className={`mt-2.5 grid gap-3 px-1 text-[10px] ${bothScored ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                {homeEvs.length > 0 && (
-                  <div className={`space-y-0.5 ${bothScored ? 'text-left' : 'flex flex-col items-center'}`}>
-                    {homeEvs.map((ev, i) => (
-                      <div key={`hdr-h-${i}`} className="flex items-center gap-1 whitespace-nowrap font-mono-num">
-                        <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                        <span className={`font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-[#7DD3FC]'}`}>
-                          {ev.player}
-                        </span>
-                        <span className="shrink-0 text-slate-400">{ev.minute}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {awayEvs.length > 0 && (
-                  <div className={`space-y-0.5 ${bothScored ? 'text-right' : 'flex flex-col items-center'}`}>
-                    {awayEvs.map((ev, i) => (
-                      <div key={`hdr-a-${i}`} className="flex items-center gap-1 whitespace-nowrap font-mono-num">
-                        <span className="shrink-0 text-slate-400">{ev.minute}</span>
-                        <span className={`font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-amber-300'}`}>
-                          {ev.player}
-                        </span>
-                        <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+              <div className="mt-2.5 space-y-0.5 px-1 text-[10px]">
+                {sortedEvs.map((ev, i) => {
+                  const isAway = ev.side === 'away'
+                  return (
+                    <div key={`hdr-t-${i}`} className="grid grid-cols-2 items-center gap-2">
+                      {!isAway ? (
+                        <div className="flex items-center gap-1 whitespace-nowrap font-mono-num">
+                          <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                          <span className={`truncate font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-[#7DD3FC]'}`}>
+                            {ev.player}
+                          </span>
+                          <span className="shrink-0 text-slate-400">{ev.minute}</span>
+                        </div>
+                      ) : <div />}
+                      {isAway ? (
+                        <div className="flex items-center justify-end gap-1 whitespace-nowrap font-mono-num">
+                          <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                          <span className={`truncate font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-amber-300'}`}>
+                            {ev.player}
+                          </span>
+                          <span className="shrink-0 text-slate-400">{ev.minute}</span>
+                        </div>
+                      ) : <div />}
+                    </div>
+                  )
+                })}
               </div>
             )
           })()}
@@ -1607,6 +1678,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 homeLabel={local?.corto || 'LOC'}
                 awayLabel={visitante?.corto || 'VIS'}
                 isLight={isLightTheme}
+                progressPct={momentumData.progressPct}
               />
 
               {/* 2. BENTO ASIMÉTRICO 2 COLUMNAS: DoubleRing + (DotMatrix / MiniSparkline) */}
