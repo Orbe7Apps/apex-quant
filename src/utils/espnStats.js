@@ -39,12 +39,30 @@ const STAT_LABELS = {
   goalAssists: 'Asistencias',
   shotsOnTarget: 'Tiros al arco',
   totalShots: 'Tiros totales',
+  shotPct: 'Efectividad tiro %',
   possessionPct: 'Posesión %',
   wonCorners: 'Córners',
   foulsCommitted: 'Faltas',
   yellowCards: 'T. amarillas',
   redCards: 'T. rojas',
   saves: 'Atajadas',
+  offsides: 'Fueras de juego',
+  accuratePasses: 'Pases precisos',
+  totalPasses: 'Pases totales',
+  passPct: 'Precisión pases %',
+  accurateCrosses: 'Centros precisos',
+  crossPct: 'Precisión centros %',
+  totalCrosses: 'Centros totales',
+  longBalls: 'Pases largos',
+  accurateLongBalls: 'Pases largos prec.',
+  tackles: 'Entradas',
+  effectiveTackles: 'Entradas exitosas',
+  tacklePct: '% entradas exitosas',
+  interceptions: 'Intercepciones',
+  effectiveClearance: 'Despejes',
+  clearances: 'Despejes',
+  blockedShots: 'Tiros bloqueados',
+  wonContest: 'Duelos ganados',
   streak: 'Racha actual',
   'Last Ten Games': 'Últimos 10',
   avgPoints: 'Pts a favor / juego',
@@ -52,12 +70,28 @@ const STAT_LABELS = {
   fieldGoalPct: 'TC %',
   threePointFieldGoalPct: 'Triples %',
   freeThrowPct: 'TL %',
-  totalRebounds: 'Rebotes',
+  'fieldGoalsMade-fieldGoalsAttempted': 'Tiros campo (C-I)',
+  'threePointFieldGoalsMade-threePointFieldGoalsAttempted': 'Triples (C-I)',
+  'freeThrowsMade-freeThrowsAttempted': 'Tiros libres (C-I)',
+  totalRebounds: 'Rebotes totales',
   rebounds: 'Rebotes',
+  offensiveRebounds: 'Rebotes ofens.',
+  defensiveRebounds: 'Rebotes defens.',
   assists: 'Asistencias',
   turnovers: 'Pérdidas',
+  totalTurnovers: 'Pérdidas totales',
+  teamTurnovers: 'Pérdidas equipo',
   steals: 'Robos',
   blocks: 'Tapones',
+  fouls: 'Faltas personales',
+  technicalFouls: 'Faltas técnicas',
+  flagrantFouls: 'Faltas flagrantes',
+  fastBreakPoints: 'Pts contraataque',
+  pointsInPaint: 'Pts en pintura',
+  turnoverPoints: 'Pts tras pérdida',
+  largestLead: 'Mayor ventaja',
+  leadChanges: 'Cambios de líder',
+  benchPoints: 'Pts de banca',
 }
 
 const LEADER_LABELS = {
@@ -67,6 +101,12 @@ const LEADER_LABELS = {
   'Total Shots': 'Tiros totales',
   'Shots on Target': 'Tiros al arco',
   'Accurate Passes': 'Pases precisos',
+  'Defensive Interventions': 'Defensa',
+  Interceptions: 'Intercepciones',
+  Tackles: 'Entradas',
+  Clearances: 'Despejes',
+  Fouls: 'Faltas',
+  'Yellow Cards': 'Amarillas',
   Saves: 'Atajadas',
   Points: 'Puntos',
   Rebounds: 'Rebotes',
@@ -232,6 +272,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
   const priorityOrder = isLiveOrFinal
     ? ['possessionPct', 'shotsOnTarget', 'totalShots', 'wonCorners', 'foulsCommitted', 'yellowCards', 'redCards', 'saves', 'fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct', 'totalRebounds', 'rebounds', 'assists', 'turnovers', 'steals', 'blocks']
     : ['streak', 'Last Ten Games', 'avgPoints', 'avgPointsAgainst', 'totalGoals', 'goalsConceded', 'goalDifference', 'goalAssists', 'possessionPct', 'shotsOnTarget']
+  const seenLabels = new Set()
   const stats = Array.from(statsMap.values())
     .sort((a, b) => {
       const ia = priorityOrder.indexOf(a.name)
@@ -241,7 +282,14 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
       if (ib === -1) return -1
       return ia - ib
     })
-    .slice(0, isLiveOrFinal ? 8 : 6)
+    .filter((st) => {
+      const key = String(st.label || st.name).toLowerCase().trim()
+      if (key === 'clearances' && seenLabels.has('despejes')) return false
+      if (seenLabels.has(key)) return false
+      seenLabels.add(key)
+      return true
+    })
+    .slice(0, 30)
 
   const predictor = j.predictor?.homeTeam?.gameProjection
     ? {
@@ -261,7 +309,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
       return {
         team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
         side,
-        items: (g.injuries || []).slice(0, 5).map((item) => ({
+        items: (g.injuries || []).slice(0, 10).map((item) => ({
           name: item.athlete?.displayName || 'Jugador',
           shortName: item.athlete?.shortName || item.athlete?.displayName || 'Jugador',
           headshot: item.athlete?.headshot?.href || null,
@@ -286,7 +334,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
         team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
         teamAbbr: g.team?.abbreviation || '',
         side,
-        items: (g.leaders || []).slice(0, 3).map((cat) => {
+        items: (g.leaders || []).slice(0, 5).map((cat) => {
           const top = cat.leaders?.[0]
           const ath = top?.athlete || {}
           const rawCat = cat.displayName || cat.name
