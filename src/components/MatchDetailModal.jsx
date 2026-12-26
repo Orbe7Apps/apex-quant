@@ -1527,7 +1527,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             </div>
           </div>
 
-          {/* Goles / eventos clave en orden cronológico estricto y formato consistente */}
+          {/* Goles / eventos clave: línea de tiempo centrada, cronológica y alineada */}
           {liveStats?.keyEvents?.length > 0 && (() => {
             const parseGoalMin = (str) => {
               const s = String(str || '').trim().toUpperCase()
@@ -1539,51 +1539,41 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             const sortedEvs = [...liveStats.keyEvents]
               .sort((a, b) => parseGoalMin(a.minute) - parseGoalMin(b.minute))
               .slice(0, 6)
-            const homeCount = sortedEvs.filter((ev) => ev.side !== 'away').length
-            const awayCount = sortedEvs.filter((ev) => ev.side === 'away').length
-            const bothScored = homeCount > 0 && awayCount > 0
-
-            if (!bothScored) {
-              const isAwayOnly = awayCount > 0
-              return (
-                <div className="mt-2.5 flex flex-col items-center gap-0.5 px-1 text-[10px]">
-                  {sortedEvs.map((ev, i) => (
-                    <div key={`hdr-s-${i}`} className="flex items-center gap-1.5 whitespace-nowrap font-mono-num">
-                      <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                      <span className={`font-semibold ${ev.kind === 'red' ? 'text-rose-300' : isAwayOnly ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
-                        {ev.player}
-                      </span>
-                      <span className="shrink-0 text-slate-400">{ev.minute}</span>
-                    </div>
-                  ))}
-                </div>
-              )
-            }
 
             return (
-              <div className="mt-2.5 space-y-0.5 px-1 text-[10px]">
+              <div className="mx-auto mt-2.5 flex w-fit max-w-full flex-col gap-1 px-2 text-[10.5px]">
                 {sortedEvs.map((ev, i) => {
                   const isAway = ev.side === 'away'
+                  const isRed = ev.kind === 'red'
+                  const teamAbbr = isAway ? (visitante?.corto || 'VIS') : (local?.corto || 'LOC')
+                  const nameCls = isRed
+                    ? 'text-rose-300'
+                    : isAway
+                      ? 'text-amber-300'
+                      : 'text-[#7DD3FC]'
+                  const dotCls = isRed
+                    ? 'bg-rose-400'
+                    : isAway
+                      ? 'bg-[#F59E0B]'
+                      : 'bg-[#38BDF8]'
                   return (
-                    <div key={`hdr-t-${i}`} className="grid grid-cols-2 items-center gap-2">
-                      {!isAway ? (
-                        <div className="flex items-center gap-1 whitespace-nowrap font-mono-num">
-                          <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                          <span className={`truncate font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-[#7DD3FC]'}`}>
-                            {ev.player}
-                          </span>
-                          <span className="shrink-0 text-slate-400">{ev.minute}</span>
-                        </div>
-                      ) : <div />}
-                      {isAway ? (
-                        <div className="flex items-center justify-end gap-1 whitespace-nowrap font-mono-num">
-                          <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                          <span className={`truncate font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-amber-300'}`}>
-                            {ev.player}
-                          </span>
-                          <span className="shrink-0 text-slate-400">{ev.minute}</span>
-                        </div>
-                      ) : <div />}
+                    <div
+                      key={`hdr-ev-${i}`}
+                      className="grid grid-cols-[auto_42px_minmax(0,1fr)_auto] items-center gap-x-2"
+                    >
+                      <span className="inline-flex items-center gap-1">
+                        <span className={`h-1.5 w-1.5 rounded-full ${dotCls}`} />
+                        <span className="text-[10px] leading-none">{isRed ? '🟥' : '⚽'}</span>
+                      </span>
+                      <span className="font-mono-num text-right text-[10px] text-slate-400">
+                        {ev.minute}
+                      </span>
+                      <span className={`truncate font-semibold leading-tight ${nameCls}`}>
+                        {ev.player}
+                      </span>
+                      <span className="font-mono-num text-[9px] font-bold uppercase tracking-wide text-slate-500">
+                        {teamAbbr}
+                      </span>
                     </div>
                   )
                 })}
