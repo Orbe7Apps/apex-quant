@@ -24,9 +24,9 @@ const PRIMARY_TABS = [
 ]
 
 const MORE_TABS = [
-  { id: 'calibracion', label: 'Calibración', desc: 'Gráficos, donut y % de acierto', icon: BarChart3, color: 'text-purple-300 bg-purple-500/15 border-purple-500/35' },
-  { id: 'siglas', label: 'Siglas', desc: 'Glosario con ejemplos reales', icon: BookOpen, color: 'text-amber-300 bg-amber-500/15 border-amber-500/35' },
-  { id: 'agenda', label: 'Agenda', desc: 'Horarios VET y checklist Anti-Escudo', icon: CalendarClock, color: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/35' },
+  { id: 'calibracion', label: 'Calibración', desc: 'Aciertos y métricas', icon: BarChart3, color: 'text-purple-300 bg-white/[0.05] border-white/[0.06]' },
+  { id: 'siglas', label: 'Siglas', desc: 'Glosario rápido', icon: BookOpen, color: 'text-amber-300 bg-white/[0.05] border-white/[0.06]' },
+  { id: 'agenda', label: 'Agenda', desc: 'Horarios y checklist', icon: CalendarClock, color: 'text-[#7DD3FC] bg-white/[0.05] border-white/[0.06]' },
 ]
 
 export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'suave', liveCount = 0 }) {
@@ -68,43 +68,43 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
       {/* Sheet deslizable desde abajo para el botón "+" / Más */}
       {menuOpen && (
         <div
-          className={`fixed inset-0 z-50 flex items-end bg-black/72 md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+          className={`fixed inset-0 z-50 flex items-end bg-black/68 md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
           onClick={closeMenu}
           role="dialog"
           aria-modal="true"
           aria-label="Más secciones"
         >
           <div
-            className={`w-full rounded-t-[28px] border-t border-white/15 bg-[#080F1E]/97 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-20px_48px_rgba(0,0,0,0.65)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
+            className={`w-full rounded-t-[28px] border-t border-white/10 bg-[#080F1E]/97 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-16px_42px_rgba(0,0,0,0.55)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-600/80" />
+            <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-white/18" />
             <div className="mb-3 flex items-center justify-between px-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                Más secciones
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                Más
               </span>
               <button
                 type="button"
                 onClick={closeMenu}
-                className="rounded-full border border-white/12 bg-white/8 p-1.5 text-slate-200"
+                className="gq-tap rounded-full p-1.5 text-slate-400 hover:bg-white/[0.08] hover:text-white"
                 aria-label="Cerrar menú"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="grid gap-2">
+            <div className="grid gap-1.5">
               <button
                 type="button"
                 onClick={handleOpenSettings}
-                className="flex w-full items-center gap-3 rounded-2xl border border-white/14 bg-white/[0.075] px-3.5 py-3 text-left text-white backdrop-blur-xl transition active:scale-[0.99]"
+                className="gq-card gq-tap flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left text-white"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200">
-                  <Settings className="h-4.5 w-4.5" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.05] text-slate-200">
+                  <Settings className="h-4 w-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-white leading-tight">Ajustes</p>
-                  <p className="truncate text-[11px] text-slate-400">Colores, tipografía de números y animaciones</p>
+                  <p className="text-sm font-bold leading-tight text-white">Ajustes</p>
+                  <p className="truncate text-[11px] text-slate-400">Tema, banca y animaciones</p>
                 </div>
               </button>
 
