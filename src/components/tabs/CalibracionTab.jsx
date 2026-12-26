@@ -348,27 +348,33 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
 
       {/* 6 KPIs Resumen */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
-        <div className="gq-card gq-card-hover rounded-2xl border border-[#00C8FF]/40 p-3.5">
+        <div
+          className="gq-card gq-card-hover rounded-3xl border border-[#38BDF8]/30 p-3.5"
+          style={{ backgroundImage: 'radial-gradient(circle at 85% 15%, rgba(56,189,248,0.26) 0%, transparent 62%)' }}
+        >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
               Acierto Global
             </span>
-            <Target className="h-3.5 w-3.5 text-[#00C8FF]" />
+            <Target className="h-3.5 w-3.5 text-[#38BDF8]" />
           </div>
-          <p className="font-mono-num mt-1 text-2xl font-extrabold text-white">
+          <p className="font-mono-num mt-1 text-2xl font-black text-white">
             {animAcierto.toFixed(1)}%
           </p>
           <p className="text-[10px] text-slate-400">Meta: ≥ 60%</p>
         </div>
 
-        <div className="gq-card gq-card-hover rounded-2xl border border-[#22C55E]/40 p-3.5">
+        <div
+          className="gq-card gq-card-hover rounded-3xl border border-[#22C55E]/30 p-3.5"
+          style={{ backgroundImage: 'radial-gradient(circle at 85% 15%, rgba(34,197,94,0.24) 0%, transparent 62%)' }}
+        >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
               Mejor Mercado
             </span>
             <Award className="h-3.5 w-3.5 text-emerald-400" />
           </div>
-          <p className="font-mono-num mt-1 text-2xl font-extrabold text-emerald-400">
+          <p className="font-mono-num mt-1 text-2xl font-black text-emerald-400">
             {kpis.mejor ? `${kpis.mejor.acierto}%` : '—'}
           </p>
           <p className="truncate text-[10px] text-slate-400">
@@ -376,9 +382,12 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </p>
         </div>
 
-        <div className="gq-card gq-card-hover rounded-2xl border border-[#F59E0B]/40 p-3.5">
+        <div
+          className="gq-card gq-card-hover rounded-3xl border border-[#F59E0B]/30 p-3.5"
+          style={{ backgroundImage: 'radial-gradient(circle at 85% 15%, rgba(245,158,11,0.22) 0%, transparent 62%)' }}
+        >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
               Jugadas
             </span>
             <Layers className="h-3.5 w-3.5 text-amber-400" />

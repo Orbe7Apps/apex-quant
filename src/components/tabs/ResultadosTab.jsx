@@ -263,8 +263,20 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
           ? 'bg-[#07131F]/90 text-[#38BDF8] border border-[#00C8FF]/50'
           : 'gq-dark-pill text-white'
 
+  const auraBg =
+    ticketState.key === 'win'
+      ? 'radial-gradient(circle at 8% 0%, rgba(16,185,129,0.22) 0%, transparent 55%), radial-gradient(circle at 92% 100%, rgba(5,150,105,0.14) 0%, transparent 50%)'
+      : ticketState.key === 'loss'
+        ? 'radial-gradient(circle at 8% 0%, rgba(244,63,94,0.22) 0%, transparent 55%), radial-gradient(circle at 92% 100%, rgba(190,18,60,0.14) 0%, transparent 50%)'
+        : ticketState.key === 'live'
+          ? 'radial-gradient(circle at 8% 0%, rgba(56,189,248,0.22) 0%, transparent 55%), radial-gradient(circle at 92% 100%, rgba(2,132,199,0.14) 0%, transparent 50%)'
+          : 'radial-gradient(circle at 8% 0%, rgba(148,163,184,0.12) 0%, transparent 55%)'
+
   return (
-    <section className="gq-card overflow-hidden rounded-[22px]">
+    <section
+      className="gq-card overflow-hidden rounded-[26px]"
+      style={{ backgroundImage: auraBg }}
+    >
       <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="min-w-0">
           <h3 className="truncate text-[13px] font-bold tracking-tight text-white sm:text-sm">
@@ -621,7 +633,7 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar equipo, ciudad o mercado..."
               aria-label="Buscar boleto por equipo, liga o mercado"
-              className="w-full rounded-full border border-white/12 bg-white/[0.045] py-2 pl-9 pr-9 text-xs text-white placeholder-slate-400/80 outline-none backdrop-blur-xl transition focus:border-[#38BDF8]/55 focus:bg-white/[0.07]"
+              className="w-full rounded-2xl border border-white/[0.07] bg-white/[0.04] py-2.5 pl-10 pr-10 text-[13px] text-white placeholder-slate-500 outline-none transition focus:border-[#38BDF8]/40"
             />
             <Search
               className="pointer-events-none absolute left-3 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"

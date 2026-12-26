@@ -75,8 +75,18 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
     }
   }
 
+  const auraBg = {
+    doble: 'radial-gradient(circle at 8% 0%, rgba(56,189,248,0.22) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(2,132,199,0.14) 0%, transparent 50%)',
+    comb1: 'radial-gradient(circle at 8% 0%, rgba(52,211,153,0.22) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(16,185,129,0.14) 0%, transparent 50%)',
+    comb2: 'radial-gradient(circle at 8% 0%, rgba(251,191,36,0.2) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(245,158,11,0.12) 0%, transparent 50%)',
+    trampa: 'radial-gradient(circle at 8% 0%, rgba(244,63,94,0.24) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(190,18,60,0.14) 0%, transparent 50%)',
+  }[variant]
+
   return (
-    <div className="gq-card overflow-hidden rounded-[22px]">
+    <div
+      className="gq-card overflow-hidden rounded-[26px]"
+      style={theme === 'dark' ? { backgroundImage: auraBg } : undefined}
+    >
       <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${style.dot}`} />
