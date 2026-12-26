@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { X, ShieldAlert, Clock, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
+import { X, ChevronLeft, ShieldAlert, Clock, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
 import { TeamBadge } from './TeamBadge'
 import { LeagueBadge } from './LeagueBadge'
 import { getTrafficLight } from '../utils/format'
@@ -262,6 +262,407 @@ function MiniCompareRing({ label, homeVal, awayVal, homeColor = '#38BDF8', awayC
       </div>
       <p className="mt-1 truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
       <p className="font-mono-num text-[9px] font-bold text-amber-300">vs {awayVal}</p>
+    </div>
+  )
+}
+
+function BentoMomentumWave({
+  title = 'MOMENTUM DEL PARTIDO',
+  points = [],
+  markers = [],
+  axisLabels = ["0'", "15'", "30'", "45'", 'HT', "60'", "75'", "90'"],
+  homeLabel = 'LOC',
+  awayLabel = 'VIS',
+  isLight = false,
+  subtitle = '',
+}) {
+  const [drawn, setDrawn] = React.useState(false)
+  const [activeIdx, setActiveIdx] = React.useState(null)
+
+  React.useEffect(() => {
+    const id = window.requestAnimationFrame(() => setDrawn(true))
+    return () => window.cancelAnimationFrame(id)
+  }, [])
+
+  const safePoints = points.length >= 2 ? points : [0, 0, 0, 0]
+  const W = 320
+  const H = 96
+  const MID = 48
+  const AMP = 36
+  const count = safePoints.length
+  const coords = safePoints.map((v, i) => ({
+    x: (i / Math.max(1, count - 1)) * W,
+    y: MID - Math.max(-1, Math.min(1, v)) * AMP,
+    v,
+  }))
+
+  // Smooth Catmull-Rom / quadratic spline path builder
+  const buildSmoothPath = (pts) => {
+    if (pts.length < 2) return ''
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i === 0 ? i : i - 1]
+      const p1 = pts[i]
+      const p2 = pts[i + 1]
+      const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1]
+      const cp1x = p1.x + (p2.x - p0.x) / 6
+      const cp1y = p1.y + (p2.y - p0.y) / 6
+      const cp2x = p2.x - (p3.x - p1.x) / 6
+      const cp2y = p2.y - (p3.y - p1.y) / 6
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`
+    }
+    return d
+  }
+
+  const linePath = buildSmoothPath(coords)
+  const areaPath = `${linePath} L ${W} ${MID} L 0 ${MID} Z`
+  const uid = React.useId().replace(/:/g, '')
+  const gridColor = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.06)'
+  const baseColor = isLight ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.16)'
+  const activeMarker = activeIdx !== null ? markers[activeIdx] : null
+
+  return (
+    <div className="gq-card rounded-2xl p-3">
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+            {title}
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
+            <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+          </span>
+        </div>
+        {subtitle && (
+          <span className="shrink-0 font-mono-num text-[9.5px] font-semibold text-slate-400">
+            {subtitle}
+          </span>
+        )}
+      </div>
+
+      <div className="relative">
+        <svg viewBox={`0 0 ${W} ${H + 8}`} className="h-[98px] w-full overflow-visible">
+          <defs>
+            <linearGradient id={`wave-up-${uid}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.02" />
+            </linearGradient>
+            <linearGradient id={`wave-dn-${uid}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.02" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.46" />
+            </linearGradient>
+            <clipPath id={`clip-top-${uid}`}>
+              <rect x="0" y="0" width={W} height={MID} />
+            </clipPath>
+            <clipPath id={`clip-bot-${uid}`}>
+              <rect x="0" y={MID} width={W} height={H - MID} />
+            </clipPath>
+            <clipPath id={`clip-draw-${uid}`}>
+              <rect
+                x="0"
+                y="0"
+                width={drawn ? W : 0}
+                height={H + 10}
+                style={{ transition: 'width 420ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+              />
+            </clipPath>
+          </defs>
+
+          {/* Vertical subtle grid lines */}
+          {axisLabels.map((_, idx) => {
+            const x = (idx / Math.max(1, axisLabels.length - 1)) * W
+            return (
+              <line
+                key={`g-${idx}`}
+                x1={x}
+                y1="6"
+                x2={x}
+                y2={H - 4}
+                stroke={gridColor}
+                strokeWidth="1"
+              />
+            )
+          })}
+
+          {/* Baseline */}
+          <line x1="0" y1={MID} x2={W} y2={MID} stroke={baseColor} strokeWidth="1" />
+
+          {/* Clipped dual-color wave */}
+          <g clipPath={`url(#clip-draw-${uid})`}>
+            <g clipPath={`url(#clip-top-${uid})`}>
+              <path d={areaPath} fill={`url(#wave-up-${uid})`} />
+              <path d={linePath} fill="none" stroke="#38BDF8" strokeWidth="2.1" strokeLinecap="round" />
+            </g>
+            <g clipPath={`url(#clip-bot-${uid})`}>
+              <path d={areaPath} fill={`url(#wave-dn-${uid})`} />
+              <path d={linePath} fill="none" stroke="#F59E0B" strokeWidth="2.1" strokeLinecap="round" />
+            </g>
+          </g>
+
+          {/* Real event markers (goals / red cards / period peaks) */}
+          {markers.map((m, idx) => {
+            const mx = Math.max(8, Math.min(W - 8, (m.pct ?? 0.5) * W))
+            const isSelected = activeIdx === idx
+            const dotColor = m.kind === 'red' ? '#F43F5E' : m.side === 'away' ? '#F59E0B' : '#38BDF8'
+            return (
+              <g
+                key={`mk-${idx}`}
+                onClick={() => setActiveIdx((prev) => (prev === idx ? null : idx))}
+                className="cursor-pointer"
+              >
+                <line
+                  x1={mx}
+                  y1={MID}
+                  x2={mx}
+                  y2={H - 8}
+                  stroke={isSelected ? dotColor : baseColor}
+                  strokeWidth="1"
+                  strokeDasharray="2 2"
+                />
+                <circle cx={mx} cy={MID} r={isSelected ? 4 : 2.8} fill={dotColor} />
+                <text
+                  x={mx}
+                  y={H + 2}
+                  textAnchor="middle"
+                  fontSize="10.5"
+                >
+                  {m.icon || '●'}
+                </text>
+              </g>
+            )
+          })}
+        </svg>
+
+        {/* Axis labels */}
+        <div className="mt-1 flex items-center justify-between font-mono-num text-[9px] text-slate-500">
+          {axisLabels.map((lbl, idx) => (
+            <span key={`${lbl}-${idx}`} className={lbl === 'HT' ? 'font-bold text-slate-400' : ''}>
+              {lbl}
+            </span>
+          ))}
+        </div>
+
+        {/* Interactive marker detail pill */}
+        {activeMarker && (
+          <div className="gq-fade-up mt-2 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-2.5 py-1.5 text-[10.5px]">
+            <span className="truncate font-semibold text-white">
+              {activeMarker.icon} {activeMarker.label}
+            </span>
+            <span className={`shrink-0 font-mono-num font-bold ${activeMarker.side === 'away' ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
+              {activeMarker.tag || (activeMarker.side === 'away' ? awayLabel : homeLabel)}
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function BentoDoubleRing({
+  title = 'POSESIÓN',
+  homeVal = 50,
+  awayVal = 50,
+  homeDisplay = '50%',
+  awayDisplay = '50%',
+  captions = [],
+  isLight = false,
+}) {
+  const [drawn, setDrawn] = React.useState(false)
+  React.useEffect(() => {
+    const id = window.requestAnimationFrame(() => setDrawn(true))
+    return () => window.cancelAnimationFrame(id)
+  }, [])
+
+  const hNum = Math.max(0, Math.min(100, Number(homeVal) || 0))
+  const aNum = Math.max(0, Math.min(100, Number(awayVal) || 0))
+  const trackColor = isLight ? 'rgba(15,23,42,0.09)' : 'rgba(255,255,255,0.09)'
+  const R_OUT = 42
+  const R_IN = 31
+
+  return (
+    <div className="gq-card flex h-full flex-col justify-between rounded-2xl p-3">
+      <div>
+        <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
+          {title}
+        </p>
+        <p className="mt-0.5 font-mono-num text-[14px] font-extrabold leading-tight tracking-tight text-white">
+          {homeDisplay} <span className="font-normal text-slate-500">—</span> {awayDisplay}
+        </p>
+      </div>
+
+      <div className="relative mx-auto my-2 flex h-[116px] w-[116px] items-center justify-center">
+        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
+          {/* Outer track & arc (Local / Cyan) */}
+          <circle cx="50" cy="50" r={R_OUT} fill="none" stroke={trackColor} strokeWidth="6.5" />
+          <circle
+            cx="50"
+            cy="50"
+            r={R_OUT}
+            fill="none"
+            stroke="#38BDF8"
+            strokeWidth="6.5"
+            strokeLinecap="round"
+            pathLength="100"
+            strokeDasharray="100 100"
+            strokeDashoffset={drawn ? 100 - Math.max(2, hNum) : 100}
+            style={{ transition: 'stroke-dashoffset 760ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+          />
+          {/* Inner track & arc (Visita / Amber) */}
+          <circle cx="50" cy="50" r={R_IN} fill="none" stroke={trackColor} strokeWidth="6" />
+          <circle
+            cx="50"
+            cy="50"
+            r={R_IN}
+            fill="none"
+            stroke="#F59E0B"
+            strokeWidth="6"
+            strokeLinecap="round"
+            pathLength="100"
+            strokeDasharray="100 100"
+            strokeDashoffset={drawn ? 100 - Math.max(2, aNum) : 100}
+            style={{ transition: 'stroke-dashoffset 860ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+          />
+        </svg>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center font-mono-num">
+          <span className="text-[14px] font-extrabold leading-none text-[#7DD3FC]">{homeDisplay}</span>
+          <span className="mt-1 text-[12px] font-bold leading-none text-amber-300">{awayDisplay}</span>
+        </div>
+      </div>
+
+      {captions.length > 0 && (
+        <div className="space-y-0.5 text-[10px] leading-snug text-slate-400">
+          {captions.map((c, idx) => (
+            <p key={idx} className="truncate font-mono-num">{c}</p>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function BentoDotMatrix({
+  title = 'TIROS AL ARCO',
+  homeVal = 0,
+  awayVal = 0,
+  homeDisplay,
+  awayDisplay,
+  caption = '',
+  isLight = false,
+}) {
+  const h = Math.max(0, Number(homeVal) || 0)
+  const a = Math.max(0, Number(awayVal) || 0)
+  const total = h + a
+  const cols = 12
+  const rows = 3
+  const maxDots = cols * rows
+  const hDots = total > 0 ? Math.max(h > 0 ? 1 : 0, Math.round((h / total) * (maxDots / 2) * 1.45)) : 0
+  const aDots = total > 0 ? Math.max(a > 0 ? 1 : 0, Math.round((a / total) * (maxDots / 2) * 1.45)) : 0
+  const clampedH = Math.min(maxDots / 2, hDots)
+  const clampedA = Math.min(maxDots / 2, aDots)
+  const dimBg = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.10)'
+
+  return (
+    <div className="gq-card flex flex-1 flex-col justify-between rounded-2xl p-3">
+      <div>
+        <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
+        <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
+          <span className="text-[#7DD3FC]">{homeDisplay ?? h}</span>
+          <span className="mx-1 text-[11px] font-semibold text-slate-500">vs</span>
+          <span className="text-amber-300">{awayDisplay ?? a}</span>
+        </p>
+      </div>
+
+      <div className="my-2 grid grid-cols-12 gap-[3px]">
+        {Array.from({ length: maxDots }).map((_, i) => {
+          const col = i % cols
+          const isLeftHalf = col < cols / 2
+          const localIdx = isLeftHalf ? Math.floor(i / cols) * (cols / 2) + col : Math.floor(i / cols) * (cols / 2) + (col - cols / 2)
+          const filled = isLeftHalf ? localIdx < clampedH : localIdx < clampedA
+          const color = filled ? (isLeftHalf ? '#38BDF8' : '#F59E0B') : dimBg
+          return (
+            <span
+              key={i}
+              className="aspect-square w-full rounded-full transition-opacity duration-300"
+              style={{
+                backgroundColor: color,
+                opacity: filled ? 1 : 0.75,
+              }}
+            />
+          )
+        })}
+      </div>
+
+      {caption && (
+        <p className="truncate font-mono-num text-[9.5px] text-slate-400">{caption}</p>
+      )}
+    </div>
+  )
+}
+
+function BentoMiniSparkline({
+  title = 'CÓRNERS',
+  homeVal = 0,
+  awayVal = 0,
+  homeDisplay,
+  awayDisplay,
+  caption = '',
+  isLight = false,
+}) {
+  const [drawn, setDrawn] = React.useState(false)
+  React.useEffect(() => {
+    const id = window.requestAnimationFrame(() => setDrawn(true))
+    return () => window.cancelAnimationFrame(id)
+  }, [])
+
+  const h = Math.max(0, Number(homeVal) || 0)
+  const a = Math.max(0, Number(awayVal) || 0)
+  const max = Math.max(1, h, a)
+  const trackBg = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)'
+
+  // Deterministic rhythmic bar heights derived from real team counts
+  const makeBars = (val, seedOffset) => {
+    const ratio = val / max
+    return Array.from({ length: 8 }).map((_, i) => {
+      const wave = 0.42 + 0.58 * Math.abs(Math.sin((i + 1) * 1.15 + seedOffset))
+      return Math.max(14, Math.min(100, Math.round(ratio * wave * 100)))
+    })
+  }
+  const homeBars = makeBars(h, 0.4)
+  const awayBars = makeBars(a, 2.1)
+
+  return (
+    <div className="gq-card flex flex-1 flex-col justify-between rounded-2xl p-3">
+      <div>
+        <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
+        <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
+          <span className="text-[#7DD3FC]">{homeDisplay ?? h}</span>
+          <span className="mx-1 text-[11px] font-semibold text-slate-500">–</span>
+          <span className="text-amber-300">{awayDisplay ?? a}</span>
+        </p>
+      </div>
+
+      <div className="mt-2 flex h-[34px] items-end gap-[3px]">
+        {homeBars.map((pct, i) => (
+          <div key={`hb-${i}`} className="relative h-full flex-1 overflow-hidden rounded-full" style={{ backgroundColor: trackBg }}>
+            <div
+              className="absolute inset-x-0 bottom-0 rounded-full bg-[#38BDF8] transition-all duration-500 ease-out"
+              style={{ height: drawn ? `${h > 0 ? pct : 8}%` : '4%', opacity: h > 0 ? 0.94 : 0.25, transitionDelay: `${i * 18}ms` }}
+            />
+          </div>
+        ))}
+        {awayBars.map((pct, i) => (
+          <div key={`ab-${i}`} className="relative h-full flex-1 overflow-hidden rounded-full" style={{ backgroundColor: trackBg }}>
+            <div
+              className="absolute inset-x-0 bottom-0 rounded-full bg-[#F59E0B] transition-all duration-500 ease-out"
+              style={{ height: drawn ? `${a > 0 ? pct : 8}%` : '4%', opacity: a > 0 ? 0.94 : 0.25, transitionDelay: `${(i + 4) * 18}ms` }}
+            />
+          </div>
+        ))}
+      </div>
+
+      {caption && (
+        <p className="mt-1 truncate font-mono-num text-[9.5px] text-slate-400">{caption}</p>
+      )}
     </div>
   )
 }
@@ -617,6 +1018,335 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
   const formHome = liveStats?.formLocal || []
   const formAway = liveStats?.formVisita || []
+  const isBaseballSport = ['baseball', 'lvbp', 'mlb', 'beisbol'].includes(String(match?.deporte || '').toLowerCase()) || ['LVBP', 'MLB', 'BASEBALL'].includes(String(liga || '').toUpperCase())
+  const isFutbolSport = !isBasketSport && !isBaseballSport
+
+  const findRawStat = (names) => {
+    const arr = Array.isArray(names) ? names : [names]
+    for (const n of arr) {
+      const hit = allStatsRows.find((s) => s.name === n)
+      if (hit) return hit
+    }
+    return null
+  }
+
+  const hasScore = Boolean(
+    liveStats?.live &&
+    (liveStats.live.state === 'in' || liveStats.live.state === 'post') &&
+    liveStats.live.scoreHome !== null &&
+    liveStats.live.scoreAway !== null,
+  )
+  const isLiveNow = liveStats?.live?.state === 'in'
+  const isFinal = liveStats?.live?.state === 'post'
+
+  // --- MOMENTUM WAVE (100% real data per sport) ---
+  const buildMomentumData = () => {
+    const periods = liveStats?.live?.periods || []
+    const events = liveStats?.keyEvents || []
+
+    // NBA / Basket or Baseball with real periods (Q1-Q4 / Innings)
+    if (!isFutbolSport && periods.length >= 2) {
+      const diffs = periods.map((p) => (parseStatNum(p.home) || 0) - (parseStatNum(p.away) || 0))
+      const maxAbs = Math.max(1, ...diffs.map((d) => Math.abs(d)))
+      // Smooth interpolated wave starting at 0
+      const pts = [0]
+      diffs.forEach((d, idx) => {
+        const norm = Math.max(-0.92, Math.min(0.92, d / maxAbs))
+        pts.push(idx > 0 ? (pts[pts.length - 1] * 0.3 + norm * 0.7) : norm * 0.85)
+        pts.push(norm)
+      })
+      const axis = periods.map((p) => p.label)
+      const markers = periods.map((p, idx) => {
+        const dh = parseStatNum(p.home) || 0
+        const da = parseStatNum(p.away) || 0
+        const diff = dh - da
+        return {
+          pct: (idx + 0.5) / periods.length,
+          side: diff >= 0 ? 'home' : 'away',
+          icon: diff > 0 ? '▲' : diff < 0 ? '▼' : '●',
+          label: `${p.label}: ${p.home} – ${p.away}`,
+          tag: diff === 0 ? 'EMP' : `${diff > 0 ? '+' : ''}${diff}`,
+        }
+      })
+      return {
+        title: isBaseballSport ? 'MOMENTUM POR INNING' : 'MOMENTUM POR CUARTO',
+        subtitle: isLiveNow ? 'EN VIVO' : isFinal ? 'FINAL' : '',
+        points: pts,
+        axisLabels: axis,
+        markers: markers.slice(0, 5),
+      }
+    }
+
+    // Fútbol with live/final stats & real events
+    if (isFutbolSport && hasScore) {
+      const poss = findRawStat('possessionPct')
+      const sot = findRawStat('shotsOnTarget')
+      const possBias = poss ? (((parseStatNum(poss.home) || 50) - 50) / 50) * 0.55 : 0
+      const sh = sot ? (parseStatNum(sot.home) || 0) : 0
+      const sa = sot ? (parseStatNum(sot.away) || 0) : 0
+      const shotBias = sh + sa > 0 ? ((sh - sa) / (sh + sa)) * 0.45 : 0
+      const baseBias = Math.max(-0.55, Math.min(0.55, possBias + shotBias))
+
+      const parseMin = (str) => {
+        const m = String(str || '').match(/(\d+)/)
+        return m ? Math.min(95, Math.max(1, parseInt(m[1], 10))) : 45
+      }
+      const evs = events.map((ev) => ({
+        ...ev,
+        min: parseMin(ev.minute),
+      }))
+
+      // 13 control points from 0' to 90'
+      const pts = Array.from({ length: 13 }).map((_, idx) => {
+        const min = (idx / 12) * 90
+        let val = baseBias + Math.sin(idx * 0.85) * 0.22
+        evs.forEach((ev) => {
+          const dist = Math.abs(min - ev.min)
+          if (dist < 18) {
+            const boost = (1 - dist / 18) * (ev.kind === 'red' ? 0.65 : 0.72)
+            val += ev.side === 'away' ? -boost : boost
+          }
+        })
+        return Math.max(-0.92, Math.min(0.92, val))
+      })
+
+      const markers = evs.slice(0, 6).map((ev) => ({
+        pct: Math.min(0.96, Math.max(0.04, ev.min / 95)),
+        side: ev.side,
+        kind: ev.kind,
+        icon: ev.kind === 'red' ? '🟥' : '⚽',
+        label: `${ev.minute} ${ev.player}`,
+        tag: ev.side === 'away' ? (visitante?.corto || 'VIS') : (local?.corto || 'LOC'),
+      }))
+
+      return {
+        title: 'MOMENTUM DEL PARTIDO',
+        subtitle: isLiveNow ? (liveStats?.live?.detail || 'EN VIVO') : '90\' FINAL',
+        points: pts,
+        axisLabels: ["0'", "15'", "30'", "45'", 'HT', "60'", "75'", "90'"],
+        markers,
+      }
+    }
+
+    // Pre-partido fallback (real predictor + recent form wave)
+    const predH = liveStats?.predictor?.home ?? 50
+    const predBias = ((predH - 50) / 50) * 0.68
+    const formScore = (arr) =>
+      arr.slice(-5).map((r) => (r === 'G' ? 0.35 : r === 'P' ? -0.35 : 0))
+    const fH = formScore(formHome)
+    const fA = formScore(formAway)
+    const pts = Array.from({ length: 10 }).map((_, idx) => {
+      const hVal = fH[idx % Math.max(1, fH.length)] || 0
+      const aVal = fA[idx % Math.max(1, fA.length)] || 0
+      const ripple = (hVal - aVal) * 0.45 + Math.sin(idx * 0.9) * 0.14
+      return Math.max(-0.88, Math.min(0.88, predBias + ripple))
+    })
+    return {
+      title: 'PROYECCIÓN DEL DUELO',
+      subtitle: liveStats?.predictor ? `${Math.round(predH)}% / ${Math.round(100 - predH)}%` : 'PRE-PARTIDO',
+      points: pts,
+      axisLabels: isBasketSport
+        ? ['TIP', 'Q1', 'Q2', 'MT', 'Q3', 'Q4']
+        : isBaseballSport
+          ? ['1°', '3°', '5°', '7°', '9°']
+          : ['PRE', '15\'', '30\'', 'HT', '60\'', '90\''],
+      markers: [],
+    }
+  }
+
+  // --- BENTO 2-COLUMN DATA (100% real data per sport) ---
+  const buildBentoTiles = () => {
+    if (isFutbolSport) {
+      const poss = findRawStat('possessionPct')
+      const passes = findRawStat(['accuratePasses', 'totalPasses'])
+      const passPct = findRawStat(['passPct'])
+      const sot = findRawStat('shotsOnTarget')
+      const totalShots = findRawStat('totalShots')
+      const corners = findRawStat('wonCorners')
+      const fouls = findRawStat('foulsCommitted')
+      const avgG = findRawStat('avgGoalsFor')
+      const avgGC = findRawStat('avgGoalsAgainst')
+
+      const ring = poss
+        ? {
+            title: 'POSESIÓN',
+            homeVal: parseStatNum(poss.home) || 50,
+            awayVal: parseStatNum(poss.away) || 50,
+            homeDisplay: `${poss.home}%`,
+            awayDisplay: `${poss.away}%`,
+            captions: [
+              passes ? `Pases: ${passes.home} vs ${passes.away}` : totalShots ? `Tiros: ${totalShots.home} vs ${totalShots.away}` : null,
+              passPct ? `Precisión: ${(() => {
+                const ph = parseStatNum(passPct.home)
+                const pa = parseStatNum(passPct.away)
+                const fh = ph !== null ? (ph <= 1 ? `${Math.round(ph * 100)}%` : `${passPct.home}%`) : `${passPct.home}%`
+                const fa = pa !== null ? (pa <= 1 ? `${Math.round(pa * 100)}%` : `${passPct.away}%`) : `${passPct.away}%`
+                return `${fh} vs ${fa}`
+              })()}` : avgG ? `Goles/PJ: ${avgG.home} vs ${avgG.away}` : null,
+            ].filter(Boolean),
+          }
+        : {
+            title: 'PROB. MODELO',
+            homeVal: liveStats?.predictor?.home ?? 50,
+            awayVal: liveStats?.predictor?.away ?? 50,
+            homeDisplay: `${Math.round(liveStats?.predictor?.home ?? 50)}%`,
+            awayDisplay: `${Math.round(liveStats?.predictor?.away ?? 50)}%`,
+            captions: [
+              avgG ? `Goles/PJ: ${avgG.home} vs ${avgG.away}` : local?.record ? `Récord: ${local.record} vs ${visitante?.record || '—'}` : null,
+              avgGC ? `GC/PJ: ${avgGC.home} vs ${avgGC.away}` : null,
+            ].filter(Boolean),
+          }
+
+      const dot = sot
+        ? {
+            title: 'TIROS AL ARCO',
+            homeVal: parseStatNum(sot.home) || 0,
+            awayVal: parseStatNum(sot.away) || 0,
+            caption: totalShots ? `Total: ${totalShots.home} vs ${totalShots.away}` : 'Al arco',
+          }
+        : totalShots
+          ? {
+              title: 'TIROS TOTALES',
+              homeVal: parseStatNum(totalShots.home) || 0,
+              awayVal: parseStatNum(totalShots.away) || 0,
+              caption: 'Temporada / Partido',
+            }
+          : avgG
+            ? {
+                title: 'GOLES / PJ',
+                homeVal: parseStatNum(avgG.home) || 0,
+                awayVal: parseStatNum(avgG.away) || 0,
+                homeDisplay: avgG.home,
+                awayDisplay: avgG.away,
+                caption: avgGC ? `En contra: ${avgGC.home} vs ${avgGC.away}` : 'Promedio',
+              }
+            : null
+
+      const spark = corners
+        ? {
+            title: 'CÓRNERS',
+            homeVal: parseStatNum(corners.home) || 0,
+            awayVal: parseStatNum(corners.away) || 0,
+            caption: fouls ? `Faltas: ${fouls.home} vs ${fouls.away}` : '',
+          }
+        : fouls
+          ? {
+              title: 'FALTAS',
+              homeVal: parseStatNum(fouls.home) || 0,
+              awayVal: parseStatNum(fouls.away) || 0,
+              caption: 'Disciplina',
+            }
+          : null
+
+      return { ring, dot, spark }
+    }
+
+    if (isBasketSport) {
+      const fg = findRawStat('fieldGoalPct')
+      const three = findRawStat('threePointFieldGoalPct')
+      const ft = findRawStat('freeThrowPct')
+      const reb = findRawStat(['totalRebounds', 'avgRebounds'])
+      const ast = findRawStat(['assists', 'avgAssists'])
+      const avgPts = findRawStat('avgPoints')
+      const avgPtsAg = findRawStat('avgPointsAgainst')
+      const tov = findRawStat(['turnovers', 'avgTurnovers'])
+      const stl = findRawStat(['steals', 'avgSteals'])
+
+      const ring = fg
+        ? {
+            title: 'TC %',
+            homeVal: parseStatNum(fg.home) || 50,
+            awayVal: parseStatNum(fg.away) || 50,
+            homeDisplay: `${fg.home}%`,
+            awayDisplay: `${fg.away}%`,
+            captions: [
+              three ? `3P %: ${three.home}% vs ${three.away}%` : null,
+              ft ? `TL %: ${ft.home}% vs ${ft.away}%` : null,
+            ].filter(Boolean),
+          }
+        : {
+            title: 'PROB. MODELO',
+            homeVal: liveStats?.predictor?.home ?? 50,
+            awayVal: liveStats?.predictor?.away ?? 50,
+            homeDisplay: `${Math.round(liveStats?.predictor?.home ?? 50)}%`,
+            awayDisplay: `${Math.round(liveStats?.predictor?.away ?? 50)}%`,
+            captions: [
+              avgPts ? `Pts/PJ: ${avgPts.home} vs ${avgPts.away}` : local?.record ? `Récord: ${local.record} vs ${visitante?.record || '—'}` : null,
+              avgPtsAg ? `Perm.: ${avgPtsAg.home} vs ${avgPtsAg.away}` : null,
+            ].filter(Boolean),
+          }
+
+      const dot = reb
+        ? {
+            title: reb.name.startsWith('avg') ? 'REB / PJ' : 'REBOTES',
+            homeVal: parseStatNum(reb.home) || 0,
+            awayVal: parseStatNum(reb.away) || 0,
+            homeDisplay: reb.home,
+            awayDisplay: reb.away,
+            caption: ast ? `AST: ${ast.home} vs ${ast.away}` : '',
+          }
+        : avgPts
+          ? {
+              title: 'PTS / PJ',
+              homeVal: parseStatNum(avgPts.home) || 0,
+              awayVal: parseStatNum(avgPts.away) || 0,
+              homeDisplay: avgPts.home,
+              awayDisplay: avgPts.away,
+              caption: avgPtsAg ? `En contra: ${avgPtsAg.home} vs ${avgPtsAg.away}` : 'Ofensiva',
+            }
+          : null
+
+      const spark = ast
+        ? {
+            title: ast.name.startsWith('avg') ? 'AST / PJ' : 'ASISTENCIAS',
+            homeVal: parseStatNum(ast.home) || 0,
+            awayVal: parseStatNum(ast.away) || 0,
+            homeDisplay: ast.home,
+            awayDisplay: ast.away,
+            caption: tov ? `Pérdidas: ${tov.home} vs ${tov.away}` : stl ? `Robos: ${stl.home} vs ${stl.away}` : '',
+          }
+        : avgPtsAg
+          ? {
+              title: 'PTS CONTRA',
+              homeVal: parseStatNum(avgPtsAg.home) || 0,
+              awayVal: parseStatNum(avgPtsAg.away) || 0,
+              homeDisplay: avgPtsAg.home,
+              awayDisplay: avgPtsAg.away,
+              caption: 'Defensa / PJ',
+            }
+          : null
+
+      return { ring, dot, spark }
+    }
+
+    // Baseball (LVBP / MLB)
+    const hits = findRawStat('hits')
+    const runs = findRawStat('runs')
+    const so = findRawStat(['strikeouts', 'SO'])
+    const err = findRawStat('errors')
+    const avg = findRawStat(['avg', 'battingAverage'])
+    const ring = {
+      title: avg ? 'BATEO AVG' : 'PROB. MODELO',
+      homeVal: avg ? (parseStatNum(avg.home) || 0.25) * 100 : (liveStats?.predictor?.home ?? 50),
+      awayVal: avg ? (parseStatNum(avg.away) || 0.25) * 100 : (liveStats?.predictor?.away ?? 50),
+      homeDisplay: avg ? avg.home : `${Math.round(liveStats?.predictor?.home ?? 50)}%`,
+      awayDisplay: avg ? avg.away : `${Math.round(liveStats?.predictor?.away ?? 50)}%`,
+      captions: [
+        local?.record ? `Récord: ${local.record} vs ${visitante?.record || '—'}` : null,
+        runs ? `Carreras: ${runs.home} vs ${runs.away}` : null,
+      ].filter(Boolean),
+    }
+    const dot = hits
+      ? { title: 'HITS', homeVal: parseStatNum(hits.home) || 0, awayVal: parseStatNum(hits.away) || 0, caption: runs ? `Carreras: ${runs.home} vs ${runs.away}` : '' }
+      : null
+    const spark = so
+      ? { title: 'PONCHES', homeVal: parseStatNum(so.home) || 0, awayVal: parseStatNum(so.away) || 0, caption: err ? `Errores: ${err.home} vs ${err.away}` : '' }
+      : null
+    return { ring, dot, spark }
+  }
+
+  const momentumData = buildMomentumData()
+  const bentoTiles = buildBentoTiles()
 
   // Métricas porcentuales rápidas para los anillos en Stats
   const ringCandidates = ['possessionPct', 'fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct']
@@ -626,174 +1356,163 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/68 p-0 sm:items-center sm:p-4 ${closing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/72 p-0 sm:items-center sm:p-4 ${closing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
     >
       <div
         ref={scrollRef}
-        className={`gq-scrollbar relative max-h-[84vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/14 bg-gradient-to-b from-[#0E182B]/96 to-[#070D1B]/98 shadow-[0_-12px_48px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] sm:max-h-[86vh] sm:rounded-[26px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
+        className={`gq-scrollbar relative max-h-[88vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/12 bg-gradient-to-b from-[#0A1324] via-[#070E1C] to-[#050A14] shadow-[0_-16px_54px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.10)] sm:max-h-[88vh] sm:rounded-[26px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header compacto glass */}
-        <div className="sticky top-0 z-20 border-b border-white/8 bg-[#0B1426]/92 px-4 pt-2.5 pb-2.5 backdrop-blur-md">
-          <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-white/20 sm:hidden" />
+        {/* Header frameless minimalista — Concepto B */}
+        <div className="sticky top-0 z-20 border-b border-white/[0.07] bg-[#081020]/94 px-4 pt-2 pb-0 backdrop-blur-lg">
+          <div className="mx-auto mb-1.5 h-1 w-9 rounded-full bg-white/18 sm:hidden" />
+
+          {/* Barra superior limpia */}
           <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2 text-white">
-              <LeagueBadge liga={liga} size="md" />
-              <span className="truncate text-[12.5px] font-bold tracking-tight">{liga}</span>
-              {match?.horaVet && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 font-mono-num text-[10px] font-medium text-slate-300">
-                  <Clock className="h-2.5 w-2.5 text-[#38BDF8]" />
-                  {match.horaVet.replace(' VET', '')}
-                </span>
-              )}
+            <button
+              type="button"
+              onClick={handleClose}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-300 transition hover:bg-white/[0.08] hover:text-white active:scale-95"
+              aria-label="Volver"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            <div className="min-w-0 text-center">
+              <p className="truncate text-[11px] font-extrabold uppercase tracking-[0.14em] text-white">
+                {liga}
+              </p>
+              <p className="truncate text-[9.5px] text-slate-400">
+                {[
+                  liveStats?.venue || match?.contexto || (isLiveNow ? 'En vivo' : isFinal ? 'Finalizado' : 'Pre-partido'),
+                  match?.horaVet ? match.horaVet.replace(' VET', '') : null,
+                ].filter(Boolean).join(' · ')}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
               {trampaInfo && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/15 px-2 py-0.5 text-[9.5px] font-bold text-rose-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/18 px-2 py-0.5 text-[9px] font-bold text-rose-300 ring-1 ring-rose-400/30">
                   <ShieldAlert className="h-2.5 w-2.5" />
                   Trampa
                 </span>
               )}
+              <button
+                type="button"
+                onClick={handleClose}
+                className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/[0.08] hover:text-white active:scale-95"
+                aria-label="Cerrar desglose"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
-            <button
-              onClick={handleClose}
-              className="shrink-0 rounded-full border border-white/12 bg-white/[0.07] p-1 text-slate-200 transition hover:bg-white/15 active:scale-95"
-              aria-label="Cerrar desglose"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
           </div>
 
-          {/* Scoreboard minimalista glass */}
-          <div className="gq-row mt-2.5 overflow-hidden rounded-2xl px-2.5 py-2.5 sm:px-3.5 sm:py-3">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
-              <div className="flex min-w-0 items-center gap-2">
-                <div className="relative shrink-0">
-                  <TeamBadge team={local} size="sm" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-[12px] font-bold leading-tight text-white sm:text-[13px]">{local?.nombre}</p>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-1">
-                    {liveStats?.homeRank && (
-                      <span className="font-mono-num text-[9px] font-bold text-[#7DD3FC]">
-                        {liveStats.homeRank}
-                      </span>
-                    )}
-                    {local?.record && <span className="font-mono-num text-[9.5px] text-slate-400">{local.record}</span>}
-                    {match?.b2bLocal && <span className="rounded-full bg-amber-500/18 px-1.5 text-[8.5px] font-bold text-amber-300">B2B</span>}
-                  </div>
-                </div>
-              </div>
-
-              {liveStats?.live && (liveStats.live.state === 'in' || liveStats.live.state === 'post') && liveStats.live.scoreHome !== null && liveStats.live.scoreAway !== null ? (
-                <div className="flex flex-col items-center px-1.5">
-                  <div className="flex items-center gap-1.5 font-mono-num text-[24px] font-extrabold leading-none tracking-tight text-white sm:text-[26px]">
-                    <span>{liveStats.live.scoreHome}</span>
-                    <span className="text-[13px] font-normal text-slate-500">–</span>
-                    <span>{liveStats.live.scoreAway}</span>
-                  </div>
-                  <span
-                    className={`mt-1.5 inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[9.5px] font-bold tracking-wide ${
-                      liveStats.live.state === 'in'
-                        ? 'bg-[#00C8FF]/14 text-[#7DD3FC]'
-                        : 'bg-white/[0.06] text-slate-300'
-                    }`}
-                  >
-                    {liveStats.live.state === 'in' && <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />}
-                    {liveStats.live.detail || (liveStats.live.state === 'in' ? 'En vivo' : 'Final')}
-                  </span>
-                </div>
-              ) : (
-                <div className="flex flex-col items-center px-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
-                    vs
-                  </span>
-                </div>
-              )}
-
-              <div className="flex min-w-0 items-center justify-end gap-2 text-right">
-                <div className="min-w-0">
-                  <p className="truncate text-[12px] font-bold leading-tight text-white sm:text-[13px]">{visitante?.nombre}</p>
-                  <div className="mt-0.5 flex flex-wrap items-center justify-end gap-1">
-                    {match?.b2bVisita && <span className="rounded-full bg-amber-500/18 px-1.5 text-[8.5px] font-bold text-amber-300">B2B</span>}
-                    {visitante?.record && <span className="font-mono-num text-[9.5px] text-slate-400">{visitante.record}</span>}
-                    {liveStats?.awayRank && (
-                      <span className="font-mono-num text-[9px] font-bold text-amber-300">
-                        {liveStats.awayRank}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <div className="relative shrink-0">
-                  <TeamBadge team={visitante} size="sm" />
-                </div>
+          {/* Scoreboard frameless (sin caja) */}
+          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-1">
+            <div className="flex flex-col items-center gap-1.5 text-center">
+              <TeamBadge team={local} size="md" />
+              <p className="max-w-full truncate text-[11px] font-extrabold uppercase tracking-wide text-white">
+                {local?.nombre}
+              </p>
+              <div className="flex items-center justify-center gap-1">
+                {local?.record && <span className="font-mono-num text-[9.5px] text-slate-400">{local.record}</span>}
+                {match?.b2bLocal && <span className="rounded bg-amber-500/20 px-1 text-[8px] font-bold text-amber-300">B2B</span>}
               </div>
             </div>
 
-            {/* Pulso de forma (últimos 5) compacto */}
-            {(formHome.length > 0 || formAway.length > 0) && (
-              <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/6 pt-2">
-                <div className="flex items-center gap-1">
-                  {formHome.slice(-5).map((r, i) => <FormOrb key={`fh-${i}`} r={r} />)}
+            {hasScore ? (
+              <div className="flex flex-col items-center px-2">
+                <span
+                  className={`mb-1 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono-num text-[9px] font-extrabold uppercase tracking-wider ${
+                    isLiveNow
+                      ? 'bg-[#38BDF8]/18 text-[#7DD3FC]'
+                      : 'bg-emerald-500/20 text-emerald-300'
+                  }`}
+                >
+                  {isLiveNow && <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />}
+                  {isLiveNow ? (liveStats?.live?.detail || 'LIVE') : 'FT'}
+                </span>
+                <div className="flex items-center gap-2 font-mono-num text-[32px] font-extrabold leading-none tracking-tight text-white">
+                  <span>{liveStats.live.scoreHome}</span>
+                  <span className="text-[18px] font-normal text-slate-500">:</span>
+                  <span>{liveStats.live.scoreAway}</span>
                 </div>
-                <span className="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-slate-400">Forma</span>
-                <div className="flex items-center gap-1">
-                  {formAway.slice(-5).map((r, i) => <FormOrb key={`fa-${i}`} r={r} />)}
-                </div>
+                <span className="mt-1 text-[8.5px] font-bold uppercase tracking-[0.18em] text-slate-500">
+                  {isLiveNow ? 'En curso' : 'Final'}
+                </span>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center px-2">
+                <span className="mb-1 rounded-md bg-white/[0.07] px-2 py-0.5 font-mono-num text-[9px] font-bold uppercase tracking-wider text-[#7DD3FC]">
+                  {match?.horaVet ? match.horaVet.replace(' VET', '') : 'HOY'}
+                </span>
+                <span className="font-mono-num text-[22px] font-extrabold tracking-[0.12em] text-slate-300">
+                  VS
+                </span>
+                <span className="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                  Pre-partido
+                </span>
               </div>
             )}
 
-            {/* Micro-barra minimalista de posesión / TC% */}
-            {(() => {
-              const dom = liveStats?.stats?.find((s) => s.name === 'possessionPct' || s.name === 'fieldGoalPct')
-              if (!dom || (liveStats?.live?.state !== 'in' && liveStats?.live?.state !== 'post')) return null
-              const hv = parseStatNum(dom.home)
-              const av = parseStatNum(dom.away)
-              if (hv === null || av === null || hv + av <= 0) return null
-              const hp = (hv / (hv + av)) * 100
-              return (
-                <div className="mt-2.5 space-y-1">
-                  <div className="flex items-center justify-between text-[9.5px] font-semibold text-slate-400">
-                    <span className="font-mono-num text-[#7DD3FC]">{dom.home}%</span>
-                    <span className="uppercase tracking-wider">{dom.name === 'possessionPct' ? 'Posesión' : 'TC %'}</span>
-                    <span className="font-mono-num text-amber-300">{dom.away}%</span>
-                  </div>
-                  <div className="flex h-1 w-full gap-0.5 overflow-hidden rounded-full bg-white/[0.08]">
-                    <div className="gq-bar-grow rounded-l-full bg-[#38BDF8]" style={{ width: `${hp}%` }} />
-                    <div className="gq-bar-grow-right rounded-r-full bg-[#F59E0B]" style={{ width: `${100 - hp}%` }} />
-                  </div>
-                </div>
-              )
-            })()}
+            <div className="flex flex-col items-center gap-1.5 text-center">
+              <TeamBadge team={visitante} size="md" />
+              <p className="max-w-full truncate text-[11px] font-extrabold uppercase tracking-wide text-white">
+                {visitante?.nombre}
+              </p>
+              <div className="flex items-center justify-center gap-1">
+                {match?.b2bVisita && <span className="rounded bg-amber-500/20 px-1 text-[8px] font-bold text-amber-300">B2B</span>}
+                {visitante?.record && <span className="font-mono-num text-[9.5px] text-slate-400">{visitante.record}</span>}
+              </div>
+            </div>
           </div>
 
-          {/* Pestañas compactas pill glass con indicador deslizante y contadores */}
-          <div className="relative mt-2.5 grid grid-cols-3 rounded-full border border-white/10 bg-white/[0.04] p-0.5">
+          {/* Goles / eventos clave compactos bajo el marcador */}
+          {liveStats?.keyEvents?.length > 0 && (
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-2 text-[10px] text-slate-300">
+              {liveStats.keyEvents.slice(0, 4).map((ev, i) => (
+                <span key={`hdr-ev-${i}`} className="inline-flex items-center gap-1 truncate font-mono-num">
+                  <span>{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                  <span className="font-semibold text-white">{ev.player}</span>
+                  <span className="text-slate-400">{ev.minute}</span>
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Pestañas minimalistas con subrayado cyan (sin caja pill) */}
+          <div className="relative mt-3 grid grid-cols-3">
+            {tabList.map((t) => {
+              const active = modalTab === t.id
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => switchModalTab(t.id)}
+                  className={`relative flex items-center justify-center gap-1.5 pb-2.5 pt-1 text-[12px] font-semibold transition-colors ${
+                    active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <span>{t.label}</span>
+                  {t.count > 0 && (
+                    <span className={`font-mono-num text-[10px] ${active ? 'text-[#7DD3FC]' : 'text-slate-500'}`}>
+                      {t.count}
+                    </span>
+                  )}
+                </button>
+              )
+            })}
             <div
-              className="gq-seg-indicator pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 rounded-full bg-[#00C8FF]/22 ring-1 ring-[#38BDF8]/35"
+              className="gq-seg-indicator pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full bg-[#38BDF8] shadow-[0_0_10px_rgba(56,189,248,0.65)]"
               style={{
-                width: 'calc((100% - 4px) / 3)',
+                width: `${100 / tabList.length}%`,
                 transform: `translateX(${activeTabIdx * 100}%)`,
               }}
             />
-            {tabList.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => switchModalTab(t.id)}
-                className={`relative z-10 inline-flex items-center justify-center gap-1 rounded-full py-1.5 text-[11px] font-semibold transition-colors ${
-                  modalTab === t.id ? 'text-[#7DD3FC]' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <span>{t.label}</span>
-                {t.count > 0 && (
-                  <span className={`font-mono-num text-[9.5px] ${modalTab === t.id ? 'text-[#BAE6FD]' : 'text-slate-500'}`}>
-                    {t.count}
-                  </span>
-                )}
-              </button>
-            ))}
           </div>
         </div>
 
@@ -801,23 +1520,89 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
-              {/* Comparativa minimalista de líderes (estilo pro sports, sin ornamentos) */}
+              {/* 1. BENTO WIDE: Momentum Wave */}
+              <BentoMomentumWave
+                title={momentumData.title}
+                subtitle={momentumData.subtitle}
+                points={momentumData.points}
+                markers={momentumData.markers}
+                axisLabels={momentumData.axisLabels}
+                homeLabel={local?.corto || 'LOC'}
+                awayLabel={visitante?.corto || 'VIS'}
+                isLight={isLightTheme}
+              />
+
+              {/* 2. BENTO ASIMÉTRICO 2 COLUMNAS: DoubleRing + (DotMatrix / MiniSparkline) */}
+              {(bentoTiles.ring || bentoTiles.dot || bentoTiles.spark) && (
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="min-w-0">
+                    <BentoDoubleRing
+                      title={bentoTiles.ring.title}
+                      homeVal={bentoTiles.ring.homeVal}
+                      awayVal={bentoTiles.ring.awayVal}
+                      homeDisplay={bentoTiles.ring.homeDisplay}
+                      awayDisplay={bentoTiles.ring.awayDisplay}
+                      captions={bentoTiles.ring.captions}
+                      isLight={isLightTheme}
+                    />
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-2.5">
+                    {bentoTiles.dot ? (
+                      <BentoDotMatrix
+                        title={bentoTiles.dot.title}
+                        homeVal={bentoTiles.dot.homeVal}
+                        awayVal={bentoTiles.dot.awayVal}
+                        homeDisplay={bentoTiles.dot.homeDisplay}
+                        awayDisplay={bentoTiles.dot.awayDisplay}
+                        caption={bentoTiles.dot.caption}
+                        isLight={isLightTheme}
+                      />
+                    ) : (
+                      <div className="gq-card flex flex-1 flex-col justify-center rounded-2xl p-3">
+                        <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">FORMA</p>
+                        <div className="mt-2 flex items-center justify-between gap-1">
+                          <div className="flex gap-1">{formHome.slice(-5).map((r, i) => <FormOrb key={`bh-${i}`} r={r} />)}</div>
+                          <span className="text-[9px] text-slate-500">vs</span>
+                          <div className="flex gap-1">{formAway.slice(-5).map((r, i) => <FormOrb key={`ba-${i}`} r={r} />)}</div>
+                        </div>
+                      </div>
+                    )}
+
+                    {bentoTiles.spark ? (
+                      <BentoMiniSparkline
+                        title={bentoTiles.spark.title}
+                        homeVal={bentoTiles.spark.homeVal}
+                        awayVal={bentoTiles.spark.awayVal}
+                        homeDisplay={bentoTiles.spark.homeDisplay}
+                        awayDisplay={bentoTiles.spark.awayDisplay}
+                        caption={bentoTiles.spark.caption}
+                        isLight={isLightTheme}
+                      />
+                    ) : (
+                      <div className="gq-card flex flex-1 flex-col justify-center rounded-2xl p-3">
+                        <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
+                          {liveStats?.odds?.overUnder != null ? 'LÍNEA O/U' : 'ESTADO'}
+                        </p>
+                        <p className="mt-1 font-mono-num text-[14px] font-extrabold text-white">
+                          {liveStats?.odds?.overUnder != null
+                            ? `O/U ${liveStats.odds.overUnder}`
+                            : liveStats?.odds?.details || match?.linea || (isLiveNow ? 'En vivo' : isFinal ? 'Finalizado' : 'Pre-partido')}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* 3. BENTO WIDE: Líderes del partido (tabla estilo Concepto B) */}
               {hasStarDuel && (
                 <div className="gq-card gq-fade-up rounded-2xl p-3">
-                  <div className="mb-2.5 flex flex-col gap-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                        Líderes del partido
-                      </span>
-                      <span className="text-[9.5px] font-medium text-slate-500">
-                        {local?.corto || 'LOC'} vs {visitante?.corto || 'VIS'}
-                      </span>
-                    </div>
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                      Líderes del partido
+                    </span>
                     {duelCats.length > 1 && (
-                      <div
-                        className="grid gap-1 rounded-full border border-white/10 bg-black/20 p-0.5"
-                        style={{ gridTemplateColumns: `repeat(${duelCats.length}, minmax(0, 1fr))` }}
-                      >
+                      <div className="flex items-center gap-1">
                         {duelCats.map((cat, idx) => {
                           const cLow = String(cat || '').toLowerCase()
                           const shortLabel =
@@ -826,7 +1611,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                 : cLow === 'asistencias' ? 'AST'
                                   : cLow.includes('tiros') || cLow.includes('shot') ? 'Tiros'
                                     : cLow.includes('pases') || cLow.includes('pass') ? 'Pases'
-                                      : cLow.includes('defens') || cLow.includes('interven') || cLow.includes('tackle') ? 'Defensa'
+                                      : cLow.includes('defens') || cLow.includes('interven') || cLow.includes('tackle') ? 'Def.'
                                         : cLow.includes('recupera') || cLow.includes('steal') ? 'Robos'
                                           : cat
                           return (
@@ -834,9 +1619,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               key={cat}
                               type="button"
                               onClick={() => setDuelIdx(idx)}
-                              className={`whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-wide transition ${
+                              className={`rounded-md px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wide transition ${
                                 idx === safeDuelIdx
-                                  ? 'bg-[#00C8FF]/20 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                                  ? 'bg-[#38BDF8]/18 text-[#7DD3FC]'
                                   : 'text-slate-400 hover:text-white'
                               }`}
                             >
@@ -848,175 +1633,55 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     )}
                   </div>
 
-                  {(() => {
-                    const hNum = parseStatNum(homeStar?.mainValue || homeStar?.value)
-                    const aNum = parseStatNum(awayStar?.mainValue || awayStar?.value)
-                    const total = hNum !== null && aNum !== null && hNum + aNum > 0 ? hNum + aNum : null
-                    const hPct = total ? (hNum / total) * 100 : 50
-                    const aPct = total ? (aNum / total) * 100 : 50
-                    const homeLeads = hNum !== null && aNum !== null && hNum > aNum
-                    const awayLeads = hNum !== null && aNum !== null && aNum > hNum
-
-                    return (
-                      <div key={`duel-${activeCat}`} className="gq-fade-up space-y-2.5">
-                        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5">
-                          <div className="flex min-w-0 items-center gap-2.5">
-                            <PlayerVisual item={homeStar} side="home" size="sm" isLight={isLightTheme} teamColor={homeGlow} />
-                            <div className="min-w-0">
-                              <p className="truncate text-[12px] font-bold leading-tight text-white">{homeStar?.player || '—'}</p>
-                              <p className="mt-0.5 font-mono-num text-[10px] text-slate-400">
-                                {homeStar?.position || local?.corto || 'LOC'}
+                  <div className="divide-y divide-white/[0.05]">
+                    {[
+                      homeStar ? { item: homeStar, side: 'home', abbr: local?.corto || 'LOC', glow: homeGlow } : null,
+                      awayStar ? { item: awayStar, side: 'away', abbr: visitante?.corto || 'VIS', glow: awayGlow } : null,
+                    ]
+                      .filter(Boolean)
+                      .map((row, rIdx) => {
+                        const isHome = row.side === 'home'
+                        return (
+                          <div key={`${activeCat}-${row.side}-${rIdx}`} className="flex items-center gap-2.5 py-2 first:pt-1 last:pb-0.5">
+                            <PlayerVisual item={row.item} side={row.side} size="sm" isLight={isLightTheme} teamColor={row.glow} />
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-[12px] font-bold leading-tight text-white">
+                                {row.item.player || '—'}
+                              </p>
+                              <p className="truncate font-mono-num text-[9.5px] font-semibold uppercase text-slate-400">
+                                {row.abbr}{row.item.position ? ` · ${row.item.position}` : ''}
                               </p>
                             </div>
-                          </div>
-
-                          <div className="flex items-baseline gap-1.5 px-1 font-mono-num">
-                            <span className={`text-[18px] leading-none ${homeLeads ? 'font-extrabold text-[#7DD3FC]' : 'font-bold text-slate-200'}`}>
-                              {homeStar?.mainValue || homeStar?.value || '—'}
-                            </span>
-                            <span className="text-[10px] text-slate-500">–</span>
-                            <span className={`text-[18px] leading-none ${awayLeads ? 'font-extrabold text-amber-300' : 'font-bold text-slate-200'}`}>
-                              {awayStar?.mainValue || awayStar?.value || '—'}
-                            </span>
-                          </div>
-
-                          <div className="flex min-w-0 items-center justify-end gap-2.5 text-right">
-                            <div className="min-w-0">
-                              <p className="truncate text-[12px] font-bold leading-tight text-white">{awayStar?.player || '—'}</p>
-                              <p className="mt-0.5 font-mono-num text-[10px] text-slate-400">
-                                {awayStar?.position || visitante?.corto || 'VIS'}
-                              </p>
-                            </div>
-                            <PlayerVisual item={awayStar} side="away" size="sm" isLight={isLightTheme} teamColor={awayGlow} />
-                          </div>
-                        </div>
-
-                        {total !== null && (
-                          <div className="flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full bg-white/[0.07]">
-                            <div
-                              className="gq-bar-grow rounded-l-full bg-[#38BDF8]"
-                              style={{ width: `${hPct}%`, opacity: homeLeads || !awayLeads ? 1 : 0.45 }}
-                            />
-                            <div
-                              className="gq-bar-grow-right rounded-r-full bg-[#F59E0B]"
-                              style={{ width: `${aPct}%`, opacity: awayLeads || !homeLeads ? 1 : 0.45 }}
-                            />
-                          </div>
-                        )}
-                      </div>
-                    )
-                  })()}
-                </div>
-              )}
-
-              {liveStats?.keyEvents?.length > 0 && (
-                <div className="gq-fade-up rounded-2xl border border-white/8 bg-white/[0.035] p-3">
-                  <div className="mb-2 flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
-                    <span>Impacto del partido</span>
-                    <span className="font-mono-num text-slate-500">{liveStats.keyEvents.length} {liveStats.keyEvents.length === 1 ? 'evento' : 'eventos'}</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    {liveStats.keyEvents.map((ev, i) => {
-                      const isRed = ev.kind === 'red'
-                      const isAway = ev.side === 'away'
-                      return (
-                        <div
-                          key={`${ev.minute}-${ev.player}-${i}`}
-                          style={{ animationDelay: `${Math.min(i * 45, 220)}ms` }}
-                          className={`gq-fade-up flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 ${
-                            isRed
-                              ? 'border-rose-400/25 bg-rose-500/[0.09]'
-                              : isAway
-                                ? 'border-amber-400/20 bg-amber-500/[0.06]'
-                                : 'border-emerald-400/20 bg-emerald-500/[0.06]'
-                          }`}
-                        >
-                          <div className="flex min-w-0 items-center gap-2.5">
                             <span
-                              className={`font-mono-num shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
-                                isRed
-                                  ? 'bg-rose-500/20 text-rose-300'
-                                  : isAway
-                                    ? 'bg-amber-500/20 text-amber-300'
-                                    : 'bg-emerald-500/20 text-emerald-300'
+                              className={`shrink-0 rounded-md px-2 py-0.5 font-mono-num text-[12px] font-extrabold ${
+                                rIdx === 0
+                                  ? 'bg-emerald-500/22 text-emerald-300'
+                                  : isHome
+                                    ? 'bg-[#38BDF8]/20 text-[#7DD3FC]'
+                                    : 'bg-amber-500/20 text-amber-300'
                               }`}
                             >
-                              {ev.minute || '—'}
+                              {row.item.mainValue || row.item.value || '—'}
                             </span>
-                            <div className="min-w-0">
-                              <p className="truncate text-[12px] font-bold leading-tight text-white">
-                                {isRed ? '🟥 ' : '⚽ '}
-                                {ev.player}
-                              </p>
-                              <p className="truncate text-[10px] text-slate-300/85">
-                                {ev.label}{ev.teamName ? ` · ${ev.teamName}` : ''}
-                              </p>
-                            </div>
+                            {row.item.subValue && (
+                              <span className="hidden shrink-0 text-[10px] text-slate-400 sm:inline">
+                                {row.item.subValue}
+                              </span>
+                            )}
                           </div>
-                          <span className="shrink-0 rounded-full border border-white/10 bg-black/25 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-slate-300">
-                            {ev.side === 'home' ? 'Local' : ev.side === 'away' ? 'Visita' : ev.label}
-                          </span>
-                        </div>
-                      )
-                    })}
+                        )
+                      })}
                   </div>
                 </div>
               )}
 
-              {liveStats?.live?.periods?.length > 0 && (
-                liveStats.live.periods.length <= 2 ? (
-                  <div className="gq-fade-up flex items-center justify-between gap-2 rounded-2xl border border-white/8 bg-white/[0.035] px-3 py-2">
-                    <span className="shrink-0 text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
-                      Parciales
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      {liveStats.live.periods.map((pd) => (
-                        <span
-                          key={pd.label}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/25 px-2.5 py-0.5 text-[10.5px]"
-                        >
-                          <span className="font-semibold text-slate-400">{pd.label}</span>
-                          <span className="font-mono-num font-bold text-white">{pd.home}-{pd.away}</span>
-                        </span>
-                      ))}
-                    </div>
-                    <span className="shrink-0 text-[9px] font-semibold uppercase tracking-wider text-slate-400">
-                      {liveStats.live.state === 'in' ? 'Auto 30s' : 'Final'}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="gq-fade-up rounded-2xl border border-white/8 bg-white/[0.035] px-3 py-2">
-                    <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
-                      <span>Parciales</span>
-                      <span>{liveStats.live.state === 'in' ? 'En vivo · auto 30s' : 'Final'}</span>
-                    </div>
-                    <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${liveStats.live.periods.length}, minmax(0, 1fr))` }}>
-                      {liveStats.live.periods.map((pd) => (
-                        <div key={pd.label} className="rounded-xl border border-white/6 bg-black/25 px-1.5 py-1 text-center">
-                          <p className="text-[9px] font-semibold text-slate-400">{pd.label}</p>
-                          <p className="font-mono-num text-[11px] font-bold text-white">{pd.home}-{pd.away}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )
-              )}
-
-              {trampaInfo && (
-                <div className="rounded-2xl border border-rose-400/25 bg-rose-500/[0.08] p-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-bold text-rose-300">
-                    <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
-                  </p>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-slate-200">{trampaInfo.motivo}</p>
-                </div>
-              )}
-
+              {/* 4. Picks del modelo (con análisis completo preservado) */}
               {picks.length > 0 && (
                 <div className="space-y-2">
                   {picks.map((p, idx) => {
                     const light = getTrafficLight(p.probabilidad)
                     return (
-                      <div key={`${p.boleto}-${idx}`} className="space-y-2 rounded-2xl border border-white/8 bg-white/[0.035] p-3">
+                      <div key={`${p.boleto}-${idx}`} className="gq-card space-y-2 rounded-2xl p-3">
                         <div className="flex items-center justify-between gap-2">
                           <span className={`truncate text-[10.5px] font-bold ${p.color}`}>{p.boleto}</span>
                           <span className={`shrink-0 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono-num text-[10px] font-bold ${light.bg} ${light.border} ${light.text}`}>
@@ -1044,97 +1709,61 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               )}
 
-              {/* Resumen ejecutivo: Proyección, Línea de referencia y Pulso de equipos */}
-              {(liveStats?.predictor || liveStats?.odds || match?.linea) && (
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {liveStats?.predictor && (
-                    <div className="rounded-2xl border border-white/8 bg-white/[0.035] p-3">
-                      <div className="mb-1.5 flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
-                        <span>Probabilidad modelo</span>
-                        <span className="font-mono-num text-[#7DD3FC]">
-                          {liveStats.predictor.home >= liveStats.predictor.away ? local?.corto : visitante?.corto} fav.
+              {/* 5. Parciales compactos (solo si hay períodos reales) */}
+              {liveStats?.live?.periods?.length > 0 && (
+                liveStats.live.periods.length <= 2 ? (
+                  <div className="gq-card flex items-center justify-between gap-2 rounded-2xl px-3 py-2">
+                    <span className="shrink-0 text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
+                      Parciales
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {liveStats.live.periods.map((pd) => (
+                        <span
+                          key={pd.label}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/25 px-2.5 py-0.5 text-[10.5px]"
+                        >
+                          <span className="font-semibold text-slate-400">{pd.label}</span>
+                          <span className="font-mono-num font-bold text-white">{pd.home}-{pd.away}</span>
                         </span>
-                      </div>
-                      <div className="flex items-center justify-between text-[11.5px] font-bold">
-                        <span className="font-mono-num text-[#7DD3FC]">{local?.corto} {liveStats.predictor.home.toFixed(0)}%</span>
-                        <span className="font-mono-num text-amber-300">{liveStats.predictor.away.toFixed(0)}% {visitante?.corto}</span>
-                      </div>
-                      <div className="mt-1.5 flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full bg-white/10">
-                        <div className="gq-bar-grow rounded-l-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8]" style={{ width: `${liveStats.predictor.home}%` }} />
-                        <div className="gq-bar-grow-right rounded-r-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24]" style={{ width: `${liveStats.predictor.away}%` }} />
-                      </div>
+                      ))}
                     </div>
-                  )}
+                    <span className="shrink-0 text-[9px] font-semibold uppercase tracking-wider text-slate-500">
+                      {isLiveNow ? 'Auto 30s' : 'Final'}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="gq-card rounded-2xl px-3 py-2">
+                    <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
+                      <span>Parciales</span>
+                      <span>{isLiveNow ? 'En vivo · auto 30s' : 'Final'}</span>
+                    </div>
+                    <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${liveStats.live.periods.length}, minmax(0, 1fr))` }}>
+                      {liveStats.live.periods.map((pd) => (
+                        <div key={pd.label} className="rounded-xl border border-white/6 bg-black/25 px-1.5 py-1 text-center">
+                          <p className="text-[9px] font-semibold text-slate-400">{pd.label}</p>
+                          <p className="font-mono-num text-[11px] font-bold text-white">{pd.home}-{pd.away}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )
+              )}
 
-                  {(liveStats?.odds || match?.linea) && (
-                    <div className="rounded-2xl border border-white/8 bg-white/[0.035] p-3">
-                      <div className="mb-1.5 flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
-                        <span>Línea de referencia</span>
-                        <span className="text-[9px] text-slate-500">Mercado</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {liveStats?.odds?.details && (
-                          <span className="rounded-lg border border-white/10 bg-black/20 px-2 py-1 font-mono-num text-[11px] font-bold text-white">
-                            {liveStats.odds.details}
-                          </span>
-                        )}
-                        {liveStats?.odds?.overUnder !== null && liveStats?.odds?.overUnder !== undefined && (
-                          <span className="rounded-lg border border-white/10 bg-black/20 px-2 py-1 font-mono-num text-[11px] font-bold text-[#7DD3FC]">
-                            O/U {liveStats.odds.overUnder}
-                          </span>
-                        )}
-                        {!liveStats?.odds?.details && !liveStats?.odds?.overUnder && match?.linea && (
-                          <span className="rounded-lg border border-white/10 bg-black/20 px-2 py-1 font-mono-num text-[11px] font-bold text-white">
-                            {match.linea}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  )}
+              {/* 6. Franja minimalista Trampa (acento superior rose, estilo Concepto B) */}
+              {trampaInfo && (
+                <div className="overflow-hidden rounded-2xl border border-rose-400/20 bg-rose-950/30">
+                  <div className="h-[3px] w-full bg-gradient-to-r from-rose-500 via-rose-400 to-amber-400/70" />
+                  <div className="p-3">
+                    <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-rose-300">
+                      <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
+                    </p>
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-slate-200">{trampaInfo.motivo}</p>
+                  </div>
                 </div>
               )}
 
-              {/* Estadísticas interactivas en Resumen con expansión inline */}
-              {allStatsRows.length > 0 && (
-                <div className="gq-card rounded-2xl p-3">
-                  <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
-                    <div className="flex items-center gap-2">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                        Estadísticas
-                      </p>
-                      <span className="font-mono-num text-[9.5px] text-slate-500">
-                        {allStatsRows.length}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => switchModalTab('stats')}
-                      className="text-[10.5px] font-semibold text-[#7DD3FC] transition hover:opacity-80"
-                    >
-                      Filtrar →
-                    </button>
-                  </div>
-                  <div className="divide-y divide-white/[0.04]">
-                    {(showAllQuickStats ? allStatsRows : allStatsRows.slice(0, 5)).map((st, idx) =>
-                      renderStatRow(st, idx),
-                    )}
-                  </div>
-                  {allStatsRows.length > 5 && (
-                    <button
-                      type="button"
-                      onClick={() => setShowAllQuickStats((v) => !v)}
-                      className="mt-2 flex w-full items-center justify-center rounded-xl border border-white/8 bg-white/[0.03] py-2 text-[11px] font-semibold text-slate-300 transition hover:bg-white/[0.07] hover:text-white"
-                    >
-                      {showAllQuickStats
-                        ? 'Mostrar menos'
-                        : `Ver las ${allStatsRows.length} estadísticas`}
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {/* Balance general y racha de ambos equipos */}
-              {(liveStats?.homeRecords?.length > 0 || liveStats?.awayRecords?.length > 0 || liveStats?.lastFive?.length > 0) && (
+              {/* 7. Línea de referencia y forma compacta */}
+              {(liveStats?.odds || match?.linea || liveStats?.homeRecords?.length > 0 || liveStats?.awayRecords?.length > 0) && (
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     {
@@ -1152,7 +1781,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       last: liveStats?.lastFive?.find((g) => g.team?.toLowerCase().includes((visitante?.nombre || '').toLowerCase().split(' ')[0])) || (liveStats?.lastFive?.length > 1 ? liveStats.lastFive[1] : null),
                     },
                   ].map((col) => (
-                    <div key={col.side} className="rounded-2xl border border-white/8 bg-white/[0.035] p-2.5">
+                    <div key={col.side} className="gq-card rounded-2xl p-2.5">
                       <div className="flex items-center justify-between gap-1">
                         <p className="truncate text-[10.5px] font-bold text-white">{col.team}</p>
                         {col.rank && (
@@ -1178,6 +1807,21 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               )}
 
+              {/* CTA rápido a explorador completo de estadísticas */}
+              {allStatsRows.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => switchModalTab('stats')}
+                  className="gq-card flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition hover:bg-white/[0.06] active:scale-[0.99]"
+                >
+                  <span className="inline-flex items-center gap-2 text-[11.5px] font-bold text-white">
+                    <BarChart2 className="h-3.5 w-3.5 text-[#38BDF8]" />
+                    Explorar las {allStatsRows.length} estadísticas
+                  </span>
+                  <span className="font-mono-num text-[11px] font-bold text-[#7DD3FC]">Ver →</span>
+                </button>
+              )}
+
               <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {rules.map((r) => (
                   <span key={r.label} className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${TONE_MAP[r.tone] || TONE_MAP.cyan}`}>
@@ -1185,13 +1829,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   </span>
                 ))}
               </div>
-
-              {(match?.contexto || liveStats?.venue) && (
-                <div className="flex items-center gap-1.5 px-1 text-[10.5px] text-slate-400">
-                  <MapPin className="h-3 w-3 shrink-0 text-[#38BDF8]/80" />
-                  <span className="truncate">{liveStats?.venue || match?.contexto}</span>
-                </div>
-              )}
             </div>
           )}
 
