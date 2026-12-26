@@ -791,14 +791,10 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   }
   const switchModalTab = (next) => {
     if (next === modalTab) return
-    setModalTabExiting(true)
     window.clearTimeout(tabTimerRef.current)
-    const dur = motion === 'reducida' ? 10 : 140
-    tabTimerRef.current = window.setTimeout(() => {
-      setModalTab(next)
-      setModalTabExiting(false)
-      scrollRef.current?.scrollTo({ top: 0, behavior: 'auto' })
-    }, dur)
+    setModalTabExiting(false)
+    scrollRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+    setModalTab(next)
   }
 
   const match = data?.cartelera?.find((m) => m.id === partidoId) || null
@@ -1560,6 +1556,47 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-stagger space-y-2.5'}>
+              {statsLoading && !liveStats ? (
+                <>
+                  {/* Skeleton con altura fija para evitar saltos bruscos al cargar ESPN */}
+                  <div className="gq-card rounded-2xl p-3">
+                    <div className="mb-2 flex items-center justify-between">
+                      <div className="gq-skeleton h-3 w-36 rounded-full" />
+                      <div className="gq-skeleton h-3 w-14 rounded-full" />
+                    </div>
+                    <div className="gq-skeleton h-[98px] w-full rounded-xl" />
+                    <div className="mt-2 flex justify-between">
+                      {Array.from({ length: 6 }).map((_, i) => (
+                        <div key={i} className="gq-skeleton h-2 w-6 rounded-full" />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="gq-card flex h-[218px] flex-col justify-between rounded-2xl p-3">
+                      <div className="space-y-1.5">
+                        <div className="gq-skeleton h-2.5 w-16 rounded-full" />
+                        <div className="gq-skeleton h-4 w-24 rounded-full" />
+                      </div>
+                      <div className="gq-skeleton mx-auto h-[108px] w-[108px] rounded-full" />
+                      <div className="space-y-1">
+                        <div className="gq-skeleton h-2.5 w-28 rounded-full" />
+                        <div className="gq-skeleton h-2.5 w-24 rounded-full" />
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2.5">
+                      <div className="gq-card flex h-[104px] flex-col justify-between rounded-2xl p-3">
+                        <div className="gq-skeleton h-3 w-20 rounded-full" />
+                        <div className="gq-skeleton h-8 w-full rounded-lg" />
+                      </div>
+                      <div className="gq-card flex h-[104px] flex-col justify-between rounded-2xl p-3">
+                        <div className="gq-skeleton h-3 w-16 rounded-full" />
+                        <div className="gq-skeleton h-8 w-full rounded-lg" />
+                      </div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
               {/* 1. BENTO WIDE: Momentum Wave */}
               <BentoMomentumWave
                 title={momentumData.title}
@@ -1869,6 +1906,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   </span>
                 ))}
               </div>
+                </>
+              )}
             </div>
           )}
 

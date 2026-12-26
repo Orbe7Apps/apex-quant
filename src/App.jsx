@@ -176,17 +176,12 @@ export default function App() {
 
   const handleSelectTab = useCallback((nextTab) => {
     if (nextTab === activeTab) return
-    setTabExiting(true)
     window.clearTimeout(tabTimerRef.current)
-    const dur = prefs.motion === 'reducida' ? 10 : 140
-    tabTimerRef.current = window.setTimeout(() => {
-      setActiveTab(nextTab)
-      setTabExiting(false)
-    }, dur)
-  }, [activeTab, prefs.motion])
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    setTabExiting(false)
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+    setActiveTab(nextTab)
   }, [activeTab])
 
   useEffect(() => {

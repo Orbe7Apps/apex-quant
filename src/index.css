@@ -479,34 +479,29 @@ body {
 }
 
 .gq-stagger > * {
-  animation: gqFadeUp var(--gq-fade-dur) var(--gq-ease-out) both;
+  animation: gqFadeUp 0.24s var(--gq-ease-out) both;
 }
 .gq-stagger > *:nth-child(1) { animation-delay: 0ms; }
-.gq-stagger > *:nth-child(2) { animation-delay: 40ms; }
-.gq-stagger > *:nth-child(3) { animation-delay: 80ms; }
-.gq-stagger > *:nth-child(4) { animation-delay: 120ms; }
-.gq-stagger > *:nth-child(5) { animation-delay: 160ms; }
-.gq-stagger > *:nth-child(6) { animation-delay: 200ms; }
-.gq-stagger > *:nth-child(7) { animation-delay: 235ms; }
-.gq-stagger > *:nth-child(8) { animation-delay: 270ms; }
-.gq-stagger > *:nth-child(9) { animation-delay: 300ms; }
-.gq-stagger > *:nth-child(10) { animation-delay: 330ms; }
-.gq-stagger > *:nth-child(11) { animation-delay: 355ms; }
-.gq-stagger > *:nth-child(12) { animation-delay: 380ms; }
+.gq-stagger > *:nth-child(2) { animation-delay: 18ms; }
+.gq-stagger > *:nth-child(3) { animation-delay: 36ms; }
+.gq-stagger > *:nth-child(4) { animation-delay: 54ms; }
+.gq-stagger > *:nth-child(5) { animation-delay: 72ms; }
+.gq-stagger > *:nth-child(6) { animation-delay: 90ms; }
+.gq-stagger > *:nth-child(n+7) { animation-delay: 108ms; }
 
 @keyframes gqTabIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.992);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .gq-tab-in {
-  animation: gqTabIn var(--gq-fade-dur) var(--gq-ease-out) both;
+  animation: gqTabIn 0.22s var(--gq-ease-out) both;
 }
 
 /* Despliegue suave tipo acordeón (60fps con grid-template-rows) */
