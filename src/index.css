@@ -291,6 +291,51 @@ body {
   }
 }
 
+@keyframes gqSpotlightIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gqHeroPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gqAuraDrift {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.gq-spotlight-in {
+  animation: gqSpotlightIn 0.36s var(--gq-ease-out) both;
+}
+
+.gq-hero-pop {
+  animation: gqHeroPop 0.44s var(--gq-ease-out) both;
+}
+
+.gq-aura-drift {
+  animation: gqAuraDrift 7.5s ease-in-out infinite;
+}
+
 @keyframes gqGlowPulse {
   0%, 100% {
     box-shadow: 0 0 12px rgba(var(--gq-accent-rgb), 0.22);
@@ -573,7 +618,10 @@ body {
 [data-motion="reducida"] .gq-stagger > *,
 [data-motion="reducida"] .gq-live-dot,
 [data-motion="reducida"] .gq-collapse,
-[data-motion="reducida"] .gq-tap {
+[data-motion="reducida"] .gq-tap,
+[data-motion="reducida"] .gq-spotlight-in,
+[data-motion="reducida"] .gq-hero-pop,
+[data-motion="reducida"] .gq-aura-drift {
   animation: none !important;
   transition-duration: 0.01s !important;
 }
@@ -603,7 +651,10 @@ body {
   .gq-stagger > *,
   .gq-live-dot,
   .gq-collapse,
-  .gq-tap {
+  .gq-tap,
+  .gq-spotlight-in,
+  .gq-hero-pop,
+  .gq-aura-drift {
     animation: none !important;
     transition-duration: 0.01s !important;
   }
