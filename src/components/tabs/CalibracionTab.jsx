@@ -324,7 +324,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </p>
         </div>
 
-        <div className="flex w-full items-center gap-1 border-b border-white/[0.08] sm:w-auto">
+        <div className="flex w-full items-center gap-1.5 overflow-x-auto pb-0.5 sm:w-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {FILTERS.map((f) => {
             const active = filtro === f
             return (
@@ -332,14 +332,13 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 key={f}
                 type="button"
                 onClick={() => setFiltro(f)}
-                className={`gq-tap relative flex-1 whitespace-nowrap px-3 pb-2.5 pt-1.5 text-[12.5px] font-bold transition-colors sm:flex-none sm:text-[13px] ${
-                  active ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+                className={`gq-tap flex-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-extrabold transition-all sm:flex-none sm:text-[13px] ${
+                  active
+                    ? 'bg-white text-black shadow-[0_6px_18px_rgba(255,255,255,0.16)]'
+                    : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
                 }`}
               >
                 {f}
-                {active && (
-                  <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8]" />
-                )}
               </button>
             )
           })}

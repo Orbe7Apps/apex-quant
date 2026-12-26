@@ -165,34 +165,38 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
         </div>
       </div>
 
-      {/* Selector frameless con subrayado (Apple Sports) */}
-      <div className="border-b border-white/[0.08]">
-        <div className="grid grid-cols-2 sm:mx-auto sm:max-w-md">
-          <button
-            type="button"
-            onClick={() => switchMode('estandar')}
-            className={`gq-tap relative inline-flex items-center justify-center gap-1.5 pb-3 pt-1.5 text-[13px] font-bold transition-colors ${
-              !isCombo ? 'text-white' : 'text-slate-500 hover:text-slate-200'
-            }`}
-          >
-            <Sparkles className="h-4 w-4" />
-            <span>Estándar</span>
-            <span className="font-mono-num text-[11px] font-semibold text-slate-400">({units.toFixed(2)} U)</span>
-            {!isCombo && <span className="absolute bottom-0 left-4 right-4 h-[2.5px] rounded-full bg-purple-400" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => switchMode('sgp')}
-            className={`gq-tap relative inline-flex items-center justify-center gap-1.5 pb-3 pt-1.5 text-[13px] font-bold transition-colors ${
-              isCombo ? 'text-white' : 'text-slate-500 hover:text-slate-200'
-            }`}
-          >
-            <Flame className="h-4 w-4" />
-            <span>SGP</span>
-            <span className="font-mono-num text-[11px] font-semibold text-slate-400">({comboUnits.toFixed(2)} U)</span>
-            {isCombo && <span className="absolute bottom-0 left-4 right-4 h-[2.5px] rounded-full bg-rose-400" />}
-          </button>
-        </div>
+      {/* Selector cápsula Apple Sports */}
+      <div className="grid grid-cols-2 gap-2 sm:mx-auto sm:max-w-md">
+        <button
+          type="button"
+          onClick={() => switchMode('estandar')}
+          className={`gq-tap inline-flex items-center justify-center gap-1.5 rounded-full py-2.5 text-[13px] font-extrabold transition-all ${
+            !isCombo
+              ? 'bg-white text-black shadow-[0_6px_18px_rgba(255,255,255,0.16)]'
+              : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
+          }`}
+        >
+          <Sparkles className="h-4 w-4" />
+          <span>Estándar</span>
+          <span className={`font-mono-num text-[11px] font-bold ${!isCombo ? 'text-black/55' : 'text-zinc-500'}`}>
+            {units.toFixed(2)} U
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => switchMode('sgp')}
+          className={`gq-tap inline-flex items-center justify-center gap-1.5 rounded-full py-2.5 text-[13px] font-extrabold transition-all ${
+            isCombo
+              ? 'bg-white text-black shadow-[0_6px_18px_rgba(255,255,255,0.16)]'
+              : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
+          }`}
+        >
+          <Flame className="h-4 w-4" />
+          <span>SGP</span>
+          <span className={`font-mono-num text-[11px] font-bold ${isCombo ? 'text-black/55' : 'text-zinc-500'}`}>
+            {comboUnits.toFixed(2)} U
+          </span>
+        </button>
       </div>
 
       {(isCombo ? comboStake : stdStake) && (

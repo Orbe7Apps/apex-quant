@@ -595,7 +595,7 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
 
       {!loading && snapshot && ticketEntries.length > 0 && (
         <div className="space-y-3">
-          <div className="grid grid-cols-4 border-b border-white/[0.08]">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
               { id: 'todos', label: 'Todos', count: statusCounts.todos },
               { id: 'win', label: 'Ganadas', count: statusCounts.win },
@@ -608,18 +608,17 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
                   key={item.id}
                   type="button"
                   onClick={() => setStatusFiltro(item.id)}
-                  className={`gq-tap relative inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12.5px] font-bold transition-colors sm:text-[13.5px] ${
-                    active ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+                  className={`gq-tap inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-extrabold transition-all sm:text-[13px] ${
+                    active
+                      ? 'bg-white text-black shadow-[0_6px_18px_rgba(255,255,255,0.16)]'
+                      : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
                   {item.count > 0 && (
-                    <span className={`font-mono-num text-[10px] ${active ? 'text-[#7DD3FC]' : 'text-slate-600'}`}>
+                    <span className={`font-mono-num text-[10.5px] font-bold ${active ? 'text-black/55' : 'text-zinc-500'}`}>
                       {item.count}
                     </span>
-                  )}
-                  {active && (
-                    <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8]" />
                   )}
                 </button>
               )

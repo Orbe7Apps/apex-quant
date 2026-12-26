@@ -339,8 +339,8 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
           )}
         </div>
 
-        <div className="flex w-full items-center justify-between gap-2 border-b border-white/[0.08]">
-          <div className="grid flex-1 grid-cols-4">
+        <div className="flex w-full items-center justify-between gap-1.5">
+          <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-1.5">
             {[
               { id: 'todos', label: 'Todos' },
               { id: 'futbol', label: 'Fútbol' },
@@ -354,18 +354,15 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                   key={item.id}
                   type="button"
                   onClick={() => setDeporteFiltro(item.id)}
-                  className={`gq-tap relative inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12.5px] font-bold transition-colors sm:text-[13.5px] ${
+                  className={`gq-tap inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11.5px] font-extrabold transition-all sm:px-3.5 sm:py-2 sm:text-[13px] ${
                     active
-                      ? 'text-white'
+                      ? 'bg-white text-black shadow-[0_6px_18px_rgba(255,255,255,0.16)]'
                       : count === 0
-                        ? 'text-slate-600 hover:text-slate-400'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-white/[0.04] text-zinc-600 hover:text-zinc-400'
+                        : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {active && (
-                    <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8]" />
-                  )}
                 </button>
               )
             })}

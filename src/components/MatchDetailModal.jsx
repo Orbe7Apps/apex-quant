@@ -1997,6 +1997,34 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               )}
 
+              {/* 4b. Tabla limpia Apple Sports · Líneas del partido (photo-4.jpg) */}
+              {liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder != null || liveStats.odds.spread != null) && (
+                <div className="gq-card rounded-[22px] px-4 py-3.5">
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <h4 className="text-[13px] font-extrabold tracking-tight text-white">
+                      Líneas de mercado
+                    </h4>
+                    <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                      {liveStats.odds.provider || 'Referencia'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 border-b border-white/[0.06] pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                    <span>Favorito</span>
+                    <span className="text-center">Total O/U</span>
+                    <span className="text-right">Spread</span>
+                  </div>
+                  <div className="mt-2 grid grid-cols-3 items-center gap-2 font-mono-num text-[13px] font-bold text-white">
+                    <span className="truncate">{liveStats.odds.details || '—'}</span>
+                    <span className="text-center">
+                      {liveStats.odds.overUnder != null ? `O/U ${liveStats.odds.overUnder}` : '—'}
+                    </span>
+                    <span className="text-right">
+                      {liveStats.odds.spread != null ? (liveStats.odds.spread > 0 ? `+${liveStats.odds.spread}` : liveStats.odds.spread) : '—'}
+                    </span>
+                  </div>
+                </div>
+              )}
+
               {/* 5. Parciales compactos (solo si hay períodos reales) */}
               {liveStats?.live?.periods?.length > 0 && (
                 liveStats.live.periods.length <= 2 ? (
