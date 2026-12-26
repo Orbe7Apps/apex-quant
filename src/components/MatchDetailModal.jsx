@@ -399,11 +399,15 @@ function BentoMomentumWave({
             </g>
           </g>
 
-          {/* Real event markers (goals / red cards / period peaks) */}
+          {/* Real event markers (goals / red cards / period peaks) — local arriba (cian), visita abajo (ámbar) */}
           {markers.map((m, idx) => {
-            const mx = Math.max(8, Math.min(W - 8, (m.pct ?? 0.5) * W))
+            const mx = Math.max(10, Math.min(W - 10, (m.pct ?? 0.5) * W))
             const isSelected = activeIdx === idx
-            const dotColor = m.kind === 'red' ? '#F43F5E' : m.side === 'away' ? '#F59E0B' : '#38BDF8'
+            const isAway = m.side === 'away'
+            const isRed = m.kind === 'red'
+            const dotColor = isRed ? '#F43F5E' : isAway ? '#F59E0B' : '#38BDF8'
+            const badgeY = isAway ? H - 2 : 8
+            const lineY2 = isAway ? H - 10 : 16
             return (
               <g
                 key={`mk-${idx}`}
@@ -414,17 +418,25 @@ function BentoMomentumWave({
                   x1={mx}
                   y1={MID}
                   x2={mx}
-                  y2={H - 8}
-                  stroke={isSelected ? dotColor : baseColor}
-                  strokeWidth="1"
+                  y2={lineY2}
+                  stroke={isSelected ? dotColor : `${dotColor}99`}
+                  strokeWidth={isSelected ? '1.4' : '1'}
                   strokeDasharray="2 2"
                 />
                 <circle cx={mx} cy={MID} r={isSelected ? 4 : 2.8} fill={dotColor} />
+                <circle
+                  cx={mx}
+                  cy={badgeY}
+                  r={isSelected ? 8.5 : 7.5}
+                  fill={isLight ? '#FFFFFF' : '#081020'}
+                  stroke={dotColor}
+                  strokeWidth={isSelected ? '1.8' : '1.4'}
+                />
                 <text
                   x={mx}
-                  y={H + 2}
+                  y={badgeY + 3.1}
                   textAnchor="middle"
-                  fontSize="10.5"
+                  fontSize="8.6"
                 >
                   {m.icon || '●'}
                 </text>
@@ -1471,18 +1483,37 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             </div>
           </div>
 
-          {/* Goles / eventos clave compactos bajo el marcador */}
-          {liveStats?.keyEvents?.length > 0 && (
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-2 text-[10px] text-slate-300">
-              {liveStats.keyEvents.slice(0, 4).map((ev, i) => (
-                <span key={`hdr-ev-${i}`} className="inline-flex items-center gap-1 truncate font-mono-num">
-                  <span>{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                  <span className="font-semibold text-white">{ev.player}</span>
-                  <span className="text-slate-400">{ev.minute}</span>
-                </span>
-              ))}
-            </div>
-          )}
+          {/* Goles / eventos clave en 2 columnas: local (izquierda cian) vs visita (derecha ámbar) */}
+          {liveStats?.keyEvents?.length > 0 && (() => {
+            const homeEvs = liveStats.keyEvents.filter((ev) => ev.side !== 'away').slice(0, 4)
+            const awayEvs = liveStats.keyEvents.filter((ev) => ev.side === 'away').slice(0, 4)
+            return (
+              <div className="mt-2.5 grid grid-cols-2 gap-3 px-1 text-[10px]">
+                <div className="space-y-0.5 text-left">
+                  {homeEvs.map((ev, i) => (
+                    <div key={`hdr-h-${i}`} className="flex items-center gap-1 truncate font-mono-num">
+                      <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                      <span className={`truncate font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-[#7DD3FC]'}`}>
+                        {ev.player}
+                      </span>
+                      <span className="shrink-0 text-slate-400">{ev.minute}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="space-y-0.5 text-right">
+                  {awayEvs.map((ev, i) => (
+                    <div key={`hdr-a-${i}`} className="flex items-center justify-end gap-1 truncate font-mono-num">
+                      <span className="shrink-0 text-slate-400">{ev.minute}</span>
+                      <span className={`truncate font-semibold ${ev.kind === 'red' ? 'text-rose-300' : 'text-amber-300'}`}>
+                        {ev.player}
+                      </span>
+                      <span className="shrink-0">{ev.kind === 'red' ? '🟥' : '⚽'}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+          })()}
 
           {/* Pestañas minimalistas con subrayado cyan (sin caja pill) */}
           <div className="relative mt-3 grid grid-cols-3">
