@@ -151,7 +151,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
         className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
         aria-label="Navegación móvil"
       >
-        <div className="pointer-events-auto relative mx-auto max-w-md rounded-full border border-white/14 bg-[#0B1426]/76 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl">
+        <div className="pointer-events-auto relative mx-auto max-w-md rounded-full border border-white/[0.12] bg-[#080F1E]/88 p-1.5 shadow-[0_14px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl">
           {(() => {
             const primaryIdx = PRIMARY_TABS.findIndex((t) =>
               t.matchIds ? t.matchIds.includes(activeTab) : t.id === activeTab,
@@ -164,7 +164,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                     isPurpleActive
-                      ? 'bg-[#7C3AED]/32 ring-1 ring-purple-400/40 shadow-[0_0_16px_rgba(124,58,237,0.3)]'
+                      ? 'bg-[#7C3AED]/32 ring-1 ring-purple-400/40'
                       : 'ring-1'
                   }`}
                   style={{
@@ -172,8 +172,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                     ...(isPurpleActive
                       ? {}
                       : {
-                          backgroundColor: 'rgba(var(--gq-accent-rgb), 0.2)',
-                          boxShadow: '0 0 18px rgba(var(--gq-accent-rgb), 0.28)',
+                          backgroundColor: 'rgba(var(--gq-accent-rgb), 0.22)',
                           ['--tw-ring-color']: 'rgba(var(--gq-accent-rgb), 0.42)',
                         }),
                   }}
@@ -192,19 +191,19 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                       key={tab.id}
                       type="button"
                       onClick={() => handleSelect(targetId)}
-                      className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
+                      className={`gq-tap relative z-10 flex flex-col items-center justify-center gap-1 rounded-full py-2.5 text-[10.5px] font-bold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
                         isTabActive
                           ? isPurple
                             ? 'text-purple-100'
                             : 'text-[#7DD3FC]'
-                          : 'text-slate-400 active:scale-95'
+                          : 'text-slate-400'
                       }`}
                     >
                       <span className="relative">
-                        <Icon className="h-[18px] w-[18px]" />
+                        <Icon className="h-5 w-5" />
                         {tab.id === 'live' && liveCount > 0 && (
                           <span
-                            className="gq-live-dot absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-rose-400 ring-2 ring-[#0B1426]"
+                            className="gq-live-dot absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-rose-400 ring-2 ring-[#080F1E]"
                             aria-hidden="true"
                           />
                         )}
@@ -217,15 +216,15 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                 <button
                   type="button"
                   onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
-                  className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
+                  className={`gq-tap relative z-10 flex flex-col items-center justify-center gap-1 rounded-full py-2.5 text-[10.5px] font-bold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
                     menuOpen || isMoreActive
                       ? 'text-[#7DD3FC]'
-                      : 'text-slate-400 active:scale-95'
+                      : 'text-slate-400'
                   }`}
                   aria-expanded={menuOpen}
                   aria-label="Abrir más opciones"
                 >
-                  <Plus className={`h-[18px] w-[18px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${menuOpen ? 'rotate-45' : ''}`} />
+                  <Plus className={`h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${menuOpen ? 'rotate-45' : ''}`} />
                   <span className="leading-none">Más</span>
                 </button>
               </div>

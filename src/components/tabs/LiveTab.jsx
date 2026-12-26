@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { Radio, RefreshCw, Sparkles, Copy, Check, Clock, ChevronRight, AlertTriangle, ShieldAlert, TrendingUp } from 'lucide-react'
-import { MatchupBadges } from '../TeamBadge'
+import { MatchupBadges, TeamBadge } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
 import { fetchMatchDetails } from '../../utils/espnStats'
 import { generateLiveSignals, buildLiveAiPrompt } from '../../utils/liveSignals'
@@ -380,7 +380,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
           type="button"
           onClick={scanLive}
           disabled={refreshing}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3 py-1.5 text-[11px] font-semibold text-slate-200 backdrop-blur-xl transition hover:border-white/25 hover:text-white disabled:opacity-50"
+          className="gq-dark-pill gq-tap inline-flex shrink-0 items-center gap-2 rounded-2xl px-3.5 py-2 text-[12px] font-bold text-slate-100 hover:text-white disabled:opacity-50"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} style={refreshing ? { color: 'var(--gq-accent-light)' } : undefined} />
           <span className="font-mono-num">{liveMatches.length}</span> en vivo
@@ -415,48 +415,65 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
             const aiEntry = aiCache[match.id]
             const isThinking = aiLoadingId === match.id
 
+            const homeCol = /^#[0-9a-fA-F]{6}$/.test(String(match.local?.color || '')) ? match.local.color : '#38BDF8'
+            const awayCol = /^#[0-9a-fA-F]{6}$/.test(String(match.visitante?.color || '')) ? match.visitante.color : '#F59E0B'
+
             return (
-              <section key={match.id} className="gq-card overflow-hidden rounded-[22px]">
-                {/* Cabecera del partido live */}
+              <section key={match.id} className="gq-card overflow-hidden rounded-[26px]">
+                {/* Cabecera Apple Sports con aura dual y marcador grande */}
                 <button
                   type="button"
                   onClick={() => onSelectMatch?.(match.id)}
-                  className="gq-tap flex w-full items-center justify-between gap-3 border-b border-white/6 px-4 py-3 text-left hover:bg-white/[0.04]"
+                  className="gq-tap relative w-full overflow-hidden border-b border-white/[0.06] px-4 py-4 text-left"
+                  style={{
+                    backgroundImage: `radial-gradient(circle at 14% 30%, ${homeCol}32 0%, transparent 52%), radial-gradient(circle at 86% 30%, ${awayCol}30 0%, transparent 52%)`,
+                  }}
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <MatchupBadges local={match.local} visitante={match.visitante} size="sm" />
-                    <div className="min-w-0">
-                      <p className="truncate text-[13.5px] font-bold text-white">
-                        {match.local.nombre} vs {match.visitante.nombre}
-                      </p>
-                      <p className="flex items-center gap-1 truncate text-[10.5px] text-slate-400"><LeagueBadge liga={match.liga} size="xs" /><span>{match.liga}</span></p>
-                    </div>
+                  <div className="mb-2.5 flex items-center justify-between gap-2 text-[10px]">
+                    <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.12em] text-slate-300">
+                      <LeagueBadge liga={match.liga} size="xs" />
+                      {match.liga}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8]/18 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-[#7DD3FC]">
+                      <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                      {clock}
+                    </span>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <div className="text-right">
-                      <p className="font-mono-num text-[15px] font-extrabold leading-none text-white">
-                        {scoreH} : {scoreA}
-                      </p>
-                      <p className="mt-1 inline-flex items-center gap-1 text-[9.5px] font-bold text-[#7DD3FC]">
-                        <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-                        {clock}
+
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                    <div className="flex flex-col items-center gap-1.5 text-center">
+                      <TeamBadge team={match.local} size="md" />
+                      <p className="max-w-full truncate text-[12px] font-extrabold text-white">
+                        {match.local.nombre}
                       </p>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-slate-500" />
+
+                    <div className="flex flex-col items-center px-2">
+                      <p className="font-mono-num text-[32px] font-black leading-none tracking-tight text-white">
+                        {scoreH} <span className="text-[18px] font-normal text-slate-500">:</span> {scoreA}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-1.5 text-center">
+                      <TeamBadge team={match.visitante} size="md" />
+                      <p className="max-w-full truncate text-[12px] font-extrabold text-white">
+                        {match.visitante.nombre}
+                      </p>
+                    </div>
                   </div>
                 </button>
 
-                {/* Goleadores breves */}
+                {/* Goleadores breves con color de equipo */}
                 {det?.keyEvents?.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 border-b border-white/6 bg-black/15 px-4 py-2">
+                  <div className="mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-white/[0.06] bg-black/15 px-4 py-2 text-[10.5px]">
                     {det.keyEvents.map((ev, i) => (
                       <span
                         key={`${match.id}-ev-${i}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-slate-200"
+                        className="inline-flex items-center gap-1 font-mono-num font-semibold text-slate-200"
                       >
                         <span>{ev.kind === 'red' ? '🟥' : '⚽'}</span>
-                        <span className="font-mono-num text-[#7DD3FC]">{ev.minute}</span>
-                        <span>{ev.player}</span>
+                        <span className={ev.side === 'away' ? 'text-amber-300' : 'text-[#7DD3FC]'}>{ev.player}</span>
+                        <span className="text-slate-400">{ev.minute}</span>
                       </span>
                     ))}
                   </div>

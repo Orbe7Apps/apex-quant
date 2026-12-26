@@ -168,11 +168,11 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
                             type="button"
                             onClick={(e) => toggleNote(noteKey, e)}
                             aria-expanded={noteOpen}
-                            className="gq-tap inline-flex shrink-0 items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.05] px-1.5 py-0.2 text-[9.5px] font-semibold text-slate-300 hover:bg-white/12 hover:text-white"
+                            className="gq-tap inline-flex shrink-0 items-center gap-1 rounded-xl border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/14 hover:text-white"
                           >
                             <span>{noteOpen ? 'Ocultar' : 'Nota'}</span>
                             <ChevronDown
-                              className={`h-2.5 w-2.5 transition-transform duration-200 ${noteOpen ? 'rotate-180' : ''}`}
+                              className={`h-3 w-3 transition-transform duration-200 ${noteOpen ? 'rotate-180' : ''}`}
                             />
                           </button>
                         )}
@@ -182,7 +182,7 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
 
                   <div className="flex shrink-0 items-center gap-1.5">
                     <span
-                      className={`font-mono-num rounded-full border px-3 py-1.5 text-[14px] font-extrabold leading-none sm:text-[15px] ${style.probBg}`}
+                      className={`font-mono-num rounded-2xl border px-3.5 py-2 text-[15px] font-black leading-none sm:text-[16px] ${style.probBg}`}
                     >
                       {sel.probabilidad}%
                     </span>

@@ -400,8 +400,8 @@ export default function App() {
             )}
 
             {BOLETOS_IDS.includes(activeTab) && (
-              <div className="mb-3.5 flex justify-center">
-                <div className="gq-dark-pill inline-flex items-center gap-1 rounded-full p-1">
+              <div className="mb-4">
+                <div className="gq-dark-pill grid w-full grid-cols-3 gap-1 rounded-2xl p-1 sm:mx-auto sm:max-w-md">
                   {BOLETOS_SUBTABS.map((sub) => {
                     const SubIcon = sub.icon
                     const active = activeTab === sub.id
@@ -411,15 +411,15 @@ export default function App() {
                         key={sub.id}
                         type="button"
                         onClick={() => handleSelectTab(sub.id)}
-                        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold transition sm:px-4 sm:text-xs ${
+                        className={`gq-tap inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-[12.5px] font-bold ${
                           active
                             ? isPurple
-                              ? 'bg-[#7C3AED]/30 text-purple-100 ring-1 ring-purple-400/40 shadow-[0_0_14px_rgba(124,58,237,0.28)]'
+                              ? 'bg-[#7C3AED]/30 text-purple-100 ring-1 ring-purple-400/40'
                               : 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
                             : 'text-slate-400 hover:text-white'
                         }`}
                       >
-                        <SubIcon className="h-3.5 w-3.5 shrink-0" />
+                        <SubIcon className="h-4 w-4 shrink-0" />
                         <span>{sub.label}</span>
                       </button>
                     )

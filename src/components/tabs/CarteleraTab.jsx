@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
 import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X, Target, CalendarClock, Loader2 } from 'lucide-react'
-import { MatchupBadges } from '../TeamBadge'
+import { MatchupBadges, TeamBadge } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
 import { matchesSearchQuery } from '../../utils/teamSearch'
 
@@ -557,86 +557,118 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                   match.scoreVisitante !== null &&
                   match.scoreVisitante !== undefined
 
+                const homeCol = /^#[0-9a-fA-F]{6}$/.test(String(match.local?.color || '')) ? match.local.color : '#38BDF8'
+                const awayCol = /^#[0-9a-fA-F]{6}$/.test(String(match.visitante?.color || '')) ? match.visitante.color : '#F59E0B'
+                const statusLabel = isLive
+                  ? 'EN VIVO'
+                  : isFinal
+                    ? 'FINAL'
+                    : isTrampa
+                      ? 'TRAMPA'
+                      : isPick
+                        ? 'PICK ACTIVO'
+                        : b2bTeams.length > 0
+                          ? 'B2B'
+                          : isEnAnalisis
+                            ? 'EN ANÁLISIS'
+                            : ''
+                const statusCls = isLive
+                  ? 'text-[#7DD3FC]'
+                  : isFinal
+                    ? 'text-emerald-300'
+                    : isTrampa
+                      ? 'text-rose-300'
+                      : isPick
+                        ? 'text-[#7DD3FC]'
+                        : b2bTeams.length > 0
+                          ? 'text-amber-300'
+                          : 'text-slate-400'
+
                 return (
                   <button
                     key={match.id}
                     type="button"
                     onClick={() => onSelectMatch?.(match.id)}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-2.5 py-3 text-left transition active:scale-[0.99] sm:px-3 ${
+                    className={`gq-tap relative flex w-full flex-col overflow-hidden rounded-2xl px-3 py-3.5 text-left sm:px-4 ${
                       isTrampa
-                        ? 'hover:bg-rose-500/10'
+                        ? 'hover:bg-rose-500/[0.08]'
                         : isLive
-                          ? 'bg-[#00C8FF]/[0.06] hover:bg-[#00C8FF]/12'
+                          ? 'bg-[#00C8FF]/[0.05] hover:bg-[#00C8FF]/[0.09]'
                           : isFinal
-                            ? 'opacity-65 hover:opacity-90'
-                            : 'hover:bg-white/6'
+                            ? 'opacity-72 hover:opacity-100'
+                            : 'hover:bg-white/[0.05]'
                     }`}
+                    style={
+                      isLive || isPick
+                        ? {
+                            backgroundImage: `linear-gradient(90deg, ${homeCol}16 0%, transparent 38%, transparent 62%, ${awayCol}14 100%)`,
+                          }
+                        : undefined
+                    }
                   >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <MatchupBadges local={match.local} visitante={match.visitante} size="sm" />
-                      <div className="min-w-0">
-                        <p className="truncate text-[13.5px] font-semibold text-white sm:text-[14px]">
-                          {match.local.nombre} vs {match.visitante.nombre}
-                        </p>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-slate-400">
-                          <LeagueBadge liga={match.liga} size="xs" />
-                          <span className="truncate">{match.liga}</span>
-                          {isPick && !isTrampa && (
-                            <span className="inline-flex items-center gap-0.5 rounded-full border border-[#38BDF8]/30 bg-[#00C8FF]/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-[#7DD3FC]">
-                              <Target className="h-2.5 w-2.5" /> Pick
-                            </span>
-                          )}
-                          {b2bTeams.length > 0 && (
-                            <span
-                              title={`Back-to-back (jugó ayer): ${b2bTeams.join(', ')}`}
-                              className="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-amber-300"
-                            >
-                              B2B
-                            </span>
-                          )}
-                          {isEnAnalisis && (
-                            <span className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.06] px-1.5 py-0.2 text-[9.5px] font-medium text-slate-300">
-                              En análisis
-                            </span>
-                          )}
-                          {isTrampa && (
-                            <span className="inline-flex items-center gap-0.5 rounded-full border border-rose-400/25 bg-rose-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-rose-300">
-                              <ShieldAlert className="h-2.5 w-2.5" /> Trampa
-                            </span>
-                          )}
-                          {isLive && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-1.5 py-0.2 text-[9.5px] font-semibold text-[#7DD3FC]">
-                              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" /> En vivo
-                            </span>
-                          )}
-                          {isFinal && (
-                            <span className="inline-flex items-center gap-0.5 rounded-full border border-emerald-400/25 bg-emerald-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-emerald-300">
-                              <CheckCircle2 className="h-2.5 w-2.5" /> Final
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      {hasScore ? (
-                        <span
-                          className={`font-mono-num rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold ${
-                            flashIds.has(match.id) ? 'gq-score-flash ' : ''
-                          }${
-                            isLive
-                              ? 'border-[#38BDF8]/35 bg-[#00C8FF]/18 text-[#7DD3FC] shadow-[0_0_12px_rgba(0,200,255,0.2)]'
-                              : 'border-white/12 bg-white/8 text-slate-200'
-                          }`}
-                        >
-                          {match.scoreLocal}-{match.scoreVisitante}
-                        </span>
-                      ) : (
-                        <span className="font-mono-num text-[11.5px] font-semibold text-slate-200">
-                          {match.horaVet.replace(' VET', '')}
+                    {/* Liga y micro-estado sutil arriba */}
+                    <div className="mb-2 flex items-center justify-between gap-2 text-[10px]">
+                      <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold uppercase tracking-[0.1em] text-slate-400">
+                        <LeagueBadge liga={match.liga} size="xs" />
+                        <span className="truncate">{match.liga}</span>
+                      </span>
+                      {statusLabel && (
+                        <span className={`inline-flex shrink-0 items-center gap-1 font-bold uppercase tracking-[0.12em] ${statusCls}`}>
+                          {isLive && <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />}
+                          {isPick && !isLive && !isTrampa && <Target className="h-2.5 w-2.5" />}
+                          {isTrampa && <ShieldAlert className="h-2.5 w-2.5" />}
+                          {isFinal && <CheckCircle2 className="h-2.5 w-2.5" />}
+                          {statusLabel}
                         </span>
                       )}
-                      <span className="text-sm font-semibold text-slate-500">›</span>
+                    </div>
+
+                    {/* Layout Apple Sports simétrico 3 columnas */}
+                    <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                      <div className="flex min-w-0 flex-col items-center gap-1 text-center">
+                        <TeamBadge team={match.local} size="md" />
+                        <p className="max-w-full truncate text-[12px] font-bold leading-tight text-white">
+                          {match.local.nombre}
+                        </p>
+                        {match.local?.record && (
+                          <span className="font-mono-num text-[9.5px] text-slate-400">
+                            {match.local.record}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex min-w-[76px] flex-col items-center justify-center text-center">
+                        {hasScore ? (
+                          <span
+                            className={`font-mono-num text-[24px] font-black leading-none tracking-tight ${
+                              flashIds.has(match.id) ? 'gq-score-flash ' : ''
+                            }${isLive ? 'text-[#7DD3FC]' : 'text-white'}`}
+                          >
+                            {match.scoreLocal} <span className="text-[14px] font-normal text-slate-500">:</span> {match.scoreVisitante}
+                          </span>
+                        ) : (
+                          <span className="font-mono-num text-[14px] font-extrabold text-white">
+                            {match.horaVet.replace(' VET', '')}
+                          </span>
+                        )}
+                        {b2bTeams.length > 0 && (isLive || isFinal || isPick) && (
+                          <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-amber-300">
+                            B2B
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex min-w-0 flex-col items-center gap-1 text-center">
+                        <TeamBadge team={match.visitante} size="md" />
+                        <p className="max-w-full truncate text-[12px] font-bold leading-tight text-white">
+                          {match.visitante.nombre}
+                        </p>
+                        {match.visitante?.record && (
+                          <span className="font-mono-num text-[9.5px] text-slate-400">
+                            {match.visitante.record}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </button>
                 )
