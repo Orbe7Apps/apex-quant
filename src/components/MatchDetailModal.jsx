@@ -2080,28 +2080,36 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     const labelLow = String(p.boleto || '').toLowerCase()
                     const ticketTheme = labelLow.includes('doble')
                       ? {
-                          bg: 'rgba(56, 189, 248, 0.06)',
+                          bg: '#0C1219',
                           border: 'rgba(255, 255, 255, 0.08)',
+                          pillBg: '#062635',
+                          pillBorder: 'rgba(56, 189, 248, 0.30)',
                           dot: '#38BDF8',
                           text: 'text-[#7DD3FC]',
                         }
                       : labelLow.includes('combinada 1')
                         ? {
-                            bg: 'rgba(52, 211, 153, 0.06)',
+                            bg: '#0B1513',
                             border: 'rgba(255, 255, 255, 0.08)',
+                            pillBg: '#082A21',
+                            pillBorder: 'rgba(52, 211, 153, 0.30)',
                             dot: '#34D399',
                             text: 'text-emerald-300',
                           }
                         : labelLow.includes('combinada 2')
                           ? {
-                              bg: 'rgba(251, 191, 36, 0.06)',
+                              bg: '#16120B',
                               border: 'rgba(255, 255, 255, 0.08)',
+                              pillBg: '#2B210B',
+                              pillBorder: 'rgba(251, 191, 36, 0.30)',
                               dot: '#FBBF24',
                               text: 'text-amber-300',
                             }
                           : {
-                              bg: 'rgba(192, 132, 252, 0.06)',
+                              bg: '#130F1A',
                               border: 'rgba(255, 255, 255, 0.08)',
+                              pillBg: '#221536',
+                              pillBorder: 'rgba(192, 132, 252, 0.30)',
                               dot: '#C084FC',
                               text: 'text-purple-300',
                             }
@@ -2126,7 +2134,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           </span>
                           <span
                             className={`shrink-0 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono-num text-[10px] font-bold ${ticketTheme.text}`}
-                            style={{ backgroundColor: `${ticketTheme.dot}1F`, borderColor: `${ticketTheme.dot}40` }}
+                            style={{ backgroundColor: ticketTheme.pillBg, borderColor: ticketTheme.pillBorder }}
                           >
                             <span
                               className="h-1.5 w-1.5 rounded-full"
@@ -2236,7 +2244,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   className="space-y-1.5 rounded-2xl border p-3.5"
                   style={
                     !isLightTheme
-                      ? { backgroundColor: 'rgba(244, 63, 94, 0.07)', borderColor: 'rgba(255, 255, 255, 0.08)' }
+                      ? { backgroundColor: '#180D11', borderColor: 'rgba(255, 255, 255, 0.08)' }
                       : undefined
                   }
                 >
