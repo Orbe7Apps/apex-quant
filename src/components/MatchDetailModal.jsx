@@ -1230,36 +1230,97 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     const periods = liveStats?.live?.periods || []
     const events = liveStats?.keyEvents || []
 
-    // NBA / Basket or Baseball with real periods (Q1-Q4 / Innings)
-    if (!isFutbolSport && periods.length >= 2) {
-      const diffs = periods.map((p) => (parseStatNum(p.home) || 0) - (parseStatNum(p.away) || 0))
-      const maxAbs = Math.max(1, ...diffs.map((d) => Math.abs(d)))
-      // Smooth interpolated wave starting at 0
-      const pts = [0]
-      diffs.forEach((d, idx) => {
-        const norm = Math.max(-0.92, Math.min(0.92, d / maxAbs))
-        pts.push(idx > 0 ? (pts[pts.length - 1] * 0.3 + norm * 0.7) : norm * 0.85)
-        pts.push(norm)
-      })
-      const axis = periods.map((p) => p.label)
-      const markers = periods.map((p, idx) => {
-        const dh = parseStatNum(p.home) || 0
-        const da = parseStatNum(p.away) || 0
-        const diff = dh - da
-        return {
-          pct: (idx + 0.5) / periods.length,
-          side: diff >= 0 ? 'home' : 'away',
-          icon: diff > 0 ? '▲' : diff < 0 ? '▼' : '●',
-          label: `${p.label}: ${p.home} – ${p.away}`,
-          tag: diff === 0 ? 'EMP' : `${diff > 0 ? '+' : ''}${diff}`,
+    // NBA / Basket or Baseball live/final momentum (even during Q1 when periods.length < 2)
+    if (!isFutbolSport && (periods.length >= 1 || hasScore)) {
+      const sh = parseStatNum(liveStats?.live?.scoreHome) ?? 0
+      const sa = parseStatNum(liveStats?.live?.scoreAway) ?? 0
+      const scoreDiff = sh - sa
+
+      if (periods.length >= 1) {
+        const diffs = periods.map((p) => (parseStatNum(p.home) || 0) - (parseStatNum(p.away) || 0))
+        const maxAbs = Math.max(4, ...diffs.map((d) => Math.abs(d)), Math.abs(scoreDiff))
+        const totalExpected = isBasketSport ? Math.max(4, periods.length) : Math.max(9, periods.length)
+
+        // Build smooth wave for completed/active quarters only
+        const pts = [0]
+        diffs.forEach((d, idx) => {
+          const norm = Math.max(-0.92, Math.min(0.92, d / maxAbs))
+          if (idx === 0) {
+            pts.push(norm * 0.6)
+          } else {
+            pts.push(pts[pts.length - 1] * 0.35 + norm * 0.65)
+          }
+          pts.push(norm)
+        })
+
+        // Estimate live progress across 4 quarters (or 9 innings) so curve stops at current play
+        let progressPct = 1
+        if (isLiveNow && periods.length < totalExpected) {
+          const clockRaw = String(liveStats?.live?.detail || '')
+          const mClock = clockRaw.match(/(\d{1,2}):(\d{2})/)
+          let qFrac = 0.65
+          if (isBasketSport && mClock) {
+            const secsLeft = parseInt(mClock[1], 10) * 60 + parseInt(mClock[2], 10)
+            qFrac = Math.max(0.12, Math.min(1, 1 - secsLeft / (12 * 60)))
+          }
+          progressPct = Math.max(0.1, Math.min(1, (periods.length - 1 + qFrac) / totalExpected))
         }
-      })
+
+        // Pad remaining control points smoothly to keep horizontal spacing accurate when live
+        const targetPts = isBasketSport ? 9 : Math.max(pts.length, totalExpected + 1)
+        const lastVal = pts[pts.length - 1]
+        while (pts.length < targetPts) {
+          pts.push(lastVal * 0.9)
+        }
+
+        const axis = isBasketSport
+          ? (periods.length > 4 ? periods.map((p) => p.label) : ['TIP', 'Q1', 'Q2', 'Q3', 'Q4'])
+          : (periods.length >= 6 ? periods.map((p) => p.label) : ['1°', '3°', '5°', '7°', '9°'])
+
+        const markers = periods.map((p, idx) => {
+          const dh = parseStatNum(p.home) || 0
+          const da = parseStatNum(p.away) || 0
+          const diff = dh - da
+          return {
+            pct: Math.min(0.95, (idx + 0.5) / totalExpected),
+            side: diff >= 0 ? 'home' : 'away',
+            icon: diff > 0 ? '▲' : diff < 0 ? '▼' : '●',
+            label: `${p.label}: ${p.home} – ${p.away}`,
+            tag: diff === 0 ? 'EMP' : `${diff > 0 ? '+' : ''}${diff}`,
+          }
+        })
+
+        const domTeam = scoreDiff > 0 ? (local?.corto || 'LOC') : scoreDiff < 0 ? (visitante?.corto || 'VIS') : null
+        const domBadge = isLiveNow
+          ? (domTeam ? `${domTeam} +${Math.abs(scoreDiff)} · ${liveStats?.live?.detail || 'EN VIVO'}` : (liveStats?.live?.detail || 'EN VIVO'))
+          : isFinal
+            ? (domTeam ? `${domTeam} +${Math.abs(scoreDiff)} · FINAL` : 'FINAL')
+            : ''
+
+        return {
+          title: isBaseballSport ? 'MOMENTUM POR INNING' : 'MOMENTUM EN VIVO',
+          subtitle: domBadge,
+          points: pts,
+          axisLabels: axis,
+          markers: markers.slice(0, 5),
+          progressPct,
+        }
+      }
+
+      // Live/final fallback when score exists right after tip-off but ESPN has not emitted periods yet
+      const fg = findRawStat('fieldGoalPct')
+      const fgBias = fg ? (((parseStatNum(fg.home) || 0) - (parseStatNum(fg.away) || 0)) / 40) : 0
+      const scoreBias = Math.max(-0.85, Math.min(0.85, scoreDiff / 14))
+      const liveBias = Math.max(-0.92, Math.min(0.92, scoreBias * 0.78 + fgBias * 0.22))
+      const pts = [0, liveBias * 0.35, liveBias * 0.72, liveBias, liveBias]
+      const domTeam = scoreDiff > 0 ? (local?.corto || 'LOC') : scoreDiff < 0 ? (visitante?.corto || 'VIS') : null
       return {
-        title: isBaseballSport ? 'MOMENTUM POR INNING' : 'MOMENTUM POR CUARTO',
-        subtitle: isLiveNow ? 'EN VIVO' : isFinal ? 'FINAL' : '',
+        title: isBaseballSport ? 'MOMENTUM EN VIVO' : 'MOMENTUM EN VIVO',
+        subtitle: domTeam ? `${domTeam} +${Math.abs(scoreDiff)} · ${liveStats?.live?.detail || 'EN VIVO'}` : (liveStats?.live?.detail || 'EN VIVO'),
         points: pts,
-        axisLabels: axis,
-        markers: markers.slice(0, 5),
+        axisLabels: isBasketSport ? ['TIP', 'Q1', 'Q2', 'Q3', 'Q4'] : ['1°', '3°', '5°', '7°', '9°'],
+        markers: [],
+        progressPct: isFinal ? 1 : 0.22,
       }
     }
 
