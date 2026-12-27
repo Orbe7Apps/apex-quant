@@ -12,6 +12,7 @@ import {
   Settings,
   Radio,
   Ticket,
+  Wallet,
 } from 'lucide-react'
 
 const BOLETOS_IDS = ['futbol', 'nba', 'sonador']
@@ -25,6 +26,7 @@ const PRIMARY_TABS = [
 
 const MORE_TABS = [
   { id: 'calibracion', label: 'Calibración', desc: 'Aciertos y métricas', icon: BarChart3, color: 'text-purple-300 bg-white/[0.05] border-white/[0.06]' },
+  { id: 'banca', label: 'Banca / +EV', desc: 'Unidades y calculadora', icon: Wallet, color: 'text-emerald-300 bg-white/[0.05] border-white/[0.06]' },
   { id: 'siglas', label: 'Siglas', desc: 'Glosario rápido', icon: BookOpen, color: 'text-amber-300 bg-white/[0.05] border-white/[0.06]' },
   { id: 'agenda', label: 'Agenda', desc: 'Horarios y checklist', icon: CalendarClock, color: 'text-[#7DD3FC] bg-white/[0.05] border-white/[0.06]' },
 ]

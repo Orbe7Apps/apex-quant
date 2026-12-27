@@ -756,10 +756,19 @@ function hslToHex(h, s, l) {
   return `#${[r, g, b].map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('')}`
 }
 
-function safeGlowColor(hex, fallback) {
+function safeGlowColor(hex, fallback, isLight = false) {
   const s = String(hex || '')
   if (!/^#[0-9a-fA-F]{6}$/.test(s)) return fallback
   const [h, sat, lum] = hexToHsl(s)
+  if (isLight) {
+    if (sat < 0.12) {
+      const clampedL = Math.max(0.22, Math.min(0.42, lum))
+      return hslToHex(h, sat, clampedL)
+    }
+    const balancedS = Math.min(0.68, Math.max(0.32, sat))
+    const balancedL = Math.max(0.28, Math.min(0.44, lum))
+    return hslToHex(h, balancedS, balancedL)
+  }
   // Keep near-neutral colors readable as crisp slate/white
   if (sat < 0.12) {
     const clampedL = Math.max(0.62, Math.min(0.88, lum))
@@ -773,9 +782,9 @@ function safeGlowColor(hex, fallback) {
   return hslToHex(h, balancedS, balancedL)
 }
 
-function resolveContrastPair(homeRaw, awayRaw) {
-  const home = safeGlowColor(homeRaw, '#7C9EC2')
-  const away = safeGlowColor(awayRaw, '#D4D4D8')
+function resolveContrastPair(homeRaw, awayRaw, isLight = false) {
+  const home = safeGlowColor(homeRaw, isLight ? '#1D4ED8' : '#7C9EC2', isLight)
+  const away = safeGlowColor(awayRaw, isLight ? '#334155' : '#D4D4D8', isLight)
   const [h1, s1, l1] = hexToHsl(home)
   const [h2, s2, l2] = hexToHsl(away)
   const rawHueDiff = Math.abs(h1 - h2)
@@ -785,7 +794,7 @@ function resolveContrastPair(homeRaw, awayRaw) {
   // If both teams share nearly the same color (e.g. Man Utd red vs Nottm Forest red),
   // keep home color authentic and give away team a crisp high-contrast neutral tone.
   if ((bothChromatic && hueDiffDeg < 32) || (bothNeutral && Math.abs(l1 - l2) < 0.18)) {
-    return { home, away: '#E4E4E7' }
+    return { home, away: isLight ? '#334155' : '#E4E4E7' }
   }
   return { home, away }
 }
@@ -1082,7 +1091,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     { id: 'bajas', label: 'Bajas', count: (liveStats?.injuries || []).reduce((s, g) => s + (g.items?.length || 0), 0) },
   ]
   const activeTabIdx = Math.max(0, tabList.findIndex((t) => t.id === modalTab))
-  const { home: homeGlow, away: awayGlow } = resolveContrastPair(local?.color, visitante?.color)
+  const { home: homeGlow, away: awayGlow } = resolveContrastPair(local?.color, visitante?.color, isLightTheme)
 
   const getStatCategory = (name) => {
     const k = String(name || '')
@@ -1592,23 +1601,23 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               src={venuePhoto.url}
               alt=""
               loading="lazy"
-              className="h-full w-full scale-105 object-cover opacity-[0.38] transition-opacity duration-700"
+              className="h-full w-full scale-105 object-cover opacity-[0.30] transition-opacity duration-700"
               style={{
                 filter: isLightTheme
-                  ? 'grayscale(100%) contrast(1.05) brightness(1.12)'
-                  : 'grayscale(100%) contrast(1.32) brightness(0.54)',
+                  ? 'grayscale(100%) contrast(1.04) brightness(1.14)'
+                  : 'grayscale(100%) contrast(1.24) brightness(0.50)',
               }}
             />
           )}
-          {/* Lente dual profunda con los colores reales de cada equipo */}
+          {/* Lente dual tenue con los colores reales de cada equipo */}
           <div
             className="gq-aura-drift absolute inset-0"
             style={{
               background: isLightTheme
-                ? `radial-gradient(ellipse 68% 72% at 6% 32%, ${homeGlow}38 0%, transparent 70%), radial-gradient(ellipse 68% 72% at 94% 32%, ${awayGlow}34 0%, transparent 70%)`
-                : `radial-gradient(ellipse 72% 76% at 0% 34%, ${homeGlow}99 0%, ${homeGlow}33 42%, transparent 74%), radial-gradient(ellipse 72% 76% at 100% 34%, ${awayGlow}8C 0%, ${awayGlow}2E 42%, transparent 74%)`,
-              mixBlendMode: isLightTheme ? 'soft-light' : 'hard-light',
-              opacity: isLightTheme ? 0.65 : 0.72,
+                ? `radial-gradient(ellipse 68% 72% at 6% 32%, ${homeGlow}22 0%, transparent 70%), radial-gradient(ellipse 68% 72% at 94% 32%, ${awayGlow}1F 0%, transparent 70%)`
+                : `radial-gradient(ellipse 72% 76% at 0% 34%, ${homeGlow}52 0%, ${homeGlow}1A 42%, transparent 74%), radial-gradient(ellipse 72% 76% at 100% 34%, ${awayGlow}4A 0%, ${awayGlow}17 42%, transparent 74%)`,
+              mixBlendMode: 'soft-light',
+              opacity: isLightTheme ? 0.40 : 0.46,
             }}
           />
           {/* Vignette negra superior/inferior para fundir sin cortes */}
@@ -1802,10 +1811,15 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   key={t.id}
                   type="button"
                   onClick={() => switchModalTab(t.id)}
+                  style={
+                    active && isLightTheme
+                      ? { backgroundColor: '#0F172A', color: '#FFFFFF' }
+                      : undefined
+                  }
                   className={`gq-tap flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 text-[11.5px] font-extrabold tracking-tight transition-all sm:gap-1.5 sm:text-[13px] ${
                     active
                       ? isLightTheme
-                        ? 'bg-slate-900 text-white shadow-sm'
+                        ? 'bg-slate-900 shadow-sm'
                         : 'bg-white text-black shadow-[0_6px_20px_rgba(255,255,255,0.2)]'
                       : isLightTheme
                         ? 'text-slate-600 hover:text-slate-900'

@@ -10,6 +10,7 @@ import {
   Info,
   Radio,
   Ticket,
+  Wallet,
 } from 'lucide-react'
 import { SoccerBallIcon } from './components/Icons'
 import { Header } from './components/Header'
@@ -23,6 +24,7 @@ import { CarteleraTab } from './components/tabs/CarteleraTab'
 import { ParleySonadorTab } from './components/tabs/ParleySonadorTab'
 import { CalibracionTab } from './components/tabs/CalibracionTab'
 import { ResultadosTab } from './components/tabs/ResultadosTab'
+import { BancaTab } from './components/tabs/BancaTab'
 import { SiglasTab } from './components/tabs/SiglasTab'
 import { AgendaTab } from './components/tabs/AgendaTab'
 import { LiveTab } from './components/tabs/LiveTab'
@@ -39,6 +41,7 @@ const DEFAULT_PREFS = {
   showNoteMobile: true,
   bankroll: 0,
   bankrollCurrency: 'USD',
+  modoExposicion: 'unico',
   enabledLeagues: DEFAULT_ENABLED_LEAGUES,
 }
 
@@ -58,6 +61,7 @@ const TABS = [
 ]
 
 const SECONDARY_TABS = [
+  { id: 'banca', label: 'Banca', icon: Wallet },
   { id: 'siglas', label: 'Siglas', icon: BookOpen },
   { id: 'agenda', label: 'Agenda', icon: CalendarClock },
 ]
@@ -497,6 +501,13 @@ export default function App() {
               )}
               {activeTab === 'calibracion' && (
                 <CalibracionTab calibracion={data.calibracion} theme={prefs.theme} />
+              )}
+              {activeTab === 'banca' && (
+                <BancaTab
+                  bankroll={Number(prefs.bankroll) > 0 ? Number(prefs.bankroll) : 100}
+                  modoExposicion={prefs.modoExposicion || 'unico'}
+                  onModoChange={(modoExposicion) => handlePrefsChange({ modoExposicion })}
+                />
               )}
               {activeTab === 'siglas' && <SiglasTab />}
               {activeTab === 'agenda' && <AgendaTab />}

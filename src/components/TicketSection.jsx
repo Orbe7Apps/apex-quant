@@ -223,8 +223,18 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
       </div>
 
       <div className="relative flex items-center justify-between gap-2 border-t border-dashed border-white/[0.14] bg-black/25 px-4 py-3 text-[11px] text-slate-400 sm:px-5">
-        <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 rounded-full bg-[#060608] ring-1 ring-white/[0.08]" />
-        <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 h-4 w-4 rounded-full bg-[#060608] ring-1 ring-white/[0.08]" />
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute -left-2 -top-2 h-4 w-4 rounded-full ring-1 ${
+            theme === 'light' ? 'bg-[#F5F5F7] ring-slate-900/[0.08]' : 'bg-[#060608] ring-white/[0.08]'
+          }`}
+        />
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute -right-2 -top-2 h-4 w-4 rounded-full ring-1 ${
+            theme === 'light' ? 'bg-[#F5F5F7] ring-slate-900/[0.08]' : 'bg-[#060608] ring-white/[0.08]'
+          }`}
+        />
         <span className="truncate font-medium tracking-wide text-slate-300/80">Toca un partido para análisis</span>
         <span className={`shrink-0 whitespace-nowrap rounded-full bg-white/[0.06] px-2.5 py-1 font-mono-num text-[11px] font-extrabold ${style.accentText}`}>
           Conjunta {formatPct(ticket.probConjunta)}
