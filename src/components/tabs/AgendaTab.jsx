@@ -81,26 +81,26 @@ export function AgendaTab() {
 
         <div className="grid gap-3 md:grid-cols-3">
           {SCHEDULE.map((s) => (
-            <div key={s.horaVet} className="gq-card rounded-[22px] p-4">
+            <div key={s.horaVet} className="rounded-[22px] bg-white/[0.03] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className={`font-mono-num text-base font-extrabold ${s.color.split(' ')[1]}`}>
                   {s.horaVet}
                 </span>
-                <div className="flex items-center gap-1.5 text-[10px] font-mono-num text-slate-400">
-                  <span className="rounded-full border border-white/10 bg-white/6 px-2 py-0.5">{s.utc}</span>
-                  <span className="rounded-full border border-white/10 bg-black/25 px-2 py-0.5">
+                <div className="flex items-center gap-1.5 text-[10px] font-mono-num text-zinc-400">
+                  <span className="rounded-full bg-white/[0.06] px-2 py-0.5">{s.utc}</span>
+                  <span className="rounded-full bg-white/[0.04] px-2 py-0.5">
                     {s.cron}
                   </span>
                 </div>
               </div>
               <h3 className="mt-2 text-sm font-bold text-white">{s.titulo}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300/90">{s.desc}</p>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-300/90">{s.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="gq-card rounded-[22px] p-4 sm:p-5">
+      <section className="rounded-[22px] bg-white/[0.03] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-400" />

@@ -37,7 +37,10 @@ import {
   XCircle,
   MinusCircle,
   ChevronDown,
+  LayoutGrid,
+  Dribbble,
 } from 'lucide-react'
+import { SoccerBallIcon } from '../Icons'
 import { formatBs } from '../../utils/format'
 import { useCountUp } from '../../hooks/useCountUp'
 
@@ -56,12 +59,12 @@ const SPORT_COLORS = {
 }
 
 const tooltipStyle = {
-  backgroundColor: '#07131F',
-  border: '1px solid rgba(0, 200, 255, 0.45)',
+  backgroundColor: '#09090B',
+  border: '1px solid rgba(255, 255, 255, 0.12)',
   borderRadius: '12px',
   color: '#F1F5F9',
   fontSize: '12px',
-  boxShadow: '0 10px 28px rgba(0,0,0,0.48)',
+  boxShadow: '0 10px 28px rgba(0,0,0,0.6)',
 }
 
 const tooltipItemStyle = { color: '#F1F5F9', fontWeight: 600 }
@@ -320,44 +323,60 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="space-y-3">
         <div>
           <h2 className="text-lg font-extrabold uppercase tracking-wide text-white sm:text-xl">
             Calibración y Métricas de Acierto
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-500">
             Rendimiento por mercado, deporte y boleto.
           </p>
         </div>
 
-        <div className="flex w-full items-center gap-1.5 overflow-x-auto pb-0.5 sm:w-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {FILTERS.map((f) => {
-            const active = filtro === f
+        <div className="grid grid-cols-4 sm:mx-auto sm:max-w-lg">
+          {[
+            { id: 'Todos', label: 'Todos', icon: LayoutGrid },
+            { id: 'Fútbol', label: 'Fútbol', icon: SoccerBallIcon },
+            { id: 'NBA', label: 'Basket', icon: Dribbble },
+            {
+              id: 'Baseball',
+              label: 'Baseball',
+              icon: (props) => (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M5.6 5.6c2.4 2.4 2.4 10.4 0 12.8" />
+                  <path d="M18.4 5.6c-2.4 2.4-2.4 10.4 0 12.8" />
+                </svg>
+              ),
+            },
+          ].map((item) => {
+            const TabIcon = item.icon
+            const active = filtro === item.id
             return (
               <button
-                key={f}
+                key={item.id}
                 type="button"
-                onClick={() => setFiltro(f)}
-                className={`gq-tap flex-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-extrabold transition-all sm:flex-none sm:text-[13px] ${
-                  active
-                    ? 'bg-white text-black shadow-[0_6px_18px_rgba(255,255,255,0.16)]'
-                    : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
+                onClick={() => setFiltro(item.id)}
+                className={`gq-tap relative inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12px] font-bold transition-colors sm:gap-1.5 sm:text-[13.5px] ${
+                  active ? 'text-white' : 'text-slate-500 hover:text-slate-200'
                 }`}
               >
-                {FILTER_LABELS[f] || f}
+                <TabIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span>{item.label}</span>
+                {active && (
+                  <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8] sm:left-3 sm:right-3" />
+                )}
               </button>
             )
           })}
         </div>
       </div>
 
-      {/* 6 KPIs Resumen */}
+      {/* 6 KPIs Resumen (tonos sólidos unificados con Boletos) */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
-        <div
-          className="gq-card gq-card-hover rounded-3xl border border-sky-400/20 bg-sky-500/[0.05] p-3.5"
-        >
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0C1219] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Acierto Global
             </span>
             <Target className="h-3.5 w-3.5 text-[#38BDF8]" />
@@ -365,14 +384,12 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           <p className="font-mono-num mt-1 text-2xl font-black text-white">
             {animAcierto.toFixed(1)}%
           </p>
-          <p className="text-[10px] text-slate-400">Meta: ≥ 60%</p>
+          <p className="text-[10px] text-zinc-500">Meta: ≥ 60%</p>
         </div>
 
-        <div
-          className="gq-card gq-card-hover rounded-3xl border border-emerald-400/20 bg-emerald-500/[0.05] p-3.5"
-        >
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0B1513] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Mejor Mercado
             </span>
             <Award className="h-3.5 w-3.5 text-emerald-400" />
@@ -380,16 +397,14 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           <p className="font-mono-num mt-1 text-2xl font-black text-emerald-400">
             {kpis.mejor ? `${kpis.mejor.acierto}%` : '—'}
           </p>
-          <p className="truncate text-[10px] text-slate-400">
+          <p className="truncate text-[10px] text-zinc-500">
             {kpis.mejor ? `${kpis.mejor.etiqueta}` : 'Sin datos'}
           </p>
         </div>
 
-        <div
-          className="gq-card gq-card-hover rounded-3xl border border-amber-400/20 bg-amber-500/[0.05] p-3.5"
-        >
+        <div className="rounded-2xl border border-white/[0.08] bg-[#16120B] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Jugadas
             </span>
             <Layers className="h-3.5 w-3.5 text-amber-400" />
@@ -397,14 +412,14 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           <p className="font-mono-num mt-1 text-2xl font-extrabold text-white">
             {Math.round(animMuestra)}
           </p>
-          <p className="text-[10px] text-slate-400">
-            {kpis.aciertosRound}G · {kpis.fallosRound}P ({filtro})
+          <p className="text-[10px] text-zinc-500">
+            {kpis.aciertosRound}G · {kpis.fallosRound}P ({FILTER_LABELS[filtro] || filtro})
           </p>
         </div>
 
-        <div className="gq-card gq-card-hover rounded-2xl border border-[#7C3AED]/45 p-3.5">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#130F1A] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Crecimiento
             </span>
             <TrendingUp className="h-3.5 w-3.5 text-purple-300" />
@@ -417,14 +432,14 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
             {kpis.roiPct >= 0 ? '+' : ''}
             {kpis.roiPct.toFixed(1)}%
           </p>
-          <p className="font-mono-num text-[10px] text-slate-400">
+          <p className="font-mono-num text-[10px] text-zinc-500">
             Base {kpis.uInicial.toFixed(1)} U → {kpis.uFinal.toFixed(1)} U
           </p>
         </div>
 
-        <div className="gq-card gq-card-hover rounded-2xl border border-[#00C8FF]/35 p-3.5">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0C1219] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Unidades Netas
             </span>
             <Gauge className="h-3.5 w-3.5 text-[#38BDF8]" />
@@ -437,12 +452,12 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
             {kpis.unidadesNetas >= 0 ? '+' : ''}
             {animUnidades.toFixed(1)} U
           </p>
-          <p className="text-[10px] text-slate-400">Beneficio acumulado</p>
+          <p className="text-[10px] text-zinc-500">Beneficio acumulado</p>
         </div>
 
-        <div className="gq-card gq-card-hover rounded-2xl border border-emerald-500/35 p-3.5">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0B1513] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Anti-Escudo
             </span>
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
@@ -450,8 +465,8 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           <p className="font-mono-num mt-1 text-2xl font-extrabold text-emerald-300">
             {kpis.antiEscudoPct !== null ? `${Math.round(kpis.antiEscudoPct)}%` : '—'}
           </p>
-          <p className="text-[10px] text-slate-400">
-            {filtro === 'Todos' ? 'Disciplina promedio' : `Disciplina ${filtro}`}
+          <p className="text-[10px] text-zinc-500">
+            {filtro === 'Todos' ? 'Disciplina promedio' : `Disciplina ${FILTER_LABELS[filtro] || filtro}`}
           </p>
         </div>
       </div>
