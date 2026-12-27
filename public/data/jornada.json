@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-27T13:38:27.281Z",
+  "actualizadoEn": "2026-12-27T14:07:52.958Z",
   "jornada": "2026-12-27",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
@@ -11,8 +11,8 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "10:00 AM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Coventry",
         "corto": "COV",
@@ -29,9 +29,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
         "record": "7-2-7"
       },
-      "contexto": "Coventry Building Society Arena · Récord 5-1-10 vs 7-2-7",
-      "filtro": "aprobado",
-      "linea": "CHE -165 · O/U 2.5"
+      "contexto": "Coventry Building Society Arena · Récord 5-1-10 vs 7-2-7 · Marcador: 0-1",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401885351",
@@ -86,7 +85,7 @@
         "record": "4-6-6"
       },
       "contexto": "Old Trafford · Récord 2-5-9 vs 4-6-6",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "MAN +105 · O/U 2.5"
     },
     {
@@ -142,7 +141,7 @@
         "record": "17-14"
       },
       "contexto": "Toyota Center (Houston) · Récord 22-8 vs 17-14",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "HOU -16.5 · O/U 219.5"
     },
     {
@@ -259,7 +258,7 @@
       "contexto": "Kia Center · Récord 16-14 vs 5-27",
       "filtro": "aprobado",
       "b2bLocal": true,
-      "linea": "ORL -7.5 · O/U 220.5"
+      "linea": "ORL -8.5 · O/U 220.5"
     },
     {
       "id": "nba-401910200",
@@ -286,7 +285,7 @@
         "record": "8-24"
       },
       "contexto": "Golden 1 Center · Récord 4-25 vs 8-24",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "UTAH -2.5 · O/U 233.5"
     },
     {
@@ -314,7 +313,7 @@
         "record": "17-14"
       },
       "contexto": "Little Caesars Arena · Récord 18-13 vs 17-14",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "b2bLocal": true,
       "b2bVisita": true,
       "linea": "DET -3.5 · O/U 217.5"
@@ -375,7 +374,7 @@
       "contexto": "Ball Arena · Récord 17-12 vs 14-17",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "DEN -9.5 · O/U 232.5"
+      "linea": "DEN -10.5 · O/U 232.5"
     },
     {
       "id": "nba-401910204",
@@ -402,7 +401,7 @@
         "record": "21-11"
       },
       "contexto": "Chase Center · Récord 15-16 vs 21-11",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "MIN -1.5 · O/U 225.5"
     },
     {
@@ -432,7 +431,7 @@
       "contexto": "Intuit Dome · Récord 6-24 vs 20-11",
       "filtro": "aprobado",
       "b2bLocal": true,
-      "linea": "PHI -8.5 · O/U 220.5"
+      "linea": "PHI -8.5 · O/U 219.5"
     },
     {
       "id": "nba-401910206",
