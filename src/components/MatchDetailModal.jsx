@@ -667,19 +667,10 @@ function BentoMiniSparkline({
 
   const h = Math.max(0, Number(homeVal) || 0)
   const a = Math.max(0, Number(awayVal) || 0)
-  const max = Math.max(1, h, a)
-  const trackBg = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)'
-
-  // Deterministic rhythmic bar heights derived from real team counts
-  const makeBars = (val, seedOffset) => {
-    const ratio = val / max
-    return Array.from({ length: 8 }).map((_, i) => {
-      const wave = 0.42 + 0.58 * Math.abs(Math.sin((i + 1) * 1.15 + seedOffset))
-      return Math.max(14, Math.min(100, Math.round(ratio * wave * 100)))
-    })
-  }
-  const homeBars = makeBars(h, 0.4)
-  const awayBars = makeBars(a, 2.1)
+  const total = h + a
+  const hPct = total > 0 ? Math.round((h / total) * 100) : 50
+  const aPct = total > 0 ? 100 - hPct : 50
+  const trackBg = isLight ? 'rgba(15,23,42,0.10)' : 'rgba(255,255,255,0.10)'
 
   return (
     <div className="flex flex-1 flex-col justify-between border-t border-white/[0.07] px-1 pt-3 pb-2">
@@ -692,27 +683,34 @@ function BentoMiniSparkline({
         </p>
       </div>
 
-      <div className="mt-2 flex h-[34px] items-end gap-[3px]">
-        {homeBars.map((pct, i) => (
-          <div key={`hb-${i}`} className="relative h-full flex-1 overflow-hidden rounded-full" style={{ backgroundColor: trackBg }}>
-            <div
-              className="absolute inset-x-0 bottom-0 rounded-full transition-all duration-500 ease-out"
-              style={{ height: drawn ? `${h > 0 ? pct : 8}%` : '4%', backgroundColor: homeColor, opacity: h > 0 ? 0.94 : 0.25, transitionDelay: `${i * 18}ms` }}
-            />
+      <div className="my-3">
+        <div
+          className="flex h-[8px] w-full gap-[3px] overflow-hidden rounded-full"
+          style={{ backgroundColor: trackBg }}
+        >
+          {total > 0 && (
+            <>
+              <div
+                className="h-full rounded-l-full transition-all duration-500 ease-out"
+                style={{ width: drawn ? `${hPct}%` : '0%', backgroundColor: homeColor }}
+              />
+              <div
+                className="h-full rounded-r-full transition-all duration-500 ease-out"
+                style={{ width: drawn ? `${aPct}%` : '0%', backgroundColor: awayColor }}
+              />
+            </>
+          )}
+        </div>
+        {total > 0 && (
+          <div className="mt-1.5 flex items-center justify-between font-mono-num text-[9.5px] font-bold">
+            <span style={{ color: homeColor }}>{hPct}%</span>
+            <span style={{ color: awayColor }}>{aPct}%</span>
           </div>
-        ))}
-        {awayBars.map((pct, i) => (
-          <div key={`ab-${i}`} className="relative h-full flex-1 overflow-hidden rounded-full" style={{ backgroundColor: trackBg }}>
-            <div
-              className="absolute inset-x-0 bottom-0 rounded-full transition-all duration-500 ease-out"
-              style={{ height: drawn ? `${a > 0 ? pct : 8}%` : '4%', backgroundColor: awayColor, opacity: a > 0 ? 0.94 : 0.25, transitionDelay: `${(i + 4) * 18}ms` }}
-            />
-          </div>
-        ))}
+        )}
       </div>
 
       {caption && (
-        <p className="mt-1 truncate font-mono-num text-[9.5px] text-slate-400">{caption}</p>
+        <p className="truncate font-mono-num text-[9.5px] text-slate-400">{caption}</p>
       )}
     </div>
   )
@@ -1833,18 +1831,18 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     key={`hero-${activeCat}-${spotlight.abbr}`}
                     className="gq-spotlight-in relative -mx-3.5 overflow-hidden px-4 pt-4 pb-2"
                   >
-                    {/* Aura radial suave sin bordes ni corte horizontal */}
+                    {/* Aura radial suave centrada sin bordes ni corte horizontal */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background: isLightTheme
-                          ? `radial-gradient(ellipse 65% 80% at 24% 50%, ${spotlight.glow}22 0%, transparent 72%)`
-                          : `radial-gradient(ellipse 60% 82% at 22% 52%, ${spotlight.glow}3D 0%, transparent 70%)`,
+                          ? `radial-gradient(ellipse 68% 82% at 50% 48%, ${spotlight.glow}22 0%, transparent 72%)`
+                          : `radial-gradient(ellipse 64% 84% at 50% 48%, ${spotlight.glow}3D 0%, transparent 70%)`,
                       }}
                     />
 
-                    <div className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 px-1">
+                    <div className="relative z-10 mx-auto flex w-fit max-w-full items-center justify-center gap-4 px-2">
                       <div className="gq-hero-pop flex items-end justify-center">
                         <PlayerVisual
                           item={spotlight.item}
