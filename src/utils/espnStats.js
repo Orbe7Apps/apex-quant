@@ -425,6 +425,8 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     passes: 'Pases',
     passPct: 'Prec. %',
     keyPasses: 'P. clave',
+    ownGoals: 'Autogol',
+    shotsFaced: 'T. rec.',
   }
 
   let lineups = []

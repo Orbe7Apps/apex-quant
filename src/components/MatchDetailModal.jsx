@@ -2074,7 +2074,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         </div>
                         {p.nota && <p className="text-[11.5px] leading-relaxed text-slate-300">{p.nota}</p>}
                         {p.riesgo && (
-                          <p className="rounded-xl border border-amber-400/20 bg-amber-500/[0.07] px-2.5 py-1.5 text-[11px] leading-snug text-amber-100/90">
+                          <p className="border-l-2 border-amber-400/50 pl-2.5 py-0.5 text-[11.5px] leading-snug text-amber-100/90">
                             <strong className="text-amber-300">Riesgo:</strong> {p.riesgo}
                           </p>
                         )}
@@ -2729,7 +2729,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           })()}
 
           {modalTab === 'bajas' && (
-            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
+            <div className={modalTabExiting ? 'gq-fade-out space-y-4' : 'gq-fade-up space-y-4'}>
               {statsLoading ? (
                 <div className="space-y-2 border-t border-white/[0.07] px-1 pt-4">
                   <div className="gq-skeleton h-6 rounded-xl" />
@@ -2738,38 +2738,83 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               ) : (
                 <>
                   {liveStats?.injuries?.length > 0 ? (
-                    <div className="rounded-2xl border border-amber-400/20 bg-amber-500/[0.07] p-3">
-                      <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wide text-amber-300">
-                        <HeartPulse className="h-3.5 w-3.5" /> Bajas reportadas
+                    <div className="space-y-4">
+                      <p className="text-center text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">
+                        Bajas reportadas · {liveStats.injuries.reduce((s, g) => s + (g.items?.length || 0), 0)}
                       </p>
-                      <div className="grid gap-2.5 sm:grid-cols-2">
-                        {liveStats.injuries.map((group) => (
-                          <div key={group.team}>
-                            <p className="mb-1.5 text-[10.5px] font-bold text-white">{group.team}</p>
-                            <ul className="space-y-1.5 text-[10.5px] text-slate-300">
-                              {group.items.map((it, i) => (
-                                <li key={`${group.team}-inj-${i}`} className="flex items-center gap-2 rounded-xl border border-white/6 bg-black/15 px-2 py-1.5">
-                                  {it.headshot && (
-                                    <PlayerVisual item={it} side={group.side === 'away' ? 'away' : 'home'} size="sm" isLight={isLightTheme} />
-                                  )}
-                                  <div className="min-w-0 flex-1">
-                                    <p className="truncate font-semibold leading-tight text-white">{it.name}</p>
-                                    <p className="mt-0.5 flex items-center gap-1 truncate text-[9.5px] text-amber-300">
-                                      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${it.status === 'Baja' || it.status === 'Lesionado' ? 'bg-rose-400' : 'bg-amber-400'}`} />
-                                      {it.status}{it.position ? ` · ${it.position}` : ''}
-                                    </p>
-                                  </div>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
+                      <div className="grid gap-5 sm:grid-cols-2">
+                        {liveStats.injuries.map((group) => {
+                          const isAway = group.side === 'away'
+                          const gColor = isAway ? awayGlow : homeGlow
+                          return (
+                            <div key={group.team} className="border-t border-white/[0.07] px-1 pt-3.5">
+                              <div className="mb-2.5 flex items-center justify-between gap-2">
+                                <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-white">
+                                  <span
+                                    className="h-2 w-2 shrink-0 rounded-full"
+                                    style={{ backgroundColor: gColor }}
+                                    aria-hidden="true"
+                                  />
+                                  <span className="truncate">{group.team}</span>
+                                </p>
+                                <span className="font-mono-num text-[10.5px] font-bold text-zinc-500">
+                                  {group.items.length}
+                                </span>
+                              </div>
+                              <ul className="divide-y divide-white/[0.05]">
+                                {group.items.map((it, i) => {
+                                  const isOut = it.status === 'Baja' || it.status === 'Lesionado'
+                                  return (
+                                    <li key={`${group.team}-inj-${i}`} className="flex items-center justify-between gap-2.5 py-2.5">
+                                      <div className="flex min-w-0 items-center gap-2.5">
+                                        {it.headshot ? (
+                                          <PlayerVisual item={it} side={isAway ? 'away' : 'home'} size="sm" isLight={isLightTheme} teamColor={gColor} />
+                                        ) : (
+                                          <span
+                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                                            style={{ backgroundColor: `${gColor}33` }}
+                                          >
+                                            {String(it.name || '?').slice(0, 1).toUpperCase()}
+                                          </span>
+                                        )}
+                                        <div className="min-w-0">
+                                          <p className="truncate text-[12.5px] font-bold leading-tight text-white">
+                                            {it.name}
+                                          </p>
+                                          <p className="mt-0.5 text-[10px] uppercase tracking-wide text-zinc-500">
+                                            {it.position || '—'}
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <span
+                                        className={`inline-flex shrink-0 items-center gap-1.5 text-[10.5px] font-bold ${
+                                          isOut ? 'text-rose-300/90' : 'text-amber-300/90'
+                                        }`}
+                                      >
+                                        <span
+                                          className={`h-1.5 w-1.5 rounded-full ${
+                                            isOut ? 'bg-rose-400' : 'bg-amber-400'
+                                          }`}
+                                          aria-hidden="true"
+                                        />
+                                        {it.status}
+                                      </span>
+                                    </li>
+                                  )
+                                })}
+                              </ul>
+                            </div>
+                          )
+                        })}
                       </div>
                     </div>
                   ) : (
-                    <p className="px-2 py-5 text-center text-xs text-zinc-400">
-                      Sin bajas reportadas por ahora.
-                    </p>
+                    <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
+                      <HeartPulse className="h-5 w-5 text-zinc-600" />
+                      <p className="text-xs font-medium text-zinc-400">
+                        Sin bajas reportadas por ahora.
+                      </p>
+                    </div>
                   )}
                 </>
               )}
