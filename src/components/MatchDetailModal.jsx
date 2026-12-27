@@ -2710,14 +2710,19 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                 </p>
                               </div>
                             </div>
-                            {pl.stats?.[0] && (
-                              <span
-                                className="shrink-0 font-mono-num text-[11.5px] font-extrabold"
-                                style={{ color: isSel ? teamColor : '#A1A1AA' }}
-                              >
-                                {pl.stats[0].value} {pl.stats[0].label}
-                              </span>
-                            )}
+                            {(() => {
+                              const best = pl.stats?.find((st) => parseFloat(String(st.value)) > 0) || pl.stats?.[0]
+                              if (!best) return null
+                              const lbl = best.label === 'Goles' && best.value === '1' ? 'Gol' : best.label
+                              return (
+                                <span
+                                  className="shrink-0 font-mono-num text-[11.5px] font-extrabold"
+                                  style={{ color: isSel ? teamColor : '#A1A1AA' }}
+                                >
+                                  {best.value} {lbl}
+                                </span>
+                              )
+                            })()}
                           </button>
                         )
                       })}

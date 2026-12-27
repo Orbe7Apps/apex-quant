@@ -411,14 +411,12 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     shotsOnTarget: 'Al arco',
     foulsCommitted: 'Faltas',
     foulsSuffered: 'Recib.',
-    yellowCards: 'TA',
-    redCards: 'TR',
+    yellowCards: 'Amar.',
+    redCards: 'Rojas',
     saves: 'Ataj.',
     goalsConceded: 'G. rec.',
     offsides: 'F. juego',
     wonCorners: 'Córners',
-    subIns: 'Min. ent.',
-    appearances: 'PJ',
     clearances: 'Desp.',
     interceptions: 'Inter.',
     tackles: 'Entr.',
@@ -427,6 +425,47 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     keyPasses: 'P. clave',
     ownGoals: 'Autogol',
     shotsFaced: 'T. rec.',
+  }
+  const SOCCER_OUTFIELD_ORDER = [
+    'totalGoals',
+    'goalAssists',
+    'totalShots',
+    'shotsOnTarget',
+    'keyPasses',
+    'passes',
+    'passPct',
+    'tackles',
+    'interceptions',
+    'clearances',
+    'foulsCommitted',
+    'foulsSuffered',
+    'offsides',
+    'yellowCards',
+    'redCards',
+  ]
+  const SOCCER_GK_ORDER = [
+    'saves',
+    'shotsFaced',
+    'goalsConceded',
+    'foulsCommitted',
+    'foulsSuffered',
+    'yellowCards',
+    'redCards',
+  ]
+  const NBA_STAT_ORDER = ['PTS', 'REB', 'AST', 'MIN', 'STL', 'BLK', 'FG', '3PT', 'FT', '+/-', 'TO', 'PF']
+  const NBA_STAT_LABELS = {
+    PTS: 'PTS',
+    REB: 'REB',
+    AST: 'AST',
+    MIN: 'MIN',
+    STL: 'ROB',
+    BLK: 'TAP',
+    FG: 'TC',
+    '3PT': '3P',
+    FT: 'TL',
+    '+/-': '+/-',
+    TO: 'PÉR',
+    PF: 'FALT',
   }
 
   let lineups = []
@@ -437,26 +476,36 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
         const side = r.homeAway || (homeHeader?.id && tId === homeHeader.id ? 'home' : 'away')
         const players = (r.roster || []).map((pl) => {
           const ath = pl.athlete || {}
-          const rawStats = (pl.stats || [])
-            .filter((st) => st.name !== 'appearances' && st.name !== 'subIns')
-            .map((st) => ({
-              name: st.name || st.shortDisplayName || '',
-              label: PLAYER_STAT_LABELS[st.name] || st.shortDisplayName || st.displayName || st.name || '',
-              value: st.displayValue ?? String(st.value ?? '—'),
-            }))
-            .filter((st) => st.label && st.value !== '' && st.value !== '—')
+          const pos = pl.position?.abbreviation || ath.position?.abbreviation || ''
+          const isGK = pos === 'G' || pos === 'GK'
+          const order = isGK ? SOCCER_GK_ORDER : SOCCER_OUTFIELD_ORDER
+          const byName = new Map()
+          ;(pl.stats || []).forEach((st) => {
+            if (!st?.name || st.name === 'appearances' || st.name === 'subIns') return
+            const val = st.displayValue ?? String(st.value ?? '')
+            if (val === '' || val === '—') return
+            byName.set(st.name, {
+              name: st.name,
+              label: PLAYER_STAT_LABELS[st.name] || st.shortDisplayName || st.displayName || st.name,
+              value: val,
+            })
+          })
+          const curated = order
+            .map((key) => byName.get(key))
+            .filter(Boolean)
+            .filter((st) => !(st.name === 'redCards' && st.value === '0'))
           return {
             id: String(ath.id || `${side}-${pl.jersey || ''}-${ath.displayName || ''}`),
             name: ath.displayName || ath.shortName || 'Jugador',
             shortName: ath.shortName || (ath.displayName || '').split(' ').slice(-1)[0] || 'Jugador',
             jersey: String(pl.jersey || ath.jersey || '').replace('#', '').trim(),
-            position: pl.position?.abbreviation || ath.position?.abbreviation || '',
+            position: pos,
             starter: Boolean(pl.starter),
             formationPlace: Number(pl.formationPlace) || 0,
             headshot: ath.headshot?.href || '',
             subbedIn: Boolean(pl.subbedIn),
             subbedOut: Boolean(pl.subbedOut),
-            stats: rawStats,
+            stats: curated,
           }
         })
         return {
@@ -477,13 +526,18 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
         const labels = block?.labels || []
         const players = (block?.athletes || []).map((item) => {
           const ath = item.athlete || {}
-          const rawStats = (item.stats || [])
-            .map((val, si) => ({
-              name: labels[si] || `s${si}`,
-              label: labels[si] || '',
-              value: val ?? '—',
-            }))
-            .filter((st) => st.label && st.value !== '' && st.value !== '—')
+          const byLabel = new Map()
+          ;(item.stats || []).forEach((val, si) => {
+            const key = labels[si]
+            if (!key || val === '' || val == null || val === '—') return
+            byLabel.set(key, {
+              name: key,
+              label: NBA_STAT_LABELS[key] || key,
+              value: String(val),
+            })
+          })
+          const curated = NBA_STAT_ORDER.map((k) => byLabel.get(k)).filter(Boolean)
+          const rest = [...byLabel.values()].filter((st) => !NBA_STAT_ORDER.includes(st.name) && st.name !== 'OREB' && st.name !== 'DREB')
           return {
             id: String(ath.id || `${side}-${ath.jersey || ''}-${ath.displayName || ''}`),
             name: ath.displayName || ath.shortName || 'Jugador',
@@ -495,7 +549,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
             headshot: ath.headshot?.href || '',
             subbedIn: false,
             subbedOut: false,
-            stats: rawStats,
+            stats: [...curated, ...rest],
           }
         })
         return {
