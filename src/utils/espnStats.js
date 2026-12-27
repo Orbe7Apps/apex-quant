@@ -404,6 +404,109 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     return null
   }
 
+  const PLAYER_STAT_LABELS = {
+    totalGoals: 'Goles',
+    goalAssists: 'Asist.',
+    totalShots: 'Tiros',
+    shotsOnTarget: 'Al arco',
+    foulsCommitted: 'Faltas',
+    foulsSuffered: 'Recib.',
+    yellowCards: 'TA',
+    redCards: 'TR',
+    saves: 'Ataj.',
+    goalsConceded: 'G. rec.',
+    offsides: 'F. juego',
+    wonCorners: 'Córners',
+    subIns: 'Min. ent.',
+    appearances: 'PJ',
+    clearances: 'Desp.',
+    interceptions: 'Inter.',
+    tackles: 'Entr.',
+    passes: 'Pases',
+    passPct: 'Prec. %',
+    keyPasses: 'P. clave',
+  }
+
+  let lineups = []
+  if (Array.isArray(j.rosters) && j.rosters.length > 0) {
+    lineups = j.rosters
+      .map((r) => {
+        const tId = r.team?.id
+        const side = r.homeAway || (homeHeader?.id && tId === homeHeader.id ? 'home' : 'away')
+        const players = (r.roster || []).map((pl) => {
+          const ath = pl.athlete || {}
+          const rawStats = (pl.stats || [])
+            .filter((st) => st.name !== 'appearances' && st.name !== 'subIns')
+            .map((st) => ({
+              name: st.name || st.shortDisplayName || '',
+              label: PLAYER_STAT_LABELS[st.name] || st.shortDisplayName || st.displayName || st.name || '',
+              value: st.displayValue ?? String(st.value ?? '—'),
+            }))
+            .filter((st) => st.label && st.value !== '' && st.value !== '—')
+          return {
+            id: String(ath.id || `${side}-${pl.jersey || ''}-${ath.displayName || ''}`),
+            name: ath.displayName || ath.shortName || 'Jugador',
+            shortName: ath.shortName || (ath.displayName || '').split(' ').slice(-1)[0] || 'Jugador',
+            jersey: String(pl.jersey || ath.jersey || '').replace('#', '').trim(),
+            position: pl.position?.abbreviation || ath.position?.abbreviation || '',
+            starter: Boolean(pl.starter),
+            formationPlace: Number(pl.formationPlace) || 0,
+            headshot: ath.headshot?.href || '',
+            subbedIn: Boolean(pl.subbedIn),
+            subbedOut: Boolean(pl.subbedOut),
+            stats: rawStats,
+          }
+        })
+        return {
+          side,
+          team: r.team?.shortDisplayName || r.team?.displayName || (side === 'home' ? localCorto : visitanteCorto) || 'Equipo',
+          abbr: r.team?.abbreviation || (side === 'home' ? localCorto : visitanteCorto) || '',
+          formation: r.formation || '',
+          players,
+        }
+      })
+      .sort((a, b) => (a.side === 'home' ? -1 : 1) - (b.side === 'home' ? -1 : 1))
+  } else if (Array.isArray(j.boxscore?.players) && j.boxscore.players.length > 0) {
+    lineups = j.boxscore.players
+      .map((entry, idx) => {
+        const tId = entry.team?.id
+        const side = homeHeader?.id && tId === homeHeader.id ? 'home' : awayHeader?.id && tId === awayHeader.id ? 'away' : idx === 0 ? 'away' : 'home'
+        const block = entry.statistics?.[0] || null
+        const labels = block?.labels || []
+        const players = (block?.athletes || []).map((item) => {
+          const ath = item.athlete || {}
+          const rawStats = (item.stats || [])
+            .map((val, si) => ({
+              name: labels[si] || `s${si}`,
+              label: labels[si] || '',
+              value: val ?? '—',
+            }))
+            .filter((st) => st.label && st.value !== '' && st.value !== '—')
+          return {
+            id: String(ath.id || `${side}-${ath.jersey || ''}-${ath.displayName || ''}`),
+            name: ath.displayName || ath.shortName || 'Jugador',
+            shortName: ath.shortName || (ath.displayName || '').split(' ').slice(-1)[0] || 'Jugador',
+            jersey: String(ath.jersey || '').replace('#', '').trim(),
+            position: ath.position?.abbreviation || '',
+            starter: Boolean(item.starter),
+            formationPlace: 0,
+            headshot: ath.headshot?.href || '',
+            subbedIn: false,
+            subbedOut: false,
+            stats: rawStats,
+          }
+        })
+        return {
+          side,
+          team: entry.team?.shortDisplayName || entry.team?.displayName || (side === 'home' ? localCorto : visitanteCorto) || 'Equipo',
+          abbr: entry.team?.abbreviation || (side === 'home' ? localCorto : visitanteCorto) || '',
+          formation: '',
+          players,
+        }
+      })
+      .sort((a, b) => (a.side === 'home' ? -1 : 1) - (b.side === 'home' ? -1 : 1))
+  }
+
   const parsed = {
     sport: mapping.sport,
     venue,
@@ -422,6 +525,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     injuries,
     leaders,
     lastFive,
+    lineups,
     homeRecords: (homeHeader?.record || []).map((r) => r.summary).filter(Boolean),
     awayRecords: (awayHeader?.record || []).map((r) => r.summary).filter(Boolean),
   }

@@ -860,6 +860,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const [statFilter, setStatFilter] = useState('todas')
   const [expandedStat, setExpandedStat] = useState(null)
   const [showAllQuickStats, setShowAllQuickStats] = useState(false)
+  const [lineupSide, setLineupSide] = useState('home')
+  const [selectedPlayerId, setSelectedPlayerId] = useState(null)
   const [venuePhoto, setVenuePhoto] = useState(null)
   const [venueWeather, setVenueWeather] = useState(null)
   const closeTimerRef = React.useRef(null)
@@ -1055,9 +1057,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const rules = getAppliedRules(match, picks, trampaInfo)
   const isBasketSport = String(match?.deporte || '').toLowerCase() === 'nba' || String(liga || '').toUpperCase() === 'NBA'
   const allStatsRows = buildStatsWithAverages(match, liveStats, local, visitante)
+  const hasLineups = Array.isArray(liveStats?.lineups) && liveStats.lineups.length > 0
   const tabList = [
     { id: 'resumen', label: 'Resumen' },
     { id: 'stats', label: 'Stats', count: allStatsRows.length },
+    ...(hasLineups ? [{ id: 'alineacion', label: 'Alineación' }] : []),
     { id: 'bajas', label: 'Bajas', count: (liveStats?.injuries || []).reduce((s, g) => s + (g.items?.length || 0), 0) },
   ]
   const activeTabIdx = Math.max(0, tabList.findIndex((t) => t.id === modalTab))
@@ -1780,7 +1784,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   key={t.id}
                   type="button"
                   onClick={() => switchModalTab(t.id)}
-                  className={`gq-tap flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-[13px] font-extrabold tracking-tight transition-all ${
+                  className={`gq-tap flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 text-[11.5px] font-extrabold tracking-tight transition-all sm:gap-1.5 sm:text-[13px] ${
                     active
                       ? isLightTheme
                         ? 'bg-slate-900 text-white shadow-sm'
@@ -1792,7 +1796,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 >
                   <span>{t.label}</span>
                   {t.count > 0 && (
-                    <span className={`font-mono-num text-[11px] font-bold ${
+                    <span className={`font-mono-num text-[10px] font-bold sm:text-[11px] ${
                       active
                         ? isLightTheme ? 'text-slate-300' : 'text-black/55'
                         : 'text-zinc-400'
@@ -2478,6 +2482,251 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               )}
             </div>
           )}
+
+          {modalTab === 'alineacion' && (() => {
+            const lineups = liveStats?.lineups || []
+            const activeTeam = lineups.find((l) => l.side === lineupSide) || lineups[0] || null
+            if (!activeTeam) {
+              return (
+                <p className="px-2 py-6 text-center text-xs text-zinc-400">
+                  Alineaciones no disponibles todavía.
+                </p>
+              )
+            }
+            const teamColor = activeTeam.side === 'away' ? awayGlow : homeGlow
+            const starters = (activeTeam.players || [])
+              .filter((p) => p.starter)
+              .sort((a, b) => (a.formationPlace || 99) - (b.formationPlace || 99))
+            const subs = (activeTeam.players || []).filter((p) => !p.starter)
+
+            const isSoccerPitch = !isBasketSport && activeTeam.formation && starters.length >= 7
+            let formationRows = []
+            if (isSoccerPitch) {
+              const parts = String(activeTeam.formation)
+                .split('-')
+                .map((n) => parseInt(n, 10))
+                .filter((n) => Number.isFinite(n) && n > 0)
+              const gk = starters.find((p) => p.position === 'G' || p.formationPlace === 1) || starters[0]
+              const field = starters.filter((p) => p.id !== gk?.id)
+              let cursor = 0
+              const rows = []
+              if (gk) rows.push([gk])
+              parts.forEach((cnt) => {
+                const slice = field.slice(cursor, cursor + cnt)
+                if (slice.length) rows.push(slice)
+                cursor += cnt
+              })
+              if (cursor < field.length) rows.push(field.slice(cursor))
+              // Attackers at top, GK at bottom
+              formationRows = rows.reverse()
+            }
+
+            const selectedPlayer =
+              activeTeam.players.find((p) => p.id === selectedPlayerId) ||
+              starters[Math.min(starters.length - 1, Math.floor(starters.length / 2))] ||
+              activeTeam.players[0] ||
+              null
+
+            const cleanJersey = (j) => String(j || '').replace(/^#+/, '').trim()
+
+            return (
+              <div className={modalTabExiting ? 'gq-fade-out space-y-4' : 'gq-fade-up space-y-4'}>
+                {/* Selector Local / Visita */}
+                <div className="flex items-center justify-center gap-2">
+                  {lineups.map((l) => {
+                    const active = l.side === activeTeam.side
+                    const c = l.side === 'away' ? awayGlow : homeGlow
+                    return (
+                      <button
+                        key={l.side}
+                        type="button"
+                        onClick={() => {
+                          setLineupSide(l.side)
+                          setSelectedPlayerId(null)
+                        }}
+                        className={`gq-tap inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-extrabold transition-all ${
+                          active
+                            ? 'bg-white text-black shadow-sm'
+                            : 'bg-white/[0.08] text-zinc-300 hover:text-white'
+                        }`}
+                      >
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: c }}
+                          aria-hidden="true"
+                        />
+                        <span>{l.team}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {activeTeam.formation && (
+                  <p className="text-center text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">
+                    {activeTeam.team} · {activeTeam.formation}
+                  </p>
+                )}
+
+                {/* Cancha táctica minimalista (Fútbol) */}
+                {isSoccerPitch && (
+                  <div className="relative mx-auto flex min-h-[370px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.12] bg-black/40 px-2 py-5">
+                    {/* Líneas finas de la cancha */}
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/[0.10]" />
+                    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.10]" />
+                    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.18]" />
+                    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-14 w-36 -translate-x-1/2 rounded-b-lg border-x border-b border-white/[0.10]" />
+                    <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-14 w-36 -translate-x-1/2 rounded-t-lg border-x border-t border-white/[0.10]" />
+
+                    {formationRows.map((row, ri) => (
+                      <div key={`row-${ri}`} className="relative z-10 flex items-center justify-around gap-1">
+                        {row.map((pl) => {
+                          const isSel = selectedPlayer?.id === pl.id
+                          const jerseyNum = cleanJersey(pl.jersey)
+                          return (
+                            <button
+                              key={pl.id}
+                              type="button"
+                              onClick={() => setSelectedPlayerId(pl.id)}
+                              className="gq-tap group flex w-[64px] flex-col items-center gap-1 focus:outline-none"
+                            >
+                              <span
+                                className="flex h-10 w-10 items-center justify-center rounded-full font-mono-num text-[13px] font-black text-white transition-all"
+                                style={{
+                                  backgroundColor: isSel ? teamColor : `${teamColor}CC`,
+                                  boxShadow: isSel
+                                    ? `0 0 0 2px #000000, 0 0 0 4px ${teamColor}, 0 0 18px ${teamColor}88`
+                                    : '0 4px 12px rgba(0,0,0,0.45)',
+                                  transform: isSel ? 'scale(1.08)' : 'scale(1)',
+                                }}
+                              >
+                                {jerseyNum || '·'}
+                              </span>
+                              <span
+                                className={`max-w-full truncate text-[9.5px] font-bold tracking-tight ${
+                                  isSel ? 'text-white' : 'text-zinc-300/90'
+                                }`}
+                              >
+                                {pl.shortName}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Ficha libre del jugador seleccionado (sin caja pesada) */}
+                {selectedPlayer && (
+                  <div className="border-t border-white/[0.08] px-1 pt-4">
+                    <div className="flex items-center gap-3">
+                      {selectedPlayer.headshot ? (
+                        <img
+                          src={selectedPlayer.headshot}
+                          alt={selectedPlayer.name}
+                          loading="lazy"
+                          className="h-12 w-12 shrink-0 rounded-full bg-white/[0.06] object-cover object-top"
+                        />
+                      ) : (
+                        <span
+                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-mono-num text-[15px] font-black text-white"
+                          style={{ backgroundColor: teamColor }}
+                        >
+                          {cleanJersey(selectedPlayer.jersey) || '·'}
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[16px] font-black tracking-tight text-white">
+                          {selectedPlayer.name}
+                        </p>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                          {[selectedPlayer.position, cleanJersey(selectedPlayer.jersey), activeTeam.abbr]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </p>
+                      </div>
+                    </div>
+
+                    {selectedPlayer.stats?.length > 0 ? (
+                      <div className="mt-3.5 grid grid-cols-4 gap-x-2 gap-y-3">
+                        {selectedPlayer.stats.slice(0, 8).map((st) => (
+                          <div key={st.name} className="text-center">
+                            <p
+                              className="font-mono-num text-[15px] font-black leading-none text-white"
+                            >
+                              {st.value}
+                            </p>
+                            <p className="mt-1 truncate text-[9.5px] font-semibold uppercase tracking-wider text-zinc-500">
+                              {st.label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="mt-3 text-[11px] text-zinc-500">
+                        Sin estadísticas registradas todavía para este jugador.
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {/* Titulares (NBA) / Suplentes (Fútbol y NBA) */}
+                {(!isSoccerPitch ? [
+                  { title: 'Titulares', list: starters },
+                  { title: 'Banca', list: subs },
+                ] : [
+                  { title: 'Suplentes', list: subs },
+                ]).map((grp) => grp.list.length > 0 && (
+                  <div key={grp.title} className="border-t border-white/[0.07] px-1 pt-4">
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">
+                      {grp.title} · {grp.list.length}
+                    </p>
+                    <div className="divide-y divide-white/[0.05]">
+                      {grp.list.map((pl) => {
+                        const isSel = selectedPlayer?.id === pl.id
+                        const jerseyNum = cleanJersey(pl.jersey)
+                        return (
+                          <button
+                            key={pl.id}
+                            type="button"
+                            onClick={() => setSelectedPlayerId(pl.id)}
+                            className={`gq-tap flex w-full items-center justify-between gap-2.5 rounded-lg px-1.5 py-2.5 text-left transition-colors ${
+                              isSel ? 'bg-white/[0.07]' : 'hover:bg-white/[0.03]'
+                            }`}
+                          >
+                            <div className="flex min-w-0 items-center gap-2.5">
+                              <span
+                                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono-num text-[11px] font-black text-white"
+                                style={{ backgroundColor: isSel ? teamColor : 'rgba(255,255,255,0.10)' }}
+                              >
+                                {jerseyNum || '·'}
+                              </span>
+                              <div className="min-w-0">
+                                <p className="truncate text-[12.5px] font-bold text-white">
+                                  {pl.name}
+                                </p>
+                                <p className="text-[10px] uppercase tracking-wide text-zinc-500">
+                                  {pl.position || '—'}
+                                </p>
+                              </div>
+                            </div>
+                            {pl.stats?.[0] && (
+                              <span
+                                className="shrink-0 font-mono-num text-[11.5px] font-extrabold"
+                                style={{ color: isSel ? teamColor : '#A1A1AA' }}
+                              >
+                                {pl.stats[0].value} {pl.stats[0].label}
+                              </span>
+                            )}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )
+          })()}
 
           {modalTab === 'bajas' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
