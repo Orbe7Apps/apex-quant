@@ -1491,13 +1491,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[32px] border border-white/[0.08] bg-[#000000] shadow-[0_-20px_60px_rgba(0,0,0,0.92)] sm:max-h-[88vh] sm:rounded-[28px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Fondo cinematográfico: foto real en blanco y negro teñida únicamente por el degradado dual */}
+        {/* Fondo cinematográfico: estadio monocromático oscuro + lente dual profunda hacia #000000 */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[470px] overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[440px] overflow-hidden"
           style={{
-            WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.18) 80%, transparent 100%)',
-            maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.18) 80%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 42%, rgba(0,0,0,0.28) 74%, transparent 100%)',
+            maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 42%, rgba(0,0,0,0.28) 74%, transparent 100%)',
           }}
         >
           {venuePhoto?.url && (
@@ -1505,41 +1505,34 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               src={venuePhoto.url}
               alt=""
               loading="lazy"
-              className="h-full w-full scale-105 object-cover opacity-[0.44] transition-opacity duration-700"
+              className="h-full w-full scale-105 object-cover opacity-[0.38] transition-opacity duration-700"
               style={{
                 filter: isLightTheme
-                  ? 'grayscale(100%) contrast(1.05) brightness(1.15)'
-                  : 'grayscale(100%) contrast(1.24) brightness(0.44)',
+                  ? 'grayscale(100%) contrast(1.05) brightness(1.12)'
+                  : 'grayscale(100%) contrast(1.32) brightness(0.54)',
               }}
             />
           )}
-          {/* Scrim oscuro sutil arriba para garantizar contraste total del título, X y récords */}
+          {/* Lente dual profunda con los colores reales de cada equipo */}
+          <div
+            className="gq-aura-drift absolute inset-0"
+            style={{
+              background: isLightTheme
+                ? `radial-gradient(ellipse 68% 72% at 6% 32%, ${homeGlow}38 0%, transparent 70%), radial-gradient(ellipse 68% 72% at 94% 32%, ${awayGlow}34 0%, transparent 70%)`
+                : `radial-gradient(ellipse 72% 76% at 0% 34%, ${homeGlow}99 0%, ${homeGlow}33 42%, transparent 74%), radial-gradient(ellipse 72% 76% at 100% 34%, ${awayGlow}8C 0%, ${awayGlow}2E 42%, transparent 74%)`,
+              mixBlendMode: isLightTheme ? 'soft-light' : 'hard-light',
+              opacity: isLightTheme ? 0.65 : 0.72,
+            }}
+          />
+          {/* Vignette negra superior/inferior para fundir sin cortes */}
           {!isLightTheme && (
             <div
               className="absolute inset-0"
               style={{
-                background: 'linear-gradient(180deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.22) 38%, rgba(0,0,0,0.68) 78%, rgba(0,0,0,0.98) 100%)',
+                background: 'linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.16) 36%, rgba(0,0,0,0.52) 72%, rgba(0,0,0,1) 100%)',
               }}
             />
           )}
-          {/* Capa de tinte dual: colorea el estadio monocromático con los colores reales del duelo */}
-          <div
-            className="gq-aura-drift absolute inset-0"
-            style={{
-              background: `linear-gradient(95deg, ${homeGlow} 0%, ${homeGlow}D9 26%, transparent 50%, ${awayGlow}D9 74%, ${awayGlow} 100%)`,
-              mixBlendMode: isLightTheme ? 'soft-light' : 'color',
-              opacity: isLightTheme ? 0.55 : 0.96,
-            }}
-          />
-          {/* Glow atmosférico radial en los bordes para fundir tipo lente */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: isLightTheme
-                ? `radial-gradient(circle at 8% 18%, ${homeGlow}32 0%, transparent 55%), radial-gradient(circle at 92% 18%, ${awayGlow}30 0%, transparent 55%)`
-                : `radial-gradient(circle at 8% 20%, ${homeGlow}66 0%, transparent 50%), radial-gradient(circle at 92% 20%, ${awayGlow}5C 0%, transparent 50%)`,
-            }}
-          />
         </div>
 
         {/* Header transparente sobre la foto del estadio teñida */}
@@ -1837,50 +1830,20 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 return (
                   <div
                     key={`hero-${activeCat}-${spotlight.abbr}`}
-                    className="gq-spotlight-in relative -mx-3.5 overflow-hidden px-3.5"
-                    style={bgStyle}
+                    className="gq-spotlight-in relative -mx-3.5 overflow-hidden px-4 pt-4 pb-2"
                   >
-                    <span
+                    {/* Aura radial suave sin bordes ni corte horizontal */}
+                    <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -right-2 -top-2 select-none font-mono-num text-[76px] font-black leading-none opacity-[0.09] text-white"
-                    >
-                      {spotlight.item?.mainValue || spotlight.item?.value || ''}
-                    </span>
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background: isLightTheme
+                          ? `radial-gradient(ellipse 65% 80% at 24% 50%, ${spotlight.glow}22 0%, transparent 72%)`
+                          : `radial-gradient(ellipse 60% 82% at 22% 52%, ${spotlight.glow}3D 0%, transparent 70%)`,
+                      }}
+                    />
 
-                    <div className="relative grid grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)] items-end gap-2 px-4 pt-3.5 pb-0">
-                      <div className="min-w-0 pb-3.5">
-                        <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-300/90">
-                          {isFinal ? 'MVP · ' : 'Líder · '}{catShort(activeCat)}
-                        </p>
-                        <p className="mt-1 truncate text-[19px] font-black leading-[1.08] tracking-tight text-white">
-                          {spotlight.item?.player || '—'}
-                        </p>
-                        <p className="mt-0.5 font-mono-num text-[11px] font-bold uppercase tracking-wide text-slate-300/80">
-                          {spotlight.abbr}{spotlight.item?.position ? ` · ${spotlight.item.position}` : ''}
-                        </p>
-
-                        <div className="mt-3 flex items-end gap-3">
-                          <div>
-                            <p className="font-mono-num text-[34px] font-black leading-none text-white">
-                              {spotlight.item?.mainValue || spotlight.item?.value || '—'}
-                            </p>
-                            <p className="mt-0.5 text-[9.5px] font-bold uppercase tracking-wider text-slate-300/80">
-                              {catShort(activeCat)}
-                            </p>
-                          </div>
-                          {spotlight.rival && (
-                            <div className="border-l border-white/15 pl-3">
-                              <p className="font-mono-num text-[16px] font-extrabold leading-none text-slate-200">
-                                {spotlight.rival.mainValue || spotlight.rival.value || '—'}
-                              </p>
-                              <p className="mt-0.5 truncate text-[10px] font-semibold text-slate-400">
-                                {spotlight.rivalAbbr} · {String(spotlight.rival.player || '').split(' ').slice(-1)[0]}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
+                    <div className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 px-1">
                       <div className="gq-hero-pop flex items-end justify-center">
                         <PlayerVisual
                           item={spotlight.item}
@@ -1890,10 +1853,40 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           teamColor={spotlight.glow}
                         />
                       </div>
+
+                      <div className="min-w-0">
+                        <span
+                          className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.14em]"
+                          style={{
+                            backgroundColor: isLightTheme ? `${spotlight.glow}22` : `${spotlight.glow}2E`,
+                            color: isLightTheme ? '#0F172A' : spotlight.glow,
+                          }}
+                        >
+                          {isFinal ? 'MVP' : 'Líder'} · {catShort(activeCat)}
+                        </span>
+                        <p className="mt-1.5 truncate text-[21px] font-black leading-[1.08] tracking-tight text-white">
+                          {spotlight.item?.player || '—'}
+                        </p>
+                        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-zinc-400">
+                          <span className="font-mono-num font-black text-white">
+                            {spotlight.item?.mainValue || spotlight.item?.value || '—'} {catShort(activeCat)}
+                          </span>
+                          <span>·</span>
+                          <span>{spotlight.abbr}{spotlight.item?.position ? ` ${spotlight.item.position}` : ''}</span>
+                        </p>
+                        {spotlight.rival && (
+                          <p className="mt-1 truncate text-[11px] text-zinc-500">
+                            vs {spotlight.rivalAbbr} · {String(spotlight.rival.player || '').split(' ').slice(-1)[0]}{' '}
+                            <span className="font-mono-num font-bold text-zinc-400">
+                              ({spotlight.rival.mainValue || spotlight.rival.value || '—'})
+                            </span>
+                          </p>
+                        )}
+                      </div>
                     </div>
 
                     {duelCats.length > 1 && (
-                      <div className="flex gap-1.5 border-t border-white/[0.08] bg-black/20 px-3 py-2.5">
+                      <div className="relative z-10 mt-3 flex items-center justify-center gap-5 px-2">
                         {duelCats.map((cat, idx) => {
                           const active = idx === safeDuelIdx
                           return (
@@ -1901,13 +1894,17 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               key={cat}
                               type="button"
                               onClick={() => setDuelIdx(idx)}
-                              className={`gq-tap flex-1 rounded-xl py-2.5 text-[12px] font-extrabold uppercase tracking-wide ${
-                                active
-                                  ? 'bg-white text-slate-950 shadow-sm'
-                                  : 'bg-white/[0.08] text-slate-200 hover:bg-white/[0.15]'
+                              className={`gq-tap relative pb-1 text-[11.5px] font-bold uppercase tracking-[0.12em] transition-colors ${
+                                active ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
                               }`}
                             >
                               {catShort(cat)}
+                              {active && (
+                                <span
+                                  className="absolute inset-x-0 bottom-0 h-[2px] rounded-full"
+                                  style={{ backgroundColor: spotlight.glow }}
+                                />
+                              )}
                             </button>
                           )
                         })}
