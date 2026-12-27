@@ -504,7 +504,10 @@ export default function App() {
               )}
               {activeTab === 'banca' && (
                 <BancaTab
-                  bankroll={Number(prefs.bankroll) > 0 ? Number(prefs.bankroll) : 100}
+                  bankroll={Number(prefs.bankroll) || 0}
+                  currency={prefs.bankrollCurrency || 'USD'}
+                  onBankrollChange={(bankroll) => handlePrefsChange({ bankroll })}
+                  onCurrencyChange={(bankrollCurrency) => handlePrefsChange({ bankrollCurrency })}
                   modoExposicion={prefs.modoExposicion || 'unico'}
                   onModoChange={(modoExposicion) => handlePrefsChange({ modoExposicion })}
                 />

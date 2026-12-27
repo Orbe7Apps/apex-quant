@@ -30,6 +30,20 @@ export function formatStakeAmount(units, bankroll, currency = 'USD') {
   })}`
 }
 
+export function formatMoney(amount, currency = 'USD') {
+  const num = Number.isFinite(Number(amount)) ? Number(amount) : 0
+  if (currency === 'Bs') {
+    return `${num.toLocaleString('es-VE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })} Bs`
+  }
+  return `$${num.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`
+}
+
 export function formatPct(p, decimals = 1) {
   const num = Number.isFinite(p) ? p : 0
   return `${num.toFixed(decimals)}%`
