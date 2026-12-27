@@ -765,11 +765,11 @@ function safeGlowColor(hex, fallback) {
     const clampedL = Math.max(0.62, Math.min(0.88, lum))
     return hslToHex(h, sat, clampedL)
   }
-  // Preserve authentic team hue while calibrating saturation & lightness for OLED dark mode:
-  // - Softens overly neon/harsh reds & blues (cap sat at 0.72)
-  // - Lifts dark navies/clarets/greens (min lum 0.50) so they never sink into #000000
-  const balancedS = Math.min(0.72, sat)
-  const balancedL = Math.max(0.50, Math.min(0.66, lum))
+  // Preserve authentic team hue in a calm, muted dark-mode palette:
+  // - Soft saturation (cap at 0.46) avoids harsh neon colors
+  // - Balanced lightness ([0.56, 0.70]) stays legible without overpowering #000000
+  const balancedS = Math.min(0.46, sat)
+  const balancedL = Math.max(0.56, Math.min(0.70, lum))
   return hslToHex(h, balancedS, balancedL)
 }
 
@@ -1741,24 +1741,21 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   const isRed = ev.kind === 'red'
                   const teamAbbr = isAway ? (visitante?.corto || 'VIS') : (local?.corto || 'LOC')
                   const nameColor = isRed ? '#FDA4AF' : isAway ? awayGlow : homeGlow
-                  const dotColor = isRed ? '#FB7185' : isAway ? awayGlow : homeGlow
                   return (
                     <div
                       key={`hdr-ev-${i}`}
-                      className="grid grid-cols-[auto_42px_minmax(0,1fr)_auto] items-center gap-x-2"
+                      className="grid grid-cols-[42px_minmax(0,1fr)_auto] items-center gap-x-2"
                     >
-                      <span className="inline-flex items-center">
-                        {isRed ? (
-                          <span className="h-2.5 w-2 rounded-[2px] bg-rose-500" aria-hidden="true" />
-                        ) : (
-                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: dotColor }} aria-hidden="true" />
-                        )}
-                      </span>
                       <span className="font-mono-num text-right text-[10px] text-slate-400">
                         {ev.minute}
                       </span>
-                      <span className="truncate font-semibold leading-tight" style={{ color: nameColor }}>
-                        {ev.player}
+                      <span className="inline-flex min-w-0 items-center gap-1.5">
+                        {isRed && (
+                          <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" aria-hidden="true" />
+                        )}
+                        <span className="truncate font-semibold leading-tight" style={{ color: nameColor }}>
+                          {ev.player}
+                        </span>
                       </span>
                       <span className="font-mono-num text-[9px] font-bold uppercase tracking-wide text-slate-500">
                         {teamAbbr}
@@ -2158,16 +2155,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 )
               )}
 
-              {/* 6. Franja minimalista Trampa (acento superior rose, estilo Concepto B) */}
+              {/* 6. Aviso minimalista Trampa (sin línea degradada) */}
               {trampaInfo && (
-                <div className="overflow-hidden rounded-2xl border border-rose-400/20 bg-rose-950/30">
-                  <div className="h-[3px] w-full bg-gradient-to-r from-rose-500 via-rose-400 to-amber-400/70" />
-                  <div className="p-3">
-                    <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-rose-300">
-                      <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
-                    </p>
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-slate-200">{trampaInfo.motivo}</p>
-                  </div>
+                <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
+                  <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-rose-300/90">
+                    <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
+                  </p>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-zinc-300">{trampaInfo.motivo}</p>
                 </div>
               )}
 
