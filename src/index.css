@@ -661,9 +661,10 @@ body {
   }
 }
 
-/* Propaga el color principal elegido a acentos cian de la UI (sin cambiar números ni degradados) */
+/* Propaga el color principal elegido a acentos cian de la UI manteniendo el fondo obsidian puro */
 [data-accent]:not([data-accent="cyan"]) body {
-  background-image: linear-gradient(180deg, #060B17 0%, #091225 50%, #060A16 100%);
+  background-color: #000000;
+  background-image: none;
 }
 
 [data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\]:not(.font-mono-num),
@@ -758,17 +759,14 @@ body::-webkit-scrollbar,
 [data-theme="light"][data-accent="red"] { --gq-accent-light: #DC2626; }
 
 [data-theme="light"] body {
-  background-color: #F3F6FB;
-  background-image:
-    radial-gradient(ellipse 85% 50% at 50% -10%, rgba(var(--gq-accent-rgb), 0.14), transparent 68%),
-    radial-gradient(circle at 8% 32%, rgba(var(--gq-accent-2-rgb), 0.08), transparent 42%),
-    radial-gradient(circle at 94% 68%, rgba(var(--gq-accent-rgb), 0.07), transparent 46%),
-    linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 55%, #EBF0F7 100%);
+  background-color: #F5F5F7;
+  background-image: none;
   color: #0F172A;
 }
 
 [data-theme="light"][data-accent]:not([data-accent="cyan"]) body {
-  background-image: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 55%, #EBF0F7 100%);
+  background-color: #F5F5F7;
+  background-image: none;
 }
 
 [data-theme="light"] .gq-pill-glow {
@@ -832,6 +830,12 @@ body::-webkit-scrollbar,
 [data-theme="light"] .text-slate-400\/85,
 [data-theme="light"] .text-slate-400\/80 { color: #334155 !important; }
 [data-theme="light"] .text-slate-500 { color: #475569 !important; }
+[data-theme="light"] .text-zinc-100,
+[data-theme="light"] .text-zinc-200 { color: #0F172A !important; }
+[data-theme="light"] .text-zinc-300 { color: #334155 !important; }
+[data-theme="light"] .text-zinc-400 { color: #475569 !important; }
+[data-theme="light"] .text-zinc-500,
+[data-theme="light"] .text-zinc-600 { color: #64748B !important; }
 
 /* Acentos con buen contraste sobre blanco */
 [data-theme="light"] .text-\[\#7DD3FC\],
@@ -925,9 +929,21 @@ body::-webkit-scrollbar,
 
 [data-theme="light"] .bg-\[\#081523\],
 [data-theme="light"] .bg-\[\#0E1F33\]\/60,
-[data-theme="light"] .bg-\[\#0A1624\]\/60 {
-  background-color: rgba(15, 23, 42, 0.05) !important;
+[data-theme="light"] .bg-\[\#0A1624\]\/60,
+[data-theme="light"] .bg-\[\#09090B\],
+[data-theme="light"] .bg-\[\#09090B\]\/92,
+[data-theme="light"] .bg-\[\#0A0A0D\]\/96,
+[data-theme="light"] .bg-\[\#050507\]\/82 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
 }
+
+/* Tarjetas sólidas obsidian convertidas a equivalentes pastel limpios en modo claro */
+[data-theme="light"] .bg-\[\#0C1219\] { background-color: #EEF6FC !important; }
+[data-theme="light"] .bg-\[\#0B1513\] { background-color: #ECFDF5 !important; }
+[data-theme="light"] .bg-\[\#16120B\] { background-color: #FFFBEB !important; }
+[data-theme="light"] .bg-\[\#130F1A\] { background-color: #F5F3FF !important; }
+[data-theme="light"] .bg-\[\#180D11\] { background-color: #FFF1F2 !important; }
+[data-theme="light"] .bg-\[\#062635\] { background-color: #E0F2FE !important; }
 
 [data-theme="light"] .bg-white\/5,
 [data-theme="light"] .bg-white\/6,
@@ -942,8 +958,11 @@ body::-webkit-scrollbar,
 [data-theme="light"] .bg-white\/\[0\.045\],
 [data-theme="light"] .bg-white\/\[0\.05\],
 [data-theme="light"] .bg-white\/\[0\.06\],
-[data-theme="light"] .bg-white\/\[0\.075\] {
-  background-color: rgba(15, 23, 42, 0.05) !important;
+[data-theme="light"] .bg-white\/\[0\.075\],
+[data-theme="light"] .bg-white\/\[0\.08\],
+[data-theme="light"] .bg-white\/\[0\.10\],
+[data-theme="light"] .bg-white\/\[0\.14\] {
+  background-color: rgba(15, 23, 42, 0.055) !important;
 }
 
 [data-theme="light"] .bg-slate-800 {
@@ -958,9 +977,10 @@ body::-webkit-scrollbar,
 [data-theme="light"] .border-white\/14,
 [data-theme="light"] .border-white\/15,
 [data-theme="light"] .border-white\/30,
+[data-theme="light"] .border-white\/\[0\.08\],
 [data-theme="light"] .border-slate-800,
 [data-theme="light"] .border-slate-800\/80 {
-  border-color: rgba(15, 23, 42, 0.1) !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
 }
 
 [data-theme="light"] .divide-white\/6 > :not(:first-child) {
