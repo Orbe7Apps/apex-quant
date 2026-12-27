@@ -888,28 +888,25 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
       </div>
 
 
-      {/* Historial de auditorías (Minimal Glass, escaneable y desplegable) */}
-      <section className="gq-card overflow-hidden rounded-[22px]">
-        <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-3 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]" />
-            <div className="min-w-0">
-              <h3 className="truncate text-[13.5px] font-bold tracking-tight text-white sm:text-base">
-                Historial de auditorías
-              </h3>
-              <p className="truncate text-[10.5px] text-slate-400">
-                Toca una fecha para ver el detalle
-              </p>
-            </div>
+      {/* Historial de auditorías (Obsidian limpio sin caja exterior) */}
+      <section className="space-y-3 pt-2">
+        <div className="flex items-baseline justify-between gap-2 px-1">
+          <div className="min-w-0">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+              Historial de auditorías
+            </h3>
+            <p className="mt-0.5 text-[11px] text-zinc-500">
+              Toca una fecha para ver el detalle
+            </p>
           </div>
-          <span className="gq-dark-pill font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-slate-200">
+          <span className="font-mono-num shrink-0 text-[10.5px] font-semibold text-zinc-500">
             {auditoriasFiltradas.length} {auditoriasFiltradas.length === 1 ? 'día' : 'días'}
           </span>
         </div>
 
-        <div className="space-y-2 px-3 pb-3.5 sm:px-4">
+        <div className="space-y-2">
           {auditoriasFiltradas.length === 0 ? (
-            <p className="rounded-2xl border border-white/8 bg-white/[0.025] px-4 py-8 text-center text-xs text-slate-400">
+            <p className="rounded-2xl bg-white/[0.03] px-4 py-8 text-center text-xs text-zinc-500">
               Sin auditorías registradas para este filtro.
             </p>
           ) : (
@@ -928,41 +925,41 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
               const scorePct = played > 0 ? Math.round((wins / played) * 100) : null
               const scoreCls =
                 scorePct === null
-                  ? 'border-white/12 bg-white/6 text-slate-300'
+                  ? 'bg-white/[0.06] text-zinc-300'
                   : scorePct >= 60
-                    ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
+                    ? 'bg-emerald-500/15 text-emerald-300'
                     : scorePct >= 40
-                      ? 'border-amber-400/30 bg-amber-500/15 text-amber-300'
-                      : 'border-rose-400/30 bg-rose-500/15 text-rose-300'
+                      ? 'bg-amber-500/15 text-amber-300'
+                      : 'bg-rose-500/15 text-rose-300'
 
               return (
                 <article
                   key={key}
-                  className="gq-row overflow-hidden rounded-2xl"
+                  className="overflow-hidden rounded-2xl bg-white/[0.03]"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenAuditKey(isOpen ? '__none__' : key)}
-                    className="flex w-full items-center justify-between gap-2.5 px-3.5 py-3 text-left"
+                    className="gq-tap flex w-full items-center justify-between gap-2.5 px-4 py-3 text-left transition hover:bg-white/[0.03]"
                     aria-expanded={isOpen}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="font-mono-num text-[13px] font-bold text-white whitespace-nowrap">
+                      <span className="font-mono-num whitespace-nowrap text-[13px] font-bold text-white">
                         {formatAuditDate(a.fecha)}
                       </span>
-                      <span className="truncate rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[10px] font-semibold text-slate-300">
+                      <span className="truncate rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold text-zinc-400">
                         {a.deporte}
                       </span>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
                       {played > 0 && (
-                        <span className={`font-mono-num inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold ${scoreCls}`}>
+                        <span className={`font-mono-num inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold ${scoreCls}`}>
                           {wins}/{played}
                         </span>
                       )}
                       <ChevronDown
-                        className={`h-4 w-4 text-slate-400 transition-transform duration-300 ${
+                        className={`h-4 w-4 text-zinc-500 transition-transform duration-300 ${
                           isOpen ? 'rotate-180 text-white' : ''
                         }`}
                       />
@@ -970,7 +967,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                   </button>
 
                   {isOpen && (
-                    <div className="gq-fade-up space-y-2.5 bg-black/15 px-3.5 py-3">
+                    <div className="gq-fade-up space-y-2.5 px-4 pb-3.5 pt-1">
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {tickets.map((item) => (
                           <AuditTicketRow key={item.label} label={item.label} value={item.value} />
@@ -978,13 +975,13 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                       </div>
 
                       {a.ajuste && (
-                        <div className="flex items-start gap-2.5 rounded-2xl border border-white/8 bg-white/[0.035] px-3 py-2.5">
+                        <div className="flex items-start gap-2.5 rounded-2xl bg-white/[0.04] px-3 py-2.5">
                           <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
                           <div className="min-w-0">
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                               Qué aprendió el modelo
                             </p>
-                            <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-200">
+                            <p className="mt-0.5 text-[11.5px] leading-relaxed text-zinc-200">
                               {a.ajuste}
                             </p>
                           </div>
