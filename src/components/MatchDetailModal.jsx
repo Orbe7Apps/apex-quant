@@ -722,13 +722,11 @@ function safeGlowColor(hex, fallback) {
   const r = parseInt(s.slice(1, 3), 16)
   const g = parseInt(s.slice(3, 5), 16)
   const b = parseInt(s.slice(5, 7), 16)
-  // Relative luminance (0..255). Lift dark colors (e.g. Aston Villa claret, navy, black)
-  // while preserving their hue so stat numbers and bars pop cleanly on dark UI.
+  // Keep authentic official team colors intact; only brighten near-black colors
+  // so they remain distinguishable against the pure OLED #000000 background.
   const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-  if (lum >= 115) return s
-  const lift = lum < 25 ? 0.62 : (132 - lum) / 220
-  const mix = (c) => Math.min(255, Math.round(c + (255 - c) * Math.max(0.28, Math.min(0.65, lift))))
-  return `#${[mix(r), mix(g), mix(b)].map((c) => c.toString(16).padStart(2, '0')).join('')}`
+  if (lum < 18) return '#94A3B8'
+  return s
 }
 
 function parseStatNum(raw) {
@@ -1480,11 +1478,29 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const momentumData = buildMomentumData()
   const bentoTiles = buildBentoTiles()
 
-  // Métricas porcentuales rápidas para los anillos en Stats
-  const ringCandidates = ['possessionPct', 'fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct']
-  const pctRings = (liveStats?.stats || [])
-    .filter((s) => ringCandidates.includes(s.name))
+  // Métricas rápidas para los 3 anillos en Stats (NBA, Fútbol y Baseball)
+  const ringCandidates = [
+    'fieldGoalPct',
+    'threePointFieldGoalPct',
+    'freeThrowPct',
+    'possessionPct',
+    'shotsOnTarget',
+    'wonCorners',
+    'totalShots',
+    'passPct',
+  ]
+  const rawPctRings = ringCandidates
+    .map((key) => (liveStats?.stats || []).find((s) => s.name === key))
+    .filter(Boolean)
     .slice(0, 3)
+  const pctRings = rawPctRings.map((s) => {
+    if (s.name !== 'passPct') return s
+    const fmt = (v) => {
+      const n = parseStatNum(v)
+      return n !== null ? (n <= 1 ? `${Math.round(n * 100)}%` : `${Math.round(n)}%`) : v
+    }
+    return { ...s, home: fmt(s.home), away: fmt(s.away) }
+  })
 
   return (
     <div
@@ -1827,22 +1843,31 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     }
 
                 return (
-                  <div
-                    key={`hero-${activeCat}-${spotlight.abbr}`}
-                    className="gq-spotlight-in relative -mx-3.5 overflow-hidden px-4 pt-4 pb-2"
-                  >
+                  <div className="relative -mx-3.5 overflow-hidden px-4 pt-3 pb-2">
                     {/* Aura radial suave centrada sin bordes ni corte horizontal */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background: isLightTheme
-                          ? `radial-gradient(ellipse 68% 82% at 50% 48%, ${spotlight.glow}22 0%, transparent 72%)`
-                          : `radial-gradient(ellipse 64% 84% at 50% 48%, ${spotlight.glow}3D 0%, transparent 70%)`,
+                          ? `radial-gradient(ellipse 68% 82% at 50% 52%, ${spotlight.glow}22 0%, transparent 72%)`
+                          : `radial-gradient(ellipse 64% 84% at 50% 52%, ${spotlight.glow}3D 0%, transparent 70%)`,
                       }}
                     />
 
-                    <div className="relative z-10 mx-auto flex w-fit max-w-full items-center justify-center gap-4 px-2">
+                    {/* Etiqueta estática centrada arriba del jugador */}
+                    <div className="relative z-10 mb-2.5 flex justify-center">
+                      <span
+                        className="inline-flex items-center rounded-full bg-white/[0.08] px-3 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-zinc-200 ring-1 ring-white/[0.08]"
+                      >
+                        {isFinal ? 'MVP del partido' : 'Líder del duelo'}
+                      </span>
+                    </div>
+
+                    <div
+                      key={`hero-${activeCat}-${spotlight.abbr}`}
+                      className="gq-spotlight-in relative z-10 mx-auto flex w-fit max-w-full items-center justify-center gap-4 px-2"
+                    >
                       <div className="gq-hero-pop flex items-end justify-center">
                         <PlayerVisual
                           item={spotlight.item}
@@ -1854,16 +1879,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       </div>
 
                       <div className="min-w-0">
-                        <span
-                          className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.14em]"
-                          style={{
-                            backgroundColor: isLightTheme ? `${spotlight.glow}22` : `${spotlight.glow}2E`,
-                            color: isLightTheme ? '#0F172A' : spotlight.glow,
-                          }}
-                        >
-                          {isFinal ? 'MVP' : 'Líder'} · {catShort(activeCat)}
-                        </span>
-                        <p className="mt-1.5 truncate text-[21px] font-black leading-[1.08] tracking-tight text-white">
+                        <p className="truncate text-[21px] font-black leading-[1.08] tracking-tight text-white">
                           {spotlight.item?.player || '—'}
                         </p>
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-zinc-400">
