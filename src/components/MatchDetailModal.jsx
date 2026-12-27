@@ -2055,15 +2055,46 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               )}
 
-              {/* 4. Picks del modelo (con análisis completo preservado) */}
+              {/* 4. Picks del modelo (encapsulados según el color de su boleto) */}
               {picks.length > 0 && (
-                <div className="space-y-2">
+                <div className="space-y-3 pt-1">
                   {picks.map((p, idx) => {
                     const light = getTrafficLight(p.probabilidad)
+                    const labelLow = String(p.boleto || '').toLowerCase()
+                    const ticketTheme = labelLow.includes('doble')
+                      ? {
+                          cls: 'border-sky-400/20 bg-sky-500/[0.06]',
+                          glow: 'radial-gradient(circle at 0% 0%, rgba(56,189,248,0.14) 0%, transparent 60%)',
+                          dot: 'bg-sky-400',
+                        }
+                      : labelLow.includes('combinada 1')
+                        ? {
+                            cls: 'border-emerald-400/20 bg-emerald-500/[0.06]',
+                            glow: 'radial-gradient(circle at 0% 0%, rgba(52,211,153,0.14) 0%, transparent 60%)',
+                            dot: 'bg-emerald-400',
+                          }
+                        : labelLow.includes('combinada 2')
+                          ? {
+                              cls: 'border-amber-400/20 bg-amber-500/[0.06]',
+                              glow: 'radial-gradient(circle at 0% 0%, rgba(251,191,36,0.13) 0%, transparent 60%)',
+                              dot: 'bg-amber-400',
+                            }
+                          : {
+                              cls: 'border-purple-400/22 bg-purple-500/[0.07]',
+                              glow: 'radial-gradient(circle at 0% 0%, rgba(192,132,252,0.15) 0%, transparent 60%)',
+                              dot: 'bg-purple-400',
+                            }
                     return (
-                      <div key={`${p.boleto}-${idx}`} className="space-y-2 border-t border-white/[0.07] px-1 pt-4 pb-2">
+                      <div
+                        key={`${p.boleto}-${idx}`}
+                        className={`space-y-2.5 rounded-2xl border p-3.5 ${ticketTheme.cls}`}
+                        style={!isLightTheme ? { backgroundImage: ticketTheme.glow } : undefined}
+                      >
                         <div className="flex items-center justify-between gap-2">
-                          <span className={`truncate text-[10.5px] font-bold ${p.color}`}>{p.boleto}</span>
+                          <span className={`inline-flex min-w-0 items-center gap-1.5 truncate text-[10.5px] font-bold ${p.color}`}>
+                            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${ticketTheme.dot}`} aria-hidden="true" />
+                            <span className="truncate">{p.boleto}</span>
+                          </span>
                           <span className={`shrink-0 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono-num text-[10px] font-bold ${light.bg} ${light.border} ${light.text}`}>
                             <span className={`h-1.5 w-1.5 rounded-full ${light.dot}`} />{p.probabilidad}%
                           </span>
