@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-26",
     "auditado": false,
-    "actualizadoEn": "2026-12-26T22:23:37.510Z",
+    "actualizadoEn": "2026-12-27T01:09:02.782Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -134,36 +134,11 @@
     "nba": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
-        "subtitulo": "Selecciones con alta solidez estadística y control de ritmo en la jornada",
+        "subtitulo": "Selecciones con respaldo estadístico sólido en la primera mitad y rendimiento visitante.",
         "unidades": 0.75,
         "unidadesUnSoloDeporte": 1.5,
-        "probConjunta": 50.4,
+        "probConjunta": 72,
         "selecciones": [
-          {
-            "partidoId": "nba-401910190",
-            "liga": "NBA",
-            "local": {
-              "nombre": "Nets",
-              "corto": "BKN",
-              "color": "#000000",
-              "secundario": "#FFFFFF",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-              "record": "11-19"
-            },
-            "visitante": {
-              "nombre": "Pelicans",
-              "corto": "NO",
-              "color": "#0A2240",
-              "secundario": "#B4975A",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-              "record": "8-24"
-            },
-            "mercado": "Nets ML (-134)",
-            "probabilidad": 70,
-            "nota": "Brooklyn promedia 109.8 puntos con un 37% en triples y recibe a unos Pelicans en racha de 6 derrotas y 118.6 puntos en contra por juego. Los Nets muestran mejor consistencia en casa frente a un rival con récord de 4-9 en carretera.",
-            "riesgo": "La ofensiva de Brooklyn puede atascarse si J. Randle no encuentra fluidez en la pintura, permitiendo que Nueva Orleans se mantenga en partido durante el último cuarto.",
-            "edge": "La cuota ML de -134 ofrece excelente valor frente a un spread de -2.5, permitiendo asegurar el triunfo simple sin depender del margen exacto de puntos."
-          },
           {
             "partidoId": "nba-401910194",
             "liga": "NBA",
@@ -183,11 +158,11 @@
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
               "record": "21-11"
             },
-            "mercado": "1H Grizzlies -5.5",
+            "mercado": "1H Memphis Grizzlies -5.5",
             "probabilidad": 72,
-            "nota": "Memphis llega con un sólido registro de 21-11 y 12-3 como visitante, promediando 115.5 puntos por partido con un 47% en tiros de campo. Los Clippers sufren múltiples bajas sensibles como Darius Garland y Bradley Beal, acumulando un récord de 6-23.",
-            "riesgo": "Un posible repunte anímico de los Clippers en los primeros minutos o la rotación profunda de los Grizzlies podría reducir la ventaja antes del descanso.",
-            "edge": "Apostar a la primera mitad (1H) mitiga el riesgo de garbage time o relajación defensiva de Memphis en el cuarto periodo tras asegurar una ventaja amplia."
+            "nota": "Memphis domina con un excelente registro visitante de 12-3 y un promedio de 115.5 puntos por encuentro, enfrentando a unos Clippers diezmados (6-23 global) sin Darius Garland ni Bradley Beal. La defensa de los Clippers concede 115.8 puntos por noche y acumula un preocupante 2-8 en sus últimos diez partidos.",
+            "riesgo": "El amplio margen del hándicap y la posibilidad de una relajación en el segundo tiempo por parte de los visitantes representan el principal riesgo de la selección.",
+            "edge": "Apostar a la primera mitad (1H) mitiga el riesgo de garbage time y aprovecha la superioridad neta de los Grizzlies desde el salto inicial frente a un rival colapsado por las bajas."
           }
         ]
       },

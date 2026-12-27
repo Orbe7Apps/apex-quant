@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-26T22:23:37.510Z",
+  "actualizadoEn": "2026-12-27T01:09:02.782Z",
   "jornada": "2026-12-26",
   "cicloActual": "Parte médico vespertino NBA (6:00 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada selectiva con bloqueo preventivo en duelos de alta paridad y múltiples bajas, priorizando el dominio visitante de Memphis y la recuperación local de Brooklyn.",
+  "notaOperativa": "NBA: Jornada condicionada por múltiples bajas críticas y alta varianza en los spreads amplios, priorizando mercados de 1H y totales controlados.",
   "cartelera": [
     {
       "id": "futbol-401878737",
@@ -227,15 +227,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "4:30 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Hawks",
         "corto": "ATL",
         "color": "#C8102E",
         "secundario": "#FDB927",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-        "record": "18-11"
+        "record": "18-12"
       },
       "visitante": {
         "nombre": "Hornets",
@@ -243,9 +243,9 @@
         "color": "#008CA8",
         "secundario": "#1D1060",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
-        "record": "11-18"
+        "record": "12-18"
       },
-      "contexto": "State Farm Arena · Récord 18-11 vs 11-18 · Marcador: 91-95",
+      "contexto": "State Farm Arena · Récord 18-12 vs 12-18 · Marcador: 107-111",
       "filtro": "bloqueado"
     },
     {
@@ -254,15 +254,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "6:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Jazz",
         "corto": "UTA",
         "color": "#4E008E",
         "secundario": "#79A3DC",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
-        "record": "8-23"
+        "record": "8-24"
       },
       "visitante": {
         "nombre": "Pacers",
@@ -270,9 +270,9 @@
         "color": "#0C2340",
         "secundario": "#FFD520",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-        "record": "13-17"
+        "record": "14-17"
       },
-      "contexto": "Delta Center · Récord 8-23 vs 13-17 · Marcador: 6-14",
+      "contexto": "Delta Center · Récord 8-24 vs 14-17 · Marcador: 114-118",
       "filtro": "bloqueado"
     },
     {
@@ -281,8 +281,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "7:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Nets",
         "corto": "BKN",
@@ -299,9 +299,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
         "record": "8-24"
       },
-      "contexto": "Barclays Center · Récord 11-19 vs 8-24",
-      "filtro": "aprobado",
-      "linea": "BKN -2.5 · O/U 223.5"
+      "contexto": "Barclays Center · Récord 11-19 vs 8-24 · Marcador: 93-91",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910191",
@@ -309,8 +308,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "8:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Magic",
         "corto": "ORL",
@@ -327,9 +326,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
         "record": "12-18"
       },
-      "contexto": "Kia Center · Récord 15-14 vs 12-18",
-      "filtro": "trampa",
-      "linea": "ORL -3.5 · O/U 216.5"
+      "contexto": "Kia Center · Récord 15-14 vs 12-18 · Marcador: 40-49",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910192",
@@ -413,7 +411,7 @@
       },
       "contexto": "Intuit Dome · Récord 6-23 vs 21-11",
       "filtro": "aprobado",
-      "linea": "MEM -9.5 · O/U 222.5"
+      "linea": "MEM -9.5 · O/U 221.5"
     }
   ],
   "futbol": {
@@ -591,36 +589,11 @@
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selecciones con alta solidez estadística y control de ritmo en la jornada",
+      "subtitulo": "Selecciones con respaldo estadístico sólido en la primera mitad y rendimiento visitante.",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 50.4,
+      "probConjunta": 72,
       "selecciones": [
-        {
-          "partidoId": "nba-401910190",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Nets",
-            "corto": "BKN",
-            "color": "#000000",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-            "record": "11-19"
-          },
-          "visitante": {
-            "nombre": "Pelicans",
-            "corto": "NO",
-            "color": "#0A2240",
-            "secundario": "#B4975A",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-            "record": "8-24"
-          },
-          "mercado": "Nets ML (-134)",
-          "probabilidad": 70,
-          "nota": "Brooklyn promedia 109.8 puntos con un 37% en triples y recibe a unos Pelicans en racha de 6 derrotas y 118.6 puntos en contra por juego. Los Nets muestran mejor consistencia en casa frente a un rival con récord de 4-9 en carretera.",
-          "riesgo": "La ofensiva de Brooklyn puede atascarse si J. Randle no encuentra fluidez en la pintura, permitiendo que Nueva Orleans se mantenga en partido durante el último cuarto.",
-          "edge": "La cuota ML de -134 ofrece excelente valor frente a un spread de -2.5, permitiendo asegurar el triunfo simple sin depender del margen exacto de puntos."
-        },
         {
           "partidoId": "nba-401910194",
           "liga": "NBA",
@@ -640,47 +613,21 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
             "record": "21-11"
           },
-          "mercado": "1H Grizzlies -5.5",
+          "mercado": "1H Memphis Grizzlies -5.5",
           "probabilidad": 72,
-          "nota": "Memphis llega con un sólido registro de 21-11 y 12-3 como visitante, promediando 115.5 puntos por partido con un 47% en tiros de campo. Los Clippers sufren múltiples bajas sensibles como Darius Garland y Bradley Beal, acumulando un récord de 6-23.",
-          "riesgo": "Un posible repunte anímico de los Clippers en los primeros minutos o la rotación profunda de los Grizzlies podría reducir la ventaja antes del descanso.",
-          "edge": "Apostar a la primera mitad (1H) mitiga el riesgo de garbage time o relajación defensiva de Memphis en el cuarto periodo tras asegurar una ventaja amplia."
+          "nota": "Memphis domina con un excelente registro visitante de 12-3 y un promedio de 115.5 puntos por encuentro, enfrentando a unos Clippers diezmados (6-23 global) sin Darius Garland ni Bradley Beal. La defensa de los Clippers concede 115.8 puntos por noche y acumula un preocupante 2-8 en sus últimos diez partidos.",
+          "riesgo": "El amplio margen del hándicap y la posibilidad de una relajación en el segundo tiempo por parte de los visitantes representan el principal riesgo de la selección.",
+          "edge": "Apostar a la primera mitad (1H) mitiga el riesgo de garbage time y aprovecha la superioridad neta de los Grizzlies desde el salto inicial frente a un rival colapsado por las bajas."
         }
       ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Acumulada balanceada basada en rendimiento visitante y tendencias anotadoras",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 75,
-      "selecciones": [
-        {
-          "partidoId": "nba-401910194",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Clippers",
-            "corto": "LAC",
-            "color": "#12173F",
-            "secundario": "#C8102E",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-            "record": "6-23"
-          },
-          "visitante": {
-            "nombre": "Grizzlies",
-            "corto": "MEM",
-            "color": "#5D76A9",
-            "secundario": "#12173F",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-            "record": "21-11"
-          },
-          "mercado": "Grizzlies ML (-372)",
-          "probabilidad": 75,
-          "nota": "Memphis domina con un 71.6% de probabilidad proyectada por el predictor y un diferencial de 115.5 puntos a favor contra una defensiva de Clippers que permite 115.8 puntos por noche.",
-          "riesgo": "La cuota elevada requiere combinarse cuidadosamente, y el exceso de confianza fuera de casa ante planteles urgidos puede generar baches temporales.",
-          "edge": "Ancla perfecta para una combinada gracias a la superioridad abrumadora en los splits de carretera (12-3) frente a los locales (5-9)."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
@@ -691,27 +638,6 @@
       "selecciones": []
     },
     "trampa": [
-      {
-        "partidoId": "nba-401910191",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Magic",
-          "corto": "ORL",
-          "color": "#0150B5",
-          "secundario": "#9CA0A3",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-          "record": "15-14"
-        },
-        "visitante": {
-          "nombre": "Raptors",
-          "corto": "TOR",
-          "color": "#D91244",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-          "record": "12-18"
-        },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 3.5) con múltiples bajas confirmadas en ambos equipos (4 vs 3 Out)."
-      },
       {
         "partidoId": "nba-401910192",
         "liga": "NBA",
@@ -731,7 +657,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
           "record": "17-13"
         },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 4.5) con múltiples bajas confirmadas en ambos equipos (3 vs 3 Out)."
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 4.5) con múltiples bajas confirmadas en ambos equipos (2 vs 3 Out)."
       },
       {
         "partidoId": "nba-401910193",
@@ -752,161 +678,21 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
           "record": "15-15"
         },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 2.5) con múltiples bajas confirmadas en ambos equipos (2 vs 4 Out)."
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 2.5) con múltiples bajas confirmadas en ambos equipos (4 vs 3 Out)."
       }
     ],
     "estadoAnalisis": "completo"
   },
   "parleySonador": {
-    "cintillo": "NBA",
+    "cintillo": "COMBINADO MULTI-DEPORTE",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
-    "selecciones": [
-      {
-        "partidoId": "nba-401910190",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Nets",
-          "corto": "BKN",
-          "color": "#000000",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-          "record": "11-19"
-        },
-        "visitante": {
-          "nombre": "Pelicans",
-          "corto": "NO",
-          "color": "#0A2240",
-          "secundario": "#B4975A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-          "record": "8-24"
-        },
-        "mercado": "Brooklyn Nets ML",
-        "probabilidad": 58
-      },
-      {
-        "partidoId": "nba-401910194",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Clippers",
-          "corto": "LAC",
-          "color": "#12173F",
-          "secundario": "#C8102E",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-          "record": "6-23"
-        },
-        "visitante": {
-          "nombre": "Grizzlies",
-          "corto": "MEM",
-          "color": "#5D76A9",
-          "secundario": "#12173F",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-          "record": "21-11"
-        },
-        "mercado": "Memphis Grizzlies -5.5",
-        "probabilidad": 68
-      }
-    ]
+    "selecciones": []
   },
   "parleySonadorCombinado": {
     "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
     "unidades": 0.1,
-    "selecciones": [
-      {
-        "partidoId": "nba-401910190",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Nets",
-          "corto": "BKN",
-          "color": "#000000",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-          "record": "11-19"
-        },
-        "visitante": {
-          "nombre": "Pelicans",
-          "corto": "NO",
-          "color": "#0A2240",
-          "secundario": "#B4975A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-          "record": "8-24"
-        },
-        "mercado": "Brooklyn Nets ML y Over 223.5",
-        "probabilidad": 54
-      },
-      {
-        "partidoId": "nba-401910194",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Clippers",
-          "corto": "LAC",
-          "color": "#12173F",
-          "secundario": "#C8102E",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-          "record": "6-23"
-        },
-        "visitante": {
-          "nombre": "Grizzlies",
-          "corto": "MEM",
-          "color": "#5D76A9",
-          "secundario": "#12173F",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-          "record": "21-11"
-        },
-        "mercado": "Memphis Grizzlies -9.5 y Over 222.5",
-        "probabilidad": 60
-      },
-      {
-        "partidoId": "nba-401910190",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Nets",
-          "corto": "BKN",
-          "color": "#000000",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-          "record": "11-19"
-        },
-        "visitante": {
-          "nombre": "Pelicans",
-          "corto": "NO",
-          "color": "#0A2240",
-          "secundario": "#B4975A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-          "record": "8-24"
-        },
-        "mercado": "Brooklyn Nets -2.5",
-        "probabilidad": 55
-      },
-      {
-        "partidoId": "nba-401910194",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Clippers",
-          "corto": "LAC",
-          "color": "#12173F",
-          "secundario": "#C8102E",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-          "record": "6-23"
-        },
-        "visitante": {
-          "nombre": "Grizzlies",
-          "corto": "MEM",
-          "color": "#5D76A9",
-          "secundario": "#12173F",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-          "record": "21-11"
-        },
-        "mercado": "Memphis Grizzlies Ganador por 10+ puntos",
-        "probabilidad": 62
-      }
-    ]
+    "selecciones": []
   },
   "calibracion": {
     "aciertoPorMercado": [
