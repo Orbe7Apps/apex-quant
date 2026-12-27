@@ -1860,7 +1860,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       <span
                         className="inline-flex items-center rounded-full bg-white/[0.08] px-3 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-zinc-200 ring-1 ring-white/[0.08]"
                       >
-                        {isFinal ? 'MVP del partido' : 'Líder del duelo'}
+                        Líderes del partido
                       </span>
                     </div>
 
