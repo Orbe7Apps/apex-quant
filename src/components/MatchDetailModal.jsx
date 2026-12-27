@@ -2077,44 +2077,73 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {picks.length > 0 && (
                 <div className="space-y-3 pt-1">
                   {picks.map((p, idx) => {
-                    const light = getTrafficLight(p.probabilidad)
                     const labelLow = String(p.boleto || '').toLowerCase()
                     const ticketTheme = labelLow.includes('doble')
                       ? {
-                          cls: 'border-sky-400/20 bg-sky-500/[0.06]',
-                          dot: 'bg-sky-400',
+                          bg: 'rgba(56, 189, 248, 0.06)',
+                          border: 'rgba(255, 255, 255, 0.08)',
+                          dot: '#38BDF8',
+                          text: 'text-[#7DD3FC]',
                         }
                       : labelLow.includes('combinada 1')
                         ? {
-                            cls: 'border-emerald-400/20 bg-emerald-500/[0.06]',
-                            dot: 'bg-emerald-400',
+                            bg: 'rgba(52, 211, 153, 0.06)',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            dot: '#34D399',
+                            text: 'text-emerald-300',
                           }
                         : labelLow.includes('combinada 2')
                           ? {
-                              cls: 'border-amber-400/20 bg-amber-500/[0.06]',
-                              dot: 'bg-amber-400',
+                              bg: 'rgba(251, 191, 36, 0.06)',
+                              border: 'rgba(255, 255, 255, 0.08)',
+                              dot: '#FBBF24',
+                              text: 'text-amber-300',
                             }
                           : {
-                              cls: 'border-purple-400/20 bg-purple-500/[0.06]',
-                              dot: 'bg-purple-400',
+                              bg: 'rgba(192, 132, 252, 0.06)',
+                              border: 'rgba(255, 255, 255, 0.08)',
+                              dot: '#C084FC',
+                              text: 'text-purple-300',
                             }
                     return (
                       <div
                         key={`${p.boleto}-${idx}`}
-                        className={`space-y-2.5 rounded-2xl border p-3.5 ${ticketTheme.cls}`}
+                        className="space-y-2.5 rounded-2xl border p-3.5"
+                        style={
+                          !isLightTheme
+                            ? { backgroundColor: ticketTheme.bg, borderColor: ticketTheme.border }
+                            : undefined
+                        }
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className={`inline-flex min-w-0 items-center gap-1.5 truncate text-[10.5px] font-bold ${p.color}`}>
-                            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${ticketTheme.dot}`} aria-hidden="true" />
+                          <span className={`inline-flex min-w-0 items-center gap-1.5 truncate text-[10.5px] font-bold ${ticketTheme.text}`}>
+                            <span
+                              className="h-1.5 w-1.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: ticketTheme.dot }}
+                              aria-hidden="true"
+                            />
                             <span className="truncate">{p.boleto}</span>
                           </span>
-                          <span className={`shrink-0 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono-num text-[10px] font-bold ${light.bg} ${light.border} ${light.text}`}>
-                            <span className={`h-1.5 w-1.5 rounded-full ${light.dot}`} />{p.probabilidad}%
+                          <span
+                            className={`shrink-0 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono-num text-[10px] font-bold ${ticketTheme.text}`}
+                            style={{ backgroundColor: `${ticketTheme.dot}1F`, borderColor: `${ticketTheme.dot}40` }}
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{ backgroundColor: ticketTheme.dot }}
+                            />
+                            {p.probabilidad}%
                           </span>
                         </div>
                         <p className="text-[13.5px] font-bold leading-snug text-white">{p.mercado}</p>
                         <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
-                          <div className="gq-bar-grow h-full rounded-full" style={{ width: `${Math.min(100, Math.max(5, p.probabilidad))}%`, backgroundColor: light.color }} />
+                          <div
+                            className="gq-bar-grow h-full rounded-full"
+                            style={{
+                              width: `${Math.min(100, Math.max(5, p.probabilidad))}%`,
+                              backgroundColor: ticketTheme.dot,
+                            }}
+                          />
                         </div>
                         {p.nota && <p className="text-[11.5px] leading-relaxed text-slate-300">{p.nota}</p>}
                         {p.riesgo && (
@@ -2204,7 +2233,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {/* 6. Tarjeta encapsulada Trampa (sin línea degradada, mismo estilo que jugadas) */}
               {trampaInfo && (
                 <div
-                  className="space-y-1.5 rounded-2xl border border-rose-400/20 bg-rose-500/[0.07] p-3.5"
+                  className="space-y-1.5 rounded-2xl border p-3.5"
+                  style={
+                    !isLightTheme
+                      ? { backgroundColor: 'rgba(244, 63, 94, 0.07)', borderColor: 'rgba(255, 255, 255, 0.08)' }
+                      : undefined
+                  }
                 >
                   <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-rose-300">
                     <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
