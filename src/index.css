@@ -715,22 +715,19 @@ body {
   box-shadow: 0 0 12px rgba(var(--gq-accent-rgb), 0.8) !important;
 }
 
+html,
+body,
+.gq-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
 .gq-scrollbar::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-.gq-scrollbar::-webkit-scrollbar-track {
-  background: rgba(7, 19, 31, 0.6);
-}
-
-.gq-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(var(--gq-accent-rgb), 0.28);
-  border-radius: 9999px;
-}
-
-.gq-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(var(--gq-accent-rgb), 0.48);
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* =====================================================================
