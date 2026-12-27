@@ -149,33 +149,56 @@ export function BancaTab({
         </div>
 
         {/* Input grande limpio + botón borrar */}
-        <div className="flex items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-[#0C1219] px-4 py-3">
-          <span className="font-mono-num shrink-0 text-lg font-black text-[#38BDF8]">
-            {currency === 'Bs' ? 'Bs' : '$'}
-          </span>
-          <input
-            type="number"
-            min="0"
-            step="any"
-            inputMode="decimal"
-            value={hasBankroll ? bankroll : ''}
-            onChange={(e) => {
-              const val = e.target.value === '' ? 0 : Math.max(0, Number(e.target.value) || 0)
-              onBankrollChange?.(val)
-            }}
-            placeholder={currency === 'Bs' ? '1000' : '100'}
-            aria-label="Monto total de tu banca"
-            className="font-mono-num min-w-0 flex-1 bg-transparent text-2xl font-black tracking-tight text-white placeholder-zinc-600 outline-none"
-          />
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-[#0C1219] px-4 py-3">
+            <span className="font-mono-num shrink-0 text-lg font-black text-[#38BDF8]">
+              {currency === 'Bs' ? 'Bs' : '$'}
+            </span>
+            <input
+              type="text"
+              inputMode="decimal"
+              value={hasBankroll ? String(bankroll) : ''}
+              onChange={(e) => {
+                const raw = e.target.value.replace(/\s/g, '')
+                if (raw === '') {
+                  onBankrollChange?.(0)
+                  return
+                }
+                let normalized = raw
+                if (currency === 'Bs') {
+                  // En Bs (es-VE): si hay punto(s) de miles (ej. 4.800 o 480.000) quitarlos; coma = decimal
+                  if (/^\d{1,3}(\.\d{3})+(,\d*)?$/.test(raw)) {
+                    normalized = raw.replace(/\./g, '').replace(',', '.')
+                  } else {
+                    normalized = raw.replace(',', '.')
+                  }
+                } else {
+                  normalized = raw.replace(/,/g, '')
+                }
+                const parsed = Number(normalized)
+                if (Number.isFinite(parsed) && parsed >= 0) {
+                  onBankrollChange?.(parsed)
+                }
+              }}
+              placeholder={currency === 'Bs' ? '4800' : '100'}
+              aria-label="Monto total de tu banca"
+              className="font-mono-num min-w-0 flex-1 bg-transparent text-2xl font-black tracking-tight text-white placeholder-zinc-600 outline-none"
+            />
+            {hasBankroll && (
+              <button
+                type="button"
+                onClick={() => onBankrollChange?.(0)}
+                className="gq-tap flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-zinc-400 transition hover:bg-white/[0.14] hover:text-white"
+                aria-label="Limpiar monto"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
           {hasBankroll && (
-            <button
-              type="button"
-              onClick={() => onBankrollChange?.(0)}
-              className="gq-tap flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-zinc-400 transition hover:bg-white/[0.14] hover:text-white"
-              aria-label="Limpiar monto"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
+            <p className="px-1 font-mono-num text-[11px] font-semibold text-zinc-400">
+              Total registrado: <span className="text-white">{formatMoney(effectiveBankroll, currency)}</span>
+            </p>
           )}
         </div>
 
