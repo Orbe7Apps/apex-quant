@@ -456,20 +456,19 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
         </div>
       </div>
 
-      {/* Fila 1: Donut Acierto Global + Acierto por Nivel de Boleto + Acierto por Deporte */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <section className="gq-card overflow-hidden rounded-[22px]">
-          <div className="flex items-center justify-between px-4 pt-4 pb-2.5">
-            <h3 className="flex items-center gap-2 text-xs font-bold tracking-tight text-white sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
-              <PieChartIcon className="h-3.5 w-3.5 text-emerald-300" />
+      {/* Fila 1: Anillo Acierto Global + Rendimiento Acumulado (U) sin cajas */}
+      <div className="grid gap-8 pt-2 lg:grid-cols-2 lg:items-center">
+        <section className="space-y-2">
+          <div className="flex items-center justify-between px-1">
+            <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+              <PieChartIcon className="h-3.5 w-3.5 text-emerald-400" />
               Aciertos vs Fallos
             </h3>
-            <span className="gq-dark-pill font-mono-num rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
-              {filtro}
+            <span className="font-mono-num text-[10.5px] font-bold uppercase tracking-wider text-zinc-500">
+              {FILTER_LABELS[filtro] || filtro}
             </span>
           </div>
-          <div className="relative flex h-60 items-center justify-center p-3">
+          <div className="relative flex h-56 items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Tooltip
@@ -481,9 +480,10 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                   data={donutData}
                   dataKey="value"
                   nameKey="name"
-                  innerRadius="62%"
+                  innerRadius="74%"
                   outerRadius="86%"
-                  paddingAngle={3}
+                  cornerRadius={999}
+                  paddingAngle={4}
                   stroke="none"
                   animationDuration={850}
                 >
@@ -494,10 +494,10 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-mono-num text-3xl font-extrabold text-white">
+              <span className="font-mono-num text-4xl font-black tracking-tight text-white">
                 {animAcierto.toFixed(1)}%
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">
                 {marketData.length > 0 && marketData.every((m) => m.esReal)
                   ? 'Acierto Real'
                   : marketData.some((m) => m.esReal)
@@ -506,45 +506,110 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
               </span>
             </div>
           </div>
-          <div
-            className={`flex items-center justify-center gap-5 border-t py-2 text-[11px] font-semibold ${
-              isLight ? 'border-slate-200 bg-slate-50/90' : 'border-slate-800/80 bg-[#081523]'
-            }`}
-          >
-            <span className={`inline-flex items-center gap-1.5 ${isLight ? 'text-emerald-700' : 'text-emerald-300'}`}>
-              <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]" />
+          <div className="flex items-center justify-center gap-6 text-[11.5px] font-bold">
+            <span className={`inline-flex items-center gap-2 ${isLight ? 'text-emerald-700' : 'text-emerald-300'}`}>
+              <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
               {kpis.aciertosRound} Aciertos
             </span>
-            <span className={`inline-flex items-center gap-1.5 ${isLight ? 'text-rose-700' : 'text-rose-300'}`}>
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F43F5E]" />
+            <span className={`inline-flex items-center gap-2 ${isLight ? 'text-rose-700' : 'text-rose-300'}`}>
+              <span className="h-2 w-2 rounded-full bg-[#F43F5E]" />
               {kpis.fallosRound} Fallos
             </span>
           </div>
         </section>
 
-        <section className="gq-card overflow-hidden rounded-[22px]">
-          <div className="flex items-center justify-between px-4 pt-4 pb-2.5">
-            <h3 className="flex items-center gap-2 text-xs font-bold tracking-tight text-white sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
-              % de Acierto por Boleto
+        <section className="space-y-3">
+          <div className="flex items-baseline justify-between px-1">
+            <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+              <TrendingUp className="h-3.5 w-3.5 text-[#38BDF8]" />
+              Rendimiento Acumulado
             </h3>
-            <span className="gq-dark-pill font-mono-num rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
+            <span className="font-mono-num text-[13px] font-black text-white">
+              {kpis.uFinal.toFixed(1)} U
+            </span>
+          </div>
+
+          <div className="h-56 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart
+                data={calibracion.evolucionBankroll}
+                margin={{ top: 10, right: 8, left: -12, bottom: 0 }}
+              >
+                <defs>
+                  <linearGradient id="gqBankrollGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#38BDF8" stopOpacity={0.28} />
+                    <stop offset="75%" stopColor="#38BDF8" stopOpacity={0.04} />
+                    <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <XAxis
+                  dataKey="fecha"
+                  tick={{ fill: axisTickColor, fontSize: 10 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: axisMutedColor, fontSize: 10 }}
+                  axisLine={false}
+                  tickLine={false}
+                  domain={['dataMin - 2', 'dataMax + 2']}
+                  tickFormatter={(v) => `${Number(v).toFixed(0)}`}
+                />
+                {kpis.uInicial > 0 && (
+                  <ReferenceLine
+                    y={kpis.uInicial}
+                    stroke={axisMutedColor}
+                    strokeDasharray="3 5"
+                    strokeOpacity={0.45}
+                  />
+                )}
+                <Tooltip
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  labelStyle={chartTooltipLabelStyle}
+                  formatter={(v) => [`${Number(v).toFixed(2)} U`, 'Acumulado']}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="unidades"
+                  stroke="#38BDF8"
+                  strokeWidth={2.5}
+                  fillOpacity={1}
+                  fill="url(#gqBankrollGrad)"
+                  dot={false}
+                  activeDot={{ r: 5, fill: '#7DD3FC', stroke: '#000', strokeWidth: 2 }}
+                  animationDuration={900}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
+      </div>
+
+      {/* Fila 2: Desglose editorial por Boleto y Deporte (sin cajas) */}
+      <div className="grid gap-8 pt-2 lg:grid-cols-2">
+        <section className="space-y-3.5 px-1">
+          <div className="flex items-center justify-between">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+              Acierto por Boleto
+            </h3>
+            <span className="font-mono-num text-[10.5px] font-semibold text-zinc-500">
               {calibracion.auditorias?.length || 0} días
             </span>
           </div>
-          <div className="space-y-4 p-4">
+          <div className="space-y-4">
             {ticketRates.map((t) => (
               <div key={t.label} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-200">{t.label}</span>
-                  <span className="font-mono-num font-bold text-white">
-                    {t.pct}%{' '}
-                    <span className="text-[10px] font-normal text-slate-400">
-                      ({t.wins}/{t.total})
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[12.5px] font-semibold text-zinc-200">{t.label}</span>
+                  <div className="flex items-baseline gap-1.5 font-mono-num">
+                    <span className="text-[10.5px] text-zinc-500">
+                      {t.wins}/{t.total}
                     </span>
-                  </span>
+                    <span className="text-[15px] font-black text-white">{t.pct}%</span>
+                  </div>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                   <div
                     className="gq-bar-grow h-full rounded-full"
                     style={{
@@ -558,46 +623,45 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </div>
         </section>
 
-        <section className="gq-card overflow-hidden rounded-[22px]">
-          <div className="flex items-center justify-between px-4 pt-4 pb-2.5">
-            <h3 className="flex items-center gap-2 text-xs font-bold tracking-tight text-white sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_#FBBF24]" />
+        <section className="space-y-3.5 px-1">
+          <div className="flex items-center justify-between">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
               Acierto por Deporte
             </h3>
-            <span className="gq-dark-pill font-mono-num rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
-              REAL / BASE
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+              Real / Base
             </span>
           </div>
-          <div className="space-y-4 p-4">
+          <div className="space-y-4">
             {sportBreakdown.map((sp) => (
               <div key={sp.deporte} className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <span className="font-bold text-white">{sp.deporte}</span>
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="text-[12.5px] font-bold text-white">
+                      {FILTER_LABELS[sp.deporte] || sp.deporte}
+                    </span>
                     {sp.origen === 'real' && (
-                      <span className="rounded-full border border-emerald-400/30 bg-emerald-500/12 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wide text-emerald-300">
+                      <span className="rounded-full bg-emerald-500/14 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-300">
                         Real
                       </span>
                     )}
                     {sp.origen === 'base' && (
-                      <span className="rounded-full border border-white/15 bg-white/[0.06] px-1.5 py-0.2 text-[9px] font-semibold uppercase tracking-wide text-slate-300">
+                      <span className="rounded-full bg-white/[0.08] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-400">
                         Base
                       </span>
                     )}
                     {sp.origen === 'mixto' && (
-                      <span className="rounded-full border border-[#38BDF8]/30 bg-[#00C8FF]/12 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wide text-[#7DD3FC]">
+                      <span className="rounded-full bg-sky-500/14 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-sky-300">
                         Mixto
                       </span>
                     )}
                   </div>
-                  <span className="font-mono-num shrink-0 font-bold text-slate-100">
-                    {sp.acierto}%{' '}
-                    <span className="text-[10px] font-normal text-slate-400">
-                      (n={sp.muestra})
-                    </span>
-                  </span>
+                  <div className="flex items-baseline gap-1.5 font-mono-num">
+                    <span className="text-[10.5px] text-zinc-500">n={sp.muestra}</span>
+                    <span className="text-[15px] font-black text-white">{sp.acierto}%</span>
+                  </div>
                 </div>
-                <div className="h-3 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                   <div
                     className="gq-bar-grow h-full rounded-full"
                     style={{
@@ -608,178 +672,166 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 </div>
               </div>
             ))}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2.5 text-[10px] leading-relaxed text-slate-400">
-              <span className="inline-flex items-center gap-1">
-                <span className="rounded-full border border-emerald-400/30 bg-emerald-500/12 px-1.5 py-0.2 text-[8.5px] font-bold uppercase text-emerald-300">
-                  Real
-                </span>
-                <span>Picks auditados del sistema</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[10px] text-zinc-500">
+              <span>
+                <strong className="text-emerald-400">Real</strong> auditados del sistema
               </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="rounded-full border border-white/15 bg-white/[0.06] px-1.5 py-0.2 text-[8.5px] font-semibold uppercase text-slate-300">
-                  Base
-                </span>
-                <span>Referencia histórica inicial</span>
+              <span>
+                <strong className="text-zinc-300">Base</strong> histórico inicial
               </span>
             </div>
           </div>
         </section>
       </div>
 
-      {/* Fila 2: Barras por mercado + Radar */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section className="gq-card overflow-hidden rounded-[22px]">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-2.5">
-            <h3 className="flex items-center gap-2 text-xs font-bold tracking-tight text-white sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
-              <BarChart3 className="h-3.5 w-3.5 text-[#7DD3FC]" />
-              Acierto por Mercado (%)
-            </h3>
-            <div className="flex items-center gap-2.5 text-[10px] font-bold text-white/95">
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#00C8FF] ring-1 ring-white/50" /> Fútbol
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#22C55E] ring-1 ring-white/50" /> NBA
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#F59E0B] ring-1 ring-white/50" /> Baseball
-              </span>
-              <span className="inline-flex items-center gap-1 text-slate-100/90">
-                <span className="h-0.5 w-3 border-t border-dashed border-white/80" /> Meta 60%
-              </span>
-            </div>
-          </div>
-
-          <div className="h-72 w-full p-4">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={marketData} margin={{ top: 20, right: 8, left: -18, bottom: 4 }}>
-                <defs>
-                  <linearGradient id="gqBarFutbol" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#38BDF8" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#0284C7" stopOpacity={0.35} />
-                  </linearGradient>
-                  <linearGradient id="gqBarNba" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#4ADE80" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#16A34A" stopOpacity={0.35} />
-                  </linearGradient>
-                  <linearGradient id="gqBarLvbp" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FBBF24" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#D97706" stopOpacity={0.35} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
-                <XAxis
-                  dataKey="etiqueta"
-                  interval={0}
-                  angle={-28}
-                  textAnchor="end"
-                  height={48}
-                  tick={{ fill: axisTickColor, fontSize: 9 }}
-                  axisLine={{ stroke: gridStroke }}
-                  tickLine={false}
-                />
-                <YAxis
-                  domain={[0, 100]}
-                  tick={{ fill: axisMutedColor, fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(v) => `${v}%`}
-                />
-                <ReferenceLine y={60} stroke={refLineColor} strokeDasharray="4 4" strokeOpacity={0.55} />
-                <Tooltip
-                  contentStyle={chartTooltipStyle}
-                  itemStyle={chartTooltipItemStyle}
-                  labelStyle={chartTooltipLabelStyle}
-                  cursor={{ fill: isLight ? 'rgba(15, 23, 42, 0.04)' : 'rgba(255, 255, 255, 0.04)' }}
-                  formatter={(v, _, props) => [
-                    `${v}% · ${props.payload.esReal ? 'Real' : 'Base'} (n=${props.payload.muestra})`,
-                    props.payload.deporte,
-                  ]}
-                />
-                <Bar dataKey="acierto" radius={[8, 8, 2, 2]} maxBarSize={34} isAnimationActive={false}>
-                  {marketData.map((entry, idx) => (
-                    <Cell
-                      key={`cell-${idx}`}
-                      fill={
-                        entry.deporte === 'Fútbol'
-                          ? 'url(#gqBarFutbol)'
-                          : entry.deporte === 'NBA'
-                            ? 'url(#gqBarNba)'
-                            : 'url(#gqBarLvbp)'
-                      }
-                    />
-                  ))}
-                  <LabelList
-                    dataKey="acierto"
-                    position="top"
-                    formatter={(v) => `${v}%`}
-                    style={{ fill: labelFill, fontSize: 9.5, fontWeight: 700 }}
+      {/* Fila 3: Variación por Jornada (barras limpias flotando) */}
+      <section className="space-y-3 pt-2">
+        <div className="flex items-center justify-between px-1">
+          <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+            Variación por Jornada (U)
+          </h3>
+          <span className="font-mono-num text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+            Delta diario
+          </span>
+        </div>
+        <div className="h-44 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={bankrollDeltaSeries} margin={{ top: 10, right: 6, left: -24, bottom: 0 }}>
+              <XAxis
+                dataKey="fecha"
+                tick={{ fill: axisTickColor, fontSize: 10 }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <YAxis
+                tick={{ fill: axisMutedColor, fontSize: 10 }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <ReferenceLine y={0} stroke={isLight ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.14)'} />
+              <Tooltip
+                contentStyle={chartTooltipStyle}
+                itemStyle={chartTooltipItemStyle}
+                labelStyle={chartTooltipLabelStyle}
+                cursor={{ fill: 'rgba(255,255,255,0.03)' }}
+                formatter={(v) => [`${Number(v) >= 0 ? '+' : ''}${v} U`, 'Cambio']}
+              />
+              <Bar dataKey="delta" radius={[6, 6, 6, 6]} maxBarSize={24} isAnimationActive={false}>
+                {bankrollDeltaSeries.map((entry, i) => (
+                  <Cell
+                    key={`d-${i}`}
+                    fill={entry.delta >= 0 ? '#22C55E' : '#F43F5E'}
+                    fillOpacity={0.85}
                   />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </section>
+
+      {/* Fila 4: Ranking horizontal por Mercado + Radar flotante */}
+      <div className="grid gap-8 pt-2 lg:grid-cols-2">
+        <section className="space-y-3.5 px-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+              <BarChart3 className="h-3.5 w-3.5 text-[#38BDF8]" />
+              Ranking por Mercado
+            </h3>
+            <div className="flex items-center gap-3 text-[10px] font-semibold text-zinc-400">
+              <span className="inline-flex items-center gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" /> Fútbol
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" /> Basket
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" /> Baseball
+              </span>
+            </div>
           </div>
 
-          <div className="px-3 pb-3 pt-2.5 sm:px-4">
-            <p className="mb-2 text-[10px] text-slate-400">
-              <span className="font-semibold text-emerald-300">REAL</span> = auditados ·{' '}
-              <span className="font-semibold text-slate-300">BASE</span> = histórico inicial ·{' '}
-              <span className="font-mono-num">n</span> = jugadas
+          <div className="space-y-3">
+            {[...marketData]
+              .sort((a, b) => b.acierto - a.acierto)
+              .map((m) => {
+                const color = SPORT_COLORS[m.deporte] || '#38BDF8'
+                return (
+                  <div key={`${m.deporte}-${m.mercado}`} className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span
+                          className="h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: color }}
+                        />
+                        <span className="truncate text-[12px] font-semibold text-zinc-100">
+                          {m.etiqueta}
+                        </span>
+                        <span
+                          className={`shrink-0 rounded-full px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-wide ${
+                            m.esReal
+                              ? 'bg-emerald-500/14 text-emerald-300'
+                              : 'bg-white/[0.08] text-zinc-400'
+                          }`}
+                        >
+                          {m.esReal ? 'Real' : 'Base'}
+                        </span>
+                      </div>
+                      <div className="flex shrink-0 items-baseline gap-2 font-mono-num">
+                        <span className="text-[10px] text-zinc-500">n={m.muestra}</span>
+                        <span
+                          className={`w-10 text-right text-[13px] font-black ${
+                            m.acierto >= 60 ? 'text-white' : 'text-zinc-400'
+                          }`}
+                        >
+                          {m.acierto}%
+                        </span>
+                      </div>
+                    </div>
+                    <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                      <div
+                        className="gq-bar-grow h-full rounded-full"
+                        style={{
+                          width: `${Math.max(3, m.acierto)}%`,
+                          backgroundColor: color,
+                          opacity: m.acierto >= 60 ? 0.92 : 0.45,
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 bottom-0 left-[60%] w-[1.5px] bg-white/30"
+                        title="Meta 60%"
+                      />
+                    </div>
+                  </div>
+                )
+              })}
+            <p className="pt-0.5 text-[10px] text-zinc-500">
+              Marca vertical blanca = meta <span className="font-mono-num text-zinc-300">60%</span> · ordenado de mayor a menor acierto.
             </p>
-            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-              {marketData.map((m) => (
-                <div
-                  key={`${m.deporte}-${m.mercado}`}
-                  className="gq-row flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-[11px]"
-                >
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <span
-                      className="h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: SPORT_COLORS[m.deporte] || '#38BDF8' }}
-                    />
-                    <span className="truncate font-semibold text-slate-100">{m.etiqueta}</span>
-                    <span
-                      className={`shrink-0 rounded-full border px-1.5 py-0.2 text-[8.5px] font-bold uppercase tracking-wide ${
-                        m.esReal
-                          ? 'border-emerald-400/30 bg-emerald-500/12 text-emerald-300'
-                          : 'border-white/15 bg-white/[0.06] text-slate-300'
-                      }`}
-                    >
-                      {m.esReal ? 'Real' : 'Base'}
-                    </span>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1.5 font-mono-num">
-                    <span className="text-[10px] text-slate-400">n={m.muestra}</span>
-                    <span className="w-8 text-right font-bold text-white">{m.acierto}%</span>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
-        <section className="gq-card overflow-hidden rounded-[22px]">
-          <div className="flex items-center justify-between px-4 pt-4 pb-2.5">
-            <h3 className="flex items-center gap-2 text-xs font-bold tracking-tight text-white sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
-              <Activity className="h-3.5 w-3.5 text-emerald-300" />
-              Fortaleza por Deporte (Radar)
+        <section className="space-y-2">
+          <div className="flex items-center justify-between px-1">
+            <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+              <Activity className="h-3.5 w-3.5 text-emerald-400" />
+              Fortaleza por Deporte
             </h3>
-            <span className="gq-dark-pill shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">
-              ESCALA 0–100
+            <span className="font-mono-num text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+              0–100
             </span>
           </div>
 
-          <div className="h-80 w-full p-3">
+          <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart
                 data={calibracion.radarDeportes}
-                outerRadius="56%"
+                outerRadius="60%"
                 cy="50%"
-                margin={{ top: 18, right: 16, bottom: 8, left: 16 }}
+                margin={{ top: 14, right: 16, bottom: 8, left: 16 }}
               >
-                <PolarGrid stroke={isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.22)'} />
+                <PolarGrid stroke={isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.12)'} />
                 <PolarAngleAxis
                   dataKey="metrica"
                   tick={{ fill: labelFill, fontSize: 10.5, fontWeight: 600 }}
@@ -787,8 +839,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 <PolarRadiusAxis
                   angle={90}
                   domain={[0, 100]}
-                  tick={{ fill: '#64748B', fontSize: 9 }}
-                  tickCount={4}
+                  tick={false}
                   axisLine={false}
                 />
                 <Tooltip
@@ -800,22 +851,22 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                   <Radar
                     name="Fútbol"
                     dataKey="Fútbol"
-                    stroke="#00C8FF"
+                    stroke="#38BDF8"
                     strokeWidth={2}
-                    fill="#00C8FF"
-                    fillOpacity={0.22}
-                    dot={{ r: 3, fill: '#00C8FF' }}
+                    fill="#38BDF8"
+                    fillOpacity={0.18}
+                    dot={{ r: 2.5, fill: '#38BDF8' }}
                   />
                 )}
                 {(filtro === 'Todos' || filtro === 'NBA') && (
                   <Radar
-                    name="NBA"
+                    name="Basket"
                     dataKey="NBA"
                     stroke="#22C55E"
                     strokeWidth={2}
                     fill="#22C55E"
-                    fillOpacity={0.18}
-                    dot={{ r: 3, fill: '#22C55E' }}
+                    fillOpacity={0.16}
+                    dot={{ r: 2.5, fill: '#22C55E' }}
                   />
                 )}
                 {(filtro === 'Todos' || filtro === 'Baseball') && (
@@ -825,8 +876,8 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                     stroke="#F59E0B"
                     strokeWidth={2}
                     fill="#F59E0B"
-                    fillOpacity={0.16}
-                    dot={{ r: 3, fill: '#F59E0B' }}
+                    fillOpacity={0.14}
+                    dot={{ r: 2.5, fill: '#F59E0B' }}
                   />
                 )}
                 <Legend wrapperStyle={{ fontSize: '11px', color: legendColor }} />
@@ -836,140 +887,6 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
         </section>
       </div>
 
-      {/* Fila 3: Rendimiento Acumulado (U) + Variación por Jornada (U) */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <section className="gq-card overflow-hidden rounded-[22px] lg:col-span-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-2.5">
-            <h3 className="flex items-center gap-2 text-xs font-bold tracking-tight text-white sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_8px_#C084FC]" />
-              <TrendingUp className="h-3.5 w-3.5 text-purple-300" />
-              Rendimiento Acumulado (U)
-            </h3>
-            <span className="gq-dark-pill font-mono-num rounded-full px-3 py-0.5 text-[11px] font-extrabold text-white">
-              Cierre: {kpis.uFinal.toFixed(1)} U
-            </span>
-          </div>
-
-          <div className="h-64 w-full p-4">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart
-                data={calibracion.evolucionBankroll}
-                margin={{ top: 12, right: 16, left: 4, bottom: 0 }}
-              >
-                <defs>
-                  <linearGradient id="gqBankrollGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#38BDF8" stopOpacity={0.34} />
-                    <stop offset="65%" stopColor="#818CF8" stopOpacity={0.1} />
-                    <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
-                <XAxis
-                  dataKey="fecha"
-                  tick={{ fill: axisTickColor, fontSize: 10 }}
-                  axisLine={{ stroke: isLight ? 'rgba(15,23,42,0.14)' : 'rgba(148,163,184,0.22)' }}
-                  tickLine={false}
-                />
-                <YAxis
-                  tick={{ fill: axisMutedColor, fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  domain={['dataMin - 2', 'dataMax + 2']}
-                  tickFormatter={(v) => `${Number(v).toFixed(0)} U`}
-                />
-                {kpis.uInicial > 0 && (
-                  <ReferenceLine
-                    y={kpis.uInicial}
-                    stroke={axisMutedColor}
-                    strokeDasharray="4 4"
-                    label={{
-                      value: `Inicio ${kpis.uInicial.toFixed(0)} U`,
-                      position: 'insideBottomRight',
-                      fill: axisMutedColor,
-                      fontSize: 10,
-                    }}
-                  />
-                )}
-                <Tooltip
-                  contentStyle={chartTooltipStyle}
-                  itemStyle={chartTooltipItemStyle}
-                  labelStyle={chartTooltipLabelStyle}
-                  formatter={(v) => [
-                    `${Number(v).toFixed(2)} U`,
-                    'Acumulado',
-                  ]}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="unidades"
-                  stroke="#00C8FF"
-                  strokeWidth={2.8}
-                  fillOpacity={1}
-                  fill="url(#gqBankrollGrad)"
-                  dot={{ r: 3.5, fill: '#00C8FF', stroke: '#07131F', strokeWidth: 1.5 }}
-                  activeDot={{ r: 6, fill: '#67E8F9', stroke: '#00C8FF', strokeWidth: 2 }}
-                  animationDuration={900}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
-
-        <section className="gq-card overflow-hidden rounded-[22px]">
-          <div className="flex items-center justify-between px-4 pt-4 pb-2.5">
-            <h3 className="flex items-center gap-2 text-xs font-bold tracking-tight text-white sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
-              Variación por Jornada (U)
-            </h3>
-            <span className="gq-dark-pill font-mono-num rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
-              DELTA
-            </span>
-          </div>
-          <div className="h-64 w-full p-4">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={bankrollDeltaSeries} margin={{ top: 14, right: 6, left: -22, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="gqDeltaPos" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#4ADE80" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#16A34A" stopOpacity={0.35} />
-                  </linearGradient>
-                  <linearGradient id="gqDeltaNeg" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FB7185" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#E11D48" stopOpacity={0.35} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
-                <XAxis
-                  dataKey="fecha"
-                  tick={{ fill: axisTickColor, fontSize: 10 }}
-                  axisLine={{ stroke: gridStroke }}
-                  tickLine={false}
-                />
-                <YAxis
-                  tick={{ fill: axisMutedColor, fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <ReferenceLine y={0} stroke={isLight ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.18)'} />
-                <Tooltip
-                  contentStyle={chartTooltipStyle}
-                  itemStyle={chartTooltipItemStyle}
-                  labelStyle={chartTooltipLabelStyle}
-                  formatter={(v) => [`${Number(v) >= 0 ? '+' : ''}${v} U`, 'Cambio']}
-                />
-                <Bar dataKey="delta" radius={[6, 6, 2, 2]} maxBarSize={28} isAnimationActive={false}>
-                  {bankrollDeltaSeries.map((entry, i) => (
-                    <Cell
-                      key={`d-${i}`}
-                      fill={entry.delta >= 0 ? 'url(#gqDeltaPos)' : 'url(#gqDeltaNeg)'}
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
-      </div>
 
       {/* Historial de auditorías (Minimal Glass, escaneable y desplegable) */}
       <section className="gq-card overflow-hidden rounded-[22px]">
