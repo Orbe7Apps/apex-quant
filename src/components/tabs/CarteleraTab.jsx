@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
-import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X, Target, CalendarClock, Loader2 } from 'lucide-react'
+import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X, Target, CalendarClock, Loader2, LayoutGrid, Dribbble } from 'lucide-react'
+import { SoccerBallIcon } from '../Icons'
 import { MatchupBadges, TeamBadge } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
 import { matchesSearchQuery } from '../../utils/teamSearch'
@@ -321,54 +322,26 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-        <div className="flex min-h-[30px] flex-wrap items-center justify-center gap-2 sm:justify-start">
-          <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-            Cartelera
-          </h2>
-          {liveCount > 0 && (
-            <button
-              type="button"
-              onClick={onOpenLive}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC] transition hover:bg-[#00C8FF]/25 active:scale-95"
-              title="Abrir Apuestas Live"
-            >
-              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-              {liveCount} en vivo →
-            </button>
-          )}
-        </div>
-
-        <div className="flex w-full items-center justify-between gap-1.5">
-          <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-1.5">
-            {[
-              { id: 'todos', label: 'Todos' },
-              { id: 'futbol', label: 'Fútbol' },
-              { id: 'nba', label: 'Basket' },
-              { id: 'lvbp', label: 'Baseball' },
-            ].map((item) => {
-              const count = filterCounts[item.id] ?? 0
-              const active = deporteFiltro === item.id
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setDeporteFiltro(item.id)}
-                  className={`gq-tap inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11.5px] font-extrabold transition-all sm:px-3.5 sm:py-2 sm:text-[13px] ${
-                    active
-                      ? 'bg-white text-black shadow-[0_6px_18px_rgba(255,255,255,0.16)]'
-                      : count === 0
-                        ? 'bg-white/[0.04] text-zinc-600 hover:text-zinc-400'
-                        : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                </button>
-              )
-            })}
+      <div className="space-y-3">
+        <div className="flex min-h-[32px] items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+              Cartelera
+            </h2>
+            {liveCount > 0 && (
+              <button
+                type="button"
+                onClick={onOpenLive}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC] transition hover:bg-[#00C8FF]/25 active:scale-95"
+                title="Abrir Apuestas Live"
+              >
+                <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                {liveCount} en vivo →
+              </button>
+            )}
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 pb-1.5">
+          <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
               onClick={() => setSoloPrepartido((v) => !v)}
@@ -394,6 +367,49 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin text-[#38BDF8]' : ''}`} />
             </button>
           </div>
+        </div>
+
+        <div className="grid grid-cols-4 sm:mx-auto sm:max-w-lg">
+          {[
+            { id: 'todos', label: 'Todos', icon: LayoutGrid },
+            { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
+            { id: 'nba', label: 'Basket', icon: Dribbble },
+            {
+              id: 'lvbp',
+              label: 'Baseball',
+              icon: (props) => (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M5.6 5.6c2.4 2.4 2.4 10.4 0 12.8" />
+                  <path d="M18.4 5.6c-2.4 2.4-2.4 10.4 0 12.8" />
+                </svg>
+              ),
+            },
+          ].map((item) => {
+            const TabIcon = item.icon
+            const count = filterCounts[item.id] ?? 0
+            const active = deporteFiltro === item.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setDeporteFiltro(item.id)}
+                className={`gq-tap relative inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12px] font-bold transition-colors sm:gap-1.5 sm:text-[13.5px] ${
+                  active
+                    ? 'text-white'
+                    : count === 0
+                      ? 'text-slate-600 hover:text-slate-400'
+                      : 'text-slate-500 hover:text-slate-200'
+                }`}
+              >
+                <TabIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span>{item.label}</span>
+                {active && (
+                  <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8] sm:left-3 sm:right-3" />
+                )}
+              </button>
+            )
+          })}
         </div>
       </div>
 

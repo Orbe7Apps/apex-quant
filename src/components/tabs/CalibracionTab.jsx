@@ -42,6 +42,12 @@ import { formatBs } from '../../utils/format'
 import { useCountUp } from '../../hooks/useCountUp'
 
 const FILTERS = ['Todos', 'Fútbol', 'NBA', 'Baseball']
+const FILTER_LABELS = {
+  Todos: 'Todos',
+  Fútbol: 'Fútbol',
+  NBA: 'Basket',
+  Baseball: 'Baseball',
+}
 
 const SPORT_COLORS = {
   Fútbol: '#00C8FF',
@@ -338,7 +344,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                     : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
                 }`}
               >
-                {f}
+                {FILTER_LABELS[f] || f}
               </button>
             )
           })}
