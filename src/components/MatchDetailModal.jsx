@@ -160,9 +160,9 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
   return (
     <div className="relative overflow-hidden px-1 py-3">
       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
-        <span className="text-[#7DD3FC]">{homeLabel}</span>
+        <span style={{ color: homeColor }}>{homeLabel}</span>
         <span>Proyección del duelo</span>
-        <span className="text-amber-300">{awayLabel}</span>
+        <span style={{ color: awayColor }}>{awayLabel}</span>
       </div>
       <div className="relative mx-auto mt-1 flex h-[78px] w-[196px] items-end justify-center">
         <svg viewBox="0 0 200 106" className="h-full w-full overflow-visible">
@@ -201,11 +201,11 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
           />
         </svg>
         <div className="pointer-events-none absolute inset-x-0 bottom-1 flex items-baseline justify-center gap-3">
-          <span className="font-mono-num text-[20px] font-extrabold leading-none text-[#7DD3FC]">
+          <span className="font-mono-num text-[20px] font-extrabold leading-none" style={{ color: homeColor }}>
             {hp.toFixed(0)}<span className="text-[11px] font-bold opacity-80">%</span>
           </span>
           <span className="text-[10px] font-bold text-slate-500">·</span>
-          <span className="font-mono-num text-[20px] font-extrabold leading-none text-amber-300">
+          <span className="font-mono-num text-[20px] font-extrabold leading-none" style={{ color: awayColor }}>
             {ap.toFixed(0)}<span className="text-[11px] font-bold opacity-80">%</span>
           </span>
         </div>
@@ -262,13 +262,15 @@ function MiniCompareRing({ label, homeVal, awayVal, homeColor = '#38BDF8', awayC
         </div>
       </div>
       <p className="mt-1 truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="font-mono-num text-[9px] font-bold text-amber-300">vs {awayVal}</p>
+      <p className="font-mono-num text-[9px] font-bold" style={{ color: awayColor }}>vs {awayVal}</p>
     </div>
   )
 }
 
 function BentoMomentumWave({
   title = 'MOMENTUM DEL PARTIDO',
+  homeColor = '#38BDF8',
+  awayColor = '#F59E0B',
   points = [],
   markers = [],
   axisLabels = ["0'", "15'", "30'", 'HT', "60'", "75'", "90'"],
@@ -334,8 +336,8 @@ function BentoMomentumWave({
             {title}
           </span>
           <span className="inline-flex shrink-0 items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
-            <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: homeColor }} />
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: awayColor }} />
           </span>
         </div>
         {subtitle && (
@@ -349,12 +351,12 @@ function BentoMomentumWave({
         <svg viewBox={`0 0 ${W} ${H + 8}`} className="h-[98px] w-full overflow-visible">
           <defs>
             <linearGradient id={`wave-up-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.48" />
-              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.02" />
+              <stop offset="0%" stopColor={homeColor} stopOpacity="0.52" />
+              <stop offset="100%" stopColor={homeColor} stopOpacity="0.02" />
             </linearGradient>
             <linearGradient id={`wave-dn-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.02" />
-              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.46" />
+              <stop offset="0%" stopColor={awayColor} stopOpacity="0.02" />
+              <stop offset="100%" stopColor={awayColor} stopOpacity="0.5" />
             </linearGradient>
             <clipPath id={`clip-top-${uid}`}>
               <rect x="0" y="0" width={W} height={MID} />
@@ -396,11 +398,11 @@ function BentoMomentumWave({
           <g clipPath={`url(#clip-draw-${uid})`}>
             <g clipPath={`url(#clip-top-${uid})`}>
               <path d={areaPath} fill={`url(#wave-up-${uid})`} />
-              <path d={linePath} fill="none" stroke="#38BDF8" strokeWidth="2.1" strokeLinecap="round" />
+              <path d={linePath} fill="none" stroke={homeColor} strokeWidth="2.1" strokeLinecap="round" />
             </g>
             <g clipPath={`url(#clip-bot-${uid})`}>
               <path d={areaPath} fill={`url(#wave-dn-${uid})`} />
-              <path d={linePath} fill="none" stroke="#F59E0B" strokeWidth="2.1" strokeLinecap="round" />
+              <path d={linePath} fill="none" stroke={awayColor} strokeWidth="2.1" strokeLinecap="round" />
             </g>
           </g>
 
@@ -420,7 +422,7 @@ function BentoMomentumWave({
                 cx={liveX}
                 cy={MID}
                 r="3.2"
-                fill="#38BDF8"
+                fill={homeColor}
                 stroke={isLight ? '#FFFFFF' : '#081020'}
                 strokeWidth="1.2"
               />
@@ -433,7 +435,7 @@ function BentoMomentumWave({
             const isSelected = activeIdx === idx
             const isAway = m.side === 'away'
             const isRed = m.kind === 'red'
-            const dotColor = isRed ? '#F43F5E' : isAway ? '#F59E0B' : '#38BDF8'
+            const dotColor = isRed ? '#F43F5E' : isAway ? awayColor : homeColor
             const badgeY = isAway ? H - 2 : 8
             const lineY2 = isAway ? H - 10 : 16
             return (
@@ -490,7 +492,7 @@ function BentoMomentumWave({
             <span className="truncate font-semibold text-white">
               {activeMarker.icon} {activeMarker.label}
             </span>
-            <span className={`shrink-0 font-mono-num font-bold ${activeMarker.side === 'away' ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
+            <span className="shrink-0 font-mono-num font-bold" style={{ color: activeMarker.side === 'away' ? awayColor : homeColor }}>
               {activeMarker.tag || (activeMarker.side === 'away' ? awayLabel : homeLabel)}
             </span>
           </div>
@@ -501,6 +503,8 @@ function BentoMomentumWave({
 }
 
 function BentoDoubleRing({
+  homeColor = '#38BDF8',
+  awayColor = '#F59E0B',
   title = 'POSESIÓN',
   homeVal = 50,
   awayVal = 50,
@@ -541,7 +545,7 @@ function BentoDoubleRing({
             cy="50"
             r={R_OUT}
             fill="none"
-            stroke="#38BDF8"
+            stroke={homeColor}
             strokeWidth="6.5"
             strokeLinecap="round"
             pathLength="100"
@@ -556,7 +560,7 @@ function BentoDoubleRing({
             cy="50"
             r={R_IN}
             fill="none"
-            stroke="#F59E0B"
+            stroke={awayColor}
             strokeWidth="6"
             strokeLinecap="round"
             pathLength="100"
@@ -566,8 +570,8 @@ function BentoDoubleRing({
           />
         </svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center font-mono-num">
-          <span className="text-[14px] font-extrabold leading-none text-[#7DD3FC]">{homeDisplay}</span>
-          <span className="mt-1 text-[12px] font-bold leading-none text-amber-300">{awayDisplay}</span>
+          <span className="text-[14px] font-extrabold leading-none" style={{ color: homeColor }}>{homeDisplay}</span>
+          <span className="mt-1 text-[12px] font-bold leading-none" style={{ color: awayColor }}>{awayDisplay}</span>
         </div>
       </div>
 
@@ -583,6 +587,8 @@ function BentoDoubleRing({
 }
 
 function BentoDotMatrix({
+  homeColor = '#38BDF8',
+  awayColor = '#F59E0B',
   title = 'TIROS AL ARCO',
   homeVal = 0,
   awayVal = 0,
@@ -608,9 +614,9 @@ function BentoDotMatrix({
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
         <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
-          <span className="text-[#7DD3FC]">{homeDisplay ?? h}</span>
+          <span style={{ color: homeColor }}>{homeDisplay ?? h}</span>
           <span className="mx-1 text-[11px] font-semibold text-slate-500">vs</span>
-          <span className="text-amber-300">{awayDisplay ?? a}</span>
+          <span style={{ color: awayColor }}>{awayDisplay ?? a}</span>
         </p>
       </div>
 
@@ -620,7 +626,7 @@ function BentoDotMatrix({
           const isLeftHalf = col < cols / 2
           const localIdx = isLeftHalf ? Math.floor(i / cols) * (cols / 2) + col : Math.floor(i / cols) * (cols / 2) + (col - cols / 2)
           const filled = isLeftHalf ? localIdx < clampedH : localIdx < clampedA
-          const color = filled ? (isLeftHalf ? '#38BDF8' : '#F59E0B') : dimBg
+          const color = filled ? (isLeftHalf ? homeColor : awayColor) : dimBg
           return (
             <span
               key={i}
@@ -642,6 +648,8 @@ function BentoDotMatrix({
 }
 
 function BentoMiniSparkline({
+  homeColor = '#38BDF8',
+  awayColor = '#F59E0B',
   title = 'CÓRNERS',
   homeVal = 0,
   awayVal = 0,
@@ -677,9 +685,9 @@ function BentoMiniSparkline({
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
         <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
-          <span className="text-[#7DD3FC]">{homeDisplay ?? h}</span>
+          <span style={{ color: homeColor }}>{homeDisplay ?? h}</span>
           <span className="mx-1 text-[11px] font-semibold text-slate-500">–</span>
-          <span className="text-amber-300">{awayDisplay ?? a}</span>
+          <span style={{ color: awayColor }}>{awayDisplay ?? a}</span>
         </p>
       </div>
 
@@ -687,16 +695,16 @@ function BentoMiniSparkline({
         {homeBars.map((pct, i) => (
           <div key={`hb-${i}`} className="relative h-full flex-1 overflow-hidden rounded-full" style={{ backgroundColor: trackBg }}>
             <div
-              className="absolute inset-x-0 bottom-0 rounded-full bg-[#38BDF8] transition-all duration-500 ease-out"
-              style={{ height: drawn ? `${h > 0 ? pct : 8}%` : '4%', opacity: h > 0 ? 0.94 : 0.25, transitionDelay: `${i * 18}ms` }}
+              className="absolute inset-x-0 bottom-0 rounded-full transition-all duration-500 ease-out"
+              style={{ height: drawn ? `${h > 0 ? pct : 8}%` : '4%', backgroundColor: homeColor, opacity: h > 0 ? 0.94 : 0.25, transitionDelay: `${i * 18}ms` }}
             />
           </div>
         ))}
         {awayBars.map((pct, i) => (
           <div key={`ab-${i}`} className="relative h-full flex-1 overflow-hidden rounded-full" style={{ backgroundColor: trackBg }}>
             <div
-              className="absolute inset-x-0 bottom-0 rounded-full bg-[#F59E0B] transition-all duration-500 ease-out"
-              style={{ height: drawn ? `${a > 0 ? pct : 8}%` : '4%', opacity: a > 0 ? 0.94 : 0.25, transitionDelay: `${(i + 4) * 18}ms` }}
+              className="absolute inset-x-0 bottom-0 rounded-full transition-all duration-500 ease-out"
+              style={{ height: drawn ? `${a > 0 ? pct : 8}%` : '4%', backgroundColor: awayColor, opacity: a > 0 ? 0.94 : 0.25, transitionDelay: `${(i + 4) * 18}ms` }}
             />
           </div>
         ))}
@@ -1673,16 +1681,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   const isAway = ev.side === 'away'
                   const isRed = ev.kind === 'red'
                   const teamAbbr = isAway ? (visitante?.corto || 'VIS') : (local?.corto || 'LOC')
-                  const nameCls = isRed
-                    ? 'text-rose-300'
-                    : isAway
-                      ? 'text-amber-300'
-                      : 'text-[#7DD3FC]'
-                  const dotCls = isRed
-                    ? 'bg-rose-400'
-                    : isAway
-                      ? 'bg-[#F59E0B]'
-                      : 'bg-[#38BDF8]'
+                  const nameColor = isRed ? '#FDA4AF' : isAway ? awayGlow : homeGlow
+                  const dotColor = isRed ? '#FB7185' : isAway ? awayGlow : homeGlow
                   return (
                     <div
                       key={`hdr-ev-${i}`}
@@ -1692,13 +1692,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         {isRed ? (
                           <span className="h-2.5 w-2 rounded-[2px] bg-rose-500" aria-hidden="true" />
                         ) : (
-                          <span className={`h-2 w-2 rounded-full ${dotCls}`} aria-hidden="true" />
+                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: dotColor }} aria-hidden="true" />
                         )}
                       </span>
                       <span className="font-mono-num text-right text-[10px] text-slate-400">
                         {ev.minute}
                       </span>
-                      <span className={`truncate font-semibold leading-tight ${nameCls}`}>
+                      <span className="truncate font-semibold leading-tight" style={{ color: nameColor }}>
                         {ev.player}
                       </span>
                       <span className="font-mono-num text-[9px] font-bold uppercase tracking-wide text-slate-500">
@@ -1925,6 +1925,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 awayLabel={visitante?.corto || 'VIS'}
                 isLight={isLightTheme}
                 progressPct={momentumData.progressPct}
+                homeColor={homeGlow}
+                awayColor={awayGlow}
               />
 
               {/* 3. BENTO ASIMÉTRICO 2 COLUMNAS: DoubleRing + (DotMatrix / MiniSparkline) */}
@@ -1939,6 +1941,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       awayDisplay={bentoTiles.ring.awayDisplay}
                       captions={bentoTiles.ring.captions}
                       isLight={isLightTheme}
+                      homeColor={homeGlow}
+                      awayColor={awayGlow}
                     />
                   </div>
                   <div className="flex min-w-0 flex-col gap-2.5">
@@ -1951,6 +1955,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         awayDisplay={bentoTiles.dot.awayDisplay}
                         caption={bentoTiles.dot.caption}
                         isLight={isLightTheme}
+                        homeColor={homeGlow}
+                        awayColor={awayGlow}
                       />
                     ) : (
                       <div className="flex flex-1 flex-col justify-center border-t border-white/[0.07] px-1 pt-3 pb-2">
@@ -1972,6 +1978,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         awayDisplay={bentoTiles.spark.awayDisplay}
                         caption={bentoTiles.spark.caption}
                         isLight={isLightTheme}
+                        homeColor={homeGlow}
+                        awayColor={awayGlow}
                       />
                     ) : (
                       <div className="flex flex-1 flex-col justify-center border-t border-white/[0.07] px-1 pt-3 pb-2">
