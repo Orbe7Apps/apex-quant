@@ -329,7 +329,7 @@ function BentoMomentumWave({
   const activeMarker = activeIdx !== null ? markers[activeIdx] : null
 
   return (
-    <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
+    <div className="px-1 pt-4 pb-2">
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
@@ -526,7 +526,7 @@ function BentoDoubleRing({
   const R_IN = 31
 
   return (
-    <div className="flex h-full flex-col justify-between border-t border-white/[0.07] px-1 pt-4 pb-2">
+    <div className="flex h-full flex-col justify-between px-1 pt-4 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
           {title}
@@ -605,7 +605,7 @@ function BentoDotMatrix({
   const trackBg = isLight ? 'rgba(15,23,42,0.10)' : 'rgba(255,255,255,0.10)'
 
   return (
-    <div className="flex flex-1 flex-col justify-between border-t border-white/[0.07] px-1 pt-3 pb-2">
+    <div className="flex flex-1 flex-col justify-between px-1 pt-3 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
         <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
@@ -673,7 +673,7 @@ function BentoMiniSparkline({
   const trackBg = isLight ? 'rgba(15,23,42,0.10)' : 'rgba(255,255,255,0.10)'
 
   return (
-    <div className="flex flex-1 flex-col justify-between border-t border-white/[0.07] px-1 pt-3 pb-2">
+    <div className="flex flex-1 flex-col justify-between px-1 pt-3 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
         <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
@@ -1836,7 +1836,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {statsLoading && !liveStats ? (
                 <>
                   {/* Skeleton con altura fija para evitar saltos bruscos al cargar ESPN */}
-                  <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
+                  <div className="px-1 pt-4 pb-2">
                     <div className="mb-2 flex items-center justify-between">
                       <div className="gq-skeleton h-3 w-36 rounded-full" />
                       <div className="gq-skeleton h-3 w-14 rounded-full" />
@@ -1849,7 +1849,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
-                    <div className="flex h-[218px] flex-col justify-between border-t border-white/[0.07] px-1 pt-4">
+                    <div className="flex h-[218px] flex-col justify-between px-1 pt-4">
                       <div className="space-y-1.5">
                         <div className="gq-skeleton h-2.5 w-16 rounded-full" />
                         <div className="gq-skeleton h-4 w-24 rounded-full" />
@@ -1861,11 +1861,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       </div>
                     </div>
                     <div className="flex flex-col gap-2.5">
-                      <div className="flex h-[104px] flex-col justify-between border-t border-white/[0.07] px-1 pt-3">
+                      <div className="flex h-[104px] flex-col justify-between px-1 pt-3">
                         <div className="gq-skeleton h-3 w-20 rounded-full" />
                         <div className="gq-skeleton h-8 w-full rounded-lg" />
                       </div>
-                      <div className="flex h-[104px] flex-col justify-between border-t border-white/[0.07] px-1 pt-3">
+                      <div className="flex h-[104px] flex-col justify-between px-1 pt-3">
                         <div className="gq-skeleton h-3 w-16 rounded-full" />
                         <div className="gq-skeleton h-8 w-full rounded-lg" />
                       </div>
@@ -2035,7 +2035,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         awayColor={awayGlow}
                       />
                     ) : (
-                      <div className="flex flex-1 flex-col justify-center border-t border-white/[0.07] px-1 pt-3 pb-2">
+                      <div className="flex flex-1 flex-col justify-center px-1 pt-3 pb-2">
                         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">FORMA</p>
                         <div className="mt-2 flex items-center justify-between gap-1">
                           <div className="flex gap-1">{formHome.slice(-5).map((r, i) => <FormOrb key={`bh-${i}`} r={r} />)}</div>
@@ -2058,7 +2058,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         awayColor={awayGlow}
                       />
                     ) : (
-                      <div className="flex flex-1 flex-col justify-center border-t border-white/[0.07] px-1 pt-3 pb-2">
+                      <div className="flex flex-1 flex-col justify-center px-1 pt-3 pb-2">
                         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
                           {liveStats?.odds?.overUnder != null ? 'LÍNEA O/U' : 'ESTADO'}
                         </p>
@@ -2140,7 +2140,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
               {/* 4b. Tabla limpia Apple Sports · Líneas del partido (photo-4.jpg) */}
               {liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder != null || liveStats.odds.spread != null) && (
-                <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
+                <div className="px-1 pt-4 pb-2">
                   <div className="mb-2.5 flex items-center justify-between gap-2">
                     <h4 className="text-[13px] font-extrabold tracking-tight text-white">
                       Líneas de mercado
@@ -2149,7 +2149,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       {liveStats.odds.provider || 'Referencia'}
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 border-b border-white/[0.06] pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                  <div className="grid grid-cols-3 gap-2 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                     <span>Favorito</span>
                     <span className="text-center">Total O/U</span>
                     <span className="text-right">Spread</span>
@@ -2169,7 +2169,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {/* 5. Parciales compactos (solo si hay períodos reales) */}
               {liveStats?.live?.periods?.length > 0 && (
                 liveStats.live.periods.length <= 2 ? (
-                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t border-white/[0.07] px-1 pt-4 pb-2">
+                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-1 pt-4 pb-2">
                     <span className="justify-self-start text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
                       Parciales
                     </span>
@@ -2189,7 +2189,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     </span>
                   </div>
                 ) : (
-                  <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
+                  <div className="px-1 pt-4 pb-2">
                     <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
                       <span>Parciales</span>
                       <span>{isLiveNow ? 'En vivo · auto 30s' : 'Final'}</span>
@@ -2238,7 +2238,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       last: liveStats?.lastFive?.find((g) => g.team?.toLowerCase().includes((visitante?.nombre || '').toLowerCase().split(' ')[0])) || (liveStats?.lastFive?.length > 1 ? liveStats.lastFive[1] : null),
                     },
                   ].map((col) => (
-                    <div key={col.side} className="flex flex-col items-center border-t border-white/[0.07] px-1 pt-4 pb-2 text-center">
+                    <div key={col.side} className="flex flex-col items-center px-1 pt-4 pb-2 text-center">
                       <div className="flex max-w-full items-center justify-center gap-1">
                         <p className="truncate text-[10.5px] font-bold text-white">{col.team}</p>
                         {col.rank && (
@@ -2269,7 +2269,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <button
                   type="button"
                   onClick={() => switchModalTab('stats')}
-                  className="gq-tap flex w-full items-center justify-between border-t border-white/[0.07] px-1 py-4 text-left hover:bg-white/[0.03]"
+                  className="gq-tap flex w-full items-center justify-between px-1 py-4 text-left hover:bg-white/[0.03]"
                 >
                   <span className="inline-flex items-center gap-2.5 whitespace-nowrap text-[13px] font-bold text-white">
                     <BarChart2 className="h-4 w-4 shrink-0 text-[#38BDF8]" />
@@ -2294,7 +2294,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           {modalTab === 'stats' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
               {statsLoading ? (
-                <div className="space-y-2.5 border-t border-white/[0.07] px-1 pt-4">
+                <div className="space-y-2.5 px-1 pt-4">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[#7DD3FC]">
                     <span className="inline-flex items-center gap-2"><Loader2 className="h-3.5 w-3.5 animate-spin" />Cargando métricas…</span>
                     <span className="font-mono-num text-[9.5px] uppercase text-slate-400">DATA</span>
@@ -2358,7 +2358,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     const totalWins = Math.max(1, homeWins + awayWins)
                     const homeDomPct = Math.round((homeWins / totalWins) * 100)
                     return (
-                      <div className="border-t border-white/[0.07] px-1 pt-5 pb-2">
+                      <div className="px-1 pt-5 pb-2">
                         <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
                           <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-200">
                             {liveStats?.live?.state === 'in'
@@ -2390,7 +2390,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         </div>
 
                         {availableStatCats.length > 2 && (
-                          <div className="mb-2.5 flex items-center gap-4 overflow-x-auto border-b border-white/[0.07] px-0.5 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                          <div className="mb-2.5 flex items-center gap-4 overflow-x-auto px-0.5 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                             {availableStatCats.map((cat) => {
                               const active = statFilter === cat.id
                               return (
@@ -2415,7 +2415,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           </div>
                         )}
 
-                        <div className="divide-y divide-white/[0.05]">
+                        <div className="space-y-1.5">
                           {visibleRows.map((st, idx) => renderStatRow(st, idx))}
                         </div>
                       </div>
@@ -2430,7 +2430,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         return (
                           <div
                             key={group.team}
-                            className="border-t border-white/[0.07] px-1 pt-5 pb-2"
+                            className="px-1 pt-5 pb-2"
                           >
                             <p className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-100">
                               <Trophy className="h-3 w-3" style={{ color: gColor }} /> {group.team}
@@ -2440,7 +2440,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                 <div
                                   key={`${group.team}-l-${i}`}
                                   style={{ animationDelay: `${i * 55}ms` }}
-                                  className="gq-player-rise flex items-center gap-2.5 py-2 border-b border-white/[0.05] last:border-b-0"
+                                  className="gq-player-rise flex items-center gap-2.5 py-2"
                                 >
                                   <PlayerVisual item={item} side={isAway ? 'away' : 'home'} size="sm" isLight={isLightTheme} teamColor={gColor} />
                                   <div className="min-w-0 flex-1">
@@ -2474,7 +2474,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         return (
                           <div
                             key={group.team}
-                            className="border-t border-white/[0.07] px-1 pt-4 pb-2"
+                            className="px-1 pt-4 pb-2"
                           >
                             <div className="mb-2 flex items-center justify-between gap-2">
                               <p className="truncate text-[11px] font-extrabold text-slate-100">{group.team}</p>
@@ -2646,7 +2646,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
                 {/* Ficha libre del jugador seleccionado (sin caja pesada) */}
                 {selectedPlayer && (
-                  <div className="border-t border-white/[0.08] px-1 pt-4">
+                  <div className="px-1 pt-4">
                     <div className="flex items-center gap-3">
                       {selectedPlayer.headshot ? (
                         <img
@@ -2705,11 +2705,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 ] : [
                   { title: 'Suplentes', list: subs },
                 ]).map((grp) => grp.list.length > 0 && (
-                  <div key={grp.title} className="border-t border-white/[0.07] px-1 pt-4">
+                  <div key={grp.title} className="px-1 pt-4">
                     <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">
                       {grp.title} · {grp.list.length}
                     </p>
-                    <div className="divide-y divide-white/[0.05]">
+                    <div className="space-y-1">
                       {grp.list.map((pl) => {
                         const isSel = selectedPlayer?.id === pl.id
                         const jerseyNum = cleanJersey(pl.jersey)
@@ -2764,7 +2764,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           {modalTab === 'bajas' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-4' : 'gq-fade-up space-y-4'}>
               {statsLoading ? (
-                <div className="space-y-2 border-t border-white/[0.07] px-1 pt-4">
+                <div className="space-y-2 px-1 pt-4">
                   <div className="gq-skeleton h-6 rounded-xl" />
                   <div className="gq-skeleton h-6 rounded-xl" />
                 </div>
@@ -2780,7 +2780,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           const isAway = group.side === 'away'
                           const gColor = isAway ? awayGlow : homeGlow
                           return (
-                            <div key={group.team} className="border-t border-white/[0.07] px-1 pt-3.5">
+                            <div key={group.team} className="px-1 pt-3.5">
                               <div className="mb-2.5 flex items-center justify-between gap-2">
                                 <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-white">
                                   <span
@@ -2794,7 +2794,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                   {group.items.length}
                                 </span>
                               </div>
-                              <ul className="divide-y divide-white/[0.05]">
+                              <ul className="space-y-1.5">
                                 {group.items.map((it, i) => {
                                   const isOut = it.status === 'Baja' || it.status === 'Lesionado'
                                   return (
