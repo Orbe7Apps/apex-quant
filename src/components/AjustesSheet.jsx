@@ -105,7 +105,7 @@ export function AjustesSheet({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera */}
-        <div className="sticky top-0 z-10 border-b border-white/8 bg-[#0B1426]/92 px-4 pt-2.5 pb-3 backdrop-blur-md">
+        <div className="sticky top-0 z-10 bg-[#09090B]/92 px-4 pt-2.5 pb-3 backdrop-blur-md">
           <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -267,7 +267,7 @@ export function AjustesSheet({
                       </button>
                     </div>
                     {isOpen && (
-                      <div className="flex flex-wrap gap-1.5 border-t border-white/6 px-3 py-2.5">
+                      <div className="flex flex-wrap gap-1.5 px-3 py-2.5">
                         {group.leagues.map((lg) => {
                           const on = enabledLeagues.includes(lg.name)
                           return (

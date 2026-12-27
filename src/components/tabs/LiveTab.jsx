@@ -194,7 +194,7 @@ function AiAnalysisCard({ entry, onRefresh, loading }) {
         </div>
       )}
 
-      <div className="flex items-center justify-between border-t border-white/8 pt-2 text-[10px] text-slate-400">
+      <div className="flex items-center justify-between pt-2 text-[10px] text-slate-400">
         <span className="inline-flex items-center gap-1">
           <Sparkles className="h-3 w-3 text-purple-300" />
           IA · {minsAgo === 0 ? 'ahora mismo' : `hace ${minsAgo} min`}
@@ -424,10 +424,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                 <button
                   type="button"
                   onClick={() => onSelectMatch?.(match.id)}
-                  className="gq-tap relative w-full overflow-hidden border-b border-white/[0.06] px-4 py-4 text-left"
-                  style={{
-                    backgroundImage: `radial-gradient(circle at 14% 30%, ${homeCol}32 0%, transparent 52%), radial-gradient(circle at 86% 30%, ${awayCol}30 0%, transparent 52%)`,
-                  }}
+                  className="gq-tap relative w-full overflow-hidden px-4 py-4 text-left"
                 >
                   <div className="mb-2.5 flex items-center justify-between gap-2 text-[10px]">
                     <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.12em] text-slate-300">
@@ -465,7 +462,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
 
                 {/* Goleadores breves con color de equipo */}
                 {det?.keyEvents?.length > 0 && (
-                  <div className="mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-white/[0.06] bg-black/15 px-4 py-2 text-[10.5px]">
+                  <div className="mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-black/15 px-4 py-2 text-[10.5px]">
                     {det.keyEvents.map((ev, i) => (
                       <span
                         key={`${match.id}-ev-${i}`}
@@ -611,7 +608,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
             </h3>
             <span className="font-mono-num text-[10.5px] text-slate-400">{upcomingMatches.length}</span>
           </div>
-          <div className="divide-y divide-white/6 px-2 pb-2">
+          <div className="space-y-1 px-2 pb-2">
             {upcomingMatches.slice(0, 6).map((m) => (
               <button
                 key={m.id}

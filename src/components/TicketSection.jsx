@@ -75,17 +75,17 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
     }
   }
 
-  const auraBg = {
-    doble: 'radial-gradient(circle at 8% 0%, rgba(56,189,248,0.22) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(2,132,199,0.14) 0%, transparent 50%)',
-    comb1: 'radial-gradient(circle at 8% 0%, rgba(52,211,153,0.22) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(16,185,129,0.14) 0%, transparent 50%)',
-    comb2: 'radial-gradient(circle at 8% 0%, rgba(251,191,36,0.2) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(245,158,11,0.12) 0%, transparent 50%)',
-    trampa: 'radial-gradient(circle at 8% 0%, rgba(244,63,94,0.24) 0%, transparent 52%), radial-gradient(circle at 92% 100%, rgba(190,18,60,0.14) 0%, transparent 50%)',
+  const auraTint = {
+    doble: 'rgba(56, 189, 248, 0.06)',
+    comb1: 'rgba(52, 211, 153, 0.06)',
+    comb2: 'rgba(251, 191, 36, 0.06)',
+    trampa: 'rgba(244, 63, 94, 0.07)',
   }[variant]
 
   return (
     <div
       className="gq-card relative overflow-hidden rounded-[26px]"
-      style={theme === 'dark' ? { backgroundImage: auraBg } : undefined}
+      style={theme === 'dark' ? { backgroundColor: auraTint } : undefined}
     >
       <div className="relative z-10 flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -139,7 +139,7 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
         </div>
       </div>
 
-      <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
+      <div className="space-y-1 px-2 pb-2 sm:px-3">
         {ticket.selecciones.length === 0 ? (
           <p className="px-3 py-6 text-center text-xs text-slate-400">
             Sin jugadas de valor hoy tras aplicar filtros de calidad.
@@ -357,7 +357,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
             </span>
           </div>
 
-          <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
+          <div className="space-y-1 px-2 pb-2 sm:px-3">
             {data.trampa.length === 0 ? (
               <p className="px-3 py-5 text-center text-xs text-slate-400">
                 No hay partidos marcados como trampa hoy.

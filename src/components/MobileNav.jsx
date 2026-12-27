@@ -75,7 +75,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
           aria-label="Más secciones"
         >
           <div
-            className={`w-full rounded-t-[28px] border-t border-white/10 bg-[#080F1E]/97 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-16px_42px_rgba(0,0,0,0.55)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
+            className={`w-full rounded-t-[28px] bg-[#0A0A0D]/96 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-16px_42px_rgba(0,0,0,0.55)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-white/18" />

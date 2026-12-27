@@ -484,7 +484,7 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
               No hay partidos programados para mañana en estas ligas.
             </p>
           ) : (
-            <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
+            <div className="space-y-1 px-2 pb-2 sm:px-3">
               {nextDay.items.map((m) => (
                 <div
                   key={m.id}
@@ -596,15 +596,6 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                             ? 'opacity-78 hover:opacity-100'
                             : 'hover:bg-white/[0.05]'
                     }`}
-                    style={{
-                      backgroundImage: isTrampa
-                        ? `radial-gradient(circle at 14% 50%, #F43F5E24 0%, transparent 56%), radial-gradient(circle at 86% 50%, ${awayCol}18 0%, transparent 56%)`
-                        : isLive || isPick
-                          ? `radial-gradient(circle at 12% 45%, ${homeCol}36 0%, transparent 56%), radial-gradient(circle at 88% 45%, ${awayCol}32 0%, transparent 56%)`
-                          : isFinal
-                            ? `radial-gradient(circle at 12% 50%, ${homeCol}16 0%, transparent 50%), radial-gradient(circle at 88% 50%, ${awayCol}14 0%, transparent 50%)`
-                            : `radial-gradient(circle at 12% 48%, ${homeCol}24 0%, transparent 54%), radial-gradient(circle at 88% 48%, ${awayCol}22 0%, transparent 54%)`,
-                    }}
                   >
                     {/* Liga y micro-estado sutil arriba */}
                     <div className="mb-2 flex items-center justify-between gap-2 text-[10px]">

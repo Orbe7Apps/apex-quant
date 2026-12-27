@@ -348,8 +348,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
       {/* 6 KPIs Resumen */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
         <div
-          className="gq-card gq-card-hover rounded-3xl border border-[#38BDF8]/30 p-3.5"
-          style={{ backgroundImage: 'radial-gradient(circle at 85% 15%, rgba(56,189,248,0.26) 0%, transparent 62%)' }}
+          className="gq-card gq-card-hover rounded-3xl border border-sky-400/20 bg-sky-500/[0.05] p-3.5"
         >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
@@ -364,8 +363,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
         </div>
 
         <div
-          className="gq-card gq-card-hover rounded-3xl border border-[#22C55E]/30 p-3.5"
-          style={{ backgroundImage: 'radial-gradient(circle at 85% 15%, rgba(34,197,94,0.24) 0%, transparent 62%)' }}
+          className="gq-card gq-card-hover rounded-3xl border border-emerald-400/20 bg-emerald-500/[0.05] p-3.5"
         >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
@@ -382,8 +380,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
         </div>
 
         <div
-          className="gq-card gq-card-hover rounded-3xl border border-[#F59E0B]/30 p-3.5"
-          style={{ backgroundImage: 'radial-gradient(circle at 85% 15%, rgba(245,158,11,0.22) 0%, transparent 62%)' }}
+          className="gq-card gq-card-hover rounded-3xl border border-amber-400/20 bg-amber-500/[0.05] p-3.5"
         >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
@@ -605,7 +602,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 </div>
               </div>
             ))}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/6 pt-2.5 text-[10px] leading-relaxed text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2.5 text-[10px] leading-relaxed text-slate-400">
               <span className="inline-flex items-center gap-1">
                 <span className="rounded-full border border-emerald-400/30 bg-emerald-500/12 px-1.5 py-0.2 text-[8.5px] font-bold uppercase text-emerald-300">
                   Real
@@ -718,7 +715,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
             </ResponsiveContainer>
           </div>
 
-          <div className="border-t border-white/6 px-3 pb-3 pt-2.5 sm:px-4">
+          <div className="px-3 pb-3 pt-2.5 sm:px-4">
             <p className="mb-2 text-[10px] text-slate-400">
               <span className="font-semibold text-emerald-300">REAL</span> = auditados ·{' '}
               <span className="font-semibold text-slate-300">BASE</span> = histórico inicial ·{' '}
@@ -1050,7 +1047,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                   </button>
 
                   {isOpen && (
-                    <div className="gq-fade-up space-y-2.5 border-t border-white/6 bg-black/15 px-3.5 py-3">
+                    <div className="gq-fade-up space-y-2.5 bg-black/15 px-3.5 py-3">
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {tickets.map((item) => (
                           <AuditTicketRow key={item.label} label={item.label} value={item.value} />

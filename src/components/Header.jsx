@@ -9,7 +9,7 @@ export function Header({
   activeTab,
 }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050507]/82 pt-[calc(env(safe-area-inset-top)+0.6rem)] backdrop-blur-2xl md:pt-0">
+    <header className="sticky top-0 z-40 bg-[#050507]/82 pt-[calc(env(safe-area-inset-top)+0.6rem)] backdrop-blur-2xl md:pt-0">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-2.5">
         <div className="flex min-w-0 items-center gap-2.5">
           <Logo size={30} />

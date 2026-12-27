@@ -97,7 +97,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
         </button>
 
         {showHelp && (
-          <div className="gq-fade-up grid gap-2.5 border-t border-white/8 bg-black/15 p-4 text-[11.5px] leading-relaxed text-slate-300 sm:grid-cols-2 sm:p-5">
+          <div className="gq-fade-up grid gap-2.5 bg-black/15 p-4 text-[11.5px] leading-relaxed text-slate-300 sm:grid-cols-2 sm:p-5">
             <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3">
               <p className="font-bold text-white">1. ¿Qué es el Bankroll y 1 U?</p>
               <p className="mt-1 text-slate-300/90">
@@ -166,7 +166,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
           </div>
         </div>
 
-        <div className="mt-4 divide-y divide-white/6 rounded-2xl border border-white/8 bg-black/20">
+        <div className="mt-4 space-y-1 rounded-2xl border border-white/8 bg-black/20">
           {rows.map((r) => (
             <div key={r.label} className="flex items-center justify-between gap-2 px-3 py-2.5 text-xs sm:px-3.5 sm:text-sm">
               <div className="flex min-w-0 items-center gap-2">

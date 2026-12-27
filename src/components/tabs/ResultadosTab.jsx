@@ -263,19 +263,19 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
           ? 'bg-[#07131F]/90 text-[#38BDF8] border border-[#00C8FF]/50'
           : 'gq-dark-pill text-white'
 
-  const auraBg =
+  const auraTint =
     ticketState.key === 'win'
-      ? 'radial-gradient(circle at 8% 0%, rgba(16,185,129,0.22) 0%, transparent 55%), radial-gradient(circle at 92% 100%, rgba(5,150,105,0.14) 0%, transparent 50%)'
+      ? 'rgba(16, 185, 129, 0.06)'
       : ticketState.key === 'loss'
-        ? 'radial-gradient(circle at 8% 0%, rgba(244,63,94,0.22) 0%, transparent 55%), radial-gradient(circle at 92% 100%, rgba(190,18,60,0.14) 0%, transparent 50%)'
+        ? 'rgba(244, 63, 94, 0.07)'
         : ticketState.key === 'live'
-          ? 'radial-gradient(circle at 8% 0%, rgba(56,189,248,0.22) 0%, transparent 55%), radial-gradient(circle at 92% 100%, rgba(2,132,199,0.14) 0%, transparent 50%)'
-          : 'radial-gradient(circle at 8% 0%, rgba(148,163,184,0.12) 0%, transparent 55%)'
+          ? 'rgba(56, 189, 248, 0.06)'
+          : 'rgba(255, 255, 255, 0.02)'
 
   return (
     <section
       className="gq-card overflow-hidden rounded-[26px]"
-      style={{ backgroundImage: auraBg }}
+      style={{ backgroundColor: auraTint }}
     >
       <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="min-w-0">
@@ -299,7 +299,7 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
         </span>
       </div>
 
-      <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
+      <div className="space-y-1 px-2 pb-2 sm:px-3">
         {ticket.selecciones.map((sel, idx) => {
           const score = scoresMap.get(sel.partidoId)
           const ev = evals[idx]

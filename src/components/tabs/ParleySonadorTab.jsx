@@ -243,7 +243,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                       </span>
                     </div>
 
-                    <div className="divide-y divide-white/6 px-2 pb-2">
+                    <div className="space-y-1 px-2 pb-2">
                       {group.items.map((sel, idx) => {
                         const light = getTrafficLight(sel.probabilidad)
                         return (
@@ -320,7 +320,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                   </span>
                 </div>
 
-                <div className="divide-y divide-white/6 px-2 pb-2">
+                <div className="space-y-1 px-2 pb-2">
                   {comboByMatch.map((group) => (
                     <button
                       key={group.partidoId}
