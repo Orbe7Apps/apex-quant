@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-27",
     "auditado": false,
-    "actualizadoEn": "2026-12-27T14:07:52.958Z",
+    "actualizadoEn": "2026-12-27T20:23:01.889Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -135,11 +135,37 @@
     "nba": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
-        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "subtitulo": "Selecciones con alta consistencia estadística y sin restricciones de B2B severo.",
         "unidades": 0.75,
         "unidadesUnSoloDeporte": 1.5,
-        "probConjunta": 0,
-        "selecciones": []
+        "probConjunta": 74,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910199",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Magic",
+              "corto": "ORL",
+              "color": "#0150B5",
+              "secundario": "#9CA0A3",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+              "record": "16-14"
+            },
+            "visitante": {
+              "nombre": "Bucks",
+              "corto": "MIL",
+              "color": "#00471B",
+              "secundario": "#EEE1C6",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+              "record": "5-27"
+            },
+            "mercado": "Magic -8.5",
+            "probabilidad": 74,
+            "nota": "Orlando recibe a unos Bucks en pésimo momento con racha de 9 derrotas y un récord visitante de 1-14, permitiendo 119.9 puntos por encuentro. A pesar de las bajas locales, la defensa del Magic limita a sus rivales a 108.4 puntos en promedio.",
+            "riesgo": "El Magic viene de jugar ayer (B2B) y no contará con Franz Wagner ni Paolo Banchero, lo que limita notablemente su poderío ofensivo habitual.",
+            "edge": "La línea de -8.5 refleja el profundo deterioro de Milwaukee como visitante y su incapacidad para competir fuera de casa, haciendo del spread una opción sólida frente a un rival colapsado."
+          }
+        ]
       },
       "combinada1": {
         "titulo": "Combinada 1 · La Más Segura",
@@ -151,86 +177,160 @@
       },
       "combinada2": {
         "titulo": "Combinada 2 · Mejor Pago",
-        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "subtitulo": "Selecciones con cuotas atractivas basadas en análisis de ritmo y contextos de descanso.",
         "unidades": 0.25,
         "unidadesUnSoloDeporte": 0.5,
-        "probConjunta": 0,
-        "selecciones": []
+        "probConjunta": 49,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910203",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Nuggets",
+              "corto": "DEN",
+              "color": "#0E2240",
+              "secundario": "#FEC524",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+              "record": "17-12"
+            },
+            "visitante": {
+              "nombre": "Pacers",
+              "corto": "IND",
+              "color": "#0C2340",
+              "secundario": "#FFD520",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+              "record": "14-17"
+            },
+            "mercado": "Nuggets -11.5",
+            "probabilidad": 69,
+            "nota": "Denver promedia 116.1 puntos con un 49% en tiros de campo y descansa desde hace 2 días. Los Pacers juegan su segundo partido en noches consecutivas (B2B) y no cuentan con figuras clave como Pascal Siakam.",
+            "riesgo": "Un margen de -11.5 puntos es considerable y la defensa de los Nuggets permite 114.6 puntos, lo que abre espacio para que Indiana compita en tramos del encuentro.",
+            "edge": "El cansancio acumulado de Indiana en carretera tras un partido ayer anula su rotación secundaria, facilitando que Denver expanda la ventaja en la segunda mitad."
+          },
+          {
+            "partidoId": "nba-401910206",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Lakers",
+              "corto": "LAL",
+              "color": "#552583",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+              "record": "23-8"
+            },
+            "visitante": {
+              "nombre": "Grizzlies",
+              "corto": "MEM",
+              "color": "#5D76A9",
+              "secundario": "#12173F",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+              "record": "22-11"
+            },
+            "mercado": "Lakers -2.5",
+            "probabilidad": 71,
+            "nota": "Los Lakers presentan un récord de 23-8 y 10-5 en casa, promediando 116.7 puntos liderados por la ofensiva de Luka Doncic. Memphis afronta un exigente B2B tras jugar la noche anterior.",
+            "riesgo": "Los Grizzlies marchan con 22-11 y una racha de 3 victorias, mostrando gran solidez defensiva que limita a sus rivales a 108.5 puntos.",
+            "edge": "Con un spread tan corto de -2.5, la localía y el factor descanso (2 días de descanso de LAL frente al B2B de Memphis) inclinatoria la balanza claramente hacia los angelinos."
+          }
+        ]
       }
     },
     "parleySonador": {
-      "cintillo": "FÚTBOL EUROPEO",
+      "cintillo": "NBA",
       "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
       "unidades": 0.25,
       "selecciones": [
         {
-          "partidoId": "futbol-401878736",
-          "deporte": "Fútbol",
-          "liga": "Premier League",
+          "partidoId": "nba-401910196",
+          "deporte": "NBA",
+          "liga": "NBA",
           "local": {
-            "nombre": "Coventry",
-            "corto": "COV",
-            "color": "#87CCED",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-            "record": "5-1-10"
+            "nombre": "Cavaliers",
+            "corto": "CLE",
+            "color": "#860038",
+            "secundario": "#BC945C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+            "record": "14-17"
           },
           "visitante": {
-            "nombre": "Chelsea",
-            "corto": "CHE",
-            "color": "#144992",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-            "record": "7-2-7"
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "12-20"
           },
-          "mercado": "Chelsea Gana o Empata y Más de 1.5 goles",
-          "probabilidad": 80
+          "mercado": "Cavaliers -10.5",
+          "probabilidad": 76
         },
         {
-          "partidoId": "futbol-401885351",
-          "deporte": "Fútbol",
-          "liga": "Primeira Liga",
+          "partidoId": "nba-401910197",
+          "deporte": "NBA",
+          "liga": "NBA",
           "local": {
-            "nombre": "Santa Clara",
-            "corto": "CDS",
-            "color": "#C60000",
-            "secundario": "#DDBF64",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
-            "record": "7-5-3"
-          },
-          "visitante": {
-            "nombre": "Estrela",
-            "corto": "EST",
-            "color": "#3B8132",
-            "secundario": "#DE0A26",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
-            "record": "3-6-6"
-          },
-          "mercado": "Santa Clara DNB (Empate no válido)",
-          "probabilidad": 75
-        },
-        {
-          "partidoId": "futbol-401878735",
-          "deporte": "Fútbol",
-          "liga": "Premier League",
-          "local": {
-            "nombre": "C Palace",
-            "corto": "CRY",
-            "color": "#0202FB",
+            "nombre": "Heat",
+            "corto": "MIA",
+            "color": "#98002E",
             "secundario": "#000000",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-            "record": "3-3-10"
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+            "record": "20-11"
           },
           "visitante": {
-            "nombre": "Arsenal",
-            "corto": "ARS",
-            "color": "#E20520",
-            "secundario": "#003399",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-            "record": "11-4-1"
+            "nombre": "Hornets",
+            "corto": "CHA",
+            "color": "#008CA8",
+            "secundario": "#1D1060",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+            "record": "12-18"
           },
-          "mercado": "Arsenal Gana",
+          "mercado": "Heat -10.5",
+          "probabilidad": 72
+        },
+        {
+          "partidoId": "nba-401910199",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Magic",
+            "corto": "ORL",
+            "color": "#0150B5",
+            "secundario": "#9CA0A3",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+            "record": "16-14"
+          },
+          "visitante": {
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-27"
+          },
+          "mercado": "Magic ML",
           "probabilidad": 78
+        },
+        {
+          "partidoId": "nba-401910205",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Clippers",
+            "corto": "LAC",
+            "color": "#12173F",
+            "secundario": "#C8102E",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+            "record": "6-24"
+          },
+          "visitante": {
+            "nombre": "76ers",
+            "corto": "PHI",
+            "color": "#1D428A",
+            "secundario": "#E01234",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+            "record": "20-11"
+          },
+          "mercado": "76ers -9.5",
+          "probabilidad": 75
         }
       ]
     },
@@ -239,142 +339,119 @@
       "unidades": 0.1,
       "selecciones": [
         {
-          "partidoId": "futbol-401878736",
-          "deporte": "Fútbol",
-          "liga": "Premier League",
+          "partidoId": "nba-401910195",
+          "deporte": "NBA",
+          "liga": "NBA",
           "local": {
-            "nombre": "Coventry",
-            "corto": "COV",
-            "color": "#87CCED",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-            "record": "5-1-10"
+            "nombre": "Rockets",
+            "corto": "HOU",
+            "color": "#CE0E2D",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+            "record": "22-8"
           },
           "visitante": {
-            "nombre": "Chelsea",
-            "corto": "CHE",
-            "color": "#144992",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-            "record": "7-2-7"
+            "nombre": "Thunder",
+            "corto": "OKC",
+            "color": "#007AC1",
+            "secundario": "#EF3B24",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+            "record": "17-14"
           },
-          "mercado": "Chelsea Gana",
-          "probabilidad": 72
-        },
-        {
-          "partidoId": "futbol-401878736",
-          "deporte": "Fútbol",
-          "liga": "Premier League",
-          "local": {
-            "nombre": "Coventry",
-            "corto": "COV",
-            "color": "#87CCED",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-            "record": "5-1-10"
-          },
-          "visitante": {
-            "nombre": "Chelsea",
-            "corto": "CHE",
-            "color": "#144992",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-            "record": "7-2-7"
-          },
-          "mercado": "Más de 2.5 goles",
+          "mercado": "Over 218.5",
           "probabilidad": 68
         },
         {
-          "partidoId": "futbol-401885351",
-          "deporte": "Fútbol",
-          "liga": "Primeira Liga",
+          "partidoId": "nba-401910196",
+          "deporte": "NBA",
+          "liga": "NBA",
           "local": {
-            "nombre": "Santa Clara",
-            "corto": "CDS",
-            "color": "#C60000",
-            "secundario": "#DDBF64",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
-            "record": "7-5-3"
+            "nombre": "Cavaliers",
+            "corto": "CLE",
+            "color": "#860038",
+            "secundario": "#BC945C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+            "record": "14-17"
           },
           "visitante": {
-            "nombre": "Estrela",
-            "corto": "EST",
-            "color": "#3B8132",
-            "secundario": "#DE0A26",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
-            "record": "3-6-6"
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "12-20"
           },
-          "mercado": "Santa Clara Gana o Empata",
+          "mercado": "Cavaliers -10.5",
           "probabilidad": 76
         },
         {
-          "partidoId": "futbol-401885351",
-          "deporte": "Fútbol",
-          "liga": "Primeira Liga",
+          "partidoId": "nba-401910199",
+          "deporte": "NBA",
+          "liga": "NBA",
           "local": {
-            "nombre": "Santa Clara",
-            "corto": "CDS",
-            "color": "#C60000",
-            "secundario": "#DDBF64",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
-            "record": "7-5-3"
+            "nombre": "Magic",
+            "corto": "ORL",
+            "color": "#0150B5",
+            "secundario": "#9CA0A3",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+            "record": "16-14"
           },
           "visitante": {
-            "nombre": "Estrela",
-            "corto": "EST",
-            "color": "#3B8132",
-            "secundario": "#DE0A26",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
-            "record": "3-6-6"
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-27"
           },
-          "mercado": "Menos de 2.5 goles",
-          "probabilidad": 70
+          "mercado": "Magic -8.5",
+          "probabilidad": 67
         },
         {
-          "partidoId": "futbol-401878735",
-          "deporte": "Fútbol",
-          "liga": "Premier League",
+          "partidoId": "nba-401910203",
+          "deporte": "NBA",
+          "liga": "NBA",
           "local": {
-            "nombre": "C Palace",
-            "corto": "CRY",
-            "color": "#0202FB",
-            "secundario": "#000000",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-            "record": "3-3-10"
+            "nombre": "Nuggets",
+            "corto": "DEN",
+            "color": "#0E2240",
+            "secundario": "#FEC524",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+            "record": "17-12"
           },
           "visitante": {
-            "nombre": "Arsenal",
-            "corto": "ARS",
-            "color": "#E20520",
-            "secundario": "#003399",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-            "record": "11-4-1"
+            "nombre": "Pacers",
+            "corto": "IND",
+            "color": "#0C2340",
+            "secundario": "#FFD520",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+            "record": "14-17"
           },
-          "mercado": "Arsenal Gana",
-          "probabilidad": 78
+          "mercado": "Nuggets -11.5",
+          "probabilidad": 69
         },
         {
-          "partidoId": "futbol-401878735",
-          "deporte": "Fútbol",
-          "liga": "Premier League",
+          "partidoId": "nba-401910206",
+          "deporte": "NBA",
+          "liga": "NBA",
           "local": {
-            "nombre": "C Palace",
-            "corto": "CRY",
-            "color": "#0202FB",
-            "secundario": "#000000",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-            "record": "3-3-10"
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "23-8"
           },
           "visitante": {
-            "nombre": "Arsenal",
-            "corto": "ARS",
-            "color": "#E20520",
-            "secundario": "#003399",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-            "record": "11-4-1"
+            "nombre": "Grizzlies",
+            "corto": "MEM",
+            "color": "#5D76A9",
+            "secundario": "#12173F",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+            "record": "22-11"
           },
-          "mercado": "Más de 1.5 goles total",
-          "probabilidad": 82
+          "mercado": "Lakers -2.5",
+          "probabilidad": 58
         }
       ]
     }
