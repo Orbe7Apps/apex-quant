@@ -773,6 +773,23 @@ function safeGlowColor(hex, fallback) {
   return hslToHex(h, balancedS, balancedL)
 }
 
+function resolveContrastPair(homeRaw, awayRaw) {
+  const home = safeGlowColor(homeRaw, '#7C9EC2')
+  const away = safeGlowColor(awayRaw, '#D4D4D8')
+  const [h1, s1, l1] = hexToHsl(home)
+  const [h2, s2, l2] = hexToHsl(away)
+  const rawHueDiff = Math.abs(h1 - h2)
+  const hueDiffDeg = Math.min(rawHueDiff, 1 - rawHueDiff) * 360
+  const bothChromatic = s1 >= 0.14 && s2 >= 0.14
+  const bothNeutral = s1 < 0.14 && s2 < 0.14
+  // If both teams share nearly the same color (e.g. Man Utd red vs Nottm Forest red),
+  // keep home color authentic and give away team a crisp high-contrast neutral tone.
+  if ((bothChromatic && hueDiffDeg < 32) || (bothNeutral && Math.abs(l1 - l2) < 0.18)) {
+    return { home, away: '#E4E4E7' }
+  }
+  return { home, away }
+}
+
 function parseStatNum(raw) {
   const n = parseFloat(String(raw ?? '').replace(/[^0-9.-]/g, ''))
   return Number.isFinite(n) ? Math.abs(n) : null
@@ -1060,13 +1077,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const hasLineups = Array.isArray(liveStats?.lineups) && liveStats.lineups.length > 0
   const tabList = [
     { id: 'resumen', label: 'Resumen' },
-    { id: 'stats', label: 'Stats', count: allStatsRows.length },
+    { id: 'stats', label: 'Stats' },
     ...(hasLineups ? [{ id: 'alineacion', label: 'Alineación' }] : []),
     { id: 'bajas', label: 'Bajas', count: (liveStats?.injuries || []).reduce((s, g) => s + (g.items?.length || 0), 0) },
   ]
   const activeTabIdx = Math.max(0, tabList.findIndex((t) => t.id === modalTab))
-  const homeGlow = safeGlowColor(local?.color, '#00C8FF')
-  const awayGlow = safeGlowColor(visitante?.color, '#F59E0B')
+  const { home: homeGlow, away: awayGlow } = resolveContrastPair(local?.color, visitante?.color)
 
   const getStatCategory = (name) => {
     const k = String(name || '')
@@ -1645,19 +1661,21 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   <span className="font-mono-num">{venueWeather.windKmh} km/h</span>
                 </div>
               )}
+              {trampaInfo && (
+                <div className="mt-1.5 flex justify-center">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/18 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-md">
+                    <ShieldAlert className="h-3 w-3" />
+                    Trampa
+                  </span>
+                </div>
+              )}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
-              {trampaInfo && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/20 px-2.5 py-1 text-[10px] font-bold text-rose-300 ring-1 ring-rose-400/35">
-                  <ShieldAlert className="h-3 w-3" />
-                  Trampa
-                </span>
-              )}
+            <div className="flex shrink-0 items-center">
               <button
                 type="button"
                 onClick={handleClose}
-                className="gq-tap flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white"
+                className="gq-tap flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] text-slate-200 backdrop-blur-md hover:bg-white/[0.15] hover:text-white"
                 aria-label="Cerrar desglose"
               >
                 <X className="h-4.5 w-4.5" />
@@ -2188,13 +2206,16 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 )
               )}
 
-              {/* 6. Aviso minimalista Trampa (sin línea degradada) */}
+              {/* 6. Tarjeta encapsulada Trampa (sin línea degradada, mismo estilo que jugadas) */}
               {trampaInfo && (
-                <div className="border-t border-white/[0.07] px-1 pt-4 pb-2">
-                  <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-rose-300/90">
+                <div
+                  className="space-y-1.5 rounded-2xl border border-rose-400/20 bg-rose-500/[0.06] p-3.5"
+                  style={!isLightTheme ? { backgroundImage: 'radial-gradient(circle at 0% 0%, rgba(244,63,94,0.14) 0%, transparent 60%)' } : undefined}
+                >
+                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-rose-300">
                     <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
                   </p>
-                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-zinc-300">{trampaInfo.motivo}</p>
+                  <p className="text-[11.5px] leading-relaxed text-zinc-200">{trampaInfo.motivo}</p>
                 </div>
               )}
 
