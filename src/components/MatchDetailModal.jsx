@@ -1735,7 +1735,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               .slice(0, 6)
 
             return (
-              <div className="mx-auto mt-2.5 flex w-fit max-w-full flex-col gap-1 px-2 text-[10.5px]">
+              <div className="mx-auto mt-2.5 flex w-full max-w-sm flex-col items-center gap-1 px-2 text-center text-[10.5px]">
                 {sortedEvs.map((ev, i) => {
                   const isAway = ev.side === 'away'
                   const isRed = ev.kind === 'red'
@@ -1744,20 +1744,18 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   return (
                     <div
                       key={`hdr-ev-${i}`}
-                      className="grid grid-cols-[42px_minmax(0,1fr)_auto] items-center gap-x-2"
+                      className="flex max-w-full items-center justify-center gap-x-1.5"
                     >
-                      <span className="font-mono-num text-right text-[10px] text-slate-400">
+                      <span className="shrink-0 font-mono-num text-[10px] text-slate-400">
                         {ev.minute}
                       </span>
-                      <span className="inline-flex min-w-0 items-center gap-1.5">
-                        {isRed && (
-                          <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" aria-hidden="true" />
-                        )}
-                        <span className="truncate font-semibold leading-tight" style={{ color: nameColor }}>
-                          {ev.player}
-                        </span>
+                      {isRed && (
+                        <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" aria-hidden="true" />
+                      )}
+                      <span className="truncate font-semibold leading-tight" style={{ color: nameColor }}>
+                        {ev.player}
                       </span>
-                      <span className="font-mono-num text-[9px] font-bold uppercase tracking-wide text-slate-500">
+                      <span className="shrink-0 font-mono-num text-[9px] font-bold uppercase tracking-wide text-slate-500">
                         {teamAbbr}
                       </span>
                     </div>
