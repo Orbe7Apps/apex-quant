@@ -1488,41 +1488,64 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     >
       <div
         ref={scrollRef}
-        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[32px] border border-white/[0.10] bg-[#09090B] shadow-[0_-20px_60px_rgba(0,0,0,0.88)] sm:max-h-[88vh] sm:rounded-[28px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
+        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[32px] border border-white/[0.08] bg-[#000000] shadow-[0_-20px_60px_rgba(0,0,0,0.92)] sm:max-h-[88vh] sm:rounded-[28px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header Apple Sports Obsidian con foto real de estadio + aura dual */}
-        <div className="sticky top-0 z-20 overflow-hidden bg-[#09090B]/92 px-4 pt-2.5 pb-3 backdrop-blur-2xl">
+        {/* Fondo cinematográfico: foto real en blanco y negro teñida únicamente por el degradado dual */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[470px] overflow-hidden"
+          style={{
+            WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.18) 80%, transparent 100%)',
+            maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.18) 80%, transparent 100%)',
+          }}
+        >
           {venuePhoto?.url && (
-            <>
-              <img
-                src={venuePhoto.url}
-                alt={venuePhoto.title || 'Estadio'}
-                loading="lazy"
-                className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-[0.34] transition-opacity duration-700"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background: isLightTheme
-                    ? 'linear-gradient(180deg, rgba(248,250,252,0.72) 0%, rgba(248,250,252,0.96) 100%)'
-                    : 'linear-gradient(180deg, rgba(9,9,11,0.45) 0%, rgba(9,9,11,0.82) 72%, rgba(9,9,11,1) 100%)',
-                }}
-              />
-            </>
+            <img
+              src={venuePhoto.url}
+              alt=""
+              loading="lazy"
+              className="h-full w-full scale-105 object-cover opacity-[0.44] transition-opacity duration-700"
+              style={{
+                filter: isLightTheme
+                  ? 'grayscale(100%) contrast(1.05) brightness(1.15)'
+                  : 'grayscale(100%) contrast(1.24) brightness(0.44)',
+              }}
+            />
           )}
+          {/* Scrim oscuro sutil arriba para garantizar contraste total del título, X y récords */}
+          {!isLightTheme && (
+            <div
+              className="absolute inset-0"
+              style={{
+                background: 'linear-gradient(180deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.22) 38%, rgba(0,0,0,0.68) 78%, rgba(0,0,0,0.98) 100%)',
+              }}
+            />
+          )}
+          {/* Capa de tinte dual: colorea el estadio monocromático con los colores reales del duelo */}
           <div
-            aria-hidden="true"
-            className="gq-aura-drift pointer-events-none absolute inset-0"
+            className="gq-aura-drift absolute inset-0"
             style={{
-              background: isLightTheme
-                ? `radial-gradient(circle at 12% 18%, ${homeGlow}26 0%, transparent 50%), radial-gradient(circle at 88% 18%, ${awayGlow}24 0%, transparent 50%)`
-                : `radial-gradient(circle at 10% 10%, ${homeGlow}52 0%, transparent 52%), radial-gradient(circle at 90% 10%, ${awayGlow}4D 0%, transparent 52%)`,
+              background: `linear-gradient(95deg, ${homeGlow} 0%, ${homeGlow}D9 26%, transparent 50%, ${awayGlow}D9 74%, ${awayGlow} 100%)`,
+              mixBlendMode: isLightTheme ? 'soft-light' : 'color',
+              opacity: isLightTheme ? 0.55 : 0.96,
             }}
           />
+          {/* Glow atmosférico radial en los bordes para fundir tipo lente */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: isLightTheme
+                ? `radial-gradient(circle at 8% 18%, ${homeGlow}32 0%, transparent 55%), radial-gradient(circle at 92% 18%, ${awayGlow}30 0%, transparent 55%)`
+                : `radial-gradient(circle at 8% 20%, ${homeGlow}66 0%, transparent 50%), radial-gradient(circle at 92% 20%, ${awayGlow}5C 0%, transparent 50%)`,
+            }}
+          />
+        </div>
+
+        {/* Header transparente sobre la foto del estadio teñida */}
+        <div className="relative z-20 px-4 pt-2.5 pb-2">
           <div className="relative z-10">
-          <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-white/25 sm:hidden" />
+          <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-white/30 sm:hidden" />
 
           {/* Barra superior limpia y cómoda al pulgar */}
           <div className="flex items-center justify-between gap-2">
@@ -1695,8 +1718,14 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
             )
           })()}
 
-          {/* Pestañas tipo cápsula Apple Sports / photo-1.jpg */}
-          <div className="mt-4 flex items-center gap-2">
+          {/* Pestañas en cápsula translúcida estilo Propuesta A+ */}
+          <div
+            className={`mt-4 flex items-center gap-1 rounded-full p-1 backdrop-blur-xl ${
+              isLightTheme
+                ? 'bg-slate-900/[0.06] ring-1 ring-slate-900/10'
+                : 'bg-black/35 ring-1 ring-white/12'
+            }`}
+          >
             {tabList.map((t) => {
               const active = modalTab === t.id
               return (
@@ -1704,14 +1733,14 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   key={t.id}
                   type="button"
                   onClick={() => switchModalTab(t.id)}
-                  className={`gq-tap flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-[13px] font-extrabold tracking-tight transition-all ${
+                  className={`gq-tap flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-[13px] font-extrabold tracking-tight transition-all ${
                     active
                       ? isLightTheme
                         ? 'bg-slate-900 text-white shadow-sm'
-                        : 'bg-white text-black shadow-[0_6px_20px_rgba(255,255,255,0.18)]'
+                        : 'bg-white text-black shadow-[0_6px_20px_rgba(255,255,255,0.2)]'
                       : isLightTheme
-                        ? 'bg-slate-900/[0.06] text-slate-600 hover:bg-slate-900/[0.12]'
-                        : 'bg-white/[0.08] text-zinc-300 hover:bg-white/[0.14] hover:text-white'
+                        ? 'text-slate-600 hover:text-slate-900'
+                        : 'text-zinc-200/90 hover:text-white'
                   }`}
                 >
                   <span>{t.label}</span>
@@ -1719,7 +1748,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     <span className={`font-mono-num text-[11px] font-bold ${
                       active
                         ? isLightTheme ? 'text-slate-300' : 'text-black/55'
-                        : 'text-zinc-500'
+                        : 'text-zinc-400'
                     }`}>
                       {t.count}
                     </span>
