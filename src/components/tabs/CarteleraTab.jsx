@@ -598,6 +598,9 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                           ? 'text-amber-300'
                           : 'text-slate-400'
 
+                const isLightTheme =
+                  typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
+
                 return (
                   <button
                     key={match.id}
@@ -613,8 +616,19 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                             : 'hover:bg-white/[0.05]'
                     }`}
                   >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background: isLightTheme
+                          ? `radial-gradient(ellipse 68% 72% at 6% 32%, ${homeCol}22 0%, transparent 70%), radial-gradient(ellipse 68% 72% at 94% 32%, ${awayCol}1F 0%, transparent 70%)`
+                          : `radial-gradient(ellipse 72% 76% at 0% 34%, ${homeCol}52 0%, ${homeCol}1A 42%, transparent 74%), radial-gradient(ellipse 72% 76% at 100% 34%, ${awayCol}4A 0%, ${awayCol}17 42%, transparent 74%)`,
+                        mixBlendMode: 'soft-light',
+                        opacity: isLightTheme ? 0.40 : 0.46,
+                      }}
+                    />
                     {/* Liga y micro-estado sutil arriba */}
-                    <div className="mb-2 flex items-center justify-between gap-2 text-[10px]">
+                    <div className="relative z-10 mb-2 flex items-center justify-between gap-2 text-[10px]">
                       <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold uppercase tracking-[0.1em] text-slate-400">
                         <LeagueBadge liga={match.liga} size="xs" />
                         <span className="truncate">{match.liga}</span>
@@ -631,7 +645,7 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                     </div>
 
                     {/* Layout Apple Sports simétrico 3 columnas */}
-                    <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                    <div className="relative z-10 grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
                       <div className="flex min-w-0 flex-col items-center gap-1 text-center">
                         <TeamBadge team={match.local} size="md" />
                         <p className="max-w-full truncate text-[12px] font-bold leading-tight text-white">
