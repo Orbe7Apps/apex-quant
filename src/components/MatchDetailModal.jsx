@@ -600,14 +600,9 @@ function BentoDotMatrix({
   const h = Math.max(0, Number(homeVal) || 0)
   const a = Math.max(0, Number(awayVal) || 0)
   const total = h + a
-  const cols = 12
-  const rows = 3
-  const maxDots = cols * rows
-  const hDots = total > 0 ? Math.max(h > 0 ? 1 : 0, Math.round((h / total) * (maxDots / 2) * 1.45)) : 0
-  const aDots = total > 0 ? Math.max(a > 0 ? 1 : 0, Math.round((a / total) * (maxDots / 2) * 1.45)) : 0
-  const clampedH = Math.min(maxDots / 2, hDots)
-  const clampedA = Math.min(maxDots / 2, aDots)
-  const dimBg = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.10)'
+  const hPct = total > 0 ? Math.round((h / total) * 100) : 50
+  const aPct = total > 0 ? 100 - hPct : 50
+  const trackBg = isLight ? 'rgba(15,23,42,0.10)' : 'rgba(255,255,255,0.10)'
 
   return (
     <div className="flex flex-1 flex-col justify-between border-t border-white/[0.07] px-1 pt-3 pb-2">
@@ -620,24 +615,30 @@ function BentoDotMatrix({
         </p>
       </div>
 
-      <div className="my-2 grid grid-cols-12 gap-[3px]">
-        {Array.from({ length: maxDots }).map((_, i) => {
-          const col = i % cols
-          const isLeftHalf = col < cols / 2
-          const localIdx = isLeftHalf ? Math.floor(i / cols) * (cols / 2) + col : Math.floor(i / cols) * (cols / 2) + (col - cols / 2)
-          const filled = isLeftHalf ? localIdx < clampedH : localIdx < clampedA
-          const color = filled ? (isLeftHalf ? homeColor : awayColor) : dimBg
-          return (
-            <span
-              key={i}
-              className="aspect-square w-full rounded-full transition-opacity duration-300"
-              style={{
-                backgroundColor: color,
-                opacity: filled ? 1 : 0.75,
-              }}
-            />
-          )
-        })}
+      <div className="my-3">
+        <div
+          className="flex h-[8px] w-full gap-[3px] overflow-hidden rounded-full"
+          style={{ backgroundColor: trackBg }}
+        >
+          {total > 0 && (
+            <>
+              <div
+                className="gq-bar-grow h-full rounded-l-full"
+                style={{ width: `${hPct}%`, backgroundColor: homeColor }}
+              />
+              <div
+                className="gq-bar-grow-right h-full rounded-r-full"
+                style={{ width: `${aPct}%`, backgroundColor: awayColor }}
+              />
+            </>
+          )}
+        </div>
+        {total > 0 && (
+          <div className="mt-1.5 flex items-center justify-between font-mono-num text-[9.5px] font-bold">
+            <span style={{ color: homeColor }}>{hPct}%</span>
+            <span style={{ color: awayColor }}>{aPct}%</span>
+          </div>
+        )}
       </div>
 
       {caption && (
