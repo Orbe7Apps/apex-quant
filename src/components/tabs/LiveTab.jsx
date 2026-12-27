@@ -398,7 +398,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
 
       {/* Tarjetas en vivo */}
       {liveMatches.length === 0 ? (
-        <div className="gq-card rounded-[22px] px-4 py-8 text-center">
+        <div className="rounded-[22px] bg-white/[0.03] px-4 py-8 text-center">
           <p className="text-sm font-bold text-white">Sin partidos en vivo</p>
           <p className="mt-1 text-xs text-slate-400">
             Aparecerán aquí al iniciar el juego.
@@ -419,7 +419,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
             const awayCol = /^#[0-9a-fA-F]{6}$/.test(String(match.visitante?.color || '')) ? match.visitante.color : '#F59E0B'
 
             return (
-              <section key={match.id} className="gq-card overflow-hidden rounded-[26px]">
+              <section key={match.id} className="overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0C1219]">
                 {/* Cabecera Apple Sports con aura dual y marcador grande */}
                 <button
                   type="button"

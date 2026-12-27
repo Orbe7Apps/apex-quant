@@ -227,12 +227,12 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
 
             <div className="space-y-3">
               {grouped.length === 0 ? (
-                <div className="gq-card rounded-[22px] px-4 py-8 text-center text-xs text-slate-400">
+                <div className="rounded-[22px] bg-white/[0.03] px-4 py-8 text-center text-xs text-zinc-400">
                   Sin selecciones limpias hoy para el Múltiple.
                 </div>
               ) : (
                 grouped.map((group) => (
-                  <section key={group.key} className="gq-card overflow-hidden rounded-[22px]">
+                  <section key={group.key} className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#130F1A]">
                     <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2">
                       <div className="flex items-center gap-2">
                         <span className={`h-2 w-2 rounded-full ${group.dot || 'bg-purple-400'}`} />
@@ -309,7 +309,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
             )}
 
             {comboByMatch.length > 0 ? (
-              <div className="gq-card overflow-hidden rounded-[22px] border border-rose-400/20">
+              <div className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#180D11]">
                 <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-3.5 pb-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="h-2 w-2 shrink-0 rounded-full bg-rose-400 shadow-[0_0_8px_#FB7185]" />

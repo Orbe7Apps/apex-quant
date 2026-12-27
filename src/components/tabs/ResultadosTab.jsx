@@ -260,21 +260,21 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
       : ticketState.key === 'loss'
         ? 'bg-rose-600/90 text-white'
         : ticketState.key === 'live'
-          ? 'bg-[#07131F]/90 text-[#38BDF8] border border-[#00C8FF]/50'
+          ? 'bg-[#062635] text-[#7DD3FC] border border-[#38BDF8]/30'
           : 'gq-dark-pill text-white'
 
   const auraTint =
     ticketState.key === 'win'
-      ? 'rgba(16, 185, 129, 0.06)'
+      ? '#0B1513'
       : ticketState.key === 'loss'
-        ? 'rgba(244, 63, 94, 0.07)'
+        ? '#180D11'
         : ticketState.key === 'live'
-          ? 'rgba(56, 189, 248, 0.06)'
-          : 'rgba(255, 255, 255, 0.02)'
+          ? '#0C1219'
+          : '#121215'
 
   return (
     <section
-      className="gq-card overflow-hidden rounded-[26px]"
+      className="overflow-hidden rounded-[26px] border border-white/[0.08]"
       style={{ backgroundColor: auraTint }}
     >
       <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
@@ -575,7 +575,7 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
               className="gq-dark-pill font-mono-num rounded-2xl px-3.5 py-2.5 text-[12px] font-bold text-white outline-none focus:border-[#38BDF8]"
             >
               {historial.map((h) => (
-                <option key={h.fecha} value={h.fecha} className="bg-[#0B1426] text-white">
+                <option key={h.fecha} value={h.fecha} className="bg-[#09090B] text-white">
                   {h.fecha} {h.auditado ? '· Auditado' : '· En curso'}
                 </option>
               ))}
