@@ -2309,14 +2309,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <>
                   {/* Arco radial dual con los colores reales de cada equipo */}
                   {liveStats.predictor && (
-                    <div
-                      className="-mx-3.5 overflow-hidden px-3.5 py-2"
-                      style={{
-                        backgroundImage: isLightTheme
-                          ? `radial-gradient(circle at 12% 20%, ${homeGlow}14 0%, transparent 55%), radial-gradient(circle at 88% 20%, ${awayGlow}14 0%, transparent 55%)`
-                          : `radial-gradient(circle at 12% 20%, ${homeGlow}26 0%, transparent 58%), radial-gradient(circle at 88% 20%, ${awayGlow}24 0%, transparent 58%)`,
-                      }}
-                    >
+                    <div className="px-1 py-1">
                       <DualArcGauge
                         homePct={liveStats.predictor.home}
                         awayPct={liveStats.predictor.away}
@@ -2365,14 +2358,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     const totalWins = Math.max(1, homeWins + awayWins)
                     const homeDomPct = Math.round((homeWins / totalWins) * 100)
                     return (
-                      <div
-                        className="border-t border-white/[0.07] px-1 pt-5 pb-2"
-                        style={{
-                          backgroundImage: isLightTheme
-                            ? undefined
-                            : `radial-gradient(circle at 0% 0%, ${homeGlow}1C 0%, transparent 45%), radial-gradient(circle at 100% 100%, ${awayGlow}1A 0%, transparent 45%)`,
-                        }}
-                      >
+                      <div className="border-t border-white/[0.07] px-1 pt-5 pb-2">
                         <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
                           <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-200">
                             {liveStats?.live?.state === 'in'
@@ -2445,11 +2431,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           <div
                             key={group.team}
                             className="border-t border-white/[0.07] px-1 pt-5 pb-2"
-                            style={{
-                              backgroundImage: isLightTheme
-                                ? undefined
-                                : `radial-gradient(circle at 90% 8%, ${gColor}26 0%, transparent 60%)`,
-                            }}
                           >
                             <p className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-100">
                               <Trophy className="h-3 w-3" style={{ color: gColor }} /> {group.team}
@@ -2494,11 +2475,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           <div
                             key={group.team}
                             className="border-t border-white/[0.07] px-1 pt-4 pb-2"
-                            style={{
-                              backgroundImage: isLightTheme
-                                ? undefined
-                                : `radial-gradient(circle at 8% 10%, ${gColor}20 0%, transparent 60%)`,
-                            }}
                           >
                             <div className="mb-2 flex items-center justify-between gap-2">
                               <p className="truncate text-[11px] font-extrabold text-slate-100">{group.team}</p>
