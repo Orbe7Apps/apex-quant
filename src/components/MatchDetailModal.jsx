@@ -2082,31 +2082,26 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     const ticketTheme = labelLow.includes('doble')
                       ? {
                           cls: 'border-sky-400/20 bg-sky-500/[0.06]',
-                          glow: 'radial-gradient(circle at 0% 0%, rgba(56,189,248,0.14) 0%, transparent 60%)',
                           dot: 'bg-sky-400',
                         }
                       : labelLow.includes('combinada 1')
                         ? {
                             cls: 'border-emerald-400/20 bg-emerald-500/[0.06]',
-                            glow: 'radial-gradient(circle at 0% 0%, rgba(52,211,153,0.14) 0%, transparent 60%)',
                             dot: 'bg-emerald-400',
                           }
                         : labelLow.includes('combinada 2')
                           ? {
                               cls: 'border-amber-400/20 bg-amber-500/[0.06]',
-                              glow: 'radial-gradient(circle at 0% 0%, rgba(251,191,36,0.13) 0%, transparent 60%)',
                               dot: 'bg-amber-400',
                             }
                           : {
-                              cls: 'border-purple-400/22 bg-purple-500/[0.07]',
-                              glow: 'radial-gradient(circle at 0% 0%, rgba(192,132,252,0.15) 0%, transparent 60%)',
+                              cls: 'border-purple-400/20 bg-purple-500/[0.06]',
                               dot: 'bg-purple-400',
                             }
                     return (
                       <div
                         key={`${p.boleto}-${idx}`}
                         className={`space-y-2.5 rounded-2xl border p-3.5 ${ticketTheme.cls}`}
-                        style={!isLightTheme ? { backgroundImage: ticketTheme.glow } : undefined}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className={`inline-flex min-w-0 items-center gap-1.5 truncate text-[10.5px] font-bold ${p.color}`}>
@@ -2209,8 +2204,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {/* 6. Tarjeta encapsulada Trampa (sin línea degradada, mismo estilo que jugadas) */}
               {trampaInfo && (
                 <div
-                  className="space-y-1.5 rounded-2xl border border-rose-400/20 bg-rose-500/[0.06] p-3.5"
-                  style={!isLightTheme ? { backgroundImage: 'radial-gradient(circle at 0% 0%, rgba(244,63,94,0.14) 0%, transparent 60%)' } : undefined}
+                  className="space-y-1.5 rounded-2xl border border-rose-400/20 bg-rose-500/[0.07] p-3.5"
                 >
                   <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-rose-300">
                     <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
