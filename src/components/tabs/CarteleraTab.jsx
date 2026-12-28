@@ -3,6 +3,7 @@ import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X, Target, Calend
 import { SoccerBallIcon } from '../Icons'
 import { MatchupBadges, TeamBadge } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
+import { SportUnderlineTabs } from '../SportUnderlineTabs'
 import { matchesSearchQuery } from '../../utils/teamSearch'
 
 const GROUPS = [
@@ -369,14 +370,15 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
           </div>
         </div>
 
-        {(() => {
-          const SPORT_TABS = [
-            { id: 'todos', label: 'Todos', icon: LayoutGrid },
-            { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
-            { id: 'nba', label: 'Basket', icon: Dribbble },
+        <SportUnderlineTabs
+          tabs={[
+            { id: 'todos', label: 'Todos', icon: LayoutGrid, muted: (filterCounts.todos ?? 0) === 0 },
+            { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon, muted: (filterCounts.futbol ?? 0) === 0 },
+            { id: 'nba', label: 'Basket', icon: Dribbble, muted: (filterCounts.nba ?? 0) === 0 },
             {
               id: 'lvbp',
               label: 'Baseball',
+              muted: (filterCounts.lvbp ?? 0) === 0,
               icon: (props) => (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" {...props}>
                   <circle cx="12" cy="12" r="9.5" />
@@ -385,42 +387,10 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                 </svg>
               ),
             },
-          ]
-          const activeIdx = Math.max(0, SPORT_TABS.findIndex((t) => t.id === deporteFiltro))
-          return (
-            <div className="relative grid grid-cols-4 sm:mx-auto sm:max-w-lg">
-              {SPORT_TABS.map((item) => {
-                const TabIcon = item.icon
-                const count = filterCounts[item.id] ?? 0
-                const active = deporteFiltro === item.id
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setDeporteFiltro(item.id)}
-                    className={`gq-tap relative z-10 inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12px] font-bold transition-colors sm:gap-1.5 sm:text-[13.5px] ${
-                      active
-                        ? 'text-white'
-                        : count === 0
-                          ? 'text-slate-600 hover:text-slate-400'
-                          : 'text-slate-500 hover:text-slate-200'
-                    }`}
-                  >
-                    <TabIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                    <span>{item.label}</span>
-                  </button>
-                )
-              })}
-              <span
-                aria-hidden="true"
-                className="gq-tab-indicator pointer-events-none absolute bottom-0 left-0 flex w-1/4 justify-center px-2 sm:px-3"
-                style={{ transform: `translateX(${activeIdx * 100}%)` }}
-              >
-                <span className="h-[2.5px] w-full rounded-full bg-[#38BDF8]" />
-              </span>
-            </div>
-          )
-        })()}
+          ]}
+          activeId={deporteFiltro}
+          onChange={setDeporteFiltro}
+        />
       </div>
 
       {/* Barra de progreso en espacio fijo (sin saltar el layout al actualizar) */}

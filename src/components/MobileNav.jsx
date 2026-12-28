@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import { useBodyScrollLock } from '../utils/useBodyScrollLock'
 
-const BOLETOS_IDS = ['futbol', 'nba', 'sonador']
+const BOLETOS_IDS = ['todos-boletos', 'futbol', 'nba', 'sonador']
 
 const PRIMARY_TABS = [
   { id: 'cartelera', label: 'Cartelera', icon: Calendar },
@@ -189,7 +189,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                     !isMoreActive &&
                     (tab.matchIds ? tab.matchIds.includes(activeTab) : activeTab === tab.id)
                   const isPurple = isTabActive && activeTab === 'sonador'
-                  const targetId = tab.id === 'boletos' ? 'futbol' : tab.id
+                  const targetId = tab.id === 'boletos' ? 'todos-boletos' : tab.id
                   return (
                     <button
                       key={tab.id}
