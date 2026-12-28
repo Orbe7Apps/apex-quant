@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-27",
     "auditado": false,
-    "actualizadoEn": "2026-12-27T20:23:01.889Z",
+    "actualizadoEn": "2026-12-28T01:53:57.005Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -169,68 +169,69 @@
       },
       "combinada1": {
         "titulo": "Combinada 1 · La Más Segura",
-        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "subtitulo": "Estrategia moderada optimizando rendimientos.",
         "unidades": 0.5,
         "unidadesUnSoloDeporte": 1,
-        "probConjunta": 0,
-        "selecciones": []
+        "probConjunta": 70,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910205",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Clippers",
+              "corto": "LAC",
+              "color": "#12173F",
+              "secundario": "#C8102E",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+              "record": "6-24"
+            },
+            "visitante": {
+              "nombre": "76ers",
+              "corto": "PHI",
+              "color": "#1D428A",
+              "secundario": "#E01234",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+              "record": "20-11"
+            },
+            "mercado": "Menos de (Under) 221.5",
+            "probabilidad": 70,
+            "nota": "Los Clippers acumulan un bajo promedio ofensivo de 108.1 puntos por partido y arrastran el desgaste físico de un B2B tras caer 122-100. Con las ausencias de sus principales generadores de juego, el ritmo de anotación tenderá a ralentizarse.",
+            "riesgo": "Filadelfia posee armas ofensivas lideradas por Maxey que pueden acelerar el paso si la defensa local se desmorona temprano.",
+            "edge": "La línea de 221.5 está ligeramente inflada considerando la anemia ofensiva de los Clippers en sus últimos 10 juegos (1-9)."
+          }
+        ]
       },
       "combinada2": {
         "titulo": "Combinada 2 · Mejor Pago",
-        "subtitulo": "Selecciones con cuotas atractivas basadas en análisis de ritmo y contextos de descanso.",
+        "subtitulo": "Búsqueda de mayor dividendo con control de varianza.",
         "unidades": 0.25,
         "unidadesUnSoloDeporte": 0.5,
-        "probConjunta": 49,
+        "probConjunta": 62,
         "selecciones": [
           {
-            "partidoId": "nba-401910203",
+            "partidoId": "nba-401910205",
             "liga": "NBA",
             "local": {
-              "nombre": "Nuggets",
-              "corto": "DEN",
-              "color": "#0E2240",
-              "secundario": "#FEC524",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-              "record": "17-12"
+              "nombre": "Clippers",
+              "corto": "LAC",
+              "color": "#12173F",
+              "secundario": "#C8102E",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+              "record": "6-24"
             },
             "visitante": {
-              "nombre": "Pacers",
-              "corto": "IND",
-              "color": "#0C2340",
-              "secundario": "#FFD520",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-              "record": "14-17"
+              "nombre": "76ers",
+              "corto": "PHI",
+              "color": "#1D428A",
+              "secundario": "#E01234",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+              "record": "20-11"
             },
-            "mercado": "Nuggets -11.5",
-            "probabilidad": 69,
-            "nota": "Denver promedia 116.1 puntos con un 49% en tiros de campo y descansa desde hace 2 días. Los Pacers juegan su segundo partido en noches consecutivas (B2B) y no cuentan con figuras clave como Pascal Siakam.",
-            "riesgo": "Un margen de -11.5 puntos es considerable y la defensa de los Nuggets permite 114.6 puntos, lo que abre espacio para que Indiana compita en tramos del encuentro.",
-            "edge": "El cansancio acumulado de Indiana en carretera tras un partido ayer anula su rotación secundaria, facilitando que Denver expanda la ventaja en la segunda mitad."
-          },
-          {
-            "partidoId": "nba-401910206",
-            "liga": "NBA",
-            "local": {
-              "nombre": "Lakers",
-              "corto": "LAL",
-              "color": "#552583",
-              "secundario": "#FDB927",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-              "record": "23-8"
-            },
-            "visitante": {
-              "nombre": "Grizzlies",
-              "corto": "MEM",
-              "color": "#5D76A9",
-              "secundario": "#12173F",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-              "record": "22-11"
-            },
-            "mercado": "Lakers -2.5",
-            "probabilidad": 71,
-            "nota": "Los Lakers presentan un récord de 23-8 y 10-5 en casa, promediando 116.7 puntos liderados por la ofensiva de Luka Doncic. Memphis afronta un exigente B2B tras jugar la noche anterior.",
-            "riesgo": "Los Grizzlies marchan con 22-11 y una racha de 3 victorias, mostrando gran solidez defensiva que limita a sus rivales a 108.5 puntos.",
-            "edge": "Con un spread tan corto de -2.5, la localía y el factor descanso (2 días de descanso de LAL frente al B2B de Memphis) inclinatoria la balanza claramente hacia los angelinos."
+            "mercado": "Philadelphia 76ers -11.5",
+            "probabilidad": 62,
+            "nota": "La superioridad de los 76ers (20-11) y el pésimo momento de los Clippers (1-9 en sus últimos 10) amplifican la brecha competitiva. Los locales conceden 116.0 puntos por noche y cargan con el factor en contra del back-to-back.",
+            "riesgo": "Un margen de 11.5 puntos es amplio y depende de la intensidad que mantengan los suplentes visitantes durante el último parcial.",
+            "edge": "La diferencia de eficiencia entre ambos conjuntos justifica el riesgo del hándicap largo ante un oponente sumido en racha negativa."
           }
         ]
       }
