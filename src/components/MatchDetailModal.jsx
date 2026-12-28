@@ -2329,7 +2329,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       <div
                         key={`${p.boleto}-${idx}`}
                         className="space-y-2.5 rounded-2xl border p-3.5"
-                        style={{ backgroundColor: ticketTheme.bg, borderColor: ticketTheme.border }}
+                        style={{
+                          backgroundColor: ticketTheme.bg,
+                          borderColor: ticketTheme.border,
+                          boxShadow: isLightTheme
+                            ? '0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04)'
+                            : undefined,
+                        }}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className={`inline-flex min-w-0 items-center gap-1.5 truncate text-[10.5px] font-bold ${ticketTheme.text}`}>
@@ -2453,6 +2459,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   style={{
                     backgroundColor: isLightTheme ? '#FFF1F2' : '#180D11',
                     borderColor: isLightTheme ? 'rgba(225, 29, 72, 0.22)' : 'rgba(255, 255, 255, 0.08)',
+                    boxShadow: isLightTheme
+                      ? '0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(225, 29, 72, 0.06)'
+                      : undefined,
                   }}
                 >
                   <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-rose-300">

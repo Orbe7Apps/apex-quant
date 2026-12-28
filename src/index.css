@@ -798,20 +798,20 @@ body::-webkit-scrollbar,
   color-scheme: light;
   --gq-accent-light: #0284C7;
 
-  /* Sistema Liquid Glass unificado · 3 niveles (Claro) */
-  --gq-glass-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.84) 100%);
+  /* Sistema Liquid Glass unificado · 3 niveles (Claro con relieve suave) */
+  --gq-glass-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 100%);
   --gq-glass-card-border: rgba(15, 23, 42, 0.09);
-  --gq-glass-card-border-hover: rgba(15, 23, 42, 0.18);
-  --gq-glass-card-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --gq-glass-card-shadow-hover: 0 14px 34px rgba(15, 23, 42, 0.1);
+  --gq-glass-card-border-hover: rgba(15, 23, 42, 0.16);
+  --gq-glass-card-shadow: 0 12px 28px rgba(15, 23, 42, 0.10), 0 3px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --gq-glass-card-shadow-hover: 0 16px 34px rgba(15, 23, 42, 0.14), 0 5px 12px rgba(15, 23, 42, 0.07);
 
   --gq-glass-row-bg: rgba(15, 23, 42, 0.025);
   --gq-glass-row-hover: rgba(15, 23, 42, 0.055);
   --gq-glass-row-border: rgba(15, 23, 42, 0.075);
 
-  --gq-glass-pill-bg: rgba(15, 23, 42, 0.055);
+  --gq-glass-pill-bg: rgba(255, 255, 255, 0.92);
   --gq-glass-pill-border: rgba(15, 23, 42, 0.1);
-  --gq-glass-pill-shadow: none;
+  --gq-glass-pill-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 [data-theme="light"][data-accent="emerald"] { --gq-accent-light: #059669; }
 [data-theme="light"][data-accent="violet"] { --gq-accent-light: #6D28D9; }
@@ -1000,17 +1000,51 @@ body::-webkit-scrollbar,
   background-color: rgba(255, 255, 255, 0.96) !important;
 }
 
-/* Tarjetas sólidas obsidian convertidas a equivalentes pastel limpios en modo claro */
-[data-theme="light"] .bg-\[\#0C1219\] { background-color: #EEF6FC !important; }
-[data-theme="light"] .bg-\[\#0B1513\] { background-color: #ECFDF5 !important; }
-[data-theme="light"] .bg-\[\#16120B\] { background-color: #FFFBEB !important; }
-[data-theme="light"] .bg-\[\#130F1A\] { background-color: #F5F3FF !important; }
-[data-theme="light"] .bg-\[\#180D11\] { background-color: #FFF1F2 !important; }
-[data-theme="light"] .bg-\[\#121215\] { background-color: #FFFFFF !important; }
-[data-theme="light"] .bg-\[\#062635\] { background-color: #E0F2FE !important; }
-[data-theme="light"] .bg-\[\#082A21\] { background-color: #D1FAE5 !important; }
-[data-theme="light"] .bg-\[\#2B210B\] { background-color: #FEF3C7 !important; }
-[data-theme="light"] .bg-\[\#221536\] { background-color: #EDE9FE !important; }
+/* Tarjetas sólidas obsidian convertidas a equivalentes pastel limpios con sombra suave en modo claro */
+[data-theme="light"] .bg-\[\#0C1219\] {
+  background-color: #EEF6FC !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09), 0 3px 8px rgba(2, 132, 199, 0.07) !important;
+}
+[data-theme="light"] .bg-\[\#0B1513\] {
+  background-color: #ECFDF5 !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09), 0 3px 8px rgba(5, 150, 105, 0.07) !important;
+}
+[data-theme="light"] .bg-\[\#16120B\] {
+  background-color: #FFFBEB !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09), 0 3px 8px rgba(217, 119, 6, 0.08) !important;
+}
+[data-theme="light"] .bg-\[\#130F1A\] {
+  background-color: #F5F3FF !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09), 0 3px 8px rgba(124, 58, 237, 0.07) !important;
+}
+[data-theme="light"] .bg-\[\#180D11\] {
+  background-color: #FFF1F2 !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09), 0 3px 8px rgba(225, 29, 72, 0.07) !important;
+}
+[data-theme="light"] .bg-\[\#121215\] {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09), 0 3px 8px rgba(15, 23, 42, 0.05) !important;
+}
+[data-theme="light"] .bg-\[\#062635\] {
+  background-color: #E0F2FE !important;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.12) !important;
+}
+[data-theme="light"] .bg-\[\#082A21\] {
+  background-color: #D1FAE5 !important;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.12) !important;
+}
+[data-theme="light"] .bg-\[\#2B210B\] {
+  background-color: #FEF3C7 !important;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.14) !important;
+}
+[data-theme="light"] .bg-\[\#221536\] {
+  background-color: #EDE9FE !important;
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.12) !important;
+}
+
+[data-theme="light"] .gq-dark-pill {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
 
 [data-theme="light"] .bg-white\/5,
 [data-theme="light"] .bg-white\/6,
@@ -1065,7 +1099,12 @@ body::-webkit-scrollbar,
 [data-theme="light"] option {
   background-color: #FFFFFF !important;
   color: #0F172A !important;
-  border-color: rgba(15, 23, 42, 0.16) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-theme="light"] input,
+[data-theme="light"] select {
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 }
 
 /* Botón Soñador activo conserva texto blanco legible sobre gradiente morado */
