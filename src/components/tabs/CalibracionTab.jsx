@@ -375,7 +375,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
 
       {/* 6 KPIs Resumen (tonos sólidos unificados con Boletos) */}
       <div key={filtro} className="gq-stagger-fast grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0C1219] p-3.5">
+        <div className="gq-card gq-glass-sky rounded-2xl p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Acierto Global
@@ -388,7 +388,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           <p className="text-[10px] text-zinc-500">Meta: ≥ 60%</p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0B1513] p-3.5">
+        <div className="gq-card gq-glass-emerald rounded-2xl p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Mejor Mercado
@@ -403,7 +403,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#16120B] p-3.5">
+        <div className="gq-card gq-glass-amber rounded-2xl p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Jugadas
@@ -418,7 +418,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#130F1A] p-3.5">
+        <div className="gq-card gq-glass-purple rounded-2xl p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Crecimiento
@@ -438,7 +438,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0C1219] p-3.5">
+        <div className="gq-card gq-glass-sky rounded-2xl p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Unidades Netas
@@ -456,7 +456,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           <p className="text-[10px] text-zinc-500">Beneficio acumulado</p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0B1513] p-3.5">
+        <div className="gq-card gq-glass-emerald rounded-2xl p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Anti-Escudo

@@ -150,7 +150,7 @@ export function BancaTab({
 
         {/* Input grande limpio + botón borrar */}
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-[#0C1219] px-4 py-3">
+          <div className="gq-card gq-glass-sky flex items-center gap-2.5 rounded-2xl px-4 py-3">
             <span className="font-mono-num shrink-0 text-lg font-black text-[#38BDF8]">
               {currency === 'Bs' ? 'Bs' : '$'}
             </span>
@@ -225,19 +225,19 @@ export function BancaTab({
 
         {/* Resumen rápido: 1 U · En juego hoy · En reserva */}
         <div className="gq-stagger-fast grid grid-cols-3 gap-2">
-          <div className="rounded-2xl bg-white/[0.04] px-3 py-3 text-center">
+          <div className="gq-card rounded-2xl px-3 py-3 text-center">
             <p className="text-[9.5px] font-bold uppercase tracking-wider text-zinc-500">1 U (1%)</p>
             <p className="font-mono-num mt-1 truncate text-[13.5px] font-black text-white sm:text-[15px]">
               {hasBankroll ? formatMoney(unit, currency) : '—'}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#0C1219] px-3 py-3 text-center border border-white/[0.06]">
+          <div className="gq-card gq-glass-sky rounded-2xl px-3 py-3 text-center">
             <p className="text-[9.5px] font-bold uppercase tracking-wider text-[#7DD3FC]">En juego hoy</p>
             <p className="font-mono-num mt-1 truncate text-[13.5px] font-black text-[#38BDF8] sm:text-[15px]">
               {hasBankroll ? formatMoney(totalEnJuego, currency) : `${totalU.toFixed(2)}%`}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#0B1513] px-3 py-3 text-center border border-white/[0.06]">
+          <div className="gq-card gq-glass-emerald rounded-2xl px-3 py-3 text-center">
             <p className="flex items-center justify-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">
               <ShieldCheck className="h-3 w-3" /> Reserva
             </p>
@@ -433,8 +433,8 @@ export function BancaTab({
 
               {calc.ev !== null && (
                 <div
-                  className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 ${
-                    calc.isPosEV ? 'bg-[#0B1513] border border-white/[0.08]' : 'bg-[#180D11] border border-white/[0.08]'
+                  className={`gq-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 ${
+                    calc.isPosEV ? 'gq-glass-emerald' : 'gq-glass-rose'
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">

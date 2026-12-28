@@ -69,7 +69,7 @@ export function AgendaTab() {
       <section className="space-y-3">
         <div className="gq-stagger-fast grid gap-3 md:grid-cols-3">
           {SCHEDULE.map((s) => (
-            <div key={s.horaVet} className="rounded-[22px] bg-white/[0.03] p-4">
+            <div key={s.horaVet} className="gq-card rounded-[22px] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className={`font-mono-num text-base font-extrabold ${s.color.split(' ')[1]}`}>
                   {s.horaVet}
@@ -88,7 +88,7 @@ export function AgendaTab() {
         </div>
       </section>
 
-      <section className="rounded-[22px] bg-white/[0.03] p-4 sm:p-5">
+      <section className="gq-card rounded-[22px] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-400" />

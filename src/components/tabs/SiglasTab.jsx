@@ -99,7 +99,7 @@ export function SiglasTab() {
         {SIGLAS.map((item) => (
           <article
             key={item.sigla}
-            className="flex flex-col justify-between rounded-[22px] bg-white/[0.03] p-4 transition hover:bg-white/[0.05]"
+            className="gq-card gq-card-hover flex flex-col justify-between rounded-[22px] p-4"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
