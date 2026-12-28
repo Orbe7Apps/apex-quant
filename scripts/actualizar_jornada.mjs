@@ -1392,12 +1392,24 @@ async function run() {
   if (yesterdayNbaTeams.size > 0) {
     console.log(`   NBA B2B detectados (jugaron ayer): ${Array.from(yesterdayNbaTeams).join(', ')}`)
   }
-  const isAuditOnlyWindow = clock.hour >= 2 && clock.hour <= 5
-  const oddsApiMap = isAuditOnlyWindow ? new Map() : await fetchTheOddsApiSoccerOdds(prePartidos)
+  const isAuditOnlyWindow = clock.horaNum >= 2 && clock.horaNum <= 5
+  if (isAuditOnlyWindow) {
+    console.log('🛡️ Ventana de auditoría (3:00 AM VET): solo se guarda calibración/historial sin llamar a The Odds API ni emitir boletos del día nuevo.')
+    const auditOnly = {
+      ...(previousData || {}),
+      actualizadoEn: clock.nowIso,
+      cicloActual: clock.ciclo,
+      calibracion,
+    }
+    await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true })
+    await fs.writeFile(OUTPUT_PATH, JSON.stringify(auditOnly, null, 2) + '\n', 'utf8')
+    console.log(`✅ Auditoría guardada en ${OUTPUT_PATH} · Auditorías nuevas: ${auditRes.auditadas}.`)
+    return
+  }
+
+  const oddsApiMap = await fetchTheOddsApiSoccerOdds(prePartidos)
   if (oddsApiMap.size > 0) {
     console.log(`   The Odds API: cuotas reales cargadas para ${oddsApiMap.size} partidos de fútbol`)
-  } else if (isAuditOnlyWindow) {
-    console.log('   The Odds API: omitida en ventana de auditoría (ahorro de cuota mensual)')
   }
   const enrichedMatches = await Promise.all(
     prePartidos.map(async (p) => {
@@ -1697,6 +1709,42 @@ Devuelve exactamente:
 
   const finalFutbol = isNbaEveningWindow && previousData?.futbol ? previousData.futbol : sanitized.futbol
 
+  const mergeSonadorTickets = (prevTicket, nextTicket) => {
+    if (!isNbaEveningWindow || !prevTicket?.selecciones?.length) return nextTicket
+    const isFutbolSel = (s) => {
+      const pid = String(s?.partidoId || '').toLowerCase()
+      const dep = String(s?.deporte || '').toLowerCase()
+      return pid.startsWith('futbol-') || dep.includes('fút') || dep.includes('fut')
+    }
+    const keptFutbol = prevTicket.selecciones.filter(isFutbolSel)
+    const newNonFutbol = (nextTicket?.selecciones || []).filter((s) => !isFutbolSel(s))
+    const merged = []
+    const seen = new Set()
+    for (const sel of [...keptFutbol, ...newNonFutbol]) {
+      const key = `${sel.partidoId || ''}::${String(sel.mercado || '').toLowerCase().trim()}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      merged.push(sel)
+    }
+    if (merged.length === 0) return nextTicket
+    return {
+      ...(nextTicket || prevTicket),
+      cintillo:
+        keptFutbol.length > 0 && newNonFutbol.length > 0
+          ? 'COMBINADO MULTI-DEPORTE'
+          : keptFutbol.length > 0
+            ? 'FÚTBOL'
+            : 'NBA',
+      selecciones: merged,
+    }
+  }
+
+  const finalSonador = mergeSonadorTickets(previousData?.parleySonador, sanitized.parleySonador)
+  const finalSonadorCombinado = mergeSonadorTickets(
+    previousData?.parleySonadorCombinado,
+    sanitized.parleySonadorCombinado,
+  )
+
   const finalData = {
     actualizadoEn: clock.nowIso,
     jornada: clock.fecha,
@@ -1712,8 +1760,8 @@ Devuelve exactamente:
       estadoAnalisis: nbaEstadoAnalisis,
       ...(nbaMensajePendiente ? { mensajePendiente: nbaMensajePendiente } : {}),
     },
-    parleySonador: sanitized.parleySonador,
-    parleySonadorCombinado: sanitized.parleySonadorCombinado,
+    parleySonador: finalSonador,
+    parleySonadorCombinado: finalSonadorCombinado,
     calibracion,
   }
 
