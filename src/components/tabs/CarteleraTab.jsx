@@ -569,8 +569,8 @@ export function CarteleraTab({
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background: isLightTheme
-                          ? `radial-gradient(ellipse 48% 110% at -4% 50%, ${homeCol}2C 0%, ${homeCol}0C 44%, transparent 74%), radial-gradient(ellipse 48% 110% at 104% 50%, ${awayCol}2A 0%, ${awayCol}0B 44%, transparent 74%)`
-                          : `radial-gradient(ellipse 48% 110% at -4% 50%, ${homeCol}4C 0%, ${homeCol}18 44%, transparent 74%), radial-gradient(ellipse 48% 110% at 104% 50%, ${awayCol}48 0%, ${awayCol}16 44%, transparent 74%)`,
+                          ? `linear-gradient(90deg, ${homeCol}2E 0%, ${homeCol}0E 22%, transparent 46%), linear-gradient(270deg, ${awayCol}2C 0%, ${awayCol}0D 22%, transparent 46%)`
+                          : `linear-gradient(90deg, ${homeCol}4C 0%, ${homeCol}18 22%, transparent 46%), linear-gradient(270deg, ${awayCol}48 0%, ${awayCol}16 22%, transparent 46%)`,
                       }}
                     />
                     {/* Liga y micro-estado sutil arriba */}

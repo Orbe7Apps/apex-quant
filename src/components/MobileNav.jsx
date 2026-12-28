@@ -101,14 +101,14 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
               <button
                 type="button"
                 onClick={handleOpenSettings}
-                className="gq-card gq-tap flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left text-white"
+                className="gq-tap flex w-full items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.045] px-3.5 py-3 text-left text-slate-200 backdrop-blur-xl active:scale-[0.99]"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center text-slate-200">
                   <Settings className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold leading-tight text-white">Ajustes</p>
-                  <p className="truncate text-[11px] text-slate-400">Tema, banca y animaciones</p>
+                  <p className="truncate text-[11px] text-slate-400">Tema, ligas y animaciones</p>
                 </div>
               </button>
 
