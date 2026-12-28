@@ -255,14 +255,16 @@ export function AjustesSheet({
                       <button
                         type="button"
                         onClick={() => toggleGroupAll(group)}
-                        className="gq-tap shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-bold transition"
+                        className={`gq-tap shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
+                          allOn ? '' : 'bg-white/[0.06] text-zinc-400'
+                        }`}
                         style={
                           allOn
                             ? {
                                 backgroundColor: 'rgba(var(--gq-accent-rgb), 0.16)',
                                 color: 'var(--gq-accent-light)',
                               }
-                            : { backgroundColor: 'rgba(255,255,255,0.06)', color: '#A1A1AA' }
+                            : undefined
                         }
                       >
                         {allOn ? 'Todas' : activeCount > 0 ? 'Algunas' : 'Ninguna'}

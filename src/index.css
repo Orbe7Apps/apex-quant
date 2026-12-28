@@ -858,15 +858,15 @@ body::-webkit-scrollbar,
   box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
-/* Modales y sheets deslizable claros */
+/* Modales y sheets deslizable claros (opacos, sin sangrado del fondo) */
 [data-theme="light"] [role="dialog"] > div {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(241, 245, 249, 0.98) 100%) !important;
+  background: #FFFFFF !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
   box-shadow: 0 -16px 50px rgba(15, 23, 42, 0.18) !important;
 }
 
 [data-theme="light"] [role="dialog"] .sticky {
-  background-color: rgba(255, 255, 255, 0.92) !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
   border-bottom-color: rgba(15, 23, 42, 0.08) !important;
 }
 
@@ -890,6 +890,7 @@ body::-webkit-scrollbar,
 [data-theme="light"] .text-slate-400\/85,
 [data-theme="light"] .text-slate-400\/80 { color: #334155 !important; }
 [data-theme="light"] .text-slate-500 { color: #475569 !important; }
+[data-theme="light"] .text-slate-600 { color: #64748B !important; }
 [data-theme="light"] .text-zinc-100,
 [data-theme="light"] .text-zinc-200 { color: #0F172A !important; }
 [data-theme="light"] .text-zinc-300 { color: #334155 !important; }
@@ -903,6 +904,7 @@ body::-webkit-scrollbar,
 [data-theme="light"] .text-\[\#38BDF8\],
 [data-theme="light"] .text-\[\#38BDF8\]\/80,
 [data-theme="light"] .text-\[\#00C8FF\],
+[data-theme="light"] .text-\[\#BAE6FD\],
 [data-theme="light"] .text-cyan-300,
 [data-theme="light"] .text-cyan-200 { color: var(--gq-accent-light) !important; }
 [data-theme="light"] .text-emerald-100,
@@ -990,11 +992,12 @@ body::-webkit-scrollbar,
 [data-theme="light"] .bg-\[\#081523\],
 [data-theme="light"] .bg-\[\#0E1F33\]\/60,
 [data-theme="light"] .bg-\[\#0A1624\]\/60,
+[data-theme="light"] .bg-\[\#0B1526\]\/95,
 [data-theme="light"] .bg-\[\#09090B\],
 [data-theme="light"] .bg-\[\#09090B\]\/92,
 [data-theme="light"] .bg-\[\#0A0A0D\]\/96,
 [data-theme="light"] .bg-\[\#050507\]\/82 {
-  background-color: rgba(255, 255, 255, 0.94) !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
 }
 
 /* Tarjetas sólidas obsidian convertidas a equivalentes pastel limpios en modo claro */
@@ -1004,6 +1007,9 @@ body::-webkit-scrollbar,
 [data-theme="light"] .bg-\[\#130F1A\] { background-color: #F5F3FF !important; }
 [data-theme="light"] .bg-\[\#180D11\] { background-color: #FFF1F2 !important; }
 [data-theme="light"] .bg-\[\#062635\] { background-color: #E0F2FE !important; }
+[data-theme="light"] .bg-\[\#082A21\] { background-color: #D1FAE5 !important; }
+[data-theme="light"] .bg-\[\#2B210B\] { background-color: #FEF3C7 !important; }
+[data-theme="light"] .bg-\[\#221536\] { background-color: #EDE9FE !important; }
 
 [data-theme="light"] .bg-white\/5,
 [data-theme="light"] .bg-white\/6,
@@ -1030,25 +1036,32 @@ body::-webkit-scrollbar,
 }
 
 /* Bordes y divisores sutiles en modo claro */
+[data-theme="light"] .border-white\/5,
 [data-theme="light"] .border-white\/6,
 [data-theme="light"] .border-white\/8,
 [data-theme="light"] .border-white\/10,
 [data-theme="light"] .border-white\/12,
 [data-theme="light"] .border-white\/14,
 [data-theme="light"] .border-white\/15,
+[data-theme="light"] .border-white\/20,
 [data-theme="light"] .border-white\/30,
+[data-theme="light"] .border-white\/\[0\.06\],
 [data-theme="light"] .border-white\/\[0\.08\],
+[data-theme="light"] .border-white\/\[0\.12\],
+[data-theme="light"] .border-white\/\[0\.14\],
 [data-theme="light"] .border-slate-800,
 [data-theme="light"] .border-slate-800\/80 {
-  border-color: rgba(15, 23, 42, 0.09) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
 [data-theme="light"] .divide-white\/6 > :not(:first-child) {
   border-color: rgba(15, 23, 42, 0.08) !important;
 }
 
-/* Inputs en modo claro */
-[data-theme="light"] input {
+/* Inputs y selectores en modo claro */
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] option {
   background-color: #FFFFFF !important;
   color: #0F172A !important;
   border-color: rgba(15, 23, 42, 0.16) !important;

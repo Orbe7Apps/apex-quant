@@ -2236,36 +2236,36 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     const labelLow = String(p.boleto || '').toLowerCase()
                     const ticketTheme = labelLow.includes('doble')
                       ? {
-                          bg: '#0C1219',
-                          border: 'rgba(255, 255, 255, 0.08)',
-                          pillBg: '#062635',
-                          pillBorder: 'rgba(56, 189, 248, 0.30)',
+                          bg: isLightTheme ? '#EEF6FC' : '#0C1219',
+                          border: isLightTheme ? 'rgba(2, 132, 199, 0.22)' : 'rgba(255, 255, 255, 0.08)',
+                          pillBg: isLightTheme ? '#E0F2FE' : '#062635',
+                          pillBorder: isLightTheme ? 'rgba(2, 132, 199, 0.30)' : 'rgba(56, 189, 248, 0.30)',
                           dot: '#38BDF8',
                           text: 'text-[#7DD3FC]',
                         }
                       : labelLow.includes('combinada 1')
                         ? {
-                            bg: '#0B1513',
-                            border: 'rgba(255, 255, 255, 0.08)',
-                            pillBg: '#082A21',
-                            pillBorder: 'rgba(52, 211, 153, 0.30)',
+                            bg: isLightTheme ? '#ECFDF5' : '#0B1513',
+                            border: isLightTheme ? 'rgba(5, 150, 105, 0.22)' : 'rgba(255, 255, 255, 0.08)',
+                            pillBg: isLightTheme ? '#D1FAE5' : '#082A21',
+                            pillBorder: isLightTheme ? 'rgba(5, 150, 105, 0.30)' : 'rgba(52, 211, 153, 0.30)',
                             dot: '#34D399',
                             text: 'text-emerald-300',
                           }
                         : labelLow.includes('combinada 2')
                           ? {
-                              bg: '#16120B',
-                              border: 'rgba(255, 255, 255, 0.08)',
-                              pillBg: '#2B210B',
-                              pillBorder: 'rgba(251, 191, 36, 0.30)',
+                              bg: isLightTheme ? '#FFFBEB' : '#16120B',
+                              border: isLightTheme ? 'rgba(217, 119, 6, 0.24)' : 'rgba(255, 255, 255, 0.08)',
+                              pillBg: isLightTheme ? '#FEF3C7' : '#2B210B',
+                              pillBorder: isLightTheme ? 'rgba(217, 119, 6, 0.32)' : 'rgba(251, 191, 36, 0.30)',
                               dot: '#FBBF24',
                               text: 'text-amber-300',
                             }
                           : {
-                              bg: '#130F1A',
-                              border: 'rgba(255, 255, 255, 0.08)',
-                              pillBg: '#221536',
-                              pillBorder: 'rgba(192, 132, 252, 0.30)',
+                              bg: isLightTheme ? '#F5F3FF' : '#130F1A',
+                              border: isLightTheme ? 'rgba(124, 58, 237, 0.22)' : 'rgba(255, 255, 255, 0.08)',
+                              pillBg: isLightTheme ? '#EDE9FE' : '#221536',
+                              pillBorder: isLightTheme ? 'rgba(124, 58, 237, 0.30)' : 'rgba(192, 132, 252, 0.30)',
                               dot: '#C084FC',
                               text: 'text-purple-300',
                             }
@@ -2273,11 +2273,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       <div
                         key={`${p.boleto}-${idx}`}
                         className="space-y-2.5 rounded-2xl border p-3.5"
-                        style={
-                          !isLightTheme
-                            ? { backgroundColor: ticketTheme.bg, borderColor: ticketTheme.border }
-                            : undefined
-                        }
+                        style={{ backgroundColor: ticketTheme.bg, borderColor: ticketTheme.border }}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className={`inline-flex min-w-0 items-center gap-1.5 truncate text-[10.5px] font-bold ${ticketTheme.text}`}>
@@ -2398,11 +2394,10 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {trampaInfo && (
                 <div
                   className="space-y-1.5 rounded-2xl border p-3.5"
-                  style={
-                    !isLightTheme
-                      ? { backgroundColor: '#180D11', borderColor: 'rgba(255, 255, 255, 0.08)' }
-                      : undefined
-                  }
+                  style={{
+                    backgroundColor: isLightTheme ? '#FFF1F2' : '#180D11',
+                    borderColor: isLightTheme ? 'rgba(225, 29, 72, 0.22)' : 'rgba(255, 255, 255, 0.08)',
+                  }}
                 >
                   <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-rose-300">
                     <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
