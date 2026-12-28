@@ -568,7 +568,7 @@ export function CarteleraTab({
                       style={{
                         background: isLightTheme
                           ? `linear-gradient(90deg, ${homeCol}1B 0%, ${homeCol}07 14%, transparent 32%), linear-gradient(270deg, ${awayCol}19 0%, ${awayCol}06 14%, transparent 32%)`
-                          : `linear-gradient(90deg, ${homeCol}4C 0%, ${homeCol}18 22%, transparent 46%), linear-gradient(270deg, ${awayCol}48 0%, ${awayCol}16 22%, transparent 46%)`,
+                          : `linear-gradient(90deg, ${homeCol}2E 0%, ${homeCol}0D 14%, transparent 32%), linear-gradient(270deg, ${awayCol}2B 0%, ${awayCol}0B 14%, transparent 32%)`,
                       }}
                     />
                     {/* Liga y micro-estado sutil arriba */}
