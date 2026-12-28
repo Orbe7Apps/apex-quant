@@ -89,7 +89,7 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
     >
       <div className="relative z-10 flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${style.dot} shadow-[0_0_10px_currentColor]`} />
+          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${style.dot}`} />
           <h3 className="min-w-0 truncate text-[13.5px] font-extrabold tracking-tight text-white sm:text-base">
             {shortTitle || ticket.titulo}
           </h3>

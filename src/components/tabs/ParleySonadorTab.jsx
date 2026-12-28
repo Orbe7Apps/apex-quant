@@ -312,7 +312,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
               <div className="gq-card gq-glass-rose overflow-hidden rounded-[22px]">
                 <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-3.5 pb-2">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-rose-400 shadow-[0_0_8px_#FB7185]" />
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-rose-400" />
                     <span className="min-w-0 truncate text-[12.5px] font-bold text-white">Combinadas · SGP</span>
                   </div>
                   <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-rose-200">
