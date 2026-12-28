@@ -593,11 +593,15 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
 - No inventes IDs ni partidos. Probabilidades realistas entre 45 y 86.
 `.trim()
 
+const deadModels = new Set()
+
 async function callGeminiJson({ systemInstruction, userPrompt, candidateModels, label }) {
   let res = null
   let lastErr = null
   let usedModel = candidateModels[0]
-  for (const candidate of candidateModels) {
+  const activeCandidates = candidateModels.filter((m) => !deadModels.has(m))
+  const listToTry = activeCandidates.length > 0 ? activeCandidates : candidateModels
+  for (const candidate of listToTry) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(API_KEY)}`
     console.log(`🧠 [${label}] Analizando con Gemini (${candidate}, temp=0, sin googleSearch)...`)
     for (let attempt = 1; attempt <= 2; attempt++) {
@@ -605,7 +609,7 @@ async function callGeminiJson({ systemInstruction, userPrompt, candidateModels, 
         res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          signal: AbortSignal.timeout(60000),
+          signal: AbortSignal.timeout(25000),
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemInstruction }] },
             contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
@@ -621,18 +625,28 @@ async function callGeminiJson({ systemInstruction, userPrompt, candidateModels, 
         lastErr = err
         console.warn(`   [${label}] ${candidate} fallo de red/timeout (intento ${attempt}/2): ${err?.message || err}.`)
         if (attempt < 2) {
-          await new Promise((r) => setTimeout(r, 2000))
+          await new Promise((r) => setTimeout(r, 1000))
           continue
         }
+        deadModels.add(candidate)
         break
       }
       if (res.ok) {
         usedModel = candidate
         break
       }
+      if (res.status === 404) {
+        deadModels.add(candidate)
+        break
+      }
       if (res.status !== 503 && res.status !== 500 && res.status !== 429) break
-      console.warn(`   [${label}] ${candidate} devolvió HTTP ${res.status} (intento ${attempt}/2). Reintentando en 2s...`)
-      await new Promise((r) => setTimeout(r, 2000))
+      if (attempt < 2) {
+        console.warn(`   [${label}] ${candidate} devolvió HTTP ${res.status} (intento ${attempt}/2). Reintentando en 1s...`)
+        await new Promise((r) => setTimeout(r, 1000))
+      } else {
+        console.warn(`   [${label}] ${candidate} devolvió HTTP ${res.status} (intento 2/2). Marcando como no disponible para esta corrida.`)
+        deadModels.add(candidate)
+      }
     }
     if (res?.ok) break
   }
@@ -1378,9 +1392,12 @@ async function run() {
   if (yesterdayNbaTeams.size > 0) {
     console.log(`   NBA B2B detectados (jugaron ayer): ${Array.from(yesterdayNbaTeams).join(', ')}`)
   }
-  const oddsApiMap = await fetchTheOddsApiSoccerOdds(prePartidos)
+  const isAuditOnlyWindow = clock.hour >= 2 && clock.hour <= 5
+  const oddsApiMap = isAuditOnlyWindow ? new Map() : await fetchTheOddsApiSoccerOdds(prePartidos)
   if (oddsApiMap.size > 0) {
     console.log(`   The Odds API: cuotas reales cargadas para ${oddsApiMap.size} partidos de fútbol`)
+  } else if (isAuditOnlyWindow) {
+    console.log('   The Odds API: omitida en ventana de auditoría (ahorro de cuota mensual)')
   }
   const enrichedMatches = await Promise.all(
     prePartidos.map(async (p) => {
@@ -1496,9 +1513,10 @@ async function run() {
   let nbaMensajePendiente = null
   const notasDiagnostico = []
 
-  // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 6:00 PM VET)
+  // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 6:30 PM VET)
+  let futbolPromise = null
   if (isNbaEveningWindow && previousData?.futbol) {
-    console.log('⚽ [FÚTBOL] Ventana vespertina NBA (6:00 PM VET): se conserva el análisis matutino de Fútbol sin cambios.')
+    console.log('⚽ [FÚTBOL] Ventana vespertina NBA (6:30 PM VET): se conserva el análisis matutino de Fútbol sin cambios.')
     futbolParsed = previousData.futbol
   } else if (futbolMatches.length > 0) {
     const futbolPrompt = `
@@ -1517,21 +1535,16 @@ Devuelve exactamente:
   "trampa": [ { "partidoId": "...", "motivo": "..." } ]
 }
 `.trim()
-    const resFut = await callGeminiJson({
+    futbolPromise = callGeminiJson({
       systemInstruction: SYSTEM_FUTBOL,
       userPrompt: futbolPrompt,
       candidateModels,
       label: 'FÚTBOL',
     })
-    futbolParsed = resFut.parsed
-    usedModelLabel = resFut.usedModel
-    if (futbolParsed.notaOperativa) notasDiagnostico.push(`Fútbol: ${futbolParsed.notaOperativa}`)
-  } else {
-    futbolParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   }
 
   // Motor independiente 1B: FÚTBOL INTERNACIONAL (Árabe + América) — aislado de Europa
-  if (!isNbaEveningWindow && intlMatches.length > 0) {
+  const intlPromise = !isNbaEveningWindow && intlMatches.length > 0 ? (() => {
     const intlPrompt = `
 Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
 Ciclo: ${clock.ciclo}${leccionesText}
@@ -1548,47 +1561,29 @@ Devuelve exactamente:
   "trampa": [ { "partidoId": "...", "motivo": "..." } ]
 }
 `.trim()
-    try {
-      const resIntl = await callGeminiJson({
-        systemInstruction: SYSTEM_INTERNACIONAL,
-        userPrompt: intlPrompt,
-        candidateModels,
-        label: 'INTERNACIONAL',
-      })
-      const ip = resIntl.parsed || {}
-      futbolParsed = {
-        ...futbolParsed,
-        dobleSegura: {
-          ...futbolParsed.dobleSegura,
-          selecciones: [...(futbolParsed.dobleSegura?.selecciones || []), ...(ip.dobleSegura?.selecciones || [])],
-        },
-        combinada1: {
-          ...futbolParsed.combinada1,
-          selecciones: [...(futbolParsed.combinada1?.selecciones || []), ...(ip.combinada1?.selecciones || [])],
-        },
-        combinada2: {
-          ...futbolParsed.combinada2,
-          selecciones: [...(futbolParsed.combinada2?.selecciones || []), ...(ip.combinada2?.selecciones || [])],
-        },
-        trampa: [...(futbolParsed.trampa || []), ...(ip.trampa || [])],
-      }
-      if (ip.notaOperativa) notasDiagnostico.push(`Árabe/América: ${ip.notaOperativa}`)
-    } catch (err) {
+    return callGeminiJson({
+      systemInstruction: SYSTEM_INTERNACIONAL,
+      userPrompt: intlPrompt,
+      candidateModels,
+      label: 'INTERNACIONAL',
+    }).catch((err) => {
       console.warn(`⚠️ [INTERNACIONAL] Omitido por error (${err.message}); Europa y NBA no se ven afectados.`)
-    }
-  }
+      return null
+    })
+  })() : null
 
   // Motor independiente 2: NBA
-  // Antes de las 6:00 PM VET solo analiza juegos tempranos (< 6:00 PM) para evitar ruido de bajas no confirmadas
+  // Antes de las 6:30 PM VET solo analiza juegos tempranos (< 6:00 PM) para evitar ruido de bajas no confirmadas
+  let nbaPromise = null
   if (isBeforeEveningWindow && nbaMatches.length > 0 && earlyNbaMatches.length === 0) {
-    console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 6:00 PM VET (evita ruido).')
+    console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 6:30 PM VET (evita ruido).')
     nbaEstadoAnalisis = 'pendiente-6pm'
-    nbaMensajePendiente = 'Análisis NBA programado para las 6:00 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
+    nbaMensajePendiente = 'Análisis NBA programado para las 6:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
     nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   } else if (nbaToAnalyze.length > 0) {
     if (isBeforeEveningWindow && eveningNbaCount > 0) {
       nbaEstadoAnalisis = 'parcial-temprano'
-      nbaMensajePendiente = `Mostrando solo juegos NBA antes de las 6:00 PM VET. Los ${eveningNbaCount} nocturnos se analizan a las 6:00 PM VET.`
+      nbaMensajePendiente = `Mostrando solo juegos NBA antes de las 6:00 PM VET. Los ${eveningNbaCount} nocturnos se analizan a las 6:30 PM VET.`
     }
     const nbaPrompt = `
 Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
@@ -1606,17 +1601,55 @@ Devuelve exactamente:
   "trampa": [ { "partidoId": "...", "motivo": "..." } ]
 }
 `.trim()
-    const resNba = await callGeminiJson({
+    nbaPromise = callGeminiJson({
       systemInstruction: SYSTEM_NBA,
       userPrompt: nbaPrompt,
       candidateModels,
       label: 'NBA',
     })
+  } else {
+    nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
+  }
+
+  const [resFut, resIntl, resNba] = await Promise.all([
+    futbolPromise,
+    intlPromise,
+    nbaPromise,
+  ])
+
+  if (resFut) {
+    futbolParsed = resFut.parsed
+    usedModelLabel = resFut.usedModel
+    if (futbolParsed.notaOperativa) notasDiagnostico.push(`Fútbol: ${futbolParsed.notaOperativa}`)
+  } else if (!futbolParsed) {
+    futbolParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
+  }
+
+  if (resIntl?.parsed) {
+    const ip = resIntl.parsed
+    futbolParsed = {
+      ...futbolParsed,
+      dobleSegura: {
+        ...futbolParsed.dobleSegura,
+        selecciones: [...(futbolParsed.dobleSegura?.selecciones || []), ...(ip.dobleSegura?.selecciones || [])],
+      },
+      combinada1: {
+        ...futbolParsed.combinada1,
+        selecciones: [...(futbolParsed.combinada1?.selecciones || []), ...(ip.combinada1?.selecciones || [])],
+      },
+      combinada2: {
+        ...futbolParsed.combinada2,
+        selecciones: [...(futbolParsed.combinada2?.selecciones || []), ...(ip.combinada2?.selecciones || [])],
+      },
+      trampa: [...(futbolParsed.trampa || []), ...(ip.trampa || [])],
+    }
+    if (ip.notaOperativa) notasDiagnostico.push(`Árabe/América: ${ip.notaOperativa}`)
+  }
+
+  if (resNba) {
     nbaParsed = resNba.parsed
     usedModelLabel = resNba.usedModel
     if (nbaParsed.notaOperativa) notasDiagnostico.push(`NBA: ${nbaParsed.notaOperativa}`)
-  } else {
-    nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   }
 
   // Identificar partidos limpios (excluyendo trampas determinísticas, NBA aún pendiente y trampas marcadas por cada motor)

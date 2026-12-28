@@ -3,19 +3,27 @@ import { CalendarClock, ShieldCheck, Globe, CheckCircle2 } from 'lucide-react'
 
 const SCHEDULE = [
   {
-    horaVet: '7:00 AM VET',
-    utc: '11:00 UTC',
-    cron: '0 11 * * *',
-    titulo: 'Estudio Inicial, Auditoría y Cartelera Oficial',
-    desc: 'Audita la jornada anterior, alimenta lecciones previas, descarga calendario oficial en tiempo real (Fútbol y NBA) y genera los boletos oficiales.',
+    horaVet: '7:30 AM VET',
+    utc: '11:30 UTC',
+    cron: '30 11 * * *',
+    titulo: 'Estudio Inicial y Cartelera Oficial',
+    desc: 'Con la calibración lista, descarga calendario oficial, cuotas matutinas estabilizadas (Fútbol y NBA) y genera los boletos del día.',
     color: 'border-[#00C8FF]/45 text-[#00C8FF]',
   },
   {
-    horaVet: '6:00 PM VET',
-    utc: '22:00 UTC',
-    cron: '0 22 * * *',
-    titulo: 'Parte Médico Vespertino · NBA',
-    desc: 'Actualiza el reporte de bajas/day-to-day, detecta equipos en B2B o calendario apretado y ajusta líneas antes de los juegos nocturnos.',
+    horaVet: '1:00 PM VET',
+    utc: '17:00 UTC',
+    cron: '0 17 * * *',
+    titulo: 'Actualización Pre-Europa / Champions',
+    desc: 'Refresca bajas de última hora y movimiento real de cuotas justo antes de la tanda fuerte europea (2:00–4:00 PM VET).',
+    color: 'border-emerald-400/45 text-emerald-400',
+  },
+  {
+    horaVet: '6:30 PM VET',
+    utc: '22:30 UTC',
+    cron: '30 22 * * *',
+    titulo: 'Parte Médico Oficial · NBA',
+    desc: 'Corre tras el reporte oficial de lesiones NBA (5:00 PM ET), detecta B2B y ajusta líneas antes de los juegos nocturnos.',
     color: 'border-[#F59E0B]/45 text-amber-400',
   },
   {
@@ -23,7 +31,7 @@ const SCHEDULE = [
     utc: '07:00 UTC',
     cron: '0 7 * * *',
     titulo: 'Auditoría Post-Jornada y Calibración',
-    desc: 'Evalúa todos los juegos finalizados del día anterior (incluidos los de costa oeste), mide acierto por mercado y deja listas las lecciones para las 7:00 AM.',
+    desc: 'Evalúa todos los juegos finalizados del día anterior (incluidos costa oeste NBA y América) y deja listas las lecciones para la mañana.',
     color: 'border-[#7C3AED]/55 text-purple-300',
   },
 ]
@@ -50,8 +58,8 @@ const CHECKLIST = [
     desc: 'Usar líneas 1H para evitar desplomes en el 4.° cuarto o garbage time en spreads mayores a -9.5.',
   },
   {
-    titulo: 'Piso mínimo de valor (-350)',
-    desc: 'Prohibido recomendar 1X, X2 o ML en mega-favoritos (cuota más fuerte que -350). Se busca valor en Gana +1.5/+2.5, Más de 2.5, 1H o se descarta el partido.',
+    titulo: 'Piso mínimo de valor (1X/X2 ≥ 1.22 · ML ≥ -350)',
+    desc: 'Bloquea 1X/X2 puros si su cuota derivada baja de 1.22 (o si el ML del favorito es <= -230). Para ML puro y combinadas, el tope es -350.',
   },
   {
     titulo: 'Tope ±4.5 pts en totales NBA',
