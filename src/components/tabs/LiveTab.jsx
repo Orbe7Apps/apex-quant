@@ -414,7 +414,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
             const awayCol = /^#[0-9a-fA-F]{6}$/.test(String(match.visitante?.color || '')) ? match.visitante.color : '#F59E0B'
 
             return (
-              <section key={match.id} className="overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0C1219]">
+              <section key={match.id} className="gq-card overflow-hidden rounded-[26px]">
                 {/* Cabecera Apple Sports con aura dual y marcador grande */}
                 <button
                   type="button"

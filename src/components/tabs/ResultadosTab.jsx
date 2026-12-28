@@ -263,16 +263,16 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
 
   const auraBgClass =
     ticketState.key === 'win'
-      ? 'bg-[#0B1513]'
+      ? 'gq-glass-emerald'
       : ticketState.key === 'loss'
-        ? 'bg-[#180D11]'
+        ? 'gq-glass-rose'
         : ticketState.key === 'live'
-          ? 'bg-[#0C1219]'
-          : 'bg-[#121215]'
+          ? 'gq-glass-sky'
+          : ''
 
   return (
     <section
-      className={`overflow-hidden rounded-[26px] border border-white/[0.08] ${auraBgClass}`}
+      className={`gq-card overflow-hidden rounded-[26px] ${auraBgClass}`}
     >
       <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="min-w-0">

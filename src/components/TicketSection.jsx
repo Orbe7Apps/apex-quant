@@ -76,10 +76,10 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
   }
 
   const auraTint = {
-    doble: '#0C1219',
-    comb1: '#0B1513',
-    comb2: '#16120B',
-    trampa: '#180D11',
+    doble: 'rgba(56, 189, 248, 0.065)',
+    comb1: 'rgba(16, 185, 129, 0.065)',
+    comb2: 'rgba(245, 158, 11, 0.065)',
+    trampa: 'rgba(244, 63, 94, 0.075)',
   }[variant]
 
   return (

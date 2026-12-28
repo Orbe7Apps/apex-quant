@@ -232,7 +232,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                 </div>
               ) : (
                 grouped.map((group) => (
-                  <section key={group.key} className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#130F1A]">
+                  <section key={group.key} className="gq-card gq-glass-purple overflow-hidden rounded-[22px]">
                     <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2">
                       <div className="flex items-center gap-2">
                         <span className={`h-2 w-2 rounded-full ${group.dot || 'bg-purple-400'}`} />
@@ -309,7 +309,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
             )}
 
             {comboByMatch.length > 0 ? (
-              <div className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#180D11]">
+              <div className="gq-card gq-glass-rose overflow-hidden rounded-[22px]">
                 <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-3.5 pb-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="h-2 w-2 shrink-0 rounded-full bg-rose-400 shadow-[0_0_8px_#FB7185]" />
