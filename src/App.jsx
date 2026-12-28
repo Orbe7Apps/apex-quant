@@ -400,41 +400,49 @@ export default function App() {
               </div>
             )}
 
-            {BOLETOS_IDS.includes(activeTab) && (
-              <div className="mb-5 border-b border-white/[0.08]">
-                <div className="grid grid-cols-3 sm:mx-auto sm:max-w-md">
-                  {BOLETOS_SUBTABS.map((sub) => {
-                    const SubIcon = sub.icon
-                    const active = activeTab === sub.id
-                    const isPurple = sub.id === 'sonador'
-                    return (
-                      <button
-                        key={sub.id}
-                        type="button"
-                        onClick={() => handleSelectTab(sub.id)}
-                        className={`gq-tap relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap pb-3 pt-1.5 text-[13.5px] font-bold transition-colors ${
-                          active
-                            ? isPurple
-                              ? 'text-purple-200'
-                              : 'text-white'
-                            : 'text-slate-500 hover:text-slate-200'
+            {BOLETOS_IDS.includes(activeTab) && (() => {
+              const activeSubIdx = Math.max(0, BOLETOS_SUBTABS.findIndex((s) => s.id === activeTab))
+              const activeIsPurple = activeTab === 'sonador'
+              return (
+                <div className="mb-5 border-b border-white/[0.08]">
+                  <div className="relative grid grid-cols-3 sm:mx-auto sm:max-w-md">
+                    {BOLETOS_SUBTABS.map((sub) => {
+                      const SubIcon = sub.icon
+                      const active = activeTab === sub.id
+                      const isPurple = sub.id === 'sonador'
+                      return (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={() => handleSelectTab(sub.id)}
+                          className={`gq-tap relative z-10 inline-flex items-center justify-center gap-1.5 whitespace-nowrap pb-3 pt-1.5 text-[13.5px] font-bold transition-colors ${
+                            active
+                              ? isPurple
+                                ? 'text-purple-200'
+                                : 'text-white'
+                              : 'text-slate-500 hover:text-slate-200'
+                          }`}
+                        >
+                          <SubIcon className="h-4 w-4 shrink-0" />
+                          <span>{sub.label}</span>
+                        </button>
+                      )
+                    })}
+                    <span
+                      aria-hidden="true"
+                      className="gq-tab-indicator pointer-events-none absolute bottom-0 left-0 flex w-1/3 justify-center px-3"
+                      style={{ transform: `translateX(${activeSubIdx * 100}%)` }}
+                    >
+                      <span
+                        className={`h-[2.5px] w-full rounded-full transition-colors duration-300 ${
+                          activeIsPurple ? 'bg-purple-400' : 'bg-[#38BDF8]'
                         }`}
-                      >
-                        <SubIcon className="h-4 w-4 shrink-0" />
-                        <span>{sub.label}</span>
-                        {active && (
-                          <span
-                            className={`absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full ${
-                              isPurple ? 'bg-purple-400' : 'bg-[#38BDF8]'
-                            }`}
-                          />
-                        )}
-                      </button>
-                    )
-                  })}
+                      />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            )}
+              )
+            })()}
 
             <div key={activeTab} className={tabExiting ? 'gq-fade-out' : 'gq-tab-in'}>
               {activeTab === 'cartelera' && (

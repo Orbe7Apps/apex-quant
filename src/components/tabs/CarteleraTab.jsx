@@ -369,8 +369,8 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
           </div>
         </div>
 
-        <div className="grid grid-cols-4 sm:mx-auto sm:max-w-lg">
-          {[
+        {(() => {
+          const SPORT_TABS = [
             { id: 'todos', label: 'Todos', icon: LayoutGrid },
             { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
             { id: 'nba', label: 'Basket', icon: Dribbble },
@@ -385,32 +385,42 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                 </svg>
               ),
             },
-          ].map((item) => {
-            const TabIcon = item.icon
-            const count = filterCounts[item.id] ?? 0
-            const active = deporteFiltro === item.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setDeporteFiltro(item.id)}
-                className={`gq-tap relative inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12px] font-bold transition-colors sm:gap-1.5 sm:text-[13.5px] ${
-                  active
-                    ? 'text-white'
-                    : count === 0
-                      ? 'text-slate-600 hover:text-slate-400'
-                      : 'text-slate-500 hover:text-slate-200'
-                }`}
+          ]
+          const activeIdx = Math.max(0, SPORT_TABS.findIndex((t) => t.id === deporteFiltro))
+          return (
+            <div className="relative grid grid-cols-4 sm:mx-auto sm:max-w-lg">
+              {SPORT_TABS.map((item) => {
+                const TabIcon = item.icon
+                const count = filterCounts[item.id] ?? 0
+                const active = deporteFiltro === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setDeporteFiltro(item.id)}
+                    className={`gq-tap relative z-10 inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12px] font-bold transition-colors sm:gap-1.5 sm:text-[13.5px] ${
+                      active
+                        ? 'text-white'
+                        : count === 0
+                          ? 'text-slate-600 hover:text-slate-400'
+                          : 'text-slate-500 hover:text-slate-200'
+                    }`}
+                  >
+                    <TabIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                    <span>{item.label}</span>
+                  </button>
+                )
+              })}
+              <span
+                aria-hidden="true"
+                className="gq-tab-indicator pointer-events-none absolute bottom-0 left-0 flex w-1/4 justify-center px-2 sm:px-3"
+                style={{ transform: `translateX(${activeIdx * 100}%)` }}
               >
-                <TabIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                <span>{item.label}</span>
-                {active && (
-                  <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8] sm:left-3 sm:right-3" />
-                )}
-              </button>
-            )
-          })}
-        </div>
+                <span className="h-[2.5px] w-full rounded-full bg-[#38BDF8]" />
+              </span>
+            </div>
+          )
+        })()}
       </div>
 
       {/* Barra de progreso en espacio fijo (sin saltar el layout al actualizar) */}
@@ -528,7 +538,7 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
         </section>
       )}
 
-      <div className="space-y-4 !mt-2.5">
+      <div key={deporteFiltro} className="space-y-4 !mt-2.5">
       {GROUPS.map((group) => {
         if (deporteFiltro !== 'todos' && deporteFiltro !== group.key) return null
         const items = filtered.filter((p) => p.deporte === group.key)
@@ -536,7 +546,7 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
 
         return (
           <section key={group.key} className="space-y-2.5">
-            <div className="flex items-center justify-between gap-2 px-1">
+            <div className="gq-ios-reveal flex items-center justify-between gap-2 px-1">
               <div className="flex items-center gap-2">
                 <SportIcon sport={group.key} />
                 <h3 className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-slate-400">

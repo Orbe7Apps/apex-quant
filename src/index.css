@@ -526,6 +526,13 @@ body {
   transition: transform 0.34s var(--gq-ease-out);
 }
 
+.gq-tab-indicator {
+  transition:
+    transform 0.36s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.28s ease;
+  will-change: transform;
+}
+
 .gq-skeleton {
   background: linear-gradient(90deg, rgba(14, 31, 48, 0.85) 25%, rgba(var(--gq-accent-rgb), 0.14) 50%, rgba(14, 31, 48, 0.85) 75%);
   background-size: 200% 100%;
@@ -660,6 +667,8 @@ body {
 [data-motion="reducida"] .gq-stagger-fast > *,
 [data-motion="reducida"] .gq-card-enter,
 [data-motion="reducida"] .gq-ios-reveal,
+[data-motion="reducida"] .gq-seg-indicator,
+[data-motion="reducida"] .gq-tab-indicator,
 [data-motion="reducida"] .gq-live-dot,
 [data-motion="reducida"] .gq-collapse,
 [data-motion="reducida"] .gq-tap,
@@ -693,6 +702,11 @@ body {
   .gq-skeleton,
   .gq-scan-bar,
   .gq-stagger > *,
+  .gq-stagger-fast > *,
+  .gq-card-enter,
+  .gq-ios-reveal,
+  .gq-seg-indicator,
+  .gq-tab-indicator,
   .gq-live-dot,
   .gq-collapse,
   .gq-tap,

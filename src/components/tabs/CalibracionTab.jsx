@@ -333,8 +333,8 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-4 sm:mx-auto sm:max-w-lg">
-          {[
+        {(() => {
+          const CALIB_TABS = [
             { id: 'Todos', label: 'Todos', icon: LayoutGrid },
             { id: 'Fútbol', label: 'Fútbol', icon: SoccerBallIcon },
             { id: 'NBA', label: 'Basket', icon: Dribbble },
@@ -349,31 +349,41 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 </svg>
               ),
             },
-          ].map((item) => {
-            const TabIcon = item.icon
-            const active = filtro === item.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setFiltro(item.id)}
-                className={`gq-tap relative inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12px] font-bold transition-colors sm:gap-1.5 sm:text-[13.5px] ${
-                  active ? 'text-white' : 'text-slate-500 hover:text-slate-200'
-                }`}
+          ]
+          const activeIdx = Math.max(0, CALIB_TABS.findIndex((t) => t.id === filtro))
+          return (
+            <div className="relative grid grid-cols-4 sm:mx-auto sm:max-w-lg">
+              {CALIB_TABS.map((item) => {
+                const TabIcon = item.icon
+                const active = filtro === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setFiltro(item.id)}
+                    className={`gq-tap relative z-10 inline-flex items-center justify-center gap-1 whitespace-nowrap pb-2.5 pt-1.5 text-[12px] font-bold transition-colors sm:gap-1.5 sm:text-[13.5px] ${
+                      active ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+                    }`}
+                  >
+                    <TabIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                    <span>{item.label}</span>
+                  </button>
+                )
+              })}
+              <span
+                aria-hidden="true"
+                className="gq-tab-indicator pointer-events-none absolute bottom-0 left-0 flex w-1/4 justify-center px-2 sm:px-3"
+                style={{ transform: `translateX(${activeIdx * 100}%)` }}
               >
-                <TabIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                <span>{item.label}</span>
-                {active && (
-                  <span className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#38BDF8] sm:left-3 sm:right-3" />
-                )}
-              </button>
-            )
-          })}
-        </div>
+                <span className="h-[2.5px] w-full rounded-full bg-[#38BDF8]" />
+              </span>
+            </div>
+          )
+        })()}
       </div>
 
       {/* 6 KPIs Resumen (tonos sólidos unificados con Boletos) */}
-      <div className="gq-stagger-fast grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
+      <div key={filtro} className="gq-stagger-fast grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
         <div className="rounded-2xl border border-white/[0.08] bg-[#0C1219] p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
