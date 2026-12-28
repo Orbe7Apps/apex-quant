@@ -51,7 +51,8 @@ function PlayerVisual({ item, side = 'home', size = 'md', isLight = false, teamC
   const isHome = side === 'home'
   const jerseyUrl = isLight ? (item?.jerseyImgLight || item?.jerseyImgDark) : (item?.jerseyImgDark || item?.jerseyImgLight)
   const rawSrc = item?.headshot || jerseyUrl || null
-  const src = rawSrc ? optImg(rawSrc, size === 'hero' ? 220 : 96) : null
+  const imgWidth = size === 'hero' || size === 'duel' ? 420 : size === 'md' ? 192 : 128
+  const src = rawSrc ? optImg(rawSrc, imgWidth) : null
   const isHeadshot = Boolean(item?.headshot)
 
   useEffect(() => {
@@ -1052,13 +1053,28 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     setVenuePhoto(null)
     setVenueWeather(null)
 
-    const withCap = (promise, ms = 1600) =>
+    const withCap = (promise, ms = 1800) =>
       Promise.race([
         promise.catch(() => null),
         new Promise((resolve) => window.setTimeout(() => resolve(null), ms)),
       ])
 
+    const preloadImg = (url) =>
+      new Promise((resolve) => {
+        if (!url) { resolve(); return }
+        const img = new Image()
+        const done = () => resolve()
+        img.onload = () => {
+          if (typeof img.decode === 'function') img.decode().catch(() => {}).finally(done)
+          else done()
+        }
+        img.onerror = done
+        img.src = url
+        if (img.complete) done()
+      })
+
     const isOutdoor = !['basket', 'nba'].includes(String(match?.deporte || '').toLowerCase())
+    const lightNow = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
 
     fetchMatchDetails(partidoId, liga, local?.corto, visitante?.corto)
       .then(async (res) => {
@@ -1080,6 +1096,24 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               : Promise.resolve(null),
           ]
           ;[photoRes, weatherRes] = await Promise.all(tasks)
+
+          if (cancelled) return
+          const leaderItems = (res.leaders || []).flatMap((g) => g.items || [])
+          const playerUrls = Array.from(
+            new Set(
+              leaderItems
+                .map((it) => {
+                  const jersey = lightNow ? (it?.jerseyImgLight || it?.jerseyImgDark) : (it?.jerseyImgDark || it?.jerseyImgLight)
+                  const raw = it?.headshot || jersey || null
+                  return raw ? optImg(raw, 420) : null
+                })
+                .filter(Boolean),
+            ),
+          )
+          const imgUrls = [...playerUrls, photoRes?.url].filter(Boolean)
+          if (imgUrls.length > 0) {
+            await withCap(Promise.all(imgUrls.map(preloadImg)), 2200)
+          }
         }
         if (cancelled) return
         setLiveStats(res)
@@ -1127,7 +1161,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     if (!item) return null
     const jersey = isLightTheme ? (item.jerseyImgLight || item.jerseyImgDark) : (item.jerseyImgDark || item.jerseyImgLight)
     const raw = item.headshot || jersey || null
-    return raw ? optImg(raw, 220) : null
+    return raw ? optImg(raw, 420) : null
   }
   const allDuelUrls = Array.from(
     new Set(
@@ -2080,7 +2114,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     {/* Dos jugadores lado a lado (1 por equipo) */}
                     <div
                       key={`duel-${activeCat}`}
-                      className="gq-spotlight-in relative z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-1"
+                      className="gq-spotlight-in relative z-10 grid grid-cols-2 items-center gap-4 px-2"
                     >
                       {/* Local */}
                       <div className="flex min-w-0 flex-col items-center text-center">
@@ -2102,13 +2136,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           style={homeAhead ? { color: homeGlow } : undefined}
                         >
                           {homeStar?.mainValue || homeStar?.value || '—'}
-                        </span>
-                      </div>
-
-                      {/* Categoría central */}
-                      <div className="flex flex-col items-center justify-center px-1">
-                        <span className="text-[10px] font-black uppercase tracking-[0.16em] text-zinc-500">
-                          {catShort(activeCat)}
                         </span>
                       </div>
 
