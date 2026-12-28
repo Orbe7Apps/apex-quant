@@ -548,7 +548,7 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="gq-stagger-fast space-y-2.5">
               {items.map((match) => {
                 const isTrampa = match.filtro === 'trampa'
                 const isPick = Boolean(pickMatchIds?.has(match.id))

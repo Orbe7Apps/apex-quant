@@ -79,7 +79,7 @@ export function AgendaTab() {
           </div>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="gq-stagger-fast grid gap-3 md:grid-cols-3">
           {SCHEDULE.map((s) => (
             <div key={s.horaVet} className="rounded-[22px] bg-white/[0.03] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">

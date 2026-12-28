@@ -608,7 +608,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
             </h3>
             <span className="font-mono-num text-[10.5px] text-slate-400">{upcomingMatches.length}</span>
           </div>
-          <div className="space-y-1 px-2 pb-2">
+          <div className="gq-stagger-fast space-y-1 px-2 pb-2">
             {upcomingMatches.slice(0, 6).map((m) => (
               <button
                 key={m.id}

@@ -224,7 +224,7 @@ export function BancaTab({
         </div>
 
         {/* Resumen rápido: 1 U · En juego hoy · En reserva */}
-        <div className="grid grid-cols-3 gap-2">
+        <div className="gq-stagger-fast grid grid-cols-3 gap-2">
           <div className="rounded-2xl bg-white/[0.04] px-3 py-3 text-center">
             <p className="text-[9.5px] font-bold uppercase tracking-wider text-zinc-500">1 U (1%)</p>
             <p className="font-mono-num mt-1 truncate text-[13.5px] font-black text-white sm:text-[15px]">

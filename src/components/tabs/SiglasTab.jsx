@@ -107,7 +107,7 @@ export function SiglasTab() {
         </div>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div className="gq-stagger-fast grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {SIGLAS.map((item) => (
           <article
             key={item.sigla}

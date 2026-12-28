@@ -588,6 +588,34 @@ body {
   scrollbar-width: none;
 }
 
+@keyframes gqCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gq-card-enter {
+  animation: gqCardEnter var(--gq-fade-dur) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gq-stagger-fast > * {
+  animation: gqCardEnter var(--gq-fade-dur) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.gq-stagger-fast > *:nth-child(1) { animation-delay: 0ms; }
+.gq-stagger-fast > *:nth-child(2) { animation-delay: 36ms; }
+.gq-stagger-fast > *:nth-child(3) { animation-delay: 72ms; }
+.gq-stagger-fast > *:nth-child(4) { animation-delay: 108ms; }
+.gq-stagger-fast > *:nth-child(5) { animation-delay: 144ms; }
+.gq-stagger-fast > *:nth-child(6) { animation-delay: 180ms; }
+.gq-stagger-fast > *:nth-child(7) { animation-delay: 216ms; }
+.gq-stagger-fast > *:nth-child(8) { animation-delay: 252ms; }
+.gq-stagger-fast > *:nth-child(n+9) { animation-delay: 280ms; }
+
 .gq-live-dot {
   animation: gqLivePing 1.8s ease-in-out infinite;
 }
@@ -614,6 +642,8 @@ body {
 [data-motion="reducida"] .gq-skeleton,
 [data-motion="reducida"] .gq-scan-bar,
 [data-motion="reducida"] .gq-stagger > *,
+[data-motion="reducida"] .gq-stagger-fast > *,
+[data-motion="reducida"] .gq-card-enter,
 [data-motion="reducida"] .gq-live-dot,
 [data-motion="reducida"] .gq-collapse,
 [data-motion="reducida"] .gq-tap,

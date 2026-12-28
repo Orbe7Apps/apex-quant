@@ -373,7 +373,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
       </div>
 
       {/* 6 KPIs Resumen (tonos sólidos unificados con Boletos) */}
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="gq-stagger-fast grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
         <div className="rounded-2xl border border-white/[0.08] bg-[#0C1219] p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
@@ -919,7 +919,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </span>
         </div>
 
-        <div className="space-y-2">
+        <div className="gq-stagger-fast space-y-2">
           {auditoriasFiltradas.length === 0 ? (
             <p className="rounded-2xl bg-white/[0.03] px-4 py-8 text-center text-xs text-zinc-500">
               Sin auditorías registradas para este filtro.

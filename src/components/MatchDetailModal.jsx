@@ -883,6 +883,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const [duelIdx, setDuelIdx] = useState(0)
   const [duelImgsReady, setDuelImgsReady] = useState(false)
   const [closing, setClosing] = useState(false)
+  const [dragY, setDragY] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
   const [statFilter, setStatFilter] = useState('todas')
   const [expandedStat, setExpandedStat] = useState(null)
   const [showAllQuickStats, setShowAllQuickStats] = useState(false)
@@ -893,6 +895,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const closeTimerRef = React.useRef(null)
   const tabTimerRef = React.useRef(null)
   const scrollRef = React.useRef(null)
+  const dragStartRef = React.useRef({ y: 0, time: 0, active: false })
   const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 165 : 295
 
   React.useEffect(() => () => {
@@ -900,14 +903,65 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     window.clearTimeout(tabTimerRef.current)
   }, [])
 
+  React.useEffect(() => {
+    if (open) {
+      setDragY(0)
+      setIsDragging(false)
+    }
+  }, [open, partidoId])
+
   const handleClose = () => {
     if (closing) return
+    setIsDragging(false)
     setClosing(true)
     window.clearTimeout(closeTimerRef.current)
     closeTimerRef.current = window.setTimeout(() => {
       setClosing(false)
+      setDragY(0)
       onClose()
     }, closeMs)
+  }
+
+  const handleTouchStart = (e) => {
+    if (closing || motion === 'reducida') return
+    const scroller = scrollRef.current
+    if (scroller && scroller.scrollTop > 2) return
+    const touch = e.touches?.[0]
+    if (!touch) return
+    dragStartRef.current = { y: touch.clientY, time: Date.now(), active: true }
+  }
+
+  const handleTouchMove = (e) => {
+    if (!dragStartRef.current.active || closing) return
+    const touch = e.touches?.[0]
+    if (!touch) return
+    const dy = touch.clientY - dragStartRef.current.y
+    const scroller = scrollRef.current
+    if (dy <= 0 || (scroller && scroller.scrollTop > 2 && !isDragging)) {
+      if (isDragging) {
+        setIsDragging(false)
+        setDragY(0)
+      }
+      return
+    }
+    if (dy > 6) {
+      setIsDragging(true)
+      setDragY(Math.min(420, dy * 0.92))
+    }
+  }
+
+  const handleTouchEnd = () => {
+    if (!dragStartRef.current.active) return
+    const dt = Math.max(1, Date.now() - dragStartRef.current.time)
+    const velocity = dragY / dt
+    dragStartRef.current.active = false
+    if (isDragging && (dragY > 105 || velocity > 0.65)) {
+      setIsDragging(false)
+      handleClose()
+    } else {
+      setIsDragging(false)
+      setDragY(0)
+    }
   }
   const switchModalTab = (next) => {
     if (next === modalTab) return
@@ -1639,13 +1693,28 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   return (
     <div
       className={`fixed inset-0 z-50 flex items-end justify-center bg-black/72 p-0 sm:items-center sm:p-4 ${closing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+      style={dragY > 0 ? { opacity: Math.max(0.15, 1 - dragY / 420) } : undefined}
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
     >
       <div
         ref={scrollRef}
-        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[32px] border border-white/[0.08] bg-[#000000] shadow-[0_-20px_60px_rgba(0,0,0,0.92)] sm:max-h-[88vh] sm:rounded-[28px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+        style={
+          dragY > 0 || isDragging
+            ? {
+                transform: `translateY(${dragY}px)`,
+                transition: isDragging ? 'none' : 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)',
+              }
+            : undefined
+        }
+        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[32px] border border-white/[0.08] bg-[#000000] shadow-[0_-20px_60px_rgba(0,0,0,0.92)] sm:max-h-[88vh] sm:rounded-[28px] ${
+          closing ? 'gq-modal-out' : dragY > 0 || isDragging ? '' : 'gq-modal-in'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Fondo cinematográfico: estadio monocromático oscuro + lente dual profunda hacia #000000 */}
