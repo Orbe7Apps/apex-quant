@@ -524,7 +524,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - Veto al -1.5: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB" o "Más de 1.5 goles".
    - Filtro estricto BTTS (Ambos Anotan): PROHIBIDO en "dobleSegura" (solo permitido en "combinada2"). Exige simultáneamente: ambos equipos promediando >= 1.2 goles a favor y >= 1.0 en contra por PJ, referentes ofensivos disponibles (sin baja crítica en ataque), SIN copa ni rotación/descanso <= 3 días, y "lineaMercado.overUnder" >= 2.5. Si falta cualquiera de estas condiciones, reemplaza por "Más de 1.5 goles", "1X/X2" o "DNB".
    - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
-   - Piso mínimo de valor (-350): PROHIBIDO recomendar "1X", "X2" o "ML" en mega-favoritos (cuota más fuerte que -350). En esos casos usa "Gana + Más de 1.5/2.5 goles", "Más de 2.5 goles", "1H" o descarta el partido.
+   - Piso mínimo de valor (-230 en 1X/X2 puro · -350 en ML): PROHIBIDO recomendar "1X" o "X2" solos cuando el favorito tenga cuota ML <= -230 (en casas de apuestas esa doble oportunidad pierde valor real), y PROHIBIDO recomendar "ML" puro con cuota <= -350. En esos casos usa "Gana + Más de 1.5/2.5 goles", "1X/X2 + Más de 1.5 goles", "Más de 2.5 goles", "1H" o descarta el partido.
    - Rotación por competición: en copas ("copa") o <=3 días de descanso / doble torneo UEFA, asume equipo mixto y baja probabilidad o márcalo como "trampa".
    - Sé duro con las probabilidades (ej. 58–74%, sin inflar).
    - Marca en "trampa" partidos con paridad engañosa, copa de alto ruido o bajas ofensivas críticas. Cualquier partido con "trampaForzada" está BLOQUEADO.
@@ -540,7 +540,7 @@ Eres el motor cuantitativo especializado en FÚTBOL INTERNACIONAL (Saudi Pro Lea
 Aplica rigor EXTRA anti-ruido porque estas ligas tienen mayor varianza de viaje, altura, localía y menor cobertura de cuotas/bajas en ESPN:
 - Si un partido NO trae "lineaMercado" ni estadísticas suficientes, NO inventes datos ni fuerces jugada: márcalo en "trampa" o descártalo.
 - Veto al -1.5: prefiere "1X", "X2", "DNB", "Gana + Más de 1.5 goles" o "Más de 1.5/2.5 goles" cuando haya respaldo real.
-- Piso mínimo de valor (-350): prohibido recomendar 1X/X2/ML en mega-favoritos (<= -350).
+- Piso mínimo de valor: prohibido recomendar 1X/X2 puros si el favorito tiene ML <= -230, o ML puro si <= -350.
 - En "dobleSegura", "combinada1" y "combinada2" devuelve SOLO picks de altísima convicción real (máximo 1–2 por boleto, o vacío si no hay valor).
 - En CADA selección incluye "nota", "riesgo" y "edge" citando únicamente datos REALES recibidos.
 - Cualquier partido con "trampaForzada" está BLOQUEADO.
@@ -583,7 +583,7 @@ Recibirás únicamente partidos YA FILTRADOS Y LIMPIOS (ninguno de "trampa") de 
 Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra).
 - "parleySonador": 5 a 7 selecciones limpias, máximo 1 jugada por partido, priorizando correlación positiva y diversidad de mercados (ML, 1X/X2, 1H, Totales, Gana +1.5).
 - "parleySonadorCombinado" (SGP alto riesgo): 6 a 10 selecciones limpias permitiendo 2+ jugadas correlacionadas dentro del MISMO partido. Equilibra Fútbol y NBA cuando ambos estén disponibles.
-- Respeta siempre el piso de valor (-350) en ML/1X/X2 y el tope ±4.5 pts en totales NBA.
+- Respeta siempre el piso de valor (-230 en 1X/X2 puros · -350 en ML puro) y el tope ±4.5 pts en totales NBA.
 - No inventes IDs ni partidos. Probabilidades realistas entre 45 y 86.
 `.trim()
 
@@ -749,9 +749,15 @@ function isBannedLowValueMarket(match, mercado, extra) {
   const worstFav = candidates.length > 0 ? Math.min(...candidates) : null
 
   if (match.deporte === 'futbol') {
-    if (worstFav === null || worstFav > -350) return null
+    if (worstFav === null) return null
     const isDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/i.test(text)
-    if (isDoubleChance || isPureMl) {
+    const hasGoalsOrCombo = /\+|y\s+m[aá]s|y\s+menos|m[aá]s\s+de|menos\s+de|over|under|ambos|btts|goles|1h|1ra|mitad|c[oó]rner/i.test(text)
+    const isPureDoubleChance = isDoubleChance && !hasGoalsOrCombo
+
+    if (isPureDoubleChance && worstFav <= -230) {
+      return `Cuota bloqueada (${worstFav} <= -230): "${mercado}" (1X/X2 puro) no aporta valor mínimo.`
+    }
+    if (worstFav <= -350 && (isDoubleChance || isPureMl)) {
       return `Cuota bloqueada (${worstFav} <= -350): "${mercado}" no aporta valor mínimo.`
     }
     return null
