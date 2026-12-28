@@ -127,9 +127,21 @@ function getNextDayVet() {
   }
 }
 
-export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCountChange, onOpenLive }) {
+export function CarteleraTab({
+  cartelera,
+  pickMatchIds,
+  onSelectMatch,
+  onLiveCountChange,
+  onOpenLive,
+  soloPrepartido: controlledPre,
+  onSoloPrepartidoChange,
+  onRefreshingChange,
+  refreshTriggerRef,
+}) {
   const [deporteFiltro, setDeporteFiltro] = useState('todos')
-  const [soloPrepartido, setSoloPrepartido] = useState(false)
+  const [internalPre, setInternalPre] = useState(false)
+  const soloPrepartido = typeof controlledPre === 'boolean' ? controlledPre : internalPre
+  const setSoloPrepartido = onSoloPrepartidoChange || setInternalPre
   const [searchQuery, setSearchQuery] = useState('')
   const [liveMap, setLiveMap] = useState(new Map())
   const [refreshing, setRefreshing] = useState(false)
@@ -194,6 +206,17 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
     const id = setInterval(refreshLiveStatus, 60000)
     return () => clearInterval(id)
   }, [refreshLiveStatus])
+
+  useEffect(() => {
+    if (refreshTriggerRef) refreshTriggerRef.current = refreshLiveStatus
+    return () => {
+      if (refreshTriggerRef) refreshTriggerRef.current = null
+    }
+  }, [refreshTriggerRef, refreshLiveStatus])
+
+  useEffect(() => {
+    onRefreshingChange?.(refreshing)
+  }, [refreshing, onRefreshingChange])
 
   const enrichedCartelera = useMemo(() => {
     return cartelera.map((m) => {
@@ -324,48 +347,19 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="space-y-3">
-        <div className="flex min-h-[32px] items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            {liveCount > 0 && (
-              <button
-                type="button"
-                onClick={onOpenLive}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC] transition hover:bg-[#00C8FF]/25 active:scale-95"
-                title="Abrir Apuestas Live"
-              >
-                <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-                {liveCount} en vivo →
-              </button>
-            )}
-          </div>
-
-          <div className="flex shrink-0 items-center gap-1">
+        {liveCount > 0 && (
+          <div className="flex items-center px-0.5">
             <button
               type="button"
-              onClick={() => setSoloPrepartido((v) => !v)}
-              className={`gq-tap inline-flex h-8 items-center gap-1 rounded-xl px-2.5 text-[11px] font-bold ${
-                soloPrepartido
-                  ? 'bg-[#38BDF8]/18 text-[#7DD3FC]'
-                  : 'text-slate-400 hover:bg-white/[0.06] hover:text-white'
-              }`}
-              title="Solo pre-partido"
+              onClick={onOpenLive}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC] transition hover:bg-[#00C8FF]/25 active:scale-95"
+              title="Abrir Apuestas Live"
             >
-              <Filter className="h-3.5 w-3.5 shrink-0" />
-              <span>Pre</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={refreshLiveStatus}
-              disabled={refreshing}
-              className="gq-tap inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-white/[0.06] hover:text-[#7DD3FC] disabled:opacity-45"
-              title="Actualizar estado en vivo"
-              aria-label="Actualizar estado en vivo"
-            >
-              <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin text-[#38BDF8]' : ''}`} />
+              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+              {liveCount} en vivo →
             </button>
           </div>
-        </div>
+        )}
 
         <SportUnderlineTabs
           tabs={[

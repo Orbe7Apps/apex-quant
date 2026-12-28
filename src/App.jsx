@@ -81,6 +81,9 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [tourOpen, setTourOpen] = useState(false)
   const [liveCount, setLiveCount] = useState(0)
+  const [soloPrepartido, setSoloPrepartido] = useState(false)
+  const [carteleraRefreshing, setCarteleraRefreshing] = useState(false)
+  const carteleraRefreshRef = useRef(null)
   const [toast, setToast] = useState(null)
   const toastTimerRef = useRef(null)
   const lastFetchAtRef = useRef(0)
@@ -295,10 +298,16 @@ export default function App() {
     <div className="min-h-screen flex flex-col">
       <SplashScreen ready={Boolean(data) || Boolean(error)} motion={prefs.motion} />
       <Header
-        onReload={() => fetchJornada(true)}
+        onReload={() => {
+          fetchJornada(true)
+          if (activeTab === 'cartelera') carteleraRefreshRef.current?.()
+        }}
         onOpenSettings={() => setSettingsOpen(true)}
-        loading={loading}
+        loading={loading || (activeTab === 'cartelera' && carteleraRefreshing)}
         activeTab={activeTab}
+        showPreFilter={activeTab === 'cartelera'}
+        soloPrepartido={soloPrepartido}
+        onTogglePre={() => setSoloPrepartido((v) => !v)}
       />
 
       <nav className="hidden border-b border-white/8 bg-[#060B17]/40 backdrop-blur-xl md:block">
@@ -404,6 +413,10 @@ export default function App() {
                   onSelectMatch={setSelectedMatchId}
                   onLiveCountChange={setLiveCount}
                   onOpenLive={() => handleSelectTab('live')}
+                  soloPrepartido={soloPrepartido}
+                  onSoloPrepartidoChange={setSoloPrepartido}
+                  onRefreshingChange={setCarteleraRefreshing}
+                  refreshTriggerRef={carteleraRefreshRef}
                 />
               )}
               {activeTab === 'live' && (

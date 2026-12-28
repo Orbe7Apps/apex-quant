@@ -1,5 +1,5 @@
 import React from 'react'
-import { RefreshCw, Settings } from 'lucide-react'
+import { Filter, RefreshCw, Settings } from 'lucide-react'
 import { Logo } from './Logo'
 
 export function Header({
@@ -7,6 +7,9 @@ export function Header({
   onOpenSettings,
   loading,
   activeTab,
+  showPreFilter = false,
+  soloPrepartido = false,
+  onTogglePre,
 }) {
   return (
     <header className="sticky top-0 z-40 bg-[#050507]/82 pt-[calc(env(safe-area-inset-top)+0.6rem)] backdrop-blur-2xl md:pt-0">
@@ -23,13 +26,30 @@ export function Header({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
+          {showPreFilter && (
+            <button
+              type="button"
+              onClick={onTogglePre}
+              className={`gq-tap inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[11.5px] font-bold transition ${
+                soloPrepartido
+                  ? 'bg-[#38BDF8]/18 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                  : 'text-slate-300 hover:bg-white/[0.08] hover:text-white'
+              }`}
+              title="Solo pre-partido"
+              aria-pressed={soloPrepartido}
+            >
+              <Filter className="h-3.5 w-3.5 shrink-0" />
+              <span>Pre</span>
+            </button>
+          )}
+
           <button
             onClick={onReload}
             disabled={loading}
             className="gq-tap inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-300 hover:bg-white/[0.08] hover:text-white disabled:opacity-45 sm:h-9 sm:w-9"
-            title="Recargar datos de la jornada"
-            aria-label="Recargar jornada"
+            title="Recargar datos y estado en vivo"
+            aria-label="Actualizar"
           >
             <RefreshCw
               className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}
