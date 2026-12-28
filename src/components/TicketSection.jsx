@@ -104,10 +104,10 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
                 aria-label="Compartir boleto como imagen"
                 aria-expanded={shareMenuOpen}
                 title="Compartir como imagen"
-                className={`gq-tap inline-flex h-9 w-9 items-center justify-center rounded-xl disabled:opacity-50 ${
+                className={`gq-tap inline-flex h-8 w-8 items-center justify-center rounded-full disabled:opacity-50 ${
                   shareMenuOpen
-                    ? 'bg-[#00C8FF]/20 text-[#7DD3FC]'
-                    : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white'
+                    ? 'text-[#7DD3FC]'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 <Share2 className="h-4 w-4" />
@@ -169,24 +169,9 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
                       <p className="text-[15.5px] font-bold leading-snug tracking-tight text-white sm:text-[16.5px]">
                         {sel.mercado}
                       </p>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <p className="truncate text-[11.5px] text-slate-400">
-                          {sel.local.nombre} vs {sel.visitante.nombre}
-                        </p>
-                        {sel.nota && showNoteMobile && (
-                          <button
-                            type="button"
-                            onClick={(e) => toggleNote(noteKey, e)}
-                            aria-expanded={noteOpen}
-                            className="gq-tap inline-flex shrink-0 items-center gap-1 rounded-xl border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/14 hover:text-white"
-                          >
-                            <span>{noteOpen ? 'Ocultar' : 'Nota'}</span>
-                            <ChevronDown
-                              className={`h-3 w-3 transition-transform duration-200 ${noteOpen ? 'rotate-180' : ''}`}
-                            />
-                          </button>
-                        )}
-                      </div>
+                      <p className="mt-0.5 truncate text-[11.5px] text-slate-400">
+                        {sel.local.nombre} vs {sel.visitante.nombre}
+                      </p>
                     </div>
                   </div>
 
@@ -199,6 +184,22 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
                     <ChevronRight className="h-4 w-4 text-slate-500" />
                   </div>
                 </div>
+
+                {sel.nota && showNoteMobile && (
+                  <div className="flex justify-center">
+                    <button
+                      type="button"
+                      onClick={(e) => toggleNote(noteKey, e)}
+                      aria-expanded={noteOpen}
+                      className="gq-tap inline-flex shrink-0 items-center gap-1 rounded-xl border border-white/10 bg-white/[0.06] px-3 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/14 hover:text-white"
+                    >
+                      <span>{noteOpen ? 'Ocultar' : 'Nota'}</span>
+                      <ChevronDown
+                        className={`h-3 w-3 transition-transform duration-200 ${noteOpen ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                  </div>
+                )}
 
                 {sel.nota && (
                   <div className="gq-collapse" data-open={noteOpen ? 'true' : 'false'}>
@@ -303,8 +304,8 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
 
       {!isPending && (
         <>
-      {/* Línea editorial limpia sin caja */}
-      <div className="flex items-center gap-3 px-0.5 text-[12px] font-medium text-slate-400">
+      {/* Línea editorial limpia centrada sin caja */}
+      <div className="flex items-center justify-center gap-4 px-0.5 text-[12px] font-medium text-slate-400">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
           <strong className="font-mono-num text-white">{totalPicks}</strong> {totalPicks === 1 ? 'jugada' : 'jugadas'}
