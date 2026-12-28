@@ -82,6 +82,8 @@ export default function App() {
   const [tourOpen, setTourOpen] = useState(false)
   const [liveCount, setLiveCount] = useState(0)
   const [soloPrepartido, setSoloPrepartido] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
   const [carteleraRefreshing, setCarteleraRefreshing] = useState(false)
   const carteleraRefreshRef = useRef(null)
   const [toast, setToast] = useState(null)
@@ -188,6 +190,8 @@ export default function App() {
     if (nextTab === activeTab) return
     window.clearTimeout(tabTimerRef.current)
     setTabExiting(false)
+    setSearchOpen(false)
+    setSearchQuery('')
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'auto' })
     }
@@ -308,6 +312,16 @@ export default function App() {
         showPreFilter={activeTab === 'cartelera'}
         soloPrepartido={soloPrepartido}
         onTogglePre={() => setSoloPrepartido((v) => !v)}
+        showSearch={activeTab === 'cartelera' || activeTab === 'resultados'}
+        searchOpen={searchOpen}
+        searchQuery={searchQuery}
+        onToggleSearch={() => setSearchOpen((v) => !v)}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder={
+          activeTab === 'resultados'
+            ? 'Buscar equipo, ciudad o mercado...'
+            : 'Buscar equipo, ciudad o liga...'
+        }
       />
 
       <nav className="hidden border-b border-white/8 bg-[#060B17]/40 backdrop-blur-xl md:block">
@@ -417,6 +431,8 @@ export default function App() {
                   onSoloPrepartidoChange={setSoloPrepartido}
                   onRefreshingChange={setCarteleraRefreshing}
                   refreshTriggerRef={carteleraRefreshRef}
+                  searchQuery={searchQuery}
+                  onSearchQueryChange={setSearchQuery}
                 />
               )}
               {activeTab === 'live' && (
@@ -508,6 +524,8 @@ export default function App() {
                 <ResultadosTab
                   bankroll={prefs.bankroll}
                   bankrollCurrency={prefs.bankrollCurrency}
+                  searchQuery={searchQuery}
+                  onSearchQueryChange={setSearchQuery}
                 />
               )}
               {activeTab === 'calibracion' && (

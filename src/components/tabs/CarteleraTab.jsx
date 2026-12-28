@@ -137,12 +137,16 @@ export function CarteleraTab({
   onSoloPrepartidoChange,
   onRefreshingChange,
   refreshTriggerRef,
+  searchQuery: controlledSearch,
+  onSearchQueryChange,
 }) {
   const [deporteFiltro, setDeporteFiltro] = useState('todos')
   const [internalPre, setInternalPre] = useState(false)
   const soloPrepartido = typeof controlledPre === 'boolean' ? controlledPre : internalPre
   const setSoloPrepartido = onSoloPrepartidoChange || setInternalPre
-  const [searchQuery, setSearchQuery] = useState('')
+  const [internalSearch, setInternalSearch] = useState('')
+  const searchQuery = typeof controlledSearch === 'string' ? controlledSearch : internalSearch
+  const setSearchQuery = onSearchQueryChange || setInternalSearch
   const [liveMap, setLiveMap] = useState(new Map())
   const [refreshing, setRefreshing] = useState(false)
   const [flashIds, setFlashIds] = useState(() => new Set())
@@ -391,29 +395,6 @@ export function CarteleraTab({
             refreshing ? 'opacity-100' : 'opacity-0'
           }`}
         />
-      </div>
-
-      {/* Buscador limpio minimalista */}
-      <div className="relative !mt-1.5">
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Buscar equipo, ciudad o liga..."
-          aria-label="Buscar equipo, ciudad o liga"
-          className="w-full rounded-2xl border border-white/[0.07] bg-white/[0.04] py-2.5 pl-10 pr-10 text-[13px] text-white placeholder-slate-500 transition focus:border-[#38BDF8]/40 focus:outline-none"
-        />
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-500" />
-        {searchQuery && (
-          <button
-            type="button"
-            onClick={() => setSearchQuery('')}
-            aria-label="Limpiar búsqueda"
-            className="gq-tap absolute right-2.5 top-1/2 z-10 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        )}
       </div>
 
       {filtered.length === 0 && (

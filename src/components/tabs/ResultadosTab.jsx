@@ -350,14 +350,21 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
   )
 }
 
-export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
+export function ResultadosTab({
+  bankroll = 0,
+  bankrollCurrency = 'USD',
+  searchQuery: controlledSearch,
+  onSearchQueryChange,
+}) {
   const [historial, setHistorial] = useState([])
   const [selectedFecha, setSelectedFecha] = useState('')
   const [scoresMap, setScoresMap] = useState(new Map())
   const [loading, setLoading] = useState(true)
   const [loadingScores, setLoadingScores] = useState(false)
   const [statusFiltro, setStatusFiltro] = useState('todos')
-  const [searchQuery, setSearchQuery] = useState('')
+  const [internalSearch, setInternalSearch] = useState('')
+  const searchQuery = typeof controlledSearch === 'string' ? controlledSearch : internalSearch
+  const setSearchQuery = onSearchQueryChange || setInternalSearch
   const [lastCheckedAt, setLastCheckedAt] = useState(null)
 
   const loadHistorial = async () => {
@@ -627,31 +634,6 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
                 </button>
               )
             })}
-          </div>
-
-          <div className="relative w-full">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar equipo, ciudad o mercado..."
-              aria-label="Buscar boleto por equipo, liga o mercado"
-              className="w-full rounded-2xl border border-white/[0.07] bg-white/[0.04] py-2.5 pl-10 pr-10 text-[13px] text-white placeholder-slate-500 outline-none transition focus:border-[#38BDF8]/40"
-            />
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
-              aria-hidden="true"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Limpiar búsqueda"
-                className="absolute right-2.5 top-1/2 z-10 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            )}
           </div>
         </div>
       )}
