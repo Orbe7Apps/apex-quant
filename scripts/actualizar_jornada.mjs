@@ -423,12 +423,24 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
         }
       : null
 
+    const outPlayerIds = new Set()
+    const outPlayerNames = new Set()
+    const OUT_STATUS_RE = /\b(out|doubtful|baja|suspend|inactive|ir|injur)/i
+
     const bajas = (j.injuries || [])
       .map((g) => ({
         equipo: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
         jugadores: (g.injuries || [])
-          .slice(0, 4)
-          .map((it) => `${it.athlete?.displayName || 'Jugador'} (${it.status || 'Duda'})`),
+          .slice(0, 8)
+          .map((it) => {
+            const name = it.athlete?.displayName || 'Jugador'
+            const status = it.status || 'Duda'
+            if (OUT_STATUS_RE.test(status)) {
+              if (it.athlete?.id) outPlayerIds.add(String(it.athlete.id))
+              outPlayerNames.add(name.toLowerCase().trim())
+            }
+            return `${name} (${status})`
+          }),
       }))
       .filter((g) => g.jugadores.length > 0)
 
@@ -486,7 +498,13 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
         equipo: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
         top: (g.leaders || []).slice(0, 2).map((cat) => {
           const top = cat.leaders?.[0]
-          return `${cat.displayName || cat.name}: ${top?.athlete?.shortName || top?.athlete?.displayName || '—'} (${top?.displayValue || ''})`
+          const fullName = String(top?.athlete?.displayName || '').toLowerCase().trim()
+          const athleteId = top?.athlete?.id ? String(top.athlete.id) : ''
+          const isOut =
+            (athleteId && outPlayerIds.has(athleteId)) ||
+            (fullName && outPlayerNames.has(fullName))
+          const label = top?.athlete?.shortName || top?.athlete?.displayName || '—'
+          return `${cat.displayName || cat.name}: ${label} (${top?.displayValue || ''})${isOut ? ' [BAJA - NO JUEGA]' : ''}`
         }),
       }))
       .filter((g) => g.top.length > 0)
@@ -523,7 +541,7 @@ Recibirás únicamente partidos REALES pre-partido de Fútbol Europeo con récor
 Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra):
 1. SOLO usa partidos con "id" existente en la lista recibida.
 2. En CADA selección de "dobleSegura", "combinada1" y "combinada2" incluye:
-   - "nota": tesis estadística concisa (2 frases) con 2–3 datos REALES recibidos.
+   - "nota": tesis estadística concisa (2 frases) con 2–3 datos REALES recibidos. PROHIBIDO citar como arma ofensiva, referente activo o disponible a cualquier jugador que esté en "bajas" como Out/Doubtful o marcado con "[BAJA - NO JUEGA]" en "lideres" (solo menciónalo como ausencia en "riesgo").
    - "riesgo": contra-análisis CRÍTICO (1–2 frases) explicando qué puede hacer fallar la jugada (bloque bajo, rotación en copa, falta de gol, etc.).
    - "edge": lectura frente a "lineaMercado" o por qué la línea elegida protege mejor el riesgo.
 3. Reglas estrictas de Fútbol Europeo:
@@ -562,7 +580,7 @@ Recibirás únicamente partidos REALES pre-partido de NBA con récords, splits l
 Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra):
 1. SOLO usa partidos con "id" existente en la lista recibida.
 2. En CADA selección de "dobleSegura", "combinada1" y "combinada2" incluye:
-   - "nota": tesis estadística concisa (2 frases) con 2–3 datos REALES recibidos (splits, pts favor/contra, TC%/3P%, pérdidas, rebotes, bajas, B2B).
+   - "nota": tesis estadística concisa (2 frases) con 2–3 datos REALES recibidos (splits, pts favor/contra, TC%/3P%, pérdidas, rebotes, bajas, B2B). PROHIBIDO citar como arma ofensiva, referente activo o disponible a cualquier jugador que esté en "bajas" como Out/Doubtful o marcado con "[BAJA - NO JUEGA]" en "lideres" (si está de baja, solo menciónalo como ausencia en "riesgo").
    - "riesgo": contra-análisis CRÍTICO (1–2 frases) con el riesgo real (varianza de triples, desgaste B2B, garbage time en 4Q, dependencia de una estrella).
    - "edge": lectura crítica frente a "lineaMercado" (spread/total/ML) explicando por qué este mercado es superior a otras opciones.
 3. Árbol de decisión obligatorio de mercado NBA (PROHIBIDO encerrarte solo en hándicaps/spreads):
