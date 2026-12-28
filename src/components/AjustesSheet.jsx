@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, Moon, Globe, ChevronDown, Wallet } from 'lucide-react'
+import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, Moon, Globe, ChevronDown } from 'lucide-react'
 import { LEAGUE_GROUPS, DEFAULT_ENABLED_LEAGUES } from '../utils/leagues'
-import { formatStakeAmount } from '../utils/format'
 import { LeagueBadge } from './LeagueBadge'
 import { useBodyScrollLock } from '../utils/useBodyScrollLock'
 
@@ -101,28 +100,26 @@ export function AjustesSheet({
       aria-label="Ajustes y apariencia"
     >
       <div
-        className={`gq-scrollbar relative max-h-[86vh] w-full max-w-md overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-[30px] bg-[#09090B] shadow-[0_-20px_60px_rgba(0,0,0,0.85)] sm:rounded-[28px] ${
+        className={`gq-scrollbar relative max-h-[86vh] w-full max-w-md overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-[30px] border border-white/[0.10] bg-[#0C1017] shadow-[0_-20px_60px_rgba(0,0,0,0.72)] sm:rounded-[28px] ${
           closing ? 'gq-modal-out' : 'gq-modal-in'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Cabecera Obsidian limpia */}
-        <div className="sticky top-0 z-10 bg-[#09090B]/92 px-5 pt-3 pb-3 backdrop-blur-xl">
+        {/* Cabecera Pizarra limpia */}
+        <div className="sticky top-0 z-10 bg-[#0C1017]/92 px-5 pt-3 pb-3 backdrop-blur-xl">
           <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-white/18 sm:hidden" />
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.08] text-white">
-                <Sliders className="h-4 w-4" />
-              </span>
+              <Sliders className="h-4 w-4 shrink-0" style={{ color: 'var(--gq-accent-light)' }} />
               <div>
                 <h2 className="text-[16px] font-bold tracking-tight text-white">Ajustes</h2>
-                <p className="text-[11px] text-zinc-500">Apariencia, banca y ligas</p>
+                <p className="text-[11px] text-zinc-500">Apariencia y ligas</p>
               </div>
             </div>
             <button
               type="button"
               onClick={handleClose}
-              className="gq-tap flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.08] text-zinc-300 transition hover:bg-white/[0.14] hover:text-white"
+              className="gq-tap flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 transition hover:bg-white/[0.08] hover:text-white"
               aria-label="Cerrar ajustes"
             >
               <X className="h-4 w-4" />
@@ -167,57 +164,6 @@ export function AjustesSheet({
             </div>
           </section>
 
-          {/* Mi Banca (1 U = 1%) */}
-          <section className="space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
-                <Wallet className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
-                <span>Mi Banca</span>
-              </div>
-              <span className="font-mono-num text-[11px] font-semibold text-zinc-400">
-                {formatStakeAmount(1, prefs.bankroll, prefs.bankrollCurrency)
-                  ? `1 U = ${formatStakeAmount(1, prefs.bankroll, prefs.bankrollCurrency)}`
-                  : '1 U = 1% (opcional)'}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <input
-                type="number"
-                min="0"
-                step="any"
-                inputMode="decimal"
-                value={Number(prefs.bankroll) > 0 ? prefs.bankroll : ''}
-                onChange={(e) => {
-                  const val = e.target.value === '' ? 0 : Math.max(0, Number(e.target.value) || 0)
-                  onPrefsChange({ bankroll: val })
-                }}
-                placeholder="Ej: 100"
-                aria-label="Monto total de tu banca"
-                className="font-mono-num min-w-0 flex-1 rounded-full bg-white/[0.06] px-4 py-2.5 text-[13px] font-semibold text-white placeholder-zinc-500 outline-none transition focus:bg-white/[0.10]"
-              />
-              <div className="inline-flex shrink-0 rounded-full bg-white/[0.06] p-1">
-                {[
-                  { id: 'USD', label: 'USD' },
-                  { id: 'Bs', label: 'Bs' },
-                ].map((cur) => {
-                  const active = (prefs.bankrollCurrency || 'USD') === cur.id
-                  return (
-                    <button
-                      key={cur.id}
-                      type="button"
-                      onClick={() => onPrefsChange({ bankrollCurrency: cur.id })}
-                      className={`gq-tap rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
-                        active ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      {cur.label}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          </section>
-
           {/* Ligas y competiciones */}
           <section className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
@@ -239,7 +185,7 @@ export function AjustesSheet({
                 const allOn = activeCount === names.length
                 const isOpen = openGroup === group.id
                 return (
-                  <div key={group.id} className="overflow-hidden rounded-2xl bg-white/[0.04]">
+                  <div key={group.id} className="gq-card overflow-hidden rounded-2xl">
                     <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
                       <button
                         type="button"
