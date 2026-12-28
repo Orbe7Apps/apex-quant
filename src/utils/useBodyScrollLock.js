@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 
 let lockCount = 0
-let savedScrollY = 0
 let savedStyles = null
+let touchMoveHandler = null
 
 /**
- * Locks document/body scroll while a modal or sheet is open.
- * Reference-counted so stacked sheets restore scroll cleanly.
+ * Locks background document scroll while a modal or sheet is open
+ * WITHOUT using `position: fixed` on body (which causes scroll-to-top jumps
+ * on iOS/mobile browsers when opening a match modal or sheet).
  */
 export function useBodyScrollLock(active) {
   useEffect(() => {
@@ -16,28 +17,33 @@ export function useBodyScrollLock(active) {
     const body = document.body
 
     if (lockCount === 0) {
-      savedScrollY = window.scrollY || window.pageYOffset || 0
       savedStyles = {
         htmlOverflow: html.style.overflow,
         htmlOverscroll: html.style.overscrollBehavior,
         bodyOverflow: body.style.overflow,
         bodyOverscroll: body.style.overscrollBehavior,
-        bodyPosition: body.style.position,
-        bodyTop: body.style.top,
-        bodyLeft: body.style.left,
-        bodyRight: body.style.right,
-        bodyWidth: body.style.width,
       }
 
       html.style.overflow = 'hidden'
       html.style.overscrollBehavior = 'none'
       body.style.overflow = 'hidden'
       body.style.overscrollBehavior = 'none'
-      body.style.position = 'fixed'
-      body.style.top = `-${savedScrollY}px`
-      body.style.left = '0'
-      body.style.right = '0'
-      body.style.width = '100%'
+
+      touchMoveHandler = (e) => {
+        const target = e.target
+        if (!(target instanceof Element)) return
+        // Allow scrolling inside marked modal/sheet scroll containers
+        const scroller = target.closest('.overscroll-contain')
+        if (!scroller) {
+          if (e.cancelable) e.preventDefault()
+          return
+        }
+        // Only prevent chaining when the inner container isn't actually scrollable
+        if (scroller.scrollHeight <= scroller.clientHeight + 1) {
+          if (e.cancelable) e.preventDefault()
+        }
+      }
+      document.addEventListener('touchmove', touchMoveHandler, { passive: false })
     }
 
     lockCount += 1
@@ -49,13 +55,11 @@ export function useBodyScrollLock(active) {
         html.style.overscrollBehavior = savedStyles.htmlOverscroll
         body.style.overflow = savedStyles.bodyOverflow
         body.style.overscrollBehavior = savedStyles.bodyOverscroll
-        body.style.position = savedStyles.bodyPosition
-        body.style.top = savedStyles.bodyTop
-        body.style.left = savedStyles.bodyLeft
-        body.style.right = savedStyles.bodyRight
-        body.style.width = savedStyles.bodyWidth
         savedStyles = null
-        window.scrollTo(0, savedScrollY)
+        if (touchMoveHandler) {
+          document.removeEventListener('touchmove', touchMoveHandler)
+          touchMoveHandler = null
+        }
       }
     }
   }, [active])

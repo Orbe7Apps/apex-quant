@@ -108,7 +108,7 @@ export function OnboardingTour({ open, onClose, onSelectTab, motion = 'suave' })
   const isFirst = stepIdx === 0
   const isLast = stepIdx === TOUR_STEPS.length - 1
   const progressPct = ((stepIdx + 1) / TOUR_STEPS.length) * 100
-  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 140 : 220
+  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 220 : 410
 
   useEffect(() => {
     if (!open) return

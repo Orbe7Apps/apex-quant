@@ -64,7 +64,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
   const handleOpenSettings = () => {
     closeMenu()
     window.clearTimeout(settingsTimerRef.current)
-    settingsTimerRef.current = window.setTimeout(() => onOpenSettings?.(), Math.min(200, closeMs))
+    settingsTimerRef.current = window.setTimeout(() => onOpenSettings?.(), closeMs)
   }
 
   return (
@@ -72,14 +72,14 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
       {/* Sheet deslizable desde abajo para el botón "+" / Más */}
       {menuOpen && (
         <div
-          className={`fixed inset-0 z-50 flex items-end overscroll-none bg-black/68 md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+          className={`fixed inset-0 z-50 flex touch-none items-end overscroll-none bg-black/68 md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
           onClick={closeMenu}
           role="dialog"
           aria-modal="true"
           aria-label="Más secciones"
         >
           <div
-            className={`w-full overscroll-contain rounded-t-[28px] bg-[#0A0A0D]/96 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-16px_42px_rgba(0,0,0,0.55)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
+            className={`w-full touch-pan-y overscroll-contain rounded-t-[28px] bg-[#0A0A0D]/96 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-16px_42px_rgba(0,0,0,0.55)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-white/18" />
@@ -97,7 +97,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
               </button>
             </div>
 
-            <div className="grid gap-1.5">
+            <div className="gq-ios-reveal grid gap-1.5">
               <button
                 type="button"
                 onClick={handleOpenSettings}
@@ -120,7 +120,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                     key={tab.id}
                     type="button"
                     onClick={() => handleSelect(tab.id)}
-                    className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left backdrop-blur-xl transition ${
+                    className={`gq-tap flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left backdrop-blur-xl ${
                       active
                         ? 'border-[#38BDF8]/35 bg-[#00C8FF]/12 text-white'
                         : 'border-white/8 bg-white/[0.045] text-slate-200 active:scale-[0.99]'
@@ -166,7 +166,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
               <div className="relative grid grid-cols-5">
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isPurpleActive
                       ? 'bg-[#7C3AED]/32 ring-1 ring-purple-400/40'
                       : 'ring-1'
@@ -195,7 +195,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                       key={tab.id}
                       type="button"
                       onClick={() => handleSelect(targetId)}
-                      className={`gq-tap relative z-10 flex flex-col items-center justify-center gap-1 rounded-full py-2.5 text-[10.5px] font-bold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
+                      className={`gq-tap relative z-10 flex flex-col items-center justify-center gap-1 rounded-full py-2.5 text-[10.5px] font-bold transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
                         isTabActive
                           ? isPurple
                             ? 'text-purple-100'
@@ -220,7 +220,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                 <button
                   type="button"
                   onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
-                  className={`gq-tap relative z-10 flex flex-col items-center justify-center gap-1 rounded-full py-2.5 text-[10.5px] font-bold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
+                  className={`gq-tap relative z-10 flex flex-col items-center justify-center gap-1 rounded-full py-2.5 text-[10.5px] font-bold transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
                     menuOpen || isMoreActive
                       ? 'text-[#7DD3FC]'
                       : 'text-slate-400'
@@ -228,7 +228,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                   aria-expanded={menuOpen}
                   aria-label="Abrir más opciones"
                 >
-                  <Plus className={`h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${menuOpen ? 'rotate-45' : ''}`} />
+                  <Plus className={`h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${menuOpen ? 'rotate-45' : ''}`} />
                   <span className="leading-none">Más</span>
                 </button>
               </div>
