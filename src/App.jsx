@@ -383,23 +383,6 @@ export default function App() {
           </div>
         ) : data ? (
           <>
-            {data.cicloActual && (
-              <div className="mb-3 flex items-center justify-between gap-2 px-0.5 text-[11px] text-slate-400">
-                <span className="truncate font-medium">{data.cicloActual}</span>
-                {data.actualizadoEn && (() => {
-                  const dt = new Date(data.actualizadoEn)
-                  if (Number.isNaN(dt.getTime())) return null
-                  const hora = dt.toLocaleTimeString('es-VE', { timeZone: 'America/Caracas', hour: '2-digit', minute: '2-digit' })
-                  return (
-                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono-num text-[10.5px] font-semibold text-slate-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      {hora}
-                    </span>
-                  )
-                })()}
-              </div>
-            )}
-
             {BOLETOS_IDS.includes(activeTab) && (() => {
               const activeSubIdx = Math.max(0, BOLETOS_SUBTABS.findIndex((s) => s.id === activeTab))
               const activeIsPurple = activeTab === 'sonador'
