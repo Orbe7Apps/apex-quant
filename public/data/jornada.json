@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-28T22:40:09.526Z",
+  "actualizadoEn": "2026-12-28T22:54:02.238Z",
   "jornada": "2026-12-28",
   "cicloActual": "Parte médico vespertino NBA (6:00 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada marcada por restricciones de descanso y contextos de B2B, exigiendo priorizar ML moderados y evitar líneas amplias de hándicap en duelos de alta fricción.",
+  "notaOperativa": "NBA: Jornada marcada por restricciones de minutos en equipos en B2B y bajas críticas que exigen priorizar mercados de 1H y spreads controlados.",
   "cartelera": [
     {
       "id": "futbol-401885354",
@@ -141,7 +141,7 @@
       "contexto": "TD Garden · Récord 23-8 vs 15-17",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "BOS -10.5 · O/U 221.5"
+      "linea": "BOS -9.5 · O/U 221.5"
     },
     {
       "id": "nba-401910209",
@@ -200,7 +200,7 @@
       "filtro": "trampa",
       "b2bLocal": true,
       "b2bVisita": true,
-      "linea": "DEN -5.5 · O/U 230.5"
+      "linea": "DEN -6.5 · O/U 230.5"
     }
   ],
   "futbol": {
@@ -332,36 +332,11 @@
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selecciones con alta consistencia de rendimiento y contexto favorable.",
+      "subtitulo": "Selecciones con alta solvencia estadística y control de rotación",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 47.6,
+      "probConjunta": 52.5,
       "selecciones": [
-        {
-          "partidoId": "nba-401910207",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Raptors",
-            "corto": "TOR",
-            "color": "#D91244",
-            "secundario": "#000000",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-            "record": "12-19"
-          },
-          "visitante": {
-            "nombre": "Pelicans",
-            "corto": "NO",
-            "color": "#0A2240",
-            "secundario": "#B4975A",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-            "record": "8-25"
-          },
-          "mercado": "Moneyline Toronto Raptors",
-          "probabilidad": 70,
-          "nota": "Los Raptors reciben a unos Pelicans con racha negativa de 7 derrotas y una defensa endeble que permite 118.5 puntos por noche. Sin S. Barnes (baja), el ataque local depende de la conducción de I. Quickley (7.0 AST) y la pintura con J. Poeltl (7.3 REB), llegando con 2 días de descanso frente al rival.",
-          "riesgo": "La ausencia de Scottie Barnes (y Kawhi Leonard, ambos Out) resta creación ofensiva clave y puede generar baches anotadores en el tercer cuarto.",
-          "edge": "La cuota ML de -179 ofrece excelente valor considerando el paupérrimo rendimiento visitante fuera de casa (4-10) y su debilidad defensiva crónica."
-        },
         {
           "partidoId": "nba-401910208",
           "liga": "NBA",
@@ -381,29 +356,106 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
             "record": "15-17"
           },
-          "mercado": "Menos de 221.5 puntos",
-          "probabilidad": 68,
-          "nota": "Boston ostenta una defensa élite permitiendo solo 103.9 puntos por juego y llega con 3 días de descanso. Cleveland afronta un contexto adverso en condición de B2B con desgaste acumulado.",
-          "riesgo": "La ofensiva visitante promedia 115.6 puntos y el acierto exterior del 37% de los Cavaliers podría elevar el ritmo si logran rachas de triples.",
-          "edge": "La línea de 221.5 puntos está inflada por los promedios ofensivos recientes, ignorando el anclaje defensivo de los Celtics en casa y el cansancio visitante."
+          "mercado": "1H Spread -5.5",
+          "probabilidad": 75,
+          "nota": "Los Celtics promedian 114.2 puntos con una defensa férrea de 103.9 puntos en contra y llegan con 3 días de descanso frente a unos Cavaliers que juegan en condición de B2B y sufren fuera de casa (5-9). Boston domina en casa (13-2) y cuenta con la dirección estelar de J. Tatum para imponer condiciones desde el arranque.",
+          "riesgo": "El desgaste del B2B en Cleveland podría generar ajustes defensivos desesperados en la segunda mitad, aunque la superioridad inicial de Boston respalda firmemente la primera mitad.",
+          "edge": "La línea de -5.5 en la primera mitad elude por completo el riesgo de garbage time o relajación en el último cuarto, aprovechando el descanso superior y la localía."
+        },
+        {
+          "partidoId": "nba-401910207",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Raptors",
+            "corto": "TOR",
+            "color": "#D91244",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+            "record": "12-19"
+          },
+          "visitante": {
+            "nombre": "Pelicans",
+            "corto": "NO",
+            "color": "#0A2240",
+            "secundario": "#B4975A",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+            "record": "8-25"
+          },
+          "mercado": "ML (Toronto Raptors)",
+          "probabilidad": 70,
+          "nota": "Los Raptors reciben a unos Pelicans con pésima racha visitante (4-10) y una defensa que concede 118.5 puntos por juego. A pesar de la importante ausencia de S. Barnes, Toronto mantiene profundidad con I. Quickley frente a un rival colapsado con 7 derrotas al hilo.",
+          "riesgo": "La baja de Scottie Barnes limita la creación ofensiva titular, aumentando la dependencia del acierto exterior del perímetro local.",
+          "edge": "La cuota ML de -179 ofrece excelente valor y se beneficia del pago anticipado frente al peor visitante de la conferencia."
         }
       ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "subtitulo": "Selección combinada de alta probabilidad basada en rachas y localía",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 68,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910209",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Suns",
+            "corto": "PHX",
+            "color": "#29127A",
+            "secundario": "#E56020",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+            "record": "15-16"
+          },
+          "visitante": {
+            "nombre": "Warriors",
+            "corto": "GS",
+            "color": "#FDB927",
+            "secundario": "#1D428A",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+            "record": "16-16"
+          },
+          "mercado": "Spread -9.5 (Phoenix Suns)",
+          "probabilidad": 68,
+          "nota": "Los Suns reciben a unos Warriors diezmados que no cuentan con Stephen Curry, Draymond Green ni Al Horford, además de venir en condición de B2B. Phoenix promedia 111.9 puntos liderados por D. Booker ante un rival sin su núcleo defensivo y armador.",
+          "riesgo": "La ausencia de Dillon Brooks en los Suns y posibles bajones de intensidad en el último cuarto si la ventaja es amplia.",
+          "edge": "La devastadora lista de bajas de Golden State justifica plenamente cubrir el hándicap largo antes de que el mercado mueva la línea."
+        }
+      ]
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "subtitulo": "Apuesta de mayor dividendo con lectura precisa de contextos particulares",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 67,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910209",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Suns",
+            "corto": "PHX",
+            "color": "#29127A",
+            "secundario": "#E56020",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+            "record": "15-16"
+          },
+          "visitante": {
+            "nombre": "Warriors",
+            "corto": "GS",
+            "color": "#FDB927",
+            "secundario": "#1D428A",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+            "record": "16-16"
+          },
+          "mercado": "Totales: Menos de 219.5",
+          "probabilidad": 67,
+          "nota": "Los Warriors juegan en B2B y sin sus principales armas ofensivas (Curry, Green), lo que desploma drásticamente su producción anotadora habitual. Phoenix registra partidos de ritmo controlado con promedios de 113.7 puntos permitidos.",
+          "riesgo": "Una racha efusiva de triples desde el banquillo de los Warriors podría alterar ligeramente el ritmo del encuentro.",
+          "edge": "La línea de 219.5 puntos está inflada considerando que Golden State carece de su columna vertebral ofensiva en la carretera."
+        }
+      ]
     },
     "trampa": [
       {
@@ -501,8 +553,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
           "record": "8-25"
         },
-        "mercado": "Toronto Raptors -4.5",
-        "probabilidad": 68
+        "mercado": "Toronto Raptors ML (-179)",
+        "probabilidad": 65
       },
       {
         "partidoId": "nba-401910208",
@@ -524,7 +576,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
           "record": "15-17"
         },
-        "mercado": "Boston Celtics Moneyline (-405)",
+        "mercado": "Boston Celtics ML (-405)",
         "probabilidad": 78
       },
       {
@@ -547,8 +599,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
           "record": "16-16"
         },
-        "mercado": "Phoenix Suns -9.5",
-        "probabilidad": 65
+        "mercado": "Phoenix Suns ML (-372)",
+        "probabilidad": 67
       }
     ]
   },
@@ -649,52 +701,6 @@
         "probabilidad": 72
       },
       {
-        "partidoId": "nba-401910208",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Celtics",
-          "corto": "BOS",
-          "color": "#008348",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-          "record": "23-8"
-        },
-        "visitante": {
-          "nombre": "Cavaliers",
-          "corto": "CLE",
-          "color": "#860038",
-          "secundario": "#BC945C",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-          "record": "15-17"
-        },
-        "mercado": "Boston Celtics -10.5",
-        "probabilidad": 72
-      },
-      {
-        "partidoId": "nba-401910208",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Celtics",
-          "corto": "BOS",
-          "color": "#008348",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-          "record": "23-8"
-        },
-        "visitante": {
-          "nombre": "Cavaliers",
-          "corto": "CLE",
-          "color": "#860038",
-          "secundario": "#BC945C",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-          "record": "15-17"
-        },
-        "mercado": "Over 221.5",
-        "probabilidad": 60
-      },
-      {
         "partidoId": "nba-401910209",
         "deporte": "NBA",
         "liga": "NBA",
@@ -714,77 +720,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
           "record": "16-16"
         },
-        "mercado": "Phoenix Suns Moneyline (-372)",
-        "probabilidad": 68
-      },
-      {
-        "partidoId": "nba-401910209",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Suns",
-          "corto": "PHX",
-          "color": "#29127A",
-          "secundario": "#E56020",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
-          "record": "15-16"
-        },
-        "visitante": {
-          "nombre": "Warriors",
-          "corto": "GS",
-          "color": "#FDB927",
-          "secundario": "#1D428A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-          "record": "16-16"
-        },
-        "mercado": "Under 219.5",
-        "probabilidad": 58
-      },
-      {
-        "partidoId": "nba-401910207",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Raptors",
-          "corto": "TOR",
-          "color": "#D91244",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-          "record": "12-19"
-        },
-        "visitante": {
-          "nombre": "Pelicans",
-          "corto": "NO",
-          "color": "#0A2240",
-          "secundario": "#B4975A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-          "record": "8-25"
-        },
-        "mercado": "Toronto Raptors Moneyline (-179)",
-        "probabilidad": 63
-      },
-      {
-        "partidoId": "nba-401910207",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Raptors",
-          "corto": "TOR",
-          "color": "#D91244",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-          "record": "12-19"
-        },
-        "visitante": {
-          "nombre": "Pelicans",
-          "corto": "NO",
-          "color": "#0A2240",
-          "secundario": "#B4975A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-          "record": "8-25"
-        },
-        "mercado": "Under 222.5",
-        "probabilidad": 61
+        "mercado": "Phoenix Suns -9.5 y Menos de 224.0",
+        "probabilidad": 62
       }
     ],
     "cintillo": "COMBINADO MULTI-DEPORTE"
