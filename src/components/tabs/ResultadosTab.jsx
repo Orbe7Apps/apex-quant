@@ -652,21 +652,34 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
         </div>
       )}
 
-      {loading ? (
-        <div className="gq-card flex h-48 items-center justify-center gap-2 rounded-2xl text-xs text-slate-400">
-          <Loader2 className="h-4 w-4 animate-spin text-[#00C8FF]" />
-          Cargando historial de boletos…
+      {loading || loadingScores ? (
+        <div className="gq-fade-up flex h-56 flex-col items-center justify-center gap-3.5 rounded-[26px] bg-white/[0.025] px-6 text-center">
+          <div className="relative flex h-10 w-10 items-center justify-center">
+            <span className="gq-splash-halo pointer-events-none absolute inset-0 rounded-full" />
+            <Loader2 className="h-5 w-5 animate-spin text-[#38BDF8]" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-[12.5px] font-bold text-white">
+              {loading ? 'Cargando historial…' : 'Verificando marcadores en vivo…'}
+            </p>
+            <p className="text-[11px] text-zinc-500">
+              Todo aparecerá junto al terminar de cargar.
+            </p>
+          </div>
+          <div className="h-[2px] w-24 overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="gq-splash-progress h-full w-full rounded-full" />
+          </div>
         </div>
       ) : !snapshot ? (
-        <div className="gq-card rounded-2xl p-6 text-center text-xs text-slate-400">
+        <div className="gq-card-enter rounded-[22px] bg-white/[0.03] p-6 text-center text-xs text-zinc-400">
           Sin boletos en el historial.
         </div>
       ) : filteredTickets.length === 0 ? (
-        <div className="gq-card rounded-2xl p-6 text-center text-xs text-slate-400">
+        <div className="gq-card-enter rounded-[22px] bg-white/[0.03] p-6 text-center text-xs text-zinc-400">
           No hay boletos que coincidan con el filtro actual.
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="gq-stagger-fast space-y-4">
           {filteredTickets.map((entry) => (
             <TicketResultCard
               key={entry.key}

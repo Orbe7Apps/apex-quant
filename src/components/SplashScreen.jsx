@@ -1,42 +1,26 @@
 import React, { useEffect, useState } from 'react'
 import { Logo } from './Logo'
 
-const SPLASH_KEY = 'aq_splash_shown_v2'
-
 export function SplashScreen({ ready = false, motion = 'suave' }) {
-  const [phase, setPhase] = useState(() => {
-    try {
-      if (motion === 'reducida') return 'done'
-      return sessionStorage.getItem(SPLASH_KEY) === '1' ? 'done' : 'show'
-    } catch {
-      return 'show'
-    }
-  })
+  const [minDone, setMinDone] = useState(motion === 'reducida')
+  const [phase, setPhase] = useState(() => (motion === 'reducida' ? 'done' : 'show'))
 
+  // Garantiza que la animación inicial siempre se muestre de forma limpia en cada entrada
   useEffect(() => {
     if (phase !== 'show') return
-    const minWait = window.setTimeout(() => {
-      if (ready) {
-        setPhase('exit')
-      }
-    }, 1050)
-    return () => window.clearTimeout(minWait)
-  }, [phase, ready])
+    const id = window.setTimeout(() => setMinDone(true), 950)
+    return () => window.clearTimeout(id)
+  }, [phase])
 
+  // Solo sale cuando terminó el mínimo visual Y los datos ya están listos
   useEffect(() => {
-    if (phase === 'show' && ready) {
-      const id = window.setTimeout(() => setPhase('exit'), 1050)
-      return () => window.clearTimeout(id)
+    if (phase === 'show' && minDone && ready) {
+      setPhase('exit')
     }
-  }, [phase, ready])
+  }, [phase, minDone, ready])
 
   useEffect(() => {
     if (phase !== 'exit') return
-    try {
-      sessionStorage.setItem(SPLASH_KEY, '1')
-    } catch {
-      // ignorar si sessionStorage no está disponible
-    }
     const id = window.setTimeout(() => setPhase('done'), 420)
     return () => window.clearTimeout(id)
   }, [phase])
@@ -60,7 +44,7 @@ export function SplashScreen({ ready = false, motion = 'suave' }) {
           Apex <span style={{ color: 'var(--gq-accent-light)' }}>Quant</span>
         </h1>
         <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.26em] text-zinc-500">
-          Modelo cuantitativo
+          {ready ? 'Listo' : 'Cargando datos en vivo'}
         </p>
       </div>
 

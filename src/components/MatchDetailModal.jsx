@@ -1978,44 +1978,23 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           {modalTab === 'resumen' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-stagger space-y-2.5'}>
               {statsLoading && !liveStats ? (
-                <>
-                  {/* Skeleton con altura fija para evitar saltos bruscos al cargar ESPN */}
-                  <div className="px-1 pt-4 pb-2">
-                    <div className="mb-2 flex items-center justify-between">
-                      <div className="gq-skeleton h-3 w-36 rounded-full" />
-                      <div className="gq-skeleton h-3 w-14 rounded-full" />
-                    </div>
-                    <div className="gq-skeleton h-[98px] w-full rounded-xl" />
-                    <div className="mt-2 flex justify-between">
-                      {Array.from({ length: 6 }).map((_, i) => (
-                        <div key={i} className="gq-skeleton h-2 w-6 rounded-full" />
-                      ))}
-                    </div>
+                <div className="gq-fade-up flex h-64 flex-col items-center justify-center gap-3.5 px-6 text-center">
+                  <div className="relative flex h-10 w-10 items-center justify-center">
+                    <span className="gq-splash-halo pointer-events-none absolute inset-0 rounded-full" />
+                    <Loader2 className="h-5 w-5 animate-spin text-[#38BDF8]" />
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div className="flex h-[218px] flex-col justify-between px-1 pt-4">
-                      <div className="space-y-1.5">
-                        <div className="gq-skeleton h-2.5 w-16 rounded-full" />
-                        <div className="gq-skeleton h-4 w-24 rounded-full" />
-                      </div>
-                      <div className="gq-skeleton mx-auto h-[108px] w-[108px] rounded-full" />
-                      <div className="space-y-1">
-                        <div className="gq-skeleton h-2.5 w-28 rounded-full" />
-                        <div className="gq-skeleton h-2.5 w-24 rounded-full" />
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-2.5">
-                      <div className="flex h-[104px] flex-col justify-between px-1 pt-3">
-                        <div className="gq-skeleton h-3 w-20 rounded-full" />
-                        <div className="gq-skeleton h-8 w-full rounded-lg" />
-                      </div>
-                      <div className="flex h-[104px] flex-col justify-between px-1 pt-3">
-                        <div className="gq-skeleton h-3 w-16 rounded-full" />
-                        <div className="gq-skeleton h-8 w-full rounded-lg" />
-                      </div>
-                    </div>
+                  <div className="space-y-1">
+                    <p className="text-[12.5px] font-bold text-white">
+                      Cargando análisis completo…
+                    </p>
+                    <p className="text-[11px] text-zinc-500">
+                      Estadísticas, momentum y alineaciones.
+                    </p>
                   </div>
-                </>
+                  <div className="h-[2px] w-24 overflow-hidden rounded-full bg-white/[0.08]">
+                    <div className="gq-splash-progress h-full w-full rounded-full" />
+                  </div>
+                </div>
               ) : (
                 <>
               {/* 1. HERO MVP / LÍDER DEL DUELO (arriba del todo como photo-1.jpg) */}

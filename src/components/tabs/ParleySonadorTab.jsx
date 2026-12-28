@@ -225,7 +225,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
               </div>
             )}
 
-            <div className="space-y-3">
+            <div className="gq-stagger-fast space-y-3">
               {grouped.length === 0 ? (
                 <div className="rounded-[22px] bg-white/[0.03] px-4 py-8 text-center text-xs text-zinc-400">
                   Sin selecciones limpias hoy para el Múltiple.
@@ -243,7 +243,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                       </span>
                     </div>
 
-                    <div className="space-y-1 px-2 pb-2">
+                    <div className="gq-stagger-fast space-y-1 px-2 pb-2">
                       {group.items.map((sel, idx) => {
                         const light = getTrafficLight(sel.probabilidad)
                         return (

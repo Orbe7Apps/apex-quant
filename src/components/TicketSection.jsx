@@ -139,7 +139,7 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
         </div>
       </div>
 
-      <div className="space-y-1 px-2 pb-2 sm:px-3">
+      <div className="gq-stagger-fast space-y-1 px-2 pb-2 sm:px-3">
         {ticket.selecciones.length === 0 ? (
           <p className="px-3 py-6 text-center text-xs text-slate-400">
             Sin jugadas de valor hoy tras aplicar filtros de calidad.
@@ -315,7 +315,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
         </span>
       </div>
 
-      <div className="space-y-4">
+      <div className="gq-stagger-fast space-y-4">
         <TicketCard
           ticket={data.dobleSegura}
           shortTitle={`Doble Segura · ${shortSport || title}`}
