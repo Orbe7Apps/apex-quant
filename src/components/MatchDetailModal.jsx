@@ -1794,7 +1794,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               }
             : undefined
         }
-        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-[32px] border border-white/[0.08] bg-[#000000] shadow-[0_-20px_60px_rgba(0,0,0,0.92)] sm:max-h-[88vh] sm:rounded-[28px] ${
+        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-[32px] border border-white/[0.10] bg-[#0C1017] shadow-[0_-20px_60px_rgba(0,0,0,0.75)] sm:max-h-[88vh] sm:rounded-[28px] ${
           closing ? 'gq-modal-out' : dragY > 0 || isDragging ? '' : 'gq-modal-in'
         }`}
         onClick={(e) => e.stopPropagation()}

@@ -118,7 +118,7 @@ export default function App() {
     root.dataset.density = prefs.density
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', prefs.theme === 'light' ? '#F3F6FB' : '#07131F')
+      metaTheme.setAttribute('content', prefs.theme === 'light' ? '#F3F6FB' : '#10141C')
     }
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs))
