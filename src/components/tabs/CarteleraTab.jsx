@@ -351,20 +351,6 @@ export function CarteleraTab({
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="space-y-3">
-        {liveCount > 0 && (
-          <div className="flex items-center px-0.5">
-            <button
-              type="button"
-              onClick={onOpenLive}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC] transition hover:bg-[#00C8FF]/25 active:scale-95"
-              title="Abrir Apuestas Live"
-            >
-              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-              {liveCount} en vivo →
-            </button>
-          </div>
-        )}
-
         <SportUnderlineTabs
           tabs={[
             { id: 'todos', label: 'Todos', icon: LayoutGrid, muted: (filterCounts.todos ?? 0) === 0 },
@@ -481,6 +467,7 @@ export function CarteleraTab({
         if (deporteFiltro !== 'todos' && deporteFiltro !== group.key) return null
         const items = filtered.filter((p) => p.deporte === group.key)
         if (items.length === 0) return null
+        const groupLiveCount = items.filter((p) => p.estado === 'en-curso').length
 
         return (
           <section key={group.key} className="space-y-2.5">
@@ -490,6 +477,17 @@ export function CarteleraTab({
                 <h3 className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
                   {group.label}
                 </h3>
+                {groupLiveCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={onOpenLive}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC] transition hover:bg-[#00C8FF]/25 active:scale-95"
+                    title="Abrir Apuestas Live"
+                  >
+                    <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                    {groupLiveCount} en vivo →
+                  </button>
+                )}
               </div>
               <span className="font-mono-num text-[11px] font-bold text-slate-500">
                 {items.length}
