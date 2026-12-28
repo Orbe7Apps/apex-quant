@@ -340,16 +340,16 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                         </span>
                       </div>
 
-                      <div className="space-y-1 pl-1">
+                      <div className="space-y-1.5 pl-2 pr-0.5">
                         {group.picks.map((sel, i) => {
                           const light = getTrafficLight(sel.probabilidad)
                           return (
                             <div
                               key={`${sel.partidoId}-${i}`}
-                              className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-black/20 px-3 py-1.5 text-xs"
+                              className="flex items-center justify-between gap-2 py-0.5 text-xs"
                             >
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${light.dot}`} />
+                              <div className="flex min-w-0 items-center gap-2">
+                                <span className={`h-2 w-2 shrink-0 rounded-full ${light.dot}`} />
                                 <span className="truncate font-semibold text-slate-100">{sel.mercado}</span>
                               </div>
                               <span className={`shrink-0 font-mono-num font-bold ${light.text}`}>{sel.probabilidad}%</span>
