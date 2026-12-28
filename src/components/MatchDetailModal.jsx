@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { X, ChevronLeft, ShieldAlert, Clock, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap, Sun, Cloud, CloudRain, Snowflake, CloudLightning, Wind } from 'lucide-react'
+import { X, ChevronLeft, ShieldAlert, Clock, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
 import { TeamBadge } from './TeamBadge'
 import { LeagueBadge } from './LeagueBadge'
 import { getTrafficLight } from '../utils/format'
 import { fetchMatchDetails } from '../utils/espnStats'
-import { fetchVenuePhoto, fetchVenueWeather } from '../utils/venueApis'
+import { fetchVenuePhoto } from '../utils/venueApis'
 import { optImg } from '../utils/imgOpt'
 import { useBodyScrollLock } from '../utils/useBodyScrollLock'
 
@@ -898,7 +898,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const [lineupSide, setLineupSide] = useState('home')
   const [selectedPlayerId, setSelectedPlayerId] = useState(null)
   const [venuePhoto, setVenuePhoto] = useState(null)
-  const [venueWeather, setVenueWeather] = useState(null)
   const closeTimerRef = React.useRef(null)
   const tabTimerRef = React.useRef(null)
   const scrollRef = React.useRef(null)
@@ -1044,14 +1043,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     if (!open || !partidoId || !liga) {
       setLiveStats(null)
       setVenuePhoto(null)
-      setVenueWeather(null)
       return
     }
     let cancelled = false
     setStatsLoading(true)
     setLiveStats(null)
     setVenuePhoto(null)
-    setVenueWeather(null)
 
     const withCap = (promise, ms = 1800) =>
       Promise.race([
@@ -1073,29 +1070,20 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         if (img.complete) done()
       })
 
-    const isOutdoor = !['basket', 'nba'].includes(String(match?.deporte || '').toLowerCase())
     const lightNow = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
 
     fetchMatchDetails(partidoId, liga, local?.corto, visitante?.corto)
       .then(async (res) => {
         if (cancelled) return
         let photoRes = null
-        let weatherRes = null
         if (res) {
           const vName = res.venue || ''
-          const vCity = res.venueCity || ''
           const vImg = res.venueImage || ''
-          const tasks = [
-            vImg
-              ? Promise.resolve({ url: vImg, title: vName, source: 'espn' })
-              : vName
-                ? withCap(fetchVenuePhoto(vName, local?.nombre || ''))
-                : Promise.resolve(null),
-            isOutdoor && vCity
-              ? withCap(fetchVenueWeather(vCity))
-              : Promise.resolve(null),
-          ]
-          ;[photoRes, weatherRes] = await Promise.all(tasks)
+          photoRes = vImg
+            ? { url: vImg, title: vName, source: 'espn' }
+            : vName
+              ? await withCap(fetchVenuePhoto(vName, local?.nombre || ''))
+              : null
 
           if (cancelled) return
           const leaderItems = (res.leaders || []).flatMap((g) => g.items || [])
@@ -1118,13 +1106,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         if (cancelled) return
         setLiveStats(res)
         setVenuePhoto(photoRes)
-        setVenueWeather(weatherRes)
       })
       .catch(() => {
         if (!cancelled) {
           setLiveStats(null)
           setVenuePhoto(null)
-          setVenueWeather(null)
         }
       })
       .finally(() => {
@@ -1869,23 +1855,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   match?.horaVet ? match.horaVet.replace(' VET', '') : null,
                 ].filter(Boolean).join(' · ')}
               </p>
-              {!isBasketSport && (
-                <div className="mt-1 flex min-h-[22px] items-center justify-center">
-                  {venueWeather && (
-                    <div className="gq-ios-reveal inline-flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-0.5 text-[9.5px] font-semibold text-slate-200 ring-1 ring-white/10 backdrop-blur-md">
-                      {venueWeather.kind === 'clear' ? <Sun className="h-3 w-3 text-amber-300" />
-                        : venueWeather.kind === 'rain' ? <CloudRain className="h-3 w-3 text-sky-300" />
-                          : venueWeather.kind === 'snow' ? <Snowflake className="h-3 w-3 text-cyan-200" />
-                            : venueWeather.kind === 'storm' ? <CloudLightning className="h-3 w-3 text-amber-300" />
-                              : <Cloud className="h-3 w-3 text-slate-300" />}
-                      <span className="font-mono-num font-bold text-white">{venueWeather.tempC}°C</span>
-                      <span className="text-slate-400">·</span>
-                      <Wind className="h-2.5 w-2.5 text-slate-400" />
-                      <span className="font-mono-num">{venueWeather.windKmh} km/h</span>
-                    </div>
-                  )}
-                </div>
-              )}
               {trampaInfo && (
                 <div className="mt-1.5 flex justify-center">
                   <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/18 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-md">
