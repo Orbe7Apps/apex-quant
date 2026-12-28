@@ -6,6 +6,7 @@ import { getTrafficLight } from '../utils/format'
 import { fetchMatchDetails } from '../utils/espnStats'
 import { fetchVenuePhoto, fetchVenueWeather } from '../utils/venueApis'
 import { optImg } from '../utils/imgOpt'
+import { useBodyScrollLock } from '../utils/useBodyScrollLock'
 
 function getAppliedRules(match, picks, trampaInfo) {
   const rules = []
@@ -896,7 +897,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const tabTimerRef = React.useRef(null)
   const scrollRef = React.useRef(null)
   const dragStartRef = React.useRef({ y: 0, time: 0, active: false })
-  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 165 : 295
+  const isDraggingRef = React.useRef(false)
+  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 220 : 410
+  useBodyScrollLock(Boolean(open && partidoId))
 
   React.useEffect(() => () => {
     window.clearTimeout(closeTimerRef.current)
@@ -907,12 +910,31 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     if (open) {
       setDragY(0)
       setIsDragging(false)
+      isDraggingRef.current = false
     }
+  }, [open, partidoId])
+
+  React.useEffect(() => {
+    if (!open || !partidoId) return undefined
+    const el = scrollRef.current
+    if (!el) return undefined
+    const onNativeTouchMove = (e) => {
+      if (!dragStartRef.current.active) return
+      const touch = e.touches?.[0]
+      if (!touch) return
+      const dy = touch.clientY - dragStartRef.current.y
+      if (dy > 4 && (el.scrollTop <= 2 || isDraggingRef.current)) {
+        if (e.cancelable) e.preventDefault()
+      }
+    }
+    el.addEventListener('touchmove', onNativeTouchMove, { passive: false })
+    return () => el.removeEventListener('touchmove', onNativeTouchMove)
   }, [open, partidoId])
 
   const handleClose = () => {
     if (closing) return
     setIsDragging(false)
+    isDraggingRef.current = false
     setClosing(true)
     window.clearTimeout(closeTimerRef.current)
     closeTimerRef.current = window.setTimeout(() => {
@@ -937,16 +959,20 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     if (!touch) return
     const dy = touch.clientY - dragStartRef.current.y
     const scroller = scrollRef.current
-    if (dy <= 0 || (scroller && scroller.scrollTop > 2 && !isDragging)) {
-      if (isDragging) {
+    if (dy <= 0 || (scroller && scroller.scrollTop > 2 && !isDraggingRef.current)) {
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false
         setIsDragging(false)
         setDragY(0)
       }
       return
     }
     if (dy > 6) {
-      setIsDragging(true)
-      setDragY(Math.min(420, dy * 0.92))
+      if (!isDraggingRef.current) {
+        isDraggingRef.current = true
+        setIsDragging(true)
+      }
+      setDragY(Math.min(420, dy * 0.9))
     }
   }
 
@@ -955,10 +981,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     const dt = Math.max(1, Date.now() - dragStartRef.current.time)
     const velocity = dragY / dt
     dragStartRef.current.active = false
-    if (isDragging && (dragY > 105 || velocity > 0.65)) {
+    if (isDraggingRef.current && (dragY > 105 || velocity > 0.65)) {
+      isDraggingRef.current = false
       setIsDragging(false)
       handleClose()
     } else {
+      isDraggingRef.current = false
       setIsDragging(false)
       setDragY(0)
     }
@@ -1007,13 +1035,63 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   }, [open, onClose])
 
   useEffect(() => {
-    if (!open || !partidoId || !liga) { setLiveStats(null); return }
+    if (!open || !partidoId || !liga) {
+      setLiveStats(null)
+      setVenuePhoto(null)
+      setVenueWeather(null)
+      return
+    }
     let cancelled = false
-    setStatsLoading(true); setLiveStats(null)
+    setStatsLoading(true)
+    setLiveStats(null)
+    setVenuePhoto(null)
+    setVenueWeather(null)
+
+    const withCap = (promise, ms = 1600) =>
+      Promise.race([
+        promise.catch(() => null),
+        new Promise((resolve) => window.setTimeout(() => resolve(null), ms)),
+      ])
+
+    const isOutdoor = !['basket', 'nba'].includes(String(match?.deporte || '').toLowerCase())
+
     fetchMatchDetails(partidoId, liga, local?.corto, visitante?.corto)
-      .then((res) => { if (!cancelled) setLiveStats(res) })
-      .catch(() => { if (!cancelled) setLiveStats(null) })
-      .finally(() => { if (!cancelled) setStatsLoading(false) })
+      .then(async (res) => {
+        if (cancelled) return
+        let photoRes = null
+        let weatherRes = null
+        if (res) {
+          const vName = res.venue || ''
+          const vCity = res.venueCity || ''
+          const vImg = res.venueImage || ''
+          const tasks = [
+            vImg
+              ? Promise.resolve({ url: vImg, title: vName, source: 'espn' })
+              : vName
+                ? withCap(fetchVenuePhoto(vName, local?.nombre || ''))
+                : Promise.resolve(null),
+            isOutdoor && vCity
+              ? withCap(fetchVenueWeather(vCity))
+              : Promise.resolve(null),
+          ]
+          ;[photoRes, weatherRes] = await Promise.all(tasks)
+        }
+        if (cancelled) return
+        setLiveStats(res)
+        setVenuePhoto(photoRes)
+        setVenueWeather(weatherRes)
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLiveStats(null)
+          setVenuePhoto(null)
+          setVenueWeather(null)
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setStatsLoading(false)
+      })
+
     const timer = window.setInterval(() => {
       fetchMatchDetails(partidoId, liga, local?.corto, visitante?.corto, { force: true })
         .then((res) => {
@@ -1023,7 +1101,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         .catch(() => {})
     }, 30000)
     return () => { cancelled = true; window.clearInterval(timer) }
-  }, [open, partidoId, liga, local?.corto, visitante?.corto])
+  }, [open, partidoId, liga, local?.corto, visitante?.corto, local?.nombre, match?.deporte])
 
   const isLightTheme = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
   const homeLeaderGroup = liveStats?.leaders?.find((g) => g.side === 'home') || liveStats?.leaders?.[0] || null
@@ -1097,41 +1175,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
       window.clearTimeout(delayTimer)
     }
   }, [open, partidoId, hasStarDuel, duelUrlsKey])
-
-  useEffect(() => {
-    if (!open || !match) {
-      setVenuePhoto(null)
-      setVenueWeather(null)
-      return
-    }
-    let cancelled = false
-    const vName = liveStats?.venue || ''
-    const vCity = liveStats?.venueCity || ''
-    const vImg = liveStats?.venueImage || ''
-    const isOutdoor = !['basket', 'nba'].includes(String(match?.deporte || '').toLowerCase())
-
-    if (vImg) {
-      setVenuePhoto({ url: vImg, title: vName, source: 'espn' })
-    } else if (vName) {
-      fetchVenuePhoto(vName, local?.nombre || '').then((res) => {
-        if (!cancelled) setVenuePhoto(res)
-      })
-    } else {
-      setVenuePhoto(null)
-    }
-
-    if (isOutdoor && vCity) {
-      fetchVenueWeather(vCity).then((res) => {
-        if (!cancelled) setVenueWeather(res)
-      })
-    } else {
-      setVenueWeather(null)
-    }
-
-    return () => {
-      cancelled = true
-    }
-  }, [open, partidoId, liveStats?.venue, liveStats?.venueCity, liveStats?.venueImage, match?.deporte, local?.nombre])
 
   if (!open || !partidoId || !data) return null
   const rules = getAppliedRules(match, picks, trampaInfo)
@@ -1692,7 +1735,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/72 p-0 sm:items-center sm:p-4 ${closing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+      className={`fixed inset-0 z-50 flex items-end justify-center overscroll-none bg-black/72 p-0 sm:items-center sm:p-4 ${closing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
       style={dragY > 0 ? { opacity: Math.max(0.15, 1 - dragY / 420) } : undefined}
       onClick={handleClose}
       role="dialog"
@@ -1708,11 +1751,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           dragY > 0 || isDragging
             ? {
                 transform: `translateY(${dragY}px)`,
-                transition: isDragging ? 'none' : 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)',
+                transition: isDragging ? 'none' : 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)',
               }
             : undefined
         }
-        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[32px] border border-white/[0.08] bg-[#000000] shadow-[0_-20px_60px_rgba(0,0,0,0.92)] sm:max-h-[88vh] sm:rounded-[28px] ${
+        className={`gq-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-[32px] border border-white/[0.08] bg-[#000000] shadow-[0_-20px_60px_rgba(0,0,0,0.92)] sm:max-h-[88vh] sm:rounded-[28px] ${
           closing ? 'gq-modal-out' : dragY > 0 || isDragging ? '' : 'gq-modal-in'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -1787,17 +1830,21 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   match?.horaVet ? match.horaVet.replace(' VET', '') : null,
                 ].filter(Boolean).join(' · ')}
               </p>
-              {venueWeather && (
-                <div className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-0.5 text-[9.5px] font-semibold text-slate-200 ring-1 ring-white/10 backdrop-blur-md">
-                  {venueWeather.kind === 'clear' ? <Sun className="h-3 w-3 text-amber-300" />
-                    : venueWeather.kind === 'rain' ? <CloudRain className="h-3 w-3 text-sky-300" />
-                      : venueWeather.kind === 'snow' ? <Snowflake className="h-3 w-3 text-cyan-200" />
-                        : venueWeather.kind === 'storm' ? <CloudLightning className="h-3 w-3 text-amber-300" />
-                          : <Cloud className="h-3 w-3 text-slate-300" />}
-                  <span className="font-mono-num font-bold text-white">{venueWeather.tempC}°C</span>
-                  <span className="text-slate-400">·</span>
-                  <Wind className="h-2.5 w-2.5 text-slate-400" />
-                  <span className="font-mono-num">{venueWeather.windKmh} km/h</span>
+              {!isBasketSport && (
+                <div className="mt-1 flex min-h-[22px] items-center justify-center">
+                  {venueWeather && (
+                    <div className="gq-ios-reveal inline-flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-0.5 text-[9.5px] font-semibold text-slate-200 ring-1 ring-white/10 backdrop-blur-md">
+                      {venueWeather.kind === 'clear' ? <Sun className="h-3 w-3 text-amber-300" />
+                        : venueWeather.kind === 'rain' ? <CloudRain className="h-3 w-3 text-sky-300" />
+                          : venueWeather.kind === 'snow' ? <Snowflake className="h-3 w-3 text-cyan-200" />
+                            : venueWeather.kind === 'storm' ? <CloudLightning className="h-3 w-3 text-amber-300" />
+                              : <Cloud className="h-3 w-3 text-slate-300" />}
+                      <span className="font-mono-num font-bold text-white">{venueWeather.tempC}°C</span>
+                      <span className="text-slate-400">·</span>
+                      <Wind className="h-2.5 w-2.5 text-slate-400" />
+                      <span className="font-mono-num">{venueWeather.windKmh} km/h</span>
+                    </div>
+                  )}
                 </div>
               )}
               {trampaInfo && (

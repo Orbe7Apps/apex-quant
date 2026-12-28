@@ -14,6 +14,7 @@ import {
   Ticket,
   Wallet,
 } from 'lucide-react'
+import { useBodyScrollLock } from '../utils/useBodyScrollLock'
 
 const BOLETOS_IDS = ['futbol', 'nba', 'sonador']
 
@@ -34,10 +35,11 @@ const MORE_TABS = [
 export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'suave', liveCount = 0 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuClosing, setMenuClosing] = useState(false)
+  useBodyScrollLock(menuOpen)
   const closeTimerRef = useRef(null)
   const settingsTimerRef = useRef(null)
   const isMoreActive = MORE_TABS.some((t) => t.id === activeTab)
-  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 165 : 295
+  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 220 : 410
 
   useEffect(() => () => {
     window.clearTimeout(closeTimerRef.current)
@@ -62,7 +64,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
   const handleOpenSettings = () => {
     closeMenu()
     window.clearTimeout(settingsTimerRef.current)
-    settingsTimerRef.current = window.setTimeout(() => onOpenSettings?.(), Math.min(180, closeMs))
+    settingsTimerRef.current = window.setTimeout(() => onOpenSettings?.(), Math.min(200, closeMs))
   }
 
   return (
@@ -70,14 +72,14 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
       {/* Sheet deslizable desde abajo para el botón "+" / Más */}
       {menuOpen && (
         <div
-          className={`fixed inset-0 z-50 flex items-end bg-black/68 md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+          className={`fixed inset-0 z-50 flex items-end overscroll-none bg-black/68 md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
           onClick={closeMenu}
           role="dialog"
           aria-modal="true"
           aria-label="Más secciones"
         >
           <div
-            className={`w-full rounded-t-[28px] bg-[#0A0A0D]/96 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-16px_42px_rgba(0,0,0,0.55)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
+            className={`w-full overscroll-contain rounded-t-[28px] bg-[#0A0A0D]/96 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-16px_42px_rgba(0,0,0,0.55)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-white/18" />

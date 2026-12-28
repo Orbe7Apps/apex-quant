@@ -3,6 +3,7 @@ import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, 
 import { LEAGUE_GROUPS, DEFAULT_ENABLED_LEAGUES } from '../utils/leagues'
 import { formatStakeAmount } from '../utils/format'
 import { LeagueBadge } from './LeagueBadge'
+import { useBodyScrollLock } from '../utils/useBodyScrollLock'
 
 const ACCENT_OPTIONS = [
   { id: 'cyan', label: 'Cian', swatch: '#00C8FF' },
@@ -40,6 +41,7 @@ export function AjustesSheet({
 }) {
   const [closing, setClosing] = useState(false)
   const [openGroup, setOpenGroup] = useState(null)
+  useBodyScrollLock(open)
 
   const enabledLeagues = Array.isArray(prefs.enabledLeagues) ? prefs.enabledLeagues : DEFAULT_ENABLED_LEAGUES
 
@@ -60,7 +62,7 @@ export function AjustesSheet({
     onPrefsChange({ enabledLeagues: next })
   }
 
-  const closeMs = prefs.motion === 'reducida' ? 20 : prefs.motion === 'rapida' ? 165 : 295
+  const closeMs = prefs.motion === 'reducida' ? 20 : prefs.motion === 'rapida' ? 220 : 410
 
   const handleClose = () => {
     if (closing) return
@@ -90,7 +92,7 @@ export function AjustesSheet({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4 ${
+      className={`fixed inset-0 z-50 flex items-end justify-center overscroll-none bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4 ${
         closing ? 'gq-backdrop-out' : 'gq-backdrop-in'
       }`}
       onClick={handleClose}
@@ -99,7 +101,7 @@ export function AjustesSheet({
       aria-label="Ajustes y apariencia"
     >
       <div
-        className={`gq-scrollbar relative max-h-[86vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-t-[30px] bg-[#09090B] shadow-[0_-20px_60px_rgba(0,0,0,0.85)] sm:rounded-[28px] ${
+        className={`gq-scrollbar relative max-h-[86vh] w-full max-w-md overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-[30px] bg-[#09090B] shadow-[0_-20px_60px_rgba(0,0,0,0.85)] sm:rounded-[28px] ${
           closing ? 'gq-modal-out' : 'gq-modal-in'
         }`}
         onClick={(e) => e.stopPropagation()}
