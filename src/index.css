@@ -229,23 +229,23 @@ body {
 
 @keyframes gqModalIn {
   from {
-    opacity: 0;
-    transform: translateY(48px) scale(0.97);
+    opacity: 0.92;
+    transform: translateY(100%);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes gqModalOut {
   from {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
   to {
-    opacity: 0;
-    transform: translateY(44px) scale(0.975);
+    opacity: 0.92;
+    transform: translateY(100%);
   }
 }
 
@@ -439,21 +439,36 @@ body {
 }
 
 .gq-modal-in {
-  animation: gqModalIn var(--gq-modal-dur) var(--gq-ease-out) both;
+  animation: gqModalIn 0.42s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 .gq-modal-out {
-  animation: gqModalOut var(--gq-close-dur) var(--gq-ease-in) both;
+  animation: gqModalOut 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
   pointer-events: none;
 }
 
 .gq-sheet-in {
-  animation: gqSheetIn var(--gq-sheet-dur) var(--gq-ease-out) both;
+  animation: gqSheetIn 0.4s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 .gq-sheet-out {
-  animation: gqSheetOut var(--gq-close-dur) var(--gq-ease-in) both;
+  animation: gqSheetOut 0.26s cubic-bezier(0.32, 0.72, 0, 1) both;
   pointer-events: none;
+}
+
+@keyframes gqIosReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gq-ios-reveal {
+  animation: gqIosReveal 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 .gq-backdrop-in {
@@ -644,6 +659,7 @@ body {
 [data-motion="reducida"] .gq-stagger > *,
 [data-motion="reducida"] .gq-stagger-fast > *,
 [data-motion="reducida"] .gq-card-enter,
+[data-motion="reducida"] .gq-ios-reveal,
 [data-motion="reducida"] .gq-live-dot,
 [data-motion="reducida"] .gq-collapse,
 [data-motion="reducida"] .gq-tap,

@@ -1976,27 +1976,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         {/* Contenido */}
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
-            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-stagger space-y-2.5'}>
+            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'space-y-2.5'}>
               {statsLoading && !liveStats ? (
-                <div className="gq-fade-up flex h-64 flex-col items-center justify-center gap-3.5 px-6 text-center">
-                  <div className="relative flex h-10 w-10 items-center justify-center">
-                    <span className="gq-splash-halo pointer-events-none absolute inset-0 rounded-full" />
-                    <Loader2 className="h-5 w-5 animate-spin text-[#38BDF8]" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-[12.5px] font-bold text-white">
-                      Cargando análisis completo…
-                    </p>
-                    <p className="text-[11px] text-zinc-500">
-                      Estadísticas, momentum y alineaciones.
-                    </p>
-                  </div>
-                  <div className="h-[2px] w-24 overflow-hidden rounded-full bg-white/[0.08]">
-                    <div className="gq-splash-progress h-full w-full rounded-full" />
-                  </div>
+                <div className="flex h-48 items-center justify-center">
+                  <Loader2 className="h-5 w-5 animate-spin text-zinc-500" />
                 </div>
               ) : (
-                <>
+                <div className="gq-ios-reveal space-y-2.5">
               {/* 1. HERO MVP / LÍDER DEL DUELO (arriba del todo como photo-1.jpg) */}
               {hasStarDuel && (() => {
                 const hVal = parseStatNum(homeStar?.mainValue || homeStar?.value) || 0
@@ -2445,13 +2431,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   </span>
                 ))}
               </div>
-                </>
+                </div>
               )}
             </div>
           )}
 
           {modalTab === 'stats' && (
-            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
+            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-ios-reveal space-y-2.5'}>
               {statsLoading ? (
                 <div className="space-y-2.5 px-1 pt-4">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[#7DD3FC]">
@@ -2921,7 +2907,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           })()}
 
           {modalTab === 'bajas' && (
-            <div className={modalTabExiting ? 'gq-fade-out space-y-4' : 'gq-fade-up space-y-4'}>
+            <div className={modalTabExiting ? 'gq-fade-out space-y-4' : 'gq-ios-reveal space-y-4'}>
               {statsLoading ? (
                 <div className="space-y-2 px-1 pt-4">
                   <div className="gq-skeleton h-6 rounded-xl" />
