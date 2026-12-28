@@ -75,18 +75,15 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
     }
   }
 
-  const auraTint = {
-    doble: 'rgba(56, 189, 248, 0.065)',
-    comb1: 'rgba(16, 185, 129, 0.065)',
-    comb2: 'rgba(245, 158, 11, 0.065)',
-    trampa: 'rgba(244, 63, 94, 0.075)',
-  }[variant]
+  const glassTintClass = {
+    doble: 'gq-glass-sky',
+    comb1: 'gq-glass-emerald',
+    comb2: 'gq-glass-amber',
+    trampa: 'gq-glass-rose',
+  }[variant] || ''
 
   return (
-    <div
-      className="gq-card relative overflow-hidden rounded-[26px]"
-      style={theme === 'dark' ? { backgroundColor: auraTint } : undefined}
-    >
+    <div className={`gq-card ${glassTintClass} relative overflow-hidden rounded-[26px]`}>
       <div className="relative z-10 flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${style.dot}`} />
@@ -227,13 +224,13 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute -left-2 -top-2 h-4 w-4 rounded-full ring-1 ${
-            theme === 'light' ? 'bg-[#F5F5F7] ring-slate-900/[0.08]' : 'bg-[#060608] ring-white/[0.08]'
+            theme === 'light' ? 'bg-[#EDF2F7] ring-slate-900/[0.08]' : 'bg-[#0C1017] ring-white/[0.10]'
           }`}
         />
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute -right-2 -top-2 h-4 w-4 rounded-full ring-1 ${
-            theme === 'light' ? 'bg-[#F5F5F7] ring-slate-900/[0.08]' : 'bg-[#060608] ring-white/[0.08]'
+            theme === 'light' ? 'bg-[#EDF2F7] ring-slate-900/[0.08]' : 'bg-[#0C1017] ring-white/[0.10]'
           }`}
         />
         <span className="truncate font-medium tracking-wide text-slate-300/80">Toca un partido para análisis</span>
@@ -352,7 +349,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
           onToast={onToast}
         />
 
-        <div className="gq-card overflow-hidden rounded-[22px] border border-rose-400/20 bg-rose-500/[0.04]">
+        <div className="gq-card gq-glass-rose overflow-hidden rounded-[22px]">
           <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-2">
               <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${BLOCK_STYLES.trampa.dot}`} />
