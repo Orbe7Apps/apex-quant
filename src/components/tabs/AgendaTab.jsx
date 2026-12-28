@@ -89,7 +89,7 @@ export function AgendaTab() {
       </section>
 
       <section className="gq-card rounded-[22px] p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-400" />
             <div>
@@ -101,7 +101,7 @@ export function AgendaTab() {
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#F43F5E]/40 bg-[#F43F5E]/15 px-2.5 py-1 text-[10px] font-bold uppercase text-rose-300">
+          <span className="mx-auto inline-flex items-center gap-1 rounded-full border border-[#F43F5E]/40 bg-[#F43F5E]/15 px-2.5 py-1 text-[10px] font-bold uppercase text-rose-300 sm:mx-0">
             <Globe className="h-3 w-3" /> Europa + Árabe + América
           </span>
         </div>
