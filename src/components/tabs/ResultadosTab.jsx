@@ -548,13 +548,10 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="space-y-2.5">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex min-h-[40px] items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-[22px] font-black tracking-tight text-white sm:text-2xl">
-              Resultados
-            </h2>
-            {lastCheckedAt && (
-              <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300/90">
+            {lastCheckedAt ? (
+              <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-emerald-300/90">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                 <span>Verificado ESPN</span>
                 <span className="font-mono-num text-slate-400">
@@ -565,7 +562,7 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
                   })}
                 </span>
               </p>
-            )}
+            ) : <span />}
           </div>
 
           <button

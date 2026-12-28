@@ -326,9 +326,6 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
       <div className="space-y-3">
         <div className="flex min-h-[32px] items-center justify-between gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Cartelera
-            </h2>
             {liveCount > 0 && (
               <button
                 type="button"
@@ -601,8 +598,8 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background: isLightTheme
-                          ? `radial-gradient(ellipse 68% 90% at 4% 50%, ${homeCol}26 0%, ${homeCol}0B 48%, transparent 78%), radial-gradient(ellipse 68% 90% at 96% 50%, ${awayCol}24 0%, ${awayCol}0A 48%, transparent 78%)`
-                          : `radial-gradient(ellipse 68% 90% at 4% 50%, ${homeCol}42 0%, ${homeCol}16 48%, transparent 78%), radial-gradient(ellipse 68% 90% at 96% 50%, ${awayCol}3E 0%, ${awayCol}14 48%, transparent 78%)`,
+                          ? `radial-gradient(ellipse 48% 110% at -4% 50%, ${homeCol}2C 0%, ${homeCol}0C 44%, transparent 74%), radial-gradient(ellipse 48% 110% at 104% 50%, ${awayCol}2A 0%, ${awayCol}0B 44%, transparent 74%)`
+                          : `radial-gradient(ellipse 48% 110% at -4% 50%, ${homeCol}4C 0%, ${homeCol}18 44%, transparent 74%), radial-gradient(ellipse 48% 110% at 104% 50%, ${awayCol}48 0%, ${awayCol}16 44%, transparent 74%)`,
                       }}
                     />
                     {/* Liga y micro-estado sutil arriba */}

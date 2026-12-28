@@ -324,15 +324,6 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
   return (
     <div className="space-y-4">
       <div className="space-y-3">
-        <div>
-          <h2 className="text-lg font-extrabold uppercase tracking-wide text-white sm:text-xl">
-            Calibración y Métricas de Acierto
-          </h2>
-          <p className="text-xs text-zinc-500">
-            Rendimiento por mercado, deporte y boleto.
-          </p>
-        </div>
-
         {(() => {
           const CALIB_TABS = [
             { id: 'Todos', label: 'Todos', icon: LayoutGrid },

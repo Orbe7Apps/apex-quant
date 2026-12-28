@@ -67,18 +67,6 @@ export function AgendaTab() {
   return (
     <div className="space-y-4">
       <section className="space-y-3">
-        <div className="flex items-center gap-2.5">
-          <CalendarClock className="h-5 w-5 text-[#00C8FF]" />
-          <div>
-            <h2 className="text-lg font-extrabold text-white sm:text-xl">
-              Programaciones Diarias Oficiales (VET / UTC-4)
-            </h2>
-            <p className="text-xs text-slate-400">
-              3 ciclos automáticos diarios.
-            </p>
-          </div>
-        </div>
-
         <div className="gq-stagger-fast grid gap-3 md:grid-cols-3">
           {SCHEDULE.map((s) => (
             <div key={s.horaVet} className="rounded-[22px] bg-white/[0.03] p-4">

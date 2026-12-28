@@ -95,18 +95,6 @@ const SIGLAS = [
 export function SiglasTab() {
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2.5">
-        <BookOpen className="h-5 w-5 text-[#00C8FF]" />
-        <div>
-          <h2 className="text-lg font-extrabold text-white sm:text-xl">
-            Glosario de Siglas y Conceptos
-          </h2>
-          <p className="text-xs text-slate-400">
-            Referencia rápida de siglas.
-          </p>
-        </div>
-      </div>
-
       <div className="gq-stagger-fast grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {SIGLAS.map((item) => (
           <article

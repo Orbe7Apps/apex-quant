@@ -364,16 +364,11 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
     <div className="mx-auto max-w-4xl space-y-3.5">
       {/* Header compacto */}
       <div className="flex items-center justify-between gap-2 px-0.5">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="gq-live-dot h-2.5 w-2.5 shrink-0 rounded-full bg-[#38BDF8]" />
-          <div className="min-w-0">
-            <h2 className="truncate text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Apuestas <span style={{ color: 'var(--gq-accent-light)' }}>Live</span>
-            </h2>
-            <p className="truncate text-[11px] text-slate-400">
-              En vivo · auto 30 s
-            </p>
-          </div>
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="gq-live-dot h-2 w-2 shrink-0 rounded-full bg-[#38BDF8]" />
+          <p className="truncate text-[11.5px] font-semibold text-slate-400">
+            Auto 30 s
+          </p>
         </div>
 
         <button
