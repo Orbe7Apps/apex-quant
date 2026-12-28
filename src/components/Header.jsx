@@ -30,25 +30,25 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 bg-[#050507]/82 pt-[calc(env(safe-area-inset-top)+0.6rem)] backdrop-blur-2xl md:pt-0">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-2.5">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <Logo size={30} />
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-3.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <Logo size={34} />
           <div className="min-w-0 leading-tight">
-            <h1 className="truncate text-[16px] font-bold tracking-tight text-white sm:text-[17px]">
+            <h1 className="truncate text-[18px] font-bold tracking-tight text-white sm:text-[19px]">
               Apex <span style={{ color: 'var(--gq-accent-light)' }}>Quant</span>
             </h1>
-            <p className="hidden truncate text-[10px] text-slate-500 sm:block">
+            <p className="hidden truncate text-[10.5px] text-slate-500 sm:block">
               Inteligencia cuantitativa
             </p>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-2">
           {showPreFilter && (
             <button
               type="button"
               onClick={onTogglePre}
-              className={`gq-tap inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[11.5px] font-bold transition ${
+              className={`gq-tap inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold transition ${
                 soloPrepartido
                   ? 'bg-[#38BDF8]/18 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
                   : 'text-slate-300 hover:bg-white/[0.08] hover:text-white'
@@ -56,7 +56,7 @@ export function Header({
               title="Solo pre-partido"
               aria-pressed={soloPrepartido}
             >
-              <Filter className="h-3.5 w-3.5 shrink-0" />
+              <Filter className="h-4 w-4 shrink-0" />
               <span>Pre</span>
             </button>
           )}
@@ -65,7 +65,7 @@ export function Header({
             <button
               type="button"
               onClick={onToggleSearch}
-              className={`gq-tap relative inline-flex h-8 w-8 items-center justify-center rounded-full transition sm:h-9 sm:w-9 ${
+              className={`gq-tap relative inline-flex h-9 w-9 items-center justify-center rounded-full transition ${
                 searchOpen || searchQuery.trim()
                   ? 'bg-[#38BDF8]/18 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
                   : 'text-slate-300 hover:bg-white/[0.08] hover:text-white'
@@ -81,7 +81,7 @@ export function Header({
           <button
             onClick={onReload}
             disabled={loading}
-            className="gq-tap inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-300 hover:bg-white/[0.08] hover:text-white disabled:opacity-45 sm:h-9 sm:w-9"
+            className="gq-tap inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-300 hover:bg-white/[0.08] hover:text-white disabled:opacity-45"
             title="Recargar datos y estado en vivo"
             aria-label="Actualizar"
           >
