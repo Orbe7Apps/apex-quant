@@ -8,13 +8,13 @@ const SPORT_GROUPS = [
     key: 'futbol',
     match: (d) => d.toLowerCase().includes('fút') || d.toLowerCase().includes('fut'),
     label: 'Fútbol · Europa',
-    dot: 'bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]',
+    dot: 'bg-[#38BDF8]',
   },
   {
     key: 'nba',
     match: (d) => d.toLowerCase().includes('nba'),
     label: 'NBA · Estados Unidos',
-    dot: 'bg-emerald-400 shadow-[0_0_10px_#34D399]',
+    dot: 'bg-emerald-400',
   },
   {
     key: 'lvbp',
@@ -23,7 +23,7 @@ const SPORT_GROUPS = [
       return s.includes('baseball') || s.includes('lvbp') || s.includes('mlb')
     },
     label: 'Baseball',
-    dot: 'bg-amber-400 shadow-[0_0_10px_#FBBF24]',
+    dot: 'bg-amber-400',
   },
 ]
 

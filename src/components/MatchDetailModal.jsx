@@ -39,10 +39,10 @@ function ResultPill({ r }) {
 
 function FormOrb({ r }) {
   const bg = r === 'G'
-    ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.55)]'
+    ? 'bg-emerald-400'
     : r === 'P'
-      ? 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.45)]'
-      : 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.45)]'
+      ? 'bg-rose-400'
+      : 'bg-amber-400'
   return <span title={r === 'G' ? 'Victoria' : r === 'P' ? 'Derrota' : 'Empate'} className={`h-2 w-2 rounded-full ${bg}`} />
 }
 

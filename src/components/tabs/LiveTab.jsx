@@ -97,31 +97,31 @@ const VEREDICTO_STYLES = {
   emerald: {
     card: 'border-emerald-400/28 bg-emerald-500/[0.07]',
     pill: 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200',
-    dot: 'bg-emerald-400 shadow-[0_0_10px_#34D399]',
+    dot: 'bg-emerald-400',
     bar: 'from-emerald-600 via-emerald-400 to-teal-300',
   },
   cyan: {
     card: 'border-[#38BDF8]/30 bg-[#00C8FF]/[0.07]',
     pill: 'border-[#38BDF8]/40 bg-[#00C8FF]/20 text-[#BAE6FD]',
-    dot: 'bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]',
+    dot: 'bg-[#38BDF8]',
     bar: 'from-[#0284C7] via-[#00C8FF] to-[#7DD3FC]',
   },
   amber: {
     card: 'border-amber-400/28 bg-amber-500/[0.07]',
     pill: 'border-amber-400/40 bg-amber-500/20 text-amber-200',
-    dot: 'bg-amber-400 shadow-[0_0_10px_#FBBF24]',
+    dot: 'bg-amber-400',
     bar: 'from-amber-600 via-amber-400 to-yellow-200',
   },
   rose: {
     card: 'border-rose-400/30 bg-rose-500/[0.08]',
     pill: 'border-rose-400/40 bg-rose-500/20 text-rose-200',
-    dot: 'bg-rose-400 shadow-[0_0_10px_#FB7185]',
+    dot: 'bg-rose-400',
     bar: 'from-rose-600 to-rose-400',
   },
   slate: {
     card: 'border-purple-400/25 bg-purple-500/[0.08]',
     pill: 'border-purple-400/35 bg-purple-500/20 text-purple-100',
-    dot: 'bg-purple-400 shadow-[0_0_10px_#C084FC]',
+    dot: 'bg-purple-400',
     bar: 'from-purple-600 to-purple-300',
   },
 }

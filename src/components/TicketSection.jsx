@@ -6,25 +6,25 @@ import { shareTicketAsImage } from '../utils/shareTicket'
 
 const BLOCK_STYLES = {
   doble: {
-    dot: 'bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]',
+    dot: 'bg-[#38BDF8]',
     accentText: 'text-[#7DD3FC]',
     probBg: 'bg-[#38BDF8]/12 border-[#38BDF8]/25 text-[#7DD3FC]',
     bar: 'from-[#0284C7] via-[#00C8FF] to-[#7DD3FC]',
   },
   comb1: {
-    dot: 'bg-emerald-400 shadow-[0_0_10px_#34D399]',
+    dot: 'bg-emerald-400',
     accentText: 'text-emerald-300',
     probBg: 'bg-emerald-400/12 border-emerald-400/25 text-emerald-300',
     bar: 'from-emerald-600 via-emerald-400 to-teal-300',
   },
   comb2: {
-    dot: 'bg-amber-400 shadow-[0_0_10px_#FBBF24]',
+    dot: 'bg-amber-400',
     accentText: 'text-amber-300',
     probBg: 'bg-amber-400/12 border-amber-400/25 text-amber-300',
     bar: 'from-amber-600 via-amber-400 to-yellow-200',
   },
   trampa: {
-    dot: 'bg-rose-400 shadow-[0_0_10px_#FB7185]',
+    dot: 'bg-rose-400',
     accentText: 'text-rose-300',
     probBg: 'bg-rose-400/12 border-rose-400/25 text-rose-300',
     bar: 'from-rose-600 to-rose-400',
