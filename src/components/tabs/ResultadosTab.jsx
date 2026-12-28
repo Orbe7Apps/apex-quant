@@ -11,6 +11,7 @@ import {
   Search,
   X,
   ShieldCheck,
+  ChevronDown,
 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { formatStakeAmount } from '../../utils/format'
@@ -256,26 +257,25 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
 
   const statePillClass =
     ticketState.key === 'win'
-      ? 'bg-emerald-500/90 text-white'
+      ? 'bg-emerald-500/18 text-emerald-300 border border-emerald-400/30'
       : ticketState.key === 'loss'
-        ? 'bg-rose-600/90 text-white'
+        ? 'bg-rose-500/18 text-rose-300 border border-rose-400/30'
         : ticketState.key === 'live'
           ? 'bg-[#062635] text-[#7DD3FC] border border-[#38BDF8]/30'
           : 'gq-dark-pill text-white'
 
-  const auraTint =
+  const auraBgClass =
     ticketState.key === 'win'
-      ? '#0B1513'
+      ? 'bg-[#0B1513]'
       : ticketState.key === 'loss'
-        ? '#180D11'
+        ? 'bg-[#180D11]'
         : ticketState.key === 'live'
-          ? '#0C1219'
-          : '#121215'
+          ? 'bg-[#0C1219]'
+          : 'bg-[#121215]'
 
   return (
     <section
-      className="overflow-hidden rounded-[26px] border border-white/[0.08]"
-      style={{ backgroundColor: auraTint }}
+      className={`overflow-hidden rounded-[26px] border border-white/[0.08] ${auraBgClass}`}
     >
       <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
         <div className="min-w-0">
@@ -547,50 +547,57 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-[22px] font-black tracking-tight text-white sm:text-2xl">
-            Resultados
-          </h2>
-          {lastCheckedAt && (
-            <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300/90">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-              <span>Verificado ESPN</span>
-              <span className="font-mono-num text-slate-400">
-                · {lastCheckedAt.toLocaleTimeString('es-VE', {
-                  timeZone: 'America/Caracas',
-                  hour: 'numeric',
-                  minute: '2-digit',
-                })}
-              </span>
-            </p>
-          )}
-        </div>
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-[22px] font-black tracking-tight text-white sm:text-2xl">
+              Resultados
+            </h2>
+            {lastCheckedAt && (
+              <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300/90">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                <span>Verificado ESPN</span>
+                <span className="font-mono-num text-slate-400">
+                  · {lastCheckedAt.toLocaleTimeString('es-VE', {
+                    timeZone: 'America/Caracas',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                  })}
+                </span>
+              </p>
+            )}
+          </div>
 
-        <div className="flex items-center gap-2">
-          {historial.length > 0 && (
-            <select
-              value={selectedFecha}
-              onChange={(e) => setSelectedFecha(e.target.value)}
-              className="gq-dark-pill font-mono-num rounded-2xl px-3.5 py-2.5 text-[12px] font-bold text-white outline-none focus:border-[#38BDF8]"
-            >
-              {historial.map((h) => (
-                <option key={h.fecha} value={h.fecha} className="bg-[#09090B] text-white">
-                  {h.fecha} {h.auditado ? '· Auditado' : '· En curso'}
-                </option>
-              ))}
-            </select>
-          )}
           <button
+            type="button"
             onClick={() => fetchScores(selectedFecha)}
             disabled={loadingScores || !selectedFecha}
-            className="gq-dark-pill gq-tap inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-slate-200 hover:text-[#7DD3FC] disabled:opacity-45"
+            className="gq-dark-pill gq-tap inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-200 hover:text-[#7DD3FC] disabled:opacity-45"
             title="Refrescar marcadores oficiales en vivo"
             aria-label="Actualizar"
           >
-            <RefreshCw className={`h-4 w-4 ${loadingScores ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-4 w-4 ${loadingScores ? 'animate-spin text-[#38BDF8]' : ''}`} />
           </button>
         </div>
+
+        {historial.length > 0 && (
+          <div className="relative w-full sm:max-w-xs">
+            <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <select
+              value={selectedFecha}
+              onChange={(e) => setSelectedFecha(e.target.value)}
+              aria-label="Fecha de auditoría"
+              className="gq-dark-pill font-mono-num w-full appearance-none rounded-2xl py-2.5 pl-10 pr-10 text-[12.5px] font-bold text-white outline-none transition focus:border-[#38BDF8]"
+            >
+              {historial.map((h) => (
+                <option key={h.fecha} value={h.fecha} className="bg-[#09090B] text-white">
+                  {h.fecha} · {h.auditado ? 'Auditado' : 'En curso'}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          </div>
+        )}
       </div>
 
       {!loading && snapshot && ticketEntries.length > 0 && (
