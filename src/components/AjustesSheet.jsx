@@ -150,13 +150,13 @@ export function AjustesSheet({
                     key={opt.id}
                     type="button"
                     onClick={() => onPrefsChange({ theme: opt.id })}
-                    className={`gq-tap inline-flex items-center justify-center gap-1.5 rounded-full py-2 text-[12px] font-bold transition-all ${
+                    className={`gq-tap inline-flex items-center justify-center gap-2 rounded-full py-2.5 text-[13px] font-bold transition-all ${
                       active
                         ? 'bg-white text-black shadow-[0_4px_14px_rgba(255,255,255,0.14)]'
                         : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    <Icon className="h-3.5 w-3.5" />
+                    <Icon className="h-4 w-4" />
                     <span>{opt.label}</span>
                   </button>
                 )
@@ -186,22 +186,22 @@ export function AjustesSheet({
                 const isOpen = openGroup === group.id
                 return (
                   <div key={group.id} className="gq-card overflow-hidden rounded-2xl">
-                    <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
+                    <div className="flex items-center justify-between gap-2 px-4 py-3.5">
                       <button
                         type="button"
                         onClick={() => setOpenGroup(isOpen ? null : group.id)}
                         className="flex min-w-0 flex-1 items-center gap-2 text-left"
                       >
-                        <span className="truncate text-[12.5px] font-bold text-white">{group.label}</span>
-                        <span className="font-mono-num shrink-0 text-[10.5px] text-zinc-500">
+                        <span className="truncate text-[13.5px] font-bold text-white">{group.label}</span>
+                        <span className="font-mono-num shrink-0 text-[11px] text-zinc-500">
                           {activeCount}/{names.length}
                         </span>
-                        <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-zinc-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`h-4 w-4 shrink-0 text-zinc-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                       </button>
                       <button
                         type="button"
                         onClick={() => toggleGroupAll(group)}
-                        className={`gq-tap shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
+                        className={`gq-tap shrink-0 rounded-full px-3 py-1.5 text-[11.5px] font-bold transition ${
                           allOn ? '' : 'bg-white/[0.06] text-zinc-400'
                         }`}
                         style={
@@ -217,7 +217,7 @@ export function AjustesSheet({
                       </button>
                     </div>
                     {isOpen && (
-                      <div className="flex flex-wrap gap-1.5 px-3.5 pb-3 pt-0.5">
+                      <div className="flex flex-wrap gap-2 px-4 pb-3.5 pt-0.5">
                         {group.leagues.map((lg) => {
                           const on = enabledLeagues.includes(lg.name)
                           return (
@@ -225,7 +225,7 @@ export function AjustesSheet({
                               key={lg.slug}
                               type="button"
                               onClick={() => toggleLeague(lg.name)}
-                              className={`gq-tap inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                              className={`gq-tap inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
                                 on ? 'text-white' : 'bg-white/[0.04] text-zinc-500 hover:text-zinc-300'
                               }`}
                               style={
@@ -264,20 +264,20 @@ export function AjustesSheet({
                     key={opt.id}
                     type="button"
                     onClick={() => onPrefsChange({ accent: opt.id })}
-                    className={`gq-tap flex flex-col items-center gap-1.5 rounded-2xl py-2.5 text-[10.5px] font-semibold transition ${
+                    className={`gq-tap flex flex-col items-center gap-1.5 rounded-2xl py-3 text-[11.5px] font-semibold transition ${
                       active
                         ? 'bg-white/[0.08] text-white'
                         : 'text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-300'
                     }`}
                   >
                     <span
-                      className="flex h-7 w-7 items-center justify-center rounded-full transition-transform"
+                      className="flex h-8 w-8 items-center justify-center rounded-full transition-transform"
                       style={{
                         backgroundColor: opt.swatch,
                         transform: active ? 'scale(1.06)' : 'scale(1)',
                       }}
                     >
-                      {active && <Check className="h-3.5 w-3.5 text-black" strokeWidth={3} />}
+                      {active && <Check className="h-4 w-4 text-black" strokeWidth={3} />}
                     </span>
                     <span>{opt.label}</span>
                   </button>
@@ -292,7 +292,7 @@ export function AjustesSheet({
               <Type className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
               <span>Tipografía de números</span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               {NUMFONT_OPTIONS.map((opt) => {
                 const active = prefs.numFont === opt.id
                 return (
@@ -300,18 +300,18 @@ export function AjustesSheet({
                     key={opt.id}
                     type="button"
                     onClick={() => onPrefsChange({ numFont: opt.id })}
-                    className={`gq-tap flex flex-col items-start rounded-2xl px-3.5 py-3 text-left transition ${
+                    className={`gq-tap flex flex-col items-start rounded-2xl px-4 py-3.5 text-left transition ${
                       active
                         ? 'bg-white/[0.10] text-white'
                         : 'bg-white/[0.04] text-zinc-400 hover:bg-white/[0.07] hover:text-zinc-200'
                     }`}
                   >
                     <div className="flex w-full items-center justify-between">
-                      <span className="text-[11.5px] font-bold">{opt.label}</span>
-                      <span className="text-[9.5px] text-zinc-500">{opt.desc}</span>
+                      <span className="text-[13px] font-bold">{opt.label}</span>
+                      <span className="text-[10.5px] text-zinc-500">{opt.desc}</span>
                     </div>
                     <span
-                      className="mt-1.5 text-[15px] font-bold tracking-tight"
+                      className="mt-1.5 text-[16px] font-bold tracking-tight"
                       style={{
                         fontFamily: opt.family,
                         fontVariantNumeric: 'tabular-nums',
@@ -341,7 +341,7 @@ export function AjustesSheet({
                       key={opt.id}
                       type="button"
                       onClick={() => onPrefsChange({ motion: opt.id })}
-                      className={`gq-tap rounded-full py-1.5 text-[11.5px] font-bold transition-all ${
+                      className={`gq-tap rounded-full py-2.5 text-[12.5px] font-bold transition-all ${
                         active ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
                       }`}
                     >
@@ -364,7 +364,7 @@ export function AjustesSheet({
                       key={opt.id}
                       type="button"
                       onClick={() => onPrefsChange({ density: opt.id })}
-                      className={`gq-tap rounded-full py-1.5 text-[11.5px] font-bold transition-all ${
+                      className={`gq-tap rounded-full py-2.5 text-[12.5px] font-bold transition-all ${
                         active ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
                       }`}
                     >
@@ -377,8 +377,8 @@ export function AjustesSheet({
 
             <div className="flex items-center justify-between gap-3 pt-1">
               <div>
-                <p className="text-[13px] font-bold text-white">Nota corta en móvil</p>
-                <p className="text-[11px] text-zinc-500">Muestra 1 línea del análisis en cada jugada</p>
+                <p className="text-[13.5px] font-bold text-white">Nota corta en móvil</p>
+                <p className="text-[11.5px] text-zinc-500">Muestra 1 línea del análisis en cada jugada</p>
               </div>
               <button
                 type="button"
@@ -402,7 +402,7 @@ export function AjustesSheet({
           </section>
 
           {/* Mantenimiento */}
-          <div className="space-y-2 pt-1">
+          <div className="space-y-2.5 pt-1">
             {onReplayTour && (
               <button
                 type="button"
@@ -410,27 +410,27 @@ export function AjustesSheet({
                   handleClose()
                   window.setTimeout(() => onReplayTour(), closeMs + 40)
                 }}
-                className="gq-tap inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white/[0.08] py-3 text-[12.5px] font-bold text-white transition hover:bg-white/[0.14]"
+                className="gq-tap inline-flex w-full items-center justify-center gap-2 rounded-full bg-white/[0.08] py-3.5 text-[13px] font-bold text-white transition hover:bg-white/[0.14]"
               >
-                <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
+                <Sparkles className="h-4 w-4" style={{ color: 'var(--gq-accent-light)' }} />
                 Ver guía paso a paso
               </button>
             )}
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={onResetPrefs}
-                className="gq-tap inline-flex items-center justify-center gap-1.5 rounded-full bg-white/[0.05] py-2.5 text-[12px] font-semibold text-zinc-400 transition hover:bg-white/[0.09] hover:text-white"
+                className="gq-tap inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.05] py-3 text-[12.5px] font-semibold text-zinc-400 transition hover:bg-white/[0.09] hover:text-white"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-4 w-4" />
                 Restablecer
               </button>
               <button
                 type="button"
                 onClick={hardReload}
-                className="gq-tap inline-flex items-center justify-center gap-1.5 rounded-full bg-white/[0.05] py-2.5 text-[12px] font-semibold text-zinc-400 transition hover:bg-white/[0.09] hover:text-white"
+                className="gq-tap inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.05] py-3 text-[12.5px] font-semibold text-zinc-400 transition hover:bg-white/[0.09] hover:text-white"
               >
-                <RefreshCw className="h-3.5 w-3.5" />
+                <RefreshCw className="h-4 w-4" />
                 Limpiar caché
               </button>
             </div>

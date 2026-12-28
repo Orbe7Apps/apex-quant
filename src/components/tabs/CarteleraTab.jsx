@@ -569,7 +569,7 @@ export function CarteleraTab({
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background: isLightTheme
-                          ? `linear-gradient(90deg, ${homeCol}2E 0%, ${homeCol}0E 22%, transparent 46%), linear-gradient(270deg, ${awayCol}2C 0%, ${awayCol}0D 22%, transparent 46%)`
+                          ? `linear-gradient(90deg, ${homeCol}1B 0%, ${homeCol}07 14%, transparent 32%), linear-gradient(270deg, ${awayCol}19 0%, ${awayCol}06 14%, transparent 32%)`
                           : `linear-gradient(90deg, ${homeCol}4C 0%, ${homeCol}18 22%, transparent 46%), linear-gradient(270deg, ${awayCol}48 0%, ${awayCol}16 22%, transparent 46%)`,
                       }}
                     />

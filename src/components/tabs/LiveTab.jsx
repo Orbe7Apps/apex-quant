@@ -95,32 +95,32 @@ function parseAiResponse(raw) {
 
 const VEREDICTO_STYLES = {
   emerald: {
-    card: 'border-emerald-400/28 bg-emerald-500/[0.07]',
-    pill: 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200',
+    card: 'gq-glass-emerald',
+    pill: 'border-emerald-400/35 bg-emerald-500/18 text-emerald-200',
     dot: 'bg-emerald-400',
     bar: 'from-emerald-600 via-emerald-400 to-teal-300',
   },
   cyan: {
-    card: 'border-[#38BDF8]/30 bg-[#00C8FF]/[0.07]',
-    pill: 'border-[#38BDF8]/40 bg-[#00C8FF]/20 text-[#BAE6FD]',
+    card: 'gq-glass-sky',
+    pill: 'border-[#38BDF8]/35 bg-[#00C8FF]/18 text-[#BAE6FD]',
     dot: 'bg-[#38BDF8]',
     bar: 'from-[#0284C7] via-[#00C8FF] to-[#7DD3FC]',
   },
   amber: {
-    card: 'border-amber-400/28 bg-amber-500/[0.07]',
-    pill: 'border-amber-400/40 bg-amber-500/20 text-amber-200',
+    card: 'gq-glass-amber',
+    pill: 'border-amber-400/35 bg-amber-500/18 text-amber-200',
     dot: 'bg-amber-400',
     bar: 'from-amber-600 via-amber-400 to-yellow-200',
   },
   rose: {
-    card: 'border-rose-400/30 bg-rose-500/[0.08]',
-    pill: 'border-rose-400/40 bg-rose-500/20 text-rose-200',
+    card: 'gq-glass-rose',
+    pill: 'border-rose-400/35 bg-rose-500/18 text-rose-200',
     dot: 'bg-rose-400',
     bar: 'from-rose-600 to-rose-400',
   },
   slate: {
-    card: 'border-purple-400/25 bg-purple-500/[0.08]',
-    pill: 'border-purple-400/35 bg-purple-500/20 text-purple-100',
+    card: 'gq-glass-purple',
+    pill: 'border-purple-400/30 bg-purple-500/18 text-purple-100',
     dot: 'bg-purple-400',
     bar: 'from-purple-600 to-purple-300',
   },
@@ -133,14 +133,14 @@ function AiAnalysisCard({ entry, onRefresh, loading }) {
 
   if (!parsed.parsed) {
     return (
-      <div className="gq-fade-up space-y-2 rounded-2xl border border-purple-400/25 bg-purple-500/[0.08] p-3.5 text-[11.5px] leading-relaxed text-purple-100">
+      <div className="gq-fade-up gq-card gq-glass-purple space-y-2 rounded-2xl p-3.5 text-[11.5px] leading-relaxed text-purple-100">
         <p className="whitespace-pre-line">{parsed.raw}</p>
       </div>
     )
   }
 
   return (
-    <div className={`gq-fade-up space-y-2.5 rounded-2xl border p-3.5 backdrop-blur-xl ${st.card}`}>
+    <div className={`gq-fade-up gq-card space-y-2.5 rounded-2xl p-3.5 ${st.card}`}>
       <div className="flex items-center justify-between gap-2">
         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider ${st.pill}`}>
           <span className={`h-2 w-2 rounded-full ${st.dot}`} />
@@ -511,7 +511,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                       type="button"
                       onClick={() => handleAiOpinion(match, det, signals, Boolean(aiEntry))}
                       disabled={isThinking}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-purple-500/20 px-3.5 py-1.5 text-[11px] font-semibold text-purple-100 shadow-[0_0_16px_rgba(168,85,247,0.18)] transition hover:bg-purple-500/30 active:scale-[0.97] disabled:opacity-65"
+                      className="gq-card gq-glass-purple gq-tap inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-bold text-purple-100 transition active:scale-[0.97] disabled:opacity-65"
                     >
                       {copiedId === match.id ? (
                         <>
@@ -534,12 +534,10 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
 
                   {/* Tarjeta animada de pensamiento IA */}
                   {isThinking && (
-                    <div className="gq-fade-up space-y-2.5 rounded-2xl border border-purple-400/30 bg-gradient-to-br from-purple-500/[0.14] via-purple-500/[0.06] to-black/20 p-3.5 backdrop-blur-xl">
+                    <div className="gq-fade-up gq-card gq-glass-purple space-y-2.5 rounded-2xl p-3.5">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-purple-300/35 bg-purple-500/25 shadow-[0_0_14px_rgba(168,85,247,0.4)]">
-                            <Sparkles className="h-3.5 w-3.5 animate-pulse text-purple-100" />
-                          </span>
+                          <Sparkles className="h-4 w-4 shrink-0 animate-pulse text-purple-200" />
                           <div>
                             <p className="text-[12px] font-bold text-white leading-tight">
                               {aiElapsed < 1.2
