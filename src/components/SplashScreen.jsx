@@ -48,7 +48,7 @@ export function SplashScreen({ ready = false, motion = 'suave' }) {
         </p>
       </div>
 
-      <div className="mt-7 h-[2px] w-28 overflow-hidden rounded-full bg-white/[0.08]">
+      <div className="gq-splash-track mt-7 h-[2px] w-28 overflow-hidden rounded-full">
         <div className="gq-splash-progress h-full w-full rounded-full" />
       </div>
     </div>
