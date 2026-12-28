@@ -631,10 +631,8 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background: isLightTheme
-                          ? `radial-gradient(ellipse 68% 72% at 6% 32%, ${homeCol}22 0%, transparent 70%), radial-gradient(ellipse 68% 72% at 94% 32%, ${awayCol}1F 0%, transparent 70%)`
-                          : `radial-gradient(ellipse 72% 76% at 0% 34%, ${homeCol}52 0%, ${homeCol}1A 42%, transparent 74%), radial-gradient(ellipse 72% 76% at 100% 34%, ${awayCol}4A 0%, ${awayCol}17 42%, transparent 74%)`,
-                        mixBlendMode: 'soft-light',
-                        opacity: isLightTheme ? 0.40 : 0.46,
+                          ? `radial-gradient(ellipse 68% 90% at 4% 50%, ${homeCol}26 0%, ${homeCol}0B 48%, transparent 78%), radial-gradient(ellipse 68% 90% at 96% 50%, ${awayCol}24 0%, ${awayCol}0A 48%, transparent 78%)`
+                          : `radial-gradient(ellipse 68% 90% at 4% 50%, ${homeCol}42 0%, ${homeCol}16 48%, transparent 78%), radial-gradient(ellipse 68% 90% at 96% 50%, ${awayCol}3E 0%, ${awayCol}14 48%, transparent 78%)`,
                       }}
                     />
                     {/* Liga y micro-estado sutil arriba */}
