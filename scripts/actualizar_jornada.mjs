@@ -449,6 +449,10 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
       .filter((g) => g.juegos.length > 0)
 
     const pc = j.pickcenter?.[0] || null
+    const homeMlRaw = pc?.homeTeamOdds?.moneyLine ?? null
+    const awayMlRaw = pc?.awayTeamOdds?.moneyLine ?? null
+    const drawMlRaw = pc?.drawOdds?.moneyLine ?? null
+    const dcDerived = deriveDoubleChanceOdds(homeMlRaw, drawMlRaw, awayMlRaw)
     const lineaMercado = pc
       ? {
           proveedor: pc.provider?.name || 'Referencia',
@@ -457,8 +461,10 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
           overUnder: pc.overUnder ?? null,
           overOdds: pc.overOdds ?? null,
           underOdds: pc.underOdds ?? null,
-          homeMoneyLine: pc.homeTeamOdds?.moneyLine ?? null,
-          awayMoneyLine: pc.awayTeamOdds?.moneyLine ?? null,
+          homeMoneyLine: homeMlRaw,
+          drawMoneyLine: drawMlRaw,
+          awayMoneyLine: awayMlRaw,
+          ...(dcDerived ? { cuota1X: dcDerived.cuota1XDec, cuotaX2: dcDerived.cuotaX2Dec, cuota1XAm: dcDerived.cuota1XAm, cuotaX2Am: dcDerived.cuotaX2Am } : {}),
         }
       : null
 
@@ -735,6 +741,200 @@ function computeDeterministicTrampa(match, extra) {
   return null
 }
 
+function americanToImpliedProb(odds) {
+  const n = Number(odds)
+  if (!Number.isFinite(n) || n === 0) return null
+  if (n > 0) return 100 / (n + 100)
+  return Math.abs(n) / (Math.abs(n) + 100)
+}
+
+function probToDecimal(p) {
+  if (!Number.isFinite(p) || p <= 0 || p >= 1) return null
+  return Number((1 / p).toFixed(2))
+}
+
+function decimalToAmerican(dec) {
+  const d = Number(dec)
+  if (!Number.isFinite(d) || d <= 1) return null
+  if (d >= 2) return Math.round((d - 1) * 100)
+  return Math.round(-100 / (d - 1))
+}
+
+function deriveDoubleChanceOdds(homeMl, drawMl, awayMl) {
+  const pH = americanToImpliedProb(homeMl)
+  const pD = americanToImpliedProb(drawMl)
+  const pA = americanToImpliedProb(awayMl)
+  if (pH === null || pD === null || pA === null) return null
+  const sum = pH + pD + pA
+  if (sum <= 0) return null
+  // Quitamos el vig proporcional para aproximar la cuota justa 1X / X2
+  const fairH = pH / sum
+  const fairD = pD / sum
+  const fairA = pA / sum
+  // Aplicamos un pequeño margen típico (~4%) para acercarnos al pago real de casa
+  const houseFactor = 0.96
+  const cuota1XDec = probToDecimal(Math.min(0.985, (fairH + fairD) / houseFactor))
+  const cuotaX2Dec = probToDecimal(Math.min(0.985, (fairD + fairA) / houseFactor))
+  if (!cuota1XDec || !cuotaX2Dec) return null
+  return {
+    prob1X: Number(((fairH + fairD) * 100).toFixed(1)),
+    probX2: Number(((fairD + fairA) * 100).toFixed(1)),
+    cuota1XDec,
+    cuotaX2Dec,
+    cuota1XAm: decimalToAmerican(cuota1XDec),
+    cuotaX2Am: decimalToAmerican(cuotaX2Dec),
+  }
+}
+
+function parseMaxWinPct(proyeccion) {
+  const nums = []
+  if (typeof proyeccion === 'string') {
+    for (const m of proyeccion.matchAll(/(\d{1,3}(?:\.\d+)?)\s*%/g)) {
+      const v = Number(m[1])
+      if (Number.isFinite(v) && v > 0 && v <= 100) nums.push(v)
+    }
+  } else if (proyeccion && typeof proyeccion === 'object') {
+    for (const k of ['homeProjection', 'awayProjection', 'local', 'visitante', 'home', 'away']) {
+      const v = Number(proyeccion[k])
+      if (Number.isFinite(v) && v > 0 && v <= 100) nums.push(v)
+    }
+  }
+  return nums.length > 0 ? Math.max(...nums) : null
+}
+
+function normalizeTeamKey(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(fc|cf|sc|ac|as|cd|ud|rc|sd|ca|rcd|afc|club|athletic|atletico|deportivo|sporting|real)\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+function teamNamesMatch(a, b) {
+  const na = normalizeTeamKey(a)
+  const nb = normalizeTeamKey(b)
+  if (!na || !nb) return false
+  if (na === nb || na.includes(nb) || nb.includes(na)) return true
+  const ta = na.split(' ').filter((t) => t.length >= 3)
+  const tb = nb.split(' ').filter((t) => t.length >= 3)
+  return ta.some((t) => tb.includes(t))
+}
+
+const THE_ODDS_API_SPORT_MAP = {
+  'Premier League': 'soccer_epl',
+  'LaLiga': 'soccer_spain_la_liga',
+  'Serie A': 'soccer_italy_serie_a',
+  'Bundesliga': 'soccer_germany_bundesliga',
+  'Ligue 1': 'soccer_france_ligue_one',
+  'Primeira Liga': 'soccer_portugal_primeira_liga',
+  'Eredivisie': 'soccer_netherlands_eredivisie',
+  'Champions League': 'soccer_uefa_champs_league',
+  'Europa League': 'soccer_uefa_europa_league',
+  'Conference League': 'soccer_uefa_europa_conference_league',
+  'Saudi Pro League': 'soccer_saudi_arabia_pro_league',
+  'MLS': 'soccer_usa_mls',
+  'Liga MX': 'soccer_mexico_ligamx',
+  'Brasileirão': 'soccer_brazil_campeonato',
+  'Liga Argentina': 'soccer_argentina_primera_division',
+  'Copa Libertadores': 'soccer_conmebol_copa_libertadores',
+  'Copa Sudamericana': 'soccer_conmebol_copa_sudamericana',
+  'FA Cup': 'soccer_fa_cup',
+  'EFL Cup': 'soccer_england_efl_cup',
+}
+
+async function fetchTheOddsApiSoccerOdds(matches) {
+  const apiKey = process.env.THE_ODDS_API_KEY
+  if (!apiKey) return new Map()
+  const leagueKeys = Array.from(
+    new Set(
+      matches
+        .filter((m) => m.deporte === 'futbol')
+        .map((m) => THE_ODDS_API_SPORT_MAP[m.liga])
+        .filter(Boolean),
+    ),
+  )
+  if (leagueKeys.length === 0) return new Map()
+
+  const eventsByKey = new Map()
+  await Promise.all(
+    leagueKeys.map(async (sportKey) => {
+      try {
+        const url = `https://api.the-odds-api.com/v4/sports/${sportKey}/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=eu,us&markets=h2h,totals&oddsFormat=american`
+        const res = await fetch(url)
+        if (!res.ok) {
+          console.warn(`   The Odds API ${sportKey}: HTTP ${res.status}`)
+          return
+        }
+        const list = await res.json()
+        if (Array.isArray(list)) eventsByKey.set(sportKey, list)
+      } catch (err) {
+        console.warn(`   The Odds API ${sportKey}: ${err.message}`)
+      }
+    }),
+  )
+
+  const PREFERRED_BOOKS = ['pinnacle', 'betfair_ex_eu', 'bet365', 'draftkings', 'fanduel', 'betmgm']
+  const out = new Map()
+
+  for (const m of matches) {
+    if (m.deporte !== 'futbol') continue
+    const sportKey = THE_ODDS_API_SPORT_MAP[m.liga]
+    const list = eventsByKey.get(sportKey)
+    if (!list) continue
+    const ev = list.find(
+      (e) =>
+        (teamNamesMatch(e.home_team, m.local?.nombre) && teamNamesMatch(e.away_team, m.visitante?.nombre)) ||
+        (teamNamesMatch(e.home_team, m.visitante?.nombre) && teamNamesMatch(e.away_team, m.local?.nombre)),
+    )
+    if (!ev?.bookmakers?.length) continue
+
+    const sortedBooks = [...ev.bookmakers].sort((a, b) => {
+      const ia = PREFERRED_BOOKS.indexOf(a.key)
+      const ib = PREFERRED_BOOKS.indexOf(b.key)
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)
+    })
+    const book = sortedBooks[0]
+    const h2h = book.markets?.find((mk) => mk.key === 'h2h')
+    const totals = book.markets?.find((mk) => mk.key === 'totals')
+    if (!h2h && !totals) continue
+
+    let homeMl = null
+    let awayMl = null
+    let drawMl = null
+    for (const o of h2h?.outcomes || []) {
+      const nm = String(o.name || '').toLowerCase()
+      if (nm === 'draw' || nm === 'tie') drawMl = Number(o.price)
+      else if (teamNamesMatch(o.name, m.local?.nombre)) homeMl = Number(o.price)
+      else if (teamNamesMatch(o.name, m.visitante?.nombre)) awayMl = Number(o.price)
+    }
+
+    const overOut = totals?.outcomes?.find((o) => String(o.name || '').toLowerCase() === 'over')
+    const underOut = totals?.outcomes?.find((o) => String(o.name || '').toLowerCase() === 'under')
+    const dcDerived = deriveDoubleChanceOdds(homeMl, drawMl, awayMl)
+
+    out.set(m.id, {
+      proveedor: book.title || book.key || 'TheOddsAPI',
+      homeMoneyLine: homeMl,
+      drawMoneyLine: drawMl,
+      awayMoneyLine: awayMl,
+      overUnder: overOut?.point ?? underOut?.point ?? null,
+      overOdds: overOut?.price ?? null,
+      underOdds: underOut?.price ?? null,
+      ...(dcDerived
+        ? {
+            cuota1X: dcDerived.cuota1XDec,
+            cuotaX2: dcDerived.cuotaX2Dec,
+            cuota1XAm: dcDerived.cuota1XAm,
+            cuotaX2Am: dcDerived.cuotaX2Am,
+          }
+        : {}),
+    })
+  }
+  return out
+}
+
 function isBannedLowValueMarket(match, mercado, extra) {
   if (!match) return null
   const text = String(mercado || '').toLowerCase()
@@ -749,15 +949,36 @@ function isBannedLowValueMarket(match, mercado, extra) {
   const worstFav = candidates.length > 0 ? Math.min(...candidates) : null
 
   if (match.deporte === 'futbol') {
-    if (worstFav === null) return null
     const isDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/i.test(text)
     const hasGoalsOrCombo = /\+|y\s+m[aá]s|y\s+menos|m[aá]s\s+de|menos\s+de|over|under|ambos|btts|goles|1h|1ra|mitad|c[oó]rner/i.test(text)
     const isPureDoubleChance = isDoubleChance && !hasGoalsOrCombo
 
-    if (isPureDoubleChance && worstFav <= -230) {
-      return `Cuota bloqueada (${worstFav} <= -230): "${mercado}" (1X/X2 puro) no aporta valor mínimo.`
+    // Capa 1: cuota real/derivada de Doble Oportunidad (1X / X2) < 1.22 decimal (~ -455)
+    if (isPureDoubleChance) {
+      const wants1X = /\b1x\b/i.test(text)
+      const wantsX2 = /\bx2\b/i.test(text)
+      const dcQuote = wants1X
+        ? Number(extra?.lineaMercado?.cuota1X)
+        : wantsX2
+          ? Number(extra?.lineaMercado?.cuotaX2)
+          : null
+      if (Number.isFinite(dcQuote) && dcQuote > 0 && dcQuote < 1.22) {
+        return `Cuota ${wants1X ? '1X' : 'X2'} bloqueada (${dcQuote} < 1.22): "${mercado}" no aporta valor mínimo.`
+      }
+      // Capa 2: proxy ML <= -230 si no hubo cuota exacta de empate
+      if (worstFav !== null && worstFav <= -230) {
+        return `Cuota bloqueada (${worstFav} <= -230): "${mercado}" (1X/X2 puro) no aporta valor mínimo.`
+      }
+      // Capa 3: respaldo cuando no hay cuota ni en ESPN ni en The Odds API -> proyección ESPN >= 68%
+      if (worstFav === null) {
+        const maxProb = parseMaxWinPct(extra?.proyeccion)
+        if (maxProb !== null && maxProb >= 68) {
+          return `Proyección bloqueada (${maxProb}% >= 68% sin cuota): "${mercado}" (1X/X2 puro) sin valor estimado.`
+        }
+      }
     }
-    if (worstFav <= -350 && (isDoubleChance || isPureMl)) {
+
+    if (worstFav !== null && worstFav <= -350 && (isDoubleChance || isPureMl)) {
       return `Cuota bloqueada (${worstFav} <= -350): "${mercado}" no aporta valor mínimo.`
     }
     return null
@@ -1157,17 +1378,40 @@ async function run() {
   if (yesterdayNbaTeams.size > 0) {
     console.log(`   NBA B2B detectados (jugaron ayer): ${Array.from(yesterdayNbaTeams).join(', ')}`)
   }
+  const oddsApiMap = await fetchTheOddsApiSoccerOdds(prePartidos)
+  if (oddsApiMap.size > 0) {
+    console.log(`   The Odds API: cuotas reales cargadas para ${oddsApiMap.size} partidos de fútbol`)
+  }
   const enrichedMatches = await Promise.all(
     prePartidos.map(async (p) => {
       const extra = await fetchMatchSummaryContext(p, yesterdayNbaTeams)
+      const extOdds = oddsApiMap.get(p.id)
+      if (extOdds && extra) {
+        extra.lineaMercado = {
+          ...(extra.lineaMercado || {}),
+          proveedor: extra.lineaMercado?.cuota1X ? extra.lineaMercado.proveedor : extOdds.proveedor,
+          homeMoneyLine: extra.lineaMercado?.homeMoneyLine ?? extOdds.homeMoneyLine,
+          drawMoneyLine: extra.lineaMercado?.drawMoneyLine ?? extOdds.drawMoneyLine,
+          awayMoneyLine: extra.lineaMercado?.awayMoneyLine ?? extOdds.awayMoneyLine,
+          overUnder: extra.lineaMercado?.overUnder ?? extOdds.overUnder,
+          overOdds: extra.lineaMercado?.overOdds ?? extOdds.overOdds,
+          underOdds: extra.lineaMercado?.underOdds ?? extOdds.underOdds,
+          cuota1X: extOdds.cuota1X ?? extra.lineaMercado?.cuota1X ?? null,
+          cuotaX2: extOdds.cuotaX2 ?? extra.lineaMercado?.cuotaX2 ?? null,
+          cuota1XAm: extOdds.cuota1XAm ?? extra.lineaMercado?.cuota1XAm ?? null,
+          cuotaX2Am: extOdds.cuotaX2Am ?? extra.lineaMercado?.cuotaX2Am ?? null,
+        }
+      }
       if (p.deporte === 'nba') {
         if (extra?.b2bLocal) p.b2bLocal = true
         if (extra?.b2bVisita) p.b2bVisita = true
       }
-      if (extra?.lineaMercado?.detalle || extra?.lineaMercado?.overUnder) {
+      if (extra?.lineaMercado?.detalle || extra?.lineaMercado?.overUnder || extra?.lineaMercado?.cuota1X) {
         p.linea = [
           extra.lineaMercado.detalle,
           extra.lineaMercado.overUnder ? `O/U ${extra.lineaMercado.overUnder}` : null,
+          extra.lineaMercado.cuota1X ? `1X ${extra.lineaMercado.cuota1X}` : null,
+          extra.lineaMercado.cuotaX2 ? `X2 ${extra.lineaMercado.cuotaX2}` : null,
         ]
           .filter(Boolean)
           .join(' · ')
