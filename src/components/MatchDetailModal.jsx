@@ -67,12 +67,13 @@ function PlayerVisual({ item, side = 'home', size = 'md', isLight = false, teamC
     .join('')
     .toUpperCase() || '?'
 
-  if (size === 'hero') {
+  if (size === 'hero' || size === 'duel') {
+    const isDuel = size === 'duel'
     const glow = safeGlowColor(teamColor, isHome ? '#00C8FF' : '#F59E0B')
     return (
-      <div className="relative flex h-[96px] w-full items-end justify-center pt-2">
+      <div className={`relative flex w-full items-end justify-center pt-1.5 ${isDuel ? 'h-[78px]' : 'h-[96px] pt-2'}`}>
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-full blur-xl opacity-30"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 rounded-full blur-xl opacity-30 ${isDuel ? 'h-14' : 'h-20'}`}
           style={{ background: `radial-gradient(ellipse 68% 65% at 50% 65%, ${glow}, transparent 74%)` }}
         />
         {src && !failed ? (
@@ -85,15 +86,19 @@ function PlayerVisual({ item, side = 'home', size = 'md', isLight = false, teamC
             draggable={false}
             className={`relative z-10 select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] ${
               isHeadshot
-                ? 'h-[90px] w-auto max-w-full object-contain object-bottom'
-                : `mb-1 h-[74px] w-auto max-w-full object-contain object-center ${
-                    isLight ? '' : 'saturate-[0.78] brightness-[0.9] contrast-[1.03]'
-                  }`
+                ? isDuel
+                  ? 'h-[74px] w-auto max-w-full object-contain object-bottom'
+                  : 'h-[90px] w-auto max-w-full object-contain object-bottom'
+                : `mb-1 w-auto max-w-full object-contain object-center ${
+                    isDuel ? 'h-[62px]' : 'h-[74px]'
+                  } ${isLight ? '' : 'saturate-[0.78] brightness-[0.9] contrast-[1.03]'}`
             }`}
           />
         ) : (
           <div
-            className="relative z-10 mb-2 flex h-14 w-14 items-center justify-center rounded-full border font-mono-num text-[16px] font-extrabold text-white"
+            className={`relative z-10 mb-2 flex items-center justify-center rounded-full border font-mono-num font-extrabold text-white ${
+              isDuel ? 'h-12 w-12 text-[14px]' : 'h-14 w-14 text-[16px]'
+            }`}
             style={{
               borderColor: `${glow}66`,
               background: `radial-gradient(circle at 30% 25%, ${glow}44, rgba(7,19,31,0.85))`,
@@ -2030,14 +2035,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               ) : (
                 <div className="gq-ios-reveal space-y-2.5">
-              {/* 1. HERO MVP / LÍDER DEL DUELO (arriba del todo como photo-1.jpg) */}
+              {/* 1. LÍDERES DEL PARTIDO (1 jugador por equipo, lado a lado) */}
               {hasStarDuel && (() => {
                 const hVal = parseStatNum(homeStar?.mainValue || homeStar?.value) || 0
                 const aVal = parseStatNum(awayStar?.mainValue || awayStar?.value) || 0
-                const homeLeads = hVal >= aVal && Boolean(homeStar)
-                const spotlight = homeLeads
-                  ? { item: homeStar, side: 'home', abbr: local?.corto || 'LOC', team: local?.nombre || 'Local', glow: homeGlow, rival: awayStar, rivalAbbr: visitante?.corto || 'VIS' }
-                  : { item: awayStar, side: 'away', abbr: visitante?.corto || 'VIS', team: visitante?.nombre || 'Visita', glow: awayGlow, rival: homeStar, rivalAbbr: local?.corto || 'LOC' }
+                const homeAhead = Boolean(homeStar) && hVal > aVal
+                const awayAhead = Boolean(awayStar) && aVal > hVal
                 const catShort = (cat) => {
                   const cLow = String(cat || '').toLowerCase()
                   return cLow === 'puntos' ? 'PTS'
@@ -2049,76 +2052,95 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               : cLow.includes('recupera') || cLow.includes('steal') ? 'Robos'
                                 : cat
                 }
-                const bgStyle = isLightTheme
-                  ? {
-                      background: `linear-gradient(125deg, ${spotlight.glow}26 0%, rgba(255,255,255,0.94) 56%, ${spotlight.glow}18 100%)`,
-                      borderColor: `${spotlight.glow}3D`,
-                    }
-                  : {
-                      background: `linear-gradient(125deg, ${spotlight.glow}52 0%, ${spotlight.glow}1F 48%, rgba(8,16,32,0.94) 100%)`,
-                      borderColor: `${spotlight.glow}45`,
-                    }
+                const shortName = (item) => {
+                  const raw = String(item?.player || '').trim()
+                  return raw || '—'
+                }
 
                 return (
-                  <div className="relative -mx-3.5 overflow-hidden px-4 pt-3 pb-2">
-                    {/* Aura radial suave centrada sin bordes ni corte horizontal */}
+                  <div className="relative -mx-3.5 overflow-hidden px-4 pt-3 pb-2.5">
+                    {/* Aura dual suave según los colores de cada equipo */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background: isLightTheme
-                          ? `radial-gradient(ellipse 68% 82% at 50% 52%, ${spotlight.glow}22 0%, transparent 72%)`
-                          : `radial-gradient(ellipse 64% 84% at 50% 52%, ${spotlight.glow}3D 0%, transparent 70%)`,
+                          ? `radial-gradient(ellipse 52% 80% at 22% 52%, ${homeGlow}20 0%, transparent 72%), radial-gradient(ellipse 52% 80% at 78% 52%, ${awayGlow}1E 0%, transparent 72%)`
+                          : `radial-gradient(ellipse 52% 82% at 22% 52%, ${homeGlow}32 0%, transparent 72%), radial-gradient(ellipse 52% 82% at 78% 52%, ${awayGlow}30 0%, transparent 72%)`,
                       }}
                     />
 
-                    {/* Etiqueta estática centrada arriba del jugador */}
+                    {/* Etiqueta estática centrada arriba */}
                     <div className="relative z-10 mb-2.5 flex justify-center">
-                      <span
-                        className="inline-flex items-center rounded-full bg-white/[0.08] px-3 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-zinc-200 ring-1 ring-white/[0.08]"
-                      >
+                      <span className="inline-flex items-center rounded-full bg-white/[0.08] px-3 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-zinc-200 ring-1 ring-white/[0.08]">
                         Líderes del partido
                       </span>
                     </div>
 
+                    {/* Dos jugadores lado a lado (1 por equipo) */}
                     <div
-                      key={`hero-${activeCat}-${spotlight.abbr}`}
-                      className="gq-spotlight-in relative z-10 mx-auto flex w-fit max-w-full items-center justify-center gap-4 px-2"
+                      key={`duel-${activeCat}`}
+                      className="gq-spotlight-in relative z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-1"
                     >
-                      <div className="gq-hero-pop flex items-end justify-center">
+                      {/* Local */}
+                      <div className="flex min-w-0 flex-col items-center text-center">
                         <PlayerVisual
-                          item={spotlight.item}
-                          side={spotlight.side}
-                          size="hero"
+                          item={homeStar}
+                          side="home"
+                          size="duel"
                           isLight={isLightTheme}
-                          teamColor={spotlight.glow}
+                          teamColor={homeGlow}
                         />
+                        <p className="mt-1.5 w-full truncate text-[12.5px] font-extrabold leading-tight text-white">
+                          {shortName(homeStar)}
+                        </p>
+                        <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+                          {local?.corto || 'LOC'}{homeStar?.position ? ` · ${homeStar.position}` : ''}
+                        </p>
+                        <span
+                          className="font-mono-num mt-1 text-[22px] font-black leading-none tracking-tight text-white"
+                          style={homeAhead ? { color: homeGlow } : undefined}
+                        >
+                          {homeStar?.mainValue || homeStar?.value || '—'}
+                        </span>
                       </div>
 
-                      <div className="min-w-0">
-                        <p className="truncate text-[21px] font-black leading-[1.08] tracking-tight text-white">
-                          {spotlight.item?.player || '—'}
+                      {/* Categoría central */}
+                      <div className="flex flex-col items-center justify-center px-1">
+                        <span className="text-[10px] font-black uppercase tracking-[0.16em] text-zinc-500">
+                          {catShort(activeCat)}
+                        </span>
+                      </div>
+
+                      {/* Visitante */}
+                      <div className="flex min-w-0 flex-col items-center text-center">
+                        <PlayerVisual
+                          item={awayStar}
+                          side="away"
+                          size="duel"
+                          isLight={isLightTheme}
+                          teamColor={awayGlow}
+                        />
+                        <p className="mt-1.5 w-full truncate text-[12.5px] font-extrabold leading-tight text-white">
+                          {shortName(awayStar)}
                         </p>
-                        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-zinc-400">
-                          <span className="font-mono-num font-black text-white">
-                            {spotlight.item?.mainValue || spotlight.item?.value || '—'} {catShort(activeCat)}
-                          </span>
-                          <span>·</span>
-                          <span>{spotlight.abbr}{spotlight.item?.position ? ` ${spotlight.item.position}` : ''}</span>
+                        <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+                          {visitante?.corto || 'VIS'}{awayStar?.position ? ` · ${awayStar.position}` : ''}
                         </p>
-                        {spotlight.rival && (
-                          <p className="mt-1 truncate text-[11px] text-zinc-500">
-                            vs {spotlight.rivalAbbr} · {String(spotlight.rival.player || '').split(' ').slice(-1)[0]}{' '}
-                            <span className="font-mono-num font-bold text-zinc-400">
-                              ({spotlight.rival.mainValue || spotlight.rival.value || '—'})
-                            </span>
-                          </p>
-                        )}
+                        <span
+                          className="font-mono-num mt-1 text-[22px] font-black leading-none tracking-tight text-white"
+                          style={awayAhead ? { color: awayGlow } : undefined}
+                        >
+                          {awayStar?.mainValue || awayStar?.value || '—'}
+                        </span>
                       </div>
                     </div>
 
                     {duelCats.length > 1 && (
-                      <div className="relative z-10 mt-3 flex items-center justify-center gap-5 px-2">
+                      <div
+                        className="relative z-10 mx-auto mt-3.5 grid max-w-[260px]"
+                        style={{ gridTemplateColumns: `repeat(${duelCats.length}, minmax(0, 1fr))` }}
+                      >
                         {duelCats.map((cat, idx) => {
                           const active = idx === safeDuelIdx
                           return (
@@ -2126,20 +2148,27 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               key={cat}
                               type="button"
                               onClick={() => setDuelIdx(idx)}
-                              className={`gq-tap relative pb-1 text-[11.5px] font-bold uppercase tracking-[0.12em] transition-colors ${
+                              className={`gq-tap relative z-10 whitespace-nowrap pb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
                                 active ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
                               }`}
                             >
                               {catShort(cat)}
-                              {active && (
-                                <span
-                                  className="absolute inset-x-0 bottom-0 h-[2px] rounded-full"
-                                  style={{ backgroundColor: spotlight.glow }}
-                                />
-                              )}
                             </button>
                           )
                         })}
+                        <span
+                          aria-hidden="true"
+                          className="gq-tab-indicator pointer-events-none absolute bottom-0 left-0 flex justify-center px-3"
+                          style={{
+                            width: `${100 / duelCats.length}%`,
+                            transform: `translateX(${safeDuelIdx * 100}%)`,
+                          }}
+                        >
+                          <span
+                            className="h-[2px] w-full rounded-full"
+                            style={{ backgroundColor: homeAhead ? homeGlow : awayAhead ? awayGlow : (isLightTheme ? '#0F172A' : '#FFFFFF') }}
+                          />
+                        </span>
                       </div>
                     )}
                   </div>
