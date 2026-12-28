@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-28T11:20:07.519Z",
+  "actualizadoEn": "2026-12-28T17:25:01.682Z",
   "jornada": "2026-12-28",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
@@ -59,7 +59,7 @@
       },
       "contexto": "Estádio Cidade de Barcelos · Récord 7-3-5 vs 6-5-4",
       "filtro": "aprobado",
-      "linea": "GVFC +105 · O/U 2.5"
+      "linea": "GVFC +115 · O/U 2.5"
     },
     {
       "id": "futbol-401885352",
@@ -86,8 +86,8 @@
         "record": "5-2-8"
       },
       "contexto": "Estádio do Dragão · Récord 14-1-0 vs 5-2-8",
-      "filtro": "trampa",
-      "linea": "FCP -1100 · O/U 3.5"
+      "filtro": "aprobado",
+      "linea": "FCP -900 · O/U 3.5"
     },
     {
       "id": "nba-401910207",
@@ -115,7 +115,7 @@
       },
       "contexto": "Scotiabank Arena · Récord 12-19 vs 8-25",
       "filtro": "aprobado",
-      "linea": "TOR -4.5 · O/U 223.5"
+      "linea": "TOR -3.5 · O/U 222.5"
     },
     {
       "id": "nba-401910208",
@@ -144,7 +144,7 @@
       "contexto": "TD Garden · Récord 23-8 vs 15-17",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "BOS -10.5 · O/U 222.5"
+      "linea": "BOS -10.5 · O/U 221.5"
     },
     {
       "id": "nba-401910209",
@@ -173,7 +173,7 @@
       "contexto": "Mortgage Matchup Center · Récord 15-16 vs 16-16",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "PHX -9.5 · O/U 218.5"
+      "linea": "PHX -9.5 · O/U 219.5"
     },
     {
       "id": "nba-401910210",
@@ -200,10 +200,10 @@
         "record": "21-12"
       },
       "contexto": "Ball Arena · Récord 18-12 vs 21-12",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "b2bLocal": true,
       "b2bVisita": true,
-      "linea": "DEN -5.5 · O/U 229.5"
+      "linea": "DEN -5.5 · O/U 231.5"
     }
   ],
   "futbol": {
