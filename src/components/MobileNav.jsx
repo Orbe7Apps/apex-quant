@@ -26,10 +26,10 @@ const PRIMARY_TABS = [
 ]
 
 const MORE_TABS = [
-  { id: 'calibracion', label: 'Calibración', desc: 'Aciertos y métricas', icon: BarChart3, color: 'text-purple-300 bg-white/[0.05] border-white/[0.06]' },
-  { id: 'banca', label: 'Banca / +EV', desc: 'Unidades y calculadora', icon: Wallet, color: 'text-emerald-300 bg-white/[0.05] border-white/[0.06]' },
-  { id: 'siglas', label: 'Siglas', desc: 'Glosario rápido', icon: BookOpen, color: 'text-amber-300 bg-white/[0.05] border-white/[0.06]' },
-  { id: 'agenda', label: 'Agenda', desc: 'Horarios y checklist', icon: CalendarClock, color: 'text-[#7DD3FC] bg-white/[0.05] border-white/[0.06]' },
+  { id: 'calibracion', label: 'Calibración', desc: 'Aciertos y métricas', icon: BarChart3, color: 'text-purple-300' },
+  { id: 'banca', label: 'Banca / +EV', desc: 'Unidades y calculadora', icon: Wallet, color: 'text-emerald-300' },
+  { id: 'siglas', label: 'Siglas', desc: 'Glosario rápido', icon: BookOpen, color: 'text-amber-300' },
+  { id: 'agenda', label: 'Agenda', desc: 'Horarios y checklist', icon: CalendarClock, color: 'text-[#7DD3FC]' },
 ]
 
 export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'suave', liveCount = 0 }) {
@@ -103,8 +103,8 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                 onClick={handleOpenSettings}
                 className="gq-card gq-tap flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left text-white"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.05] text-slate-200">
-                  <Settings className="h-4 w-4" />
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center text-slate-200">
+                  <Settings className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold leading-tight text-white">Ajustes</p>
@@ -126,8 +126,8 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                         : 'border-white/8 bg-white/[0.045] text-slate-200 active:scale-[0.99]'
                     }`}
                   >
-                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${tab.color}`}>
-                      <Icon className="h-4.5 w-4.5" />
+                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center ${tab.color}`}>
+                      <Icon className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">

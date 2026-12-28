@@ -281,9 +281,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
 
       {isPending && (
         <section className="gq-card rounded-[22px] border border-amber-400/30 bg-amber-500/[0.06] px-5 py-10 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/15 text-amber-300">
-            <Clock className="h-6 w-6" />
-          </div>
+          <Clock className="mx-auto mb-3 h-7 w-7 text-amber-400" />
           <h3 className="text-base font-bold text-white">
             Jornada NBA pendiente
           </h3>

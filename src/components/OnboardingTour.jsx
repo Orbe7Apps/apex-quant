@@ -171,9 +171,7 @@ export function OnboardingTour({ open, onClose, onSelectTab, motion = 'suave' })
         {/* Cabecera del paso */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="gq-pill-glow inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#7DD3FC]">
-              <Icon className="h-4 w-4" />
-            </span>
+            <Icon className="h-5 w-5 shrink-0 text-[#7DD3FC]" />
             <div className="flex items-center gap-1.5">
               <span className="rounded-full border border-white/12 bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-300">
                 {step.badge}

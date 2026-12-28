@@ -15,7 +15,7 @@ const GROUPS = [
 function SportIcon({ sport }) {
   return (
     <span
-      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-slate-200"
+      className="inline-flex shrink-0 items-center justify-center text-slate-300"
       aria-hidden="true"
     >
       {sport === 'futbol' ? (
@@ -418,9 +418,7 @@ export function CarteleraTab({
 
       {filtered.length === 0 && (
         <div className="gq-card rounded-[22px] border border-white/10 px-5 py-10 text-center">
-          <div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-slate-400">
-            <Filter className="h-4.5 w-4.5" />
-          </div>
+          <Filter className="mx-auto mb-2.5 h-5 w-5 text-slate-400" />
           <p className="text-sm font-semibold text-white">
             {searchQuery.trim()
               ? `Sin resultados para "${searchQuery.trim()}"`
@@ -447,9 +445,7 @@ export function CarteleraTab({
         <section className="gq-card overflow-hidden rounded-[22px]">
           <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[#38BDF8]/25 bg-[#00C8FF]/12 text-[#7DD3FC]">
-                <CalendarClock className="h-3.5 w-3.5" />
-              </span>
+              <CalendarClock className="h-4 w-4 shrink-0 text-[#7DD3FC]" />
               <h3 className="truncate text-[13px] font-bold tracking-tight text-white sm:text-[14px]">
                 Próxima jornada · {nextDay.label}
               </h3>
