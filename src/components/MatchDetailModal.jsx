@@ -2292,36 +2292,36 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     const labelLow = String(p.boleto || '').toLowerCase()
                     const ticketTheme = labelLow.includes('doble')
                       ? {
-                          bg: isLightTheme ? '#EEF6FC' : 'rgba(56, 189, 248, 0.065)',
-                          border: isLightTheme ? 'rgba(2, 132, 199, 0.22)' : 'rgba(255, 255, 255, 0.13)',
-                          pillBg: isLightTheme ? '#E0F2FE' : 'rgba(56, 189, 248, 0.14)',
-                          pillBorder: isLightTheme ? 'rgba(2, 132, 199, 0.30)' : 'rgba(56, 189, 248, 0.30)',
+                          bg: isLightTheme ? 'rgba(224, 242, 254, 0.72)' : 'rgba(56, 189, 248, 0.065)',
+                          border: isLightTheme ? 'rgba(14, 165, 233, 0.22)' : 'rgba(255, 255, 255, 0.13)',
+                          pillBg: isLightTheme ? 'rgba(186, 230, 253, 0.65)' : 'rgba(56, 189, 248, 0.14)',
+                          pillBorder: isLightTheme ? 'rgba(2, 132, 199, 0.28)' : 'rgba(56, 189, 248, 0.30)',
                           dot: '#38BDF8',
                           text: 'text-[#7DD3FC]',
                         }
                       : labelLow.includes('combinada 1')
                         ? {
-                            bg: isLightTheme ? '#ECFDF5' : 'rgba(16, 185, 129, 0.065)',
-                            border: isLightTheme ? 'rgba(5, 150, 105, 0.22)' : 'rgba(255, 255, 255, 0.13)',
-                            pillBg: isLightTheme ? '#D1FAE5' : 'rgba(16, 185, 129, 0.14)',
-                            pillBorder: isLightTheme ? 'rgba(5, 150, 105, 0.30)' : 'rgba(52, 211, 153, 0.30)',
+                            bg: isLightTheme ? 'rgba(209, 250, 229, 0.68)' : 'rgba(16, 185, 129, 0.065)',
+                            border: isLightTheme ? 'rgba(16, 185, 129, 0.22)' : 'rgba(255, 255, 255, 0.13)',
+                            pillBg: isLightTheme ? 'rgba(167, 243, 208, 0.62)' : 'rgba(16, 185, 129, 0.14)',
+                            pillBorder: isLightTheme ? 'rgba(5, 150, 105, 0.28)' : 'rgba(52, 211, 153, 0.30)',
                             dot: '#34D399',
                             text: 'text-emerald-300',
                           }
                         : labelLow.includes('combinada 2')
                           ? {
-                              bg: isLightTheme ? '#FFFBEB' : 'rgba(245, 158, 11, 0.065)',
-                              border: isLightTheme ? 'rgba(217, 119, 6, 0.24)' : 'rgba(255, 255, 255, 0.13)',
-                              pillBg: isLightTheme ? '#FEF3C7' : 'rgba(245, 158, 11, 0.14)',
-                              pillBorder: isLightTheme ? 'rgba(217, 119, 6, 0.32)' : 'rgba(251, 191, 36, 0.30)',
+                              bg: isLightTheme ? 'rgba(254, 243, 199, 0.72)' : 'rgba(245, 158, 11, 0.065)',
+                              border: isLightTheme ? 'rgba(245, 158, 11, 0.24)' : 'rgba(255, 255, 255, 0.13)',
+                              pillBg: isLightTheme ? 'rgba(253, 230, 138, 0.62)' : 'rgba(245, 158, 11, 0.14)',
+                              pillBorder: isLightTheme ? 'rgba(217, 119, 6, 0.30)' : 'rgba(251, 191, 36, 0.30)',
                               dot: '#FBBF24',
                               text: 'text-amber-300',
                             }
                           : {
-                              bg: isLightTheme ? '#F5F3FF' : 'rgba(147, 51, 234, 0.065)',
-                              border: isLightTheme ? 'rgba(124, 58, 237, 0.22)' : 'rgba(255, 255, 255, 0.13)',
-                              pillBg: isLightTheme ? '#EDE9FE' : 'rgba(147, 51, 234, 0.15)',
-                              pillBorder: isLightTheme ? 'rgba(124, 58, 237, 0.30)' : 'rgba(192, 132, 252, 0.30)',
+                              bg: isLightTheme ? 'rgba(237, 233, 254, 0.72)' : 'rgba(147, 51, 234, 0.065)',
+                              border: isLightTheme ? 'rgba(139, 92, 246, 0.22)' : 'rgba(255, 255, 255, 0.13)',
+                              pillBg: isLightTheme ? 'rgba(221, 214, 254, 0.62)' : 'rgba(147, 51, 234, 0.15)',
+                              pillBorder: isLightTheme ? 'rgba(124, 58, 237, 0.28)' : 'rgba(192, 132, 252, 0.30)',
                               dot: '#C084FC',
                               text: 'text-purple-300',
                             }
@@ -2333,7 +2333,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           backgroundColor: ticketTheme.bg,
                           borderColor: ticketTheme.border,
                           boxShadow: isLightTheme
-                            ? '0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04)'
+                            ? '0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.90)'
                             : '0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
                         }}
                       >
@@ -2457,10 +2457,10 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <div
                   className="space-y-1.5 rounded-2xl border p-3.5 backdrop-blur-[18px] saturate-[1.4]"
                   style={{
-                    backgroundColor: isLightTheme ? '#FFF1F2' : 'rgba(244, 63, 94, 0.075)',
-                    borderColor: isLightTheme ? 'rgba(225, 29, 72, 0.22)' : 'rgba(255, 255, 255, 0.13)',
+                    backgroundColor: isLightTheme ? 'rgba(255, 228, 230, 0.72)' : 'rgba(244, 63, 94, 0.075)',
+                    borderColor: isLightTheme ? 'rgba(244, 63, 94, 0.22)' : 'rgba(255, 255, 255, 0.13)',
                     boxShadow: isLightTheme
-                      ? '0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(225, 29, 72, 0.06)'
+                      ? '0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(225, 29, 72, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.90)'
                       : '0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
                   }}
                 >
@@ -2870,12 +2870,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               className="gq-tap group flex w-[64px] flex-col items-center gap-1 focus:outline-none"
                             >
                               <span
-                                className="flex h-10 w-10 items-center justify-center rounded-full font-mono-num text-[13px] font-black text-white transition-all"
+                                className="flex h-10 w-10 items-center justify-center rounded-full font-mono-num text-[13px] font-black transition-all"
                                 style={{
-                                  backgroundColor: isSel ? teamColor : `${teamColor}CC`,
+                                  color: '#FFFFFF',
+                                  backgroundColor: isSel ? teamColor : `${teamColor}DD`,
                                   boxShadow: isSel
-                                    ? `0 0 0 2px #000000, 0 0 0 4px ${teamColor}, 0 0 18px ${teamColor}88`
-                                    : '0 4px 12px rgba(0,0,0,0.45)',
+                                    ? `0 0 0 2px ${isLightTheme ? '#FFFFFF' : '#000000'}, 0 0 0 4px ${teamColor}, 0 0 18px ${teamColor}66`
+                                    : '0 4px 12px rgba(0,0,0,0.28)',
                                   transform: isSel ? 'scale(1.08)' : 'scale(1)',
                                 }}
                               >
@@ -2883,8 +2884,15 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               </span>
                               <span
                                 className={`max-w-full truncate text-[9.5px] font-bold tracking-tight ${
-                                  isSel ? 'text-white' : 'text-zinc-300/90'
+                                  isLightTheme
+                                    ? isSel
+                                      ? 'text-slate-900'
+                                      : 'text-slate-700'
+                                    : isSel
+                                      ? 'text-white'
+                                      : 'text-zinc-300'
                                 }`}
+                                style={isLightTheme ? { color: isSel ? '#0F172A' : '#334155' } : undefined}
                               >
                                 {pl.shortName}
                               </span>
