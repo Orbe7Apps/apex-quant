@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
+import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react'
 import {
   Calendar,
   Dribbble,
@@ -17,20 +17,39 @@ import { SoccerBallIcon } from './components/Icons'
 import { Header } from './components/Header'
 import { MobileNav } from './components/MobileNav'
 import { SportTicketsView } from './components/TicketSection'
-import { MatchDetailModal } from './components/MatchDetailModal'
-import { AjustesSheet } from './components/AjustesSheet'
 import { SplashScreen } from './components/SplashScreen'
 import { SportUnderlineTabs } from './components/SportUnderlineTabs'
 import { OnboardingTour, ONBOARDING_STORAGE_KEY } from './components/OnboardingTour'
 import { CarteleraTab } from './components/tabs/CarteleraTab'
-import { ParleySonadorTab } from './components/tabs/ParleySonadorTab'
-import { CalibracionTab } from './components/tabs/CalibracionTab'
-import { ResultadosTab } from './components/tabs/ResultadosTab'
-import { BancaTab } from './components/tabs/BancaTab'
-import { SiglasTab } from './components/tabs/SiglasTab'
-import { AgendaTab } from './components/tabs/AgendaTab'
-import { LiveTab } from './components/tabs/LiveTab'
 import { DEFAULT_ENABLED_LEAGUES } from './utils/leagues'
+
+const MatchDetailModal = lazy(() =>
+  import('./components/MatchDetailModal').then((m) => ({ default: m.MatchDetailModal })),
+)
+const AjustesSheet = lazy(() =>
+  import('./components/AjustesSheet').then((m) => ({ default: m.AjustesSheet })),
+)
+const ParleySonadorTab = lazy(() =>
+  import('./components/tabs/ParleySonadorTab').then((m) => ({ default: m.ParleySonadorTab })),
+)
+const CalibracionTab = lazy(() =>
+  import('./components/tabs/CalibracionTab').then((m) => ({ default: m.CalibracionTab })),
+)
+const ResultadosTab = lazy(() =>
+  import('./components/tabs/ResultadosTab').then((m) => ({ default: m.ResultadosTab })),
+)
+const BancaTab = lazy(() =>
+  import('./components/tabs/BancaTab').then((m) => ({ default: m.BancaTab })),
+)
+const SiglasTab = lazy(() =>
+  import('./components/tabs/SiglasTab').then((m) => ({ default: m.SiglasTab })),
+)
+const AgendaTab = lazy(() =>
+  import('./components/tabs/AgendaTab').then((m) => ({ default: m.AgendaTab })),
+)
+const LiveTab = lazy(() =>
+  import('./components/tabs/LiveTab').then((m) => ({ default: m.LiveTab })),
+)
 
 const PREFS_KEY = 'gemini_quant_prefs_v1'
 
@@ -427,6 +446,13 @@ export default function App() {
             )}
 
             <div key={activeTab} className={tabExiting ? 'gq-fade-out' : 'gq-tab-in'}>
+              <Suspense
+                fallback={
+                  <div className="flex min-h-[220px] items-center justify-center">
+                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/15 border-t-[var(--gq-accent)]" />
+                  </div>
+                }
+              >
               {activeTab === 'cartelera' && (
                 <CarteleraTab
                   cartelera={filteredData.cartelera}
@@ -552,27 +578,33 @@ export default function App() {
               )}
               {activeTab === 'siglas' && <SiglasTab />}
               {activeTab === 'agenda' && <AgendaTab />}
+              </Suspense>
             </div>
           </>
         ) : null}
       </main>
 
-      <MatchDetailModal
-        open={Boolean(selectedMatchId)}
-        partidoId={selectedMatchId}
-        data={data}
-        motion={prefs.motion}
-        onClose={() => setSelectedMatchId(null)}
-      />
-
-      <AjustesSheet
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-        prefs={prefs}
-        onPrefsChange={handlePrefsChange}
-        onResetPrefs={handleResetPrefs}
-        onReplayTour={() => setTourOpen(true)}
-      />
+      <Suspense fallback={null}>
+        {selectedMatchId && (
+          <MatchDetailModal
+            open={Boolean(selectedMatchId)}
+            partidoId={selectedMatchId}
+            data={data}
+            motion={prefs.motion}
+            onClose={() => setSelectedMatchId(null)}
+          />
+        )}
+        {settingsOpen && (
+          <AjustesSheet
+            open={settingsOpen}
+            onClose={() => setSettingsOpen(false)}
+            prefs={prefs}
+            onPrefsChange={handlePrefsChange}
+            onResetPrefs={handleResetPrefs}
+            onReplayTour={() => setTourOpen(true)}
+          />
+        )}
+      </Suspense>
 
       <OnboardingTour
         open={tourOpen}
