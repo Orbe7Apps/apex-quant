@@ -86,6 +86,8 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('')
   const [carteleraRefreshing, setCarteleraRefreshing] = useState(false)
   const carteleraRefreshRef = useRef(null)
+  const [resultadosRefreshing, setResultadosRefreshing] = useState(false)
+  const resultadosRefreshRef = useRef(null)
   const [toast, setToast] = useState(null)
   const toastTimerRef = useRef(null)
   const lastFetchAtRef = useRef(0)
@@ -305,9 +307,14 @@ export default function App() {
         onReload={() => {
           fetchJornada(true)
           if (activeTab === 'cartelera') carteleraRefreshRef.current?.()
+          if (activeTab === 'resultados') resultadosRefreshRef.current?.()
         }}
         onOpenSettings={() => setSettingsOpen(true)}
-        loading={loading || (activeTab === 'cartelera' && carteleraRefreshing)}
+        loading={
+          loading ||
+          (activeTab === 'cartelera' && carteleraRefreshing) ||
+          (activeTab === 'resultados' && resultadosRefreshing)
+        }
         activeTab={activeTab}
         showPreFilter={activeTab === 'cartelera'}
         soloPrepartido={soloPrepartido}
@@ -526,6 +533,8 @@ export default function App() {
                   bankrollCurrency={prefs.bankrollCurrency}
                   searchQuery={searchQuery}
                   onSearchQueryChange={setSearchQuery}
+                  onRefreshingChange={setResultadosRefreshing}
+                  refreshTriggerRef={resultadosRefreshRef}
                 />
               )}
               {activeTab === 'calibracion' && (

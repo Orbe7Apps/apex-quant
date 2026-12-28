@@ -1,16 +1,13 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import {
+  Check,
   CheckCircle2,
   XCircle,
   Clock,
   RotateCcw,
-  RefreshCw,
   CalendarDays,
   Loader2,
   Info,
-  Search,
-  X,
-  ShieldCheck,
   ChevronDown,
 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
@@ -307,10 +304,10 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
           return (
             <div
               key={`${sel.partidoId}-${idx}`}
-              className="flex items-start justify-between gap-3 px-3.5 py-3 sm:items-center sm:px-4"
+              className="flex flex-col gap-2 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-4"
             >
-              <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
-                <div className="shrink-0 pt-0.5 sm:pt-0">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="shrink-0">
                   <MatchupBadges local={sel.local} visitante={sel.visitante} size="sm" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -334,10 +331,10 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
                       <span>· Pendiente de marcador oficial</span>
                     )}
                   </p>
-                  <div className="mt-2 sm:hidden">
-                    <LegBadge evaluation={ev} />
-                  </div>
                 </div>
+              </div>
+              <div className="flex justify-center sm:hidden">
+                <LegBadge evaluation={ev} />
               </div>
               <div className="hidden shrink-0 sm:block">
                 <LegBadge evaluation={ev} />
@@ -355,9 +352,13 @@ export function ResultadosTab({
   bankrollCurrency = 'USD',
   searchQuery: controlledSearch,
   onSearchQueryChange,
+  onRefreshingChange,
+  refreshTriggerRef,
 }) {
   const [historial, setHistorial] = useState([])
   const [selectedFecha, setSelectedFecha] = useState('')
+  const [dateMenuOpen, setDateMenuOpen] = useState(false)
+  const dateMenuRef = useRef(null)
   const [scoresMap, setScoresMap] = useState(new Map())
   const [loading, setLoading] = useState(true)
   const [loadingScores, setLoadingScores] = useState(false)
@@ -365,7 +366,6 @@ export function ResultadosTab({
   const [internalSearch, setInternalSearch] = useState('')
   const searchQuery = typeof controlledSearch === 'string' ? controlledSearch : internalSearch
   const setSearchQuery = onSearchQueryChange || setInternalSearch
-  const [lastCheckedAt, setLastCheckedAt] = useState(null)
 
   const loadHistorial = async () => {
     setLoading(true)
@@ -389,7 +389,18 @@ export function ResultadosTab({
     loadHistorial()
   }, [])
 
-  const fetchScores = async (fechaIso) => {
+  useEffect(() => {
+    if (!dateMenuOpen) return undefined
+    const onDocClick = (e) => {
+      if (dateMenuRef.current && !dateMenuRef.current.contains(e.target)) {
+        setDateMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', onDocClick)
+    return () => document.removeEventListener('mousedown', onDocClick)
+  }, [dateMenuOpen])
+
+  const fetchScores = useCallback(async (fechaIso) => {
     if (!fechaIso) return
     setLoadingScores(true)
     const compact = fechaIso.replaceAll('-', '')
@@ -428,13 +439,25 @@ export function ResultadosTab({
       }),
     )
     setScoresMap(map)
-    setLastCheckedAt(new Date())
     setLoadingScores(false)
-  }
+  }, [])
 
   useEffect(() => {
     if (selectedFecha) fetchScores(selectedFecha)
-  }, [selectedFecha])
+  }, [selectedFecha, fetchScores])
+
+  useEffect(() => {
+    if (refreshTriggerRef) {
+      refreshTriggerRef.current = () => fetchScores(selectedFecha)
+    }
+    return () => {
+      if (refreshTriggerRef) refreshTriggerRef.current = null
+    }
+  }, [refreshTriggerRef, fetchScores, selectedFecha])
+
+  useEffect(() => {
+    onRefreshingChange?.(loadingScores)
+  }, [loadingScores, onRefreshingChange])
 
   const snapshot = useMemo(
     () => historial.find((h) => h.fecha === selectedFecha) || null,
@@ -554,59 +577,85 @@ export function ResultadosTab({
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="space-y-2.5">
-        <div className="flex min-h-[40px] items-center justify-between gap-3">
-          <div className="min-w-0">
-            {lastCheckedAt ? (
-              <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-emerald-300/90">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-                <span>Verificado ESPN</span>
-                <span className="font-mono-num text-slate-400">
-                  · {lastCheckedAt.toLocaleTimeString('es-VE', {
-                    timeZone: 'America/Caracas',
-                    hour: 'numeric',
-                    minute: '2-digit',
-                  })}
-                </span>
-              </p>
-            ) : <span />}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => fetchScores(selectedFecha)}
-            disabled={loadingScores || !selectedFecha}
-            className="gq-dark-pill gq-tap inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-200 hover:text-[#7DD3FC] disabled:opacity-45"
-            title="Refrescar marcadores oficiales en vivo"
-            aria-label="Actualizar"
-          >
-            <RefreshCw className={`h-4 w-4 ${loadingScores ? 'animate-spin text-[#38BDF8]' : ''}`} />
-          </button>
-        </div>
-
-        {historial.length > 0 && (
-          <div className="relative w-full sm:max-w-xs">
-            <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <select
-              value={selectedFecha}
-              onChange={(e) => setSelectedFecha(e.target.value)}
+      {historial.length > 0 && (() => {
+        const selectedEntry = historial.find((h) => h.fecha === selectedFecha)
+        return (
+          <div ref={dateMenuRef} className="relative mx-auto w-full sm:max-w-xs">
+            <button
+              type="button"
+              onClick={() => setDateMenuOpen((v) => !v)}
+              aria-haspopup="listbox"
+              aria-expanded={dateMenuOpen}
               aria-label="Fecha de auditoría"
-              className="gq-dark-pill font-mono-num w-full appearance-none rounded-2xl py-2.5 pl-10 pr-10 text-[12.5px] font-bold text-white outline-none transition focus:border-[#38BDF8]"
+              className="gq-dark-pill gq-tap flex w-full items-center justify-between gap-2.5 rounded-2xl px-4 py-2.5 text-[12.5px] font-bold text-white transition"
             >
-              {historial.map((h) => (
-                <option key={h.fecha} value={h.fecha} className="bg-[#09090B] text-white">
-                  {h.fecha} · {h.auditado ? 'Auditado' : 'En curso'}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <span className="flex min-w-0 items-center gap-2.5">
+                <CalendarDays className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                <span className="font-mono-num truncate">{selectedFecha || 'Seleccionar fecha'}</span>
+                {selectedEntry && (
+                  <span
+                    className={`shrink-0 text-[11px] font-semibold ${
+                      selectedEntry.auditado ? 'text-emerald-400' : 'text-amber-300'
+                    }`}
+                  >
+                    · {selectedEntry.auditado ? 'Auditado' : 'En curso'}
+                  </span>
+                )}
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                  dateMenuOpen ? 'rotate-180 text-[#38BDF8]' : ''
+                }`}
+              />
+            </button>
+
+            {dateMenuOpen && (
+              <div
+                role="listbox"
+                aria-label="Auditorías disponibles"
+                className="gq-fade-up absolute inset-x-0 top-full z-30 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#09090B] p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.65)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {historial.map((h) => {
+                  const active = h.fecha === selectedFecha
+                  return (
+                    <button
+                      key={h.fecha}
+                      type="button"
+                      role="option"
+                      aria-selected={active}
+                      onClick={() => {
+                        setSelectedFecha(h.fecha)
+                        setDateMenuOpen(false)
+                      }}
+                      className={`gq-tap flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-[12.5px] transition ${
+                        active
+                          ? 'bg-white/[0.1] font-bold text-white'
+                          : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                      }`}
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="font-mono-num">{h.fecha}</span>
+                        <span
+                          className={`text-[11px] font-semibold ${
+                            h.auditado ? 'text-emerald-400' : 'text-amber-300'
+                          }`}
+                        >
+                          · {h.auditado ? 'Auditado' : 'En curso'}
+                        </span>
+                      </span>
+                      {active && <Check className="h-4 w-4 shrink-0 text-[#38BDF8]" />}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        )
+      })()}
 
       {!loading && snapshot && ticketEntries.length > 0 && (
         <div className="space-y-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center justify-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
               { id: 'todos', label: 'Todos', count: statusCounts.todos },
               { id: 'win', label: 'Ganadas', count: statusCounts.win },
