@@ -597,101 +597,189 @@
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "subtitulo": "Selecciones con alta consistencia estadística y sin restricciones de B2B severo.",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 0,
-      "selecciones": []
-    },
-    "combinada1": {
-      "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Estrategia moderada optimizando rendimientos.",
-      "unidades": 0.5,
-      "unidadesUnSoloDeporte": 1,
-      "probConjunta": 70,
+      "probConjunta": 74,
       "selecciones": [
         {
-          "partidoId": "nba-401910205",
+          "partidoId": "nba-401910199",
           "liga": "NBA",
           "local": {
-            "nombre": "Clippers",
-            "corto": "LAC",
-            "color": "#12173F",
-            "secundario": "#C8102E",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-            "record": "6-24"
+            "nombre": "Magic",
+            "corto": "ORL",
+            "color": "#0150B5",
+            "secundario": "#9CA0A3",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+            "record": "16-14"
           },
           "visitante": {
-            "nombre": "76ers",
-            "corto": "PHI",
-            "color": "#1D428A",
-            "secundario": "#E01234",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-            "record": "20-11"
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-27"
           },
-          "mercado": "Menos de (Under) 221.5",
-          "probabilidad": 70,
-          "nota": "Los Clippers acumulan un bajo promedio ofensivo de 108.1 puntos por partido y arrastran el desgaste físico de un B2B tras caer 122-100. Con las ausencias de sus principales generadores de juego, el ritmo de anotación tenderá a ralentizarse.",
-          "riesgo": "Filadelfia posee armas ofensivas lideradas por Maxey que pueden acelerar el paso si la defensa local se desmorona temprano.",
-          "edge": "La línea de 221.5 está ligeramente inflada considerando la anemia ofensiva de los Clippers en sus últimos 10 juegos (1-9)."
+          "mercado": "Magic -8.5",
+          "probabilidad": 74,
+          "nota": "Orlando recibe a unos Bucks en pésimo momento con racha de 9 derrotas y un récord visitante de 1-14, permitiendo 119.9 puntos por encuentro. A pesar de las bajas locales, la defensa del Magic limita a sus rivales a 108.4 puntos en promedio.",
+          "riesgo": "El Magic viene de jugar ayer (B2B) y no contará con Franz Wagner ni Paolo Banchero, lo que limita notablemente su poderío ofensivo habitual.",
+          "edge": "La línea de -8.5 refleja el profundo deterioro de Milwaukee como visitante y su incapacidad para competir fuera de casa, haciendo del spread una opción sólida frente a un rival colapsado."
         }
       ]
     },
+    "combinada1": {
+      "titulo": "Combinada 1 · La Más Segura",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "unidades": 0.5,
+      "unidadesUnSoloDeporte": 1,
+      "probConjunta": 0,
+      "selecciones": []
+    },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Búsqueda de mayor dividendo con control de varianza.",
+      "subtitulo": "Selecciones con cuotas atractivas basadas en análisis de ritmo y contextos de descanso.",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 62,
+      "probConjunta": 49,
       "selecciones": [
         {
-          "partidoId": "nba-401910205",
+          "partidoId": "nba-401910203",
           "liga": "NBA",
           "local": {
-            "nombre": "Clippers",
-            "corto": "LAC",
-            "color": "#12173F",
-            "secundario": "#C8102E",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-            "record": "6-24"
+            "nombre": "Nuggets",
+            "corto": "DEN",
+            "color": "#0E2240",
+            "secundario": "#FEC524",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+            "record": "17-12"
           },
           "visitante": {
-            "nombre": "76ers",
-            "corto": "PHI",
-            "color": "#1D428A",
-            "secundario": "#E01234",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-            "record": "20-11"
+            "nombre": "Pacers",
+            "corto": "IND",
+            "color": "#0C2340",
+            "secundario": "#FFD520",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+            "record": "14-17"
           },
-          "mercado": "Philadelphia 76ers -11.5",
-          "probabilidad": 62,
-          "nota": "La superioridad de los 76ers (20-11) y el pésimo momento de los Clippers (1-9 en sus últimos 10) amplifican la brecha competitiva. Los locales conceden 116.0 puntos por noche y cargan con el factor en contra del back-to-back.",
-          "riesgo": "Un margen de 11.5 puntos es amplio y depende de la intensidad que mantengan los suplentes visitantes durante el último parcial.",
-          "edge": "La diferencia de eficiencia entre ambos conjuntos justifica el riesgo del hándicap largo ante un oponente sumido en racha negativa."
+          "mercado": "Nuggets -11.5",
+          "probabilidad": 69,
+          "nota": "Denver promedia 116.1 puntos con un 49% en tiros de campo y descansa desde hace 2 días. Los Pacers juegan su segundo partido en noches consecutivas (B2B) y no cuentan con figuras clave como Pascal Siakam.",
+          "riesgo": "Un margen de -11.5 puntos es considerable y la defensa de los Nuggets permite 114.6 puntos, lo que abre espacio para que Indiana compita en tramos del encuentro.",
+          "edge": "El cansancio acumulado de Indiana en carretera tras un partido ayer anula su rotación secundaria, facilitando que Denver expanda la ventaja en la segunda mitad."
+        },
+        {
+          "partidoId": "nba-401910206",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "23-8"
+          },
+          "visitante": {
+            "nombre": "Grizzlies",
+            "corto": "MEM",
+            "color": "#5D76A9",
+            "secundario": "#12173F",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+            "record": "22-11"
+          },
+          "mercado": "Lakers -2.5",
+          "probabilidad": 71,
+          "nota": "Los Lakers presentan un récord de 23-8 y 10-5 en casa, promediando 116.7 puntos liderados por la ofensiva de Luka Doncic. Memphis afronta un exigente B2B tras jugar la noche anterior.",
+          "riesgo": "Los Grizzlies marchan con 22-11 y una racha de 3 victorias, mostrando gran solidez defensiva que limita a sus rivales a 108.5 puntos.",
+          "edge": "Con un spread tan corto de -2.5, la localía y el factor descanso (2 días de descanso de LAL frente al B2B de Memphis) inclinatoria la balanza claramente hacia los angelinos."
         }
       ]
     },
     "trampa": [
       {
-        "partidoId": "nba-401910206",
+        "partidoId": "nba-401910200",
         "liga": "NBA",
         "local": {
-          "nombre": "Lakers",
-          "corto": "LAL",
-          "color": "#552583",
-          "secundario": "#FDB927",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-          "record": "23-8"
+          "nombre": "Kings",
+          "corto": "SAC",
+          "color": "#5A2D81",
+          "secundario": "#6A7A82",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+          "record": "4-25"
         },
         "visitante": {
-          "nombre": "Grizzlies",
-          "corto": "MEM",
-          "color": "#5D76A9",
-          "secundario": "#12173F",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-          "record": "22-11"
+          "nombre": "Jazz",
+          "corto": "UTA",
+          "color": "#4E008E",
+          "secundario": "#79A3DC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+          "record": "8-24"
         },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 1.5) con múltiples bajas confirmadas en ambos equipos (2 vs 3 Out)."
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 2.5) con múltiples bajas confirmadas en ambos equipos (3 vs 3 Out)."
+      },
+      {
+        "partidoId": "nba-401910201",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Pistons",
+          "corto": "DET",
+          "color": "#1D428A",
+          "secundario": "#C8102E",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+          "record": "18-13"
+        },
+        "visitante": {
+          "nombre": "Trail Blazers",
+          "corto": "POR",
+          "color": "#E03A3E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+          "record": "17-14"
+        },
+        "motivo": "Filtro automático Anti-Trampa: doble B2B (ambos equipos jugaron ayer), alta fatiga y varianza de rotación."
+      },
+      {
+        "partidoId": "nba-401910202",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Spurs",
+          "corto": "SA",
+          "color": "#000000",
+          "secundario": "#C4CED4",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "record": "27-6"
+        },
+        "visitante": {
+          "nombre": "Hawks",
+          "corto": "ATL",
+          "color": "#C8102E",
+          "secundario": "#FDB927",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+          "record": "18-12"
+        },
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 4.5) con múltiples bajas confirmadas en ambos equipos (2 vs 4 Out)."
+      },
+      {
+        "partidoId": "nba-401910204",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Warriors",
+          "corto": "GS",
+          "color": "#FDB927",
+          "secundario": "#1D428A",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+          "record": "15-16"
+        },
+        "visitante": {
+          "nombre": "Timberwolves",
+          "corto": "MIN",
+          "color": "#266092",
+          "secundario": "#79BC43",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+          "record": "21-11"
+        },
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 1.5) con múltiples bajas confirmadas en ambos equipos (3 vs 3 Out)."
       }
     ],
     "estadoAnalisis": "completo"
@@ -700,7 +788,100 @@
     "cintillo": "COMBINADO MULTI-DEPORTE",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "nba-401910196",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Cavaliers",
+          "corto": "CLE",
+          "color": "#860038",
+          "secundario": "#BC945C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+          "record": "14-17"
+        },
+        "visitante": {
+          "nombre": "Wizards",
+          "corto": "WSH",
+          "color": "#E31837",
+          "secundario": "#002B5C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+          "record": "12-20"
+        },
+        "mercado": "Cavaliers -10.5",
+        "probabilidad": 76
+      },
+      {
+        "partidoId": "nba-401910197",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Heat",
+          "corto": "MIA",
+          "color": "#98002E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+          "record": "20-11"
+        },
+        "visitante": {
+          "nombre": "Hornets",
+          "corto": "CHA",
+          "color": "#008CA8",
+          "secundario": "#1D1060",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+          "record": "12-18"
+        },
+        "mercado": "Heat -10.5",
+        "probabilidad": 72
+      },
+      {
+        "partidoId": "nba-401910199",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Magic",
+          "corto": "ORL",
+          "color": "#0150B5",
+          "secundario": "#9CA0A3",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+          "record": "16-14"
+        },
+        "visitante": {
+          "nombre": "Bucks",
+          "corto": "MIL",
+          "color": "#00471B",
+          "secundario": "#EEE1C6",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+          "record": "5-27"
+        },
+        "mercado": "Magic ML",
+        "probabilidad": 78
+      },
+      {
+        "partidoId": "nba-401910205",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Clippers",
+          "corto": "LAC",
+          "color": "#12173F",
+          "secundario": "#C8102E",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+          "record": "6-24"
+        },
+        "visitante": {
+          "nombre": "76ers",
+          "corto": "PHI",
+          "color": "#1D428A",
+          "secundario": "#E01234",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+          "record": "20-11"
+        },
+        "mercado": "76ers -9.5",
+        "probabilidad": 75
+      }
+    ]
   },
   "parleySonadorCombinado": {
     "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
