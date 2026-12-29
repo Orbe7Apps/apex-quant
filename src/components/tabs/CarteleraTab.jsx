@@ -244,7 +244,7 @@ export function CarteleraTab({
       if (changed.size > 0) {
         setFlashIds(changed)
         window.clearTimeout(flashTimerRef.current)
-        flashTimerRef.current = window.setTimeout(() => setFlashIds(new Set()), 720)
+        flashTimerRef.current = window.setTimeout(() => setFlashIds(new Set()), 950)
       }
     }
     setNowMs(Date.now())
