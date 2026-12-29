@@ -194,13 +194,16 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
   }, [calibracion.auditorias, filtro])
 
   const kpis = useMemo(() => {
-    const totalMuestra = marketData.reduce((s, m) => s + (m.muestra || 0), 0)
-    const aciertosEst = marketData.reduce(
-      (s, m) => s + (m.acierto / 100) * (m.muestra || 0),
-      0,
-    )
+    const hasAnyReal = Object.keys(realesMap).length > 0
+    const source = hasAnyReal ? marketData.filter((m) => m.esReal) : marketData
+    const totalMuestra = source.reduce((s, m) => s + (m.muestra || 0), 0)
+    const aciertosEst = source.reduce((s, m) => {
+      const realEntry = realesMap[`${m.deporte}|${m.mercado}`]
+      if (realEntry && Number.isFinite(realEntry.wins)) return s + realEntry.wins
+      return s + (m.acierto / 100) * (m.muestra || 0)
+    }, 0)
     const aciertoGlobal = totalMuestra > 0 ? (aciertosEst / totalMuestra) * 100 : 0
-    const mejor = marketData.reduce(
+    const mejor = source.reduce(
       (best, m) => (!best || m.acierto > best.acierto ? m : best),
       null,
     )
@@ -210,7 +213,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
     const roiPct = uInicial > 0 ? ((uFinal - uInicial) / uInicial) * 100 : 0
     const unidadesNetas = uFinal - uInicial
 
-    // Acierto vs Fallo total para el donut
+    // Acierto vs Fallo total para el donut (estrictamente real)
     const aciertosRound = Math.round(aciertosEst)
     const fallosRound = Math.max(0, totalMuestra - aciertosRound)
 
@@ -245,8 +248,9 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
       aciertosRound,
       fallosRound,
       antiEscudoPct,
+      soloReales: hasAnyReal,
     }
-  }, [marketData, calibracion.evolucionBankroll, calibracion.radarDeportes, filtro])
+  }, [marketData, realesMap, calibracion.evolucionBankroll, calibracion.radarDeportes, filtro])
 
   const donutData = useMemo(() => {
     return [
@@ -257,36 +261,43 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
 
   const sportBreakdown = useMemo(() => {
     return ['Fútbol', 'NBA', 'Baseball'].map((dep) => {
-      const items = calibracion.aciertoPorMercado.filter((m) =>
-        dep === 'Baseball'
-          ? m.deporte === 'Baseball' || m.deporte === 'LVBP'
-          : m.deporte === dep,
-      )
-      const muestra = items.reduce((s, m) => s + (m.muestra || 0), 0)
-      const acierto =
-        muestra > 0
-          ? items.reduce((s, m) => s + m.acierto * (m.muestra || 0), 0) / muestra
-          : 0
-      const realCount = items.filter((m) =>
-        Boolean(realesMap[`${dep}|${m.mercado}`] || realesMap[`${m.deporte}|${m.mercado}`]),
-      ).length
-      const origen =
-        items.length === 0
-          ? 'sin'
-          : realCount === items.length
-            ? 'real'
-            : realCount === 0
-              ? 'base'
-              : 'mixto'
+      const realItems = Object.values(realesMap).filter((r) => {
+        const rDep = r?.deporte === 'LVBP' ? 'Baseball' : r?.deporte
+        return rDep === dep && Number(r?.total) > 0
+      })
+      if (realItems.length > 0) {
+        const muestra = realItems.reduce((s, r) => s + Number(r.total || 0), 0)
+        const wins = realItems.reduce((s, r) => s + Number(r.wins || 0), 0)
+        const acierto = muestra > 0 ? (wins / muestra) * 100 : 0
+        return {
+          deporte: dep,
+          acierto: Number(acierto.toFixed(1)),
+          muestra,
+          origen: 'real',
+          color: SPORT_COLORS[dep],
+        }
+      }
       return {
         deporte: dep,
-        acierto: Number(acierto.toFixed(1)),
-        muestra,
-        origen,
+        acierto: 0,
+        muestra: 0,
+        origen: 'sin',
         color: SPORT_COLORS[dep],
       }
     })
-  }, [calibracion.aciertoPorMercado, realesMap])
+  }, [realesMap])
+
+  const radarData = useMemo(() => {
+    const bySport = Object.fromEntries(sportBreakdown.map((s) => [s.deporte, s]))
+    return (calibracion.radarDeportes || []).map((row) => {
+      if (String(row.metrica || '').toLowerCase() !== 'acierto') return row
+      return {
+        ...row,
+        Fútbol: bySport['Fútbol']?.muestra > 0 ? Math.round(bySport['Fútbol'].acierto) : row.Fútbol,
+        NBA: bySport.NBA?.muestra > 0 ? Math.round(bySport.NBA.acierto) : row.NBA,
+      }
+    })
+  }, [calibracion.radarDeportes, sportBreakdown])
 
   const ticketRates = useMemo(() => {
     const auds = calibracion.auditorias || []
@@ -842,7 +853,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart
-                data={calibracion.radarDeportes}
+                data={radarData}
                 outerRadius="60%"
                 cy="50%"
                 margin={{ top: 14, right: 16, bottom: 8, left: 16 }}

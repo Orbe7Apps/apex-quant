@@ -73,13 +73,51 @@ function evaluateSelection(sel, scoreInfo) {
   const a1 = scoreInfo.firstHalfVisitante
   const has1H = Number.isFinite(h1) && Number.isFinite(a1)
 
-  const matchesToken = (full, short) => {
-    if (full && m.includes(full)) return true
-    if (short && new RegExp(`\\b${short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(m)) return true
+  const matchesIn = (haystack, full, short) => {
+    if (!haystack) return false
+    if (full && haystack.includes(full)) return true
+    if (full) {
+      const tokens = full.split(/\s+/).filter((t) => t.length >= 4)
+      if (tokens.some((t) => haystack.includes(t))) return true
+    }
+    if (short) {
+      const esc = short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      if (new RegExp(`\\b${esc}\\b`, 'i').test(haystack)) return true
+      if (short.length === 3 && (short.endsWith('s') || short.endsWith('w') || short.endsWith('k') || short.endsWith('p'))) {
+        const two = short.slice(0, 2)
+        if (new RegExp(`\\b${two}\\b`, 'i').test(haystack)) return true
+      }
+    }
     return false
   }
-  const hasLocal = matchesToken(localName, localShort)
-  const hasVisit = matchesToken(visitName, visitShort)
+  let hasLocal = matchesIn(m, localName, localShort)
+  let hasVisit = matchesIn(m, visitName, visitShort)
+  if (!hasLocal && !hasVisit) {
+    const extra = String(`${sel.nota || ''} ${sel.edge || ''}`).toLowerCase()
+    const firstPos = (haystack, full, short) => {
+      let best = Infinity
+      if (full && full.length >= 3) {
+        const i = haystack.indexOf(full)
+        if (i !== -1 && i < best) best = i
+      }
+      if (full) {
+        for (const t of full.split(/\s+/).filter((x) => x.length >= 4)) {
+          const i = haystack.indexOf(t)
+          if (i !== -1 && i < best) best = i
+        }
+      }
+      if (short) {
+        const esc = short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        const mShort = haystack.match(new RegExp(`\\b${esc}\\b`, 'i'))
+        if (mShort && mShort.index < best) best = mShort.index
+      }
+      return best
+    }
+    const pL = firstPos(extra, localName, localShort)
+    const pV = firstPos(extra, visitName, visitShort)
+    if (pL < Infinity && pL < pV) hasLocal = true
+    else if (pV < Infinity && pV < pL) hasVisit = true
+  }
 
   // BTTS / Ambos anotan
   if (m.includes('btts') || m.includes('ambos anotan')) {
@@ -150,8 +188,9 @@ function evaluateSelection(sel, scoreInfo) {
     }
   }
 
-  // Spread / Hándicap (ej. "San Antonio Spurs -1.5 (1H)", "Miami Heat -7.5", "Wizards +4.5")
-  const spreadMatch = m.match(/([+-]\d+(?:\.\d+)?)/)
+  // Spread / Hándicap (ej. "San Antonio Spurs -1.5 (1H)", "1H Spread -5.5", "OKC -12.5")
+  const mNoOdds = m.replace(/\([+-]\d{3,4}\)/g, '')
+  const spreadMatch = mNoOdds.match(/([+-]\d+(?:\.\d+)?)/)
   if (spreadMatch && (hasLocal || hasVisit) && !m.includes('más de') && !m.includes('mas de') && !m.includes('menos de')) {
     const line = Number(spreadMatch[1])
     if (Number.isFinite(line) && Math.abs(line) < 60) {

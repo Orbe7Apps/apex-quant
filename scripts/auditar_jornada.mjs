@@ -213,22 +213,58 @@ function detectPickedSide(textN, sel) {
   const localShort = norm(sel.local?.corto || '')
   const visShort = norm(sel.visitante?.corto || '')
 
-  const matchesTeam = (name, corto) => {
-    if (name && name.length >= 3 && textN.includes(name)) return true
+  const matchesIn = (haystack, name, corto) => {
+    if (!haystack) return false
+    if (name && name.length >= 3 && haystack.includes(name)) return true
     if (name) {
       const tokens = name.split(/\s+/).filter((t) => t.length >= 4)
-      if (tokens.some((t) => textN.includes(t))) return true
+      if (tokens.some((t) => haystack.includes(t))) return true
     }
-    if (corto && corto.length >= 2 && new RegExp(`\\b${corto}\\b`, 'i').test(textN)) return true
+    if (corto && corto.length >= 2) {
+      if (new RegExp(`\\b${corto}\\b`, 'i').test(haystack)) return true
+      // Alias cortos comunes (ej. SA vs SAS, GS vs GSW, NY vs NYK, NO vs NOP)
+      if (corto.length === 3 && (corto.endsWith('s') || corto.endsWith('w') || corto.endsWith('k') || corto.endsWith('p'))) {
+        const two = corto.slice(0, 2)
+        if (new RegExp(`\\b${two}\\b`, 'i').test(haystack)) return true
+      }
+    }
     return false
   }
 
-  const hasL = matchesTeam(localName, localShort)
-  const hasV = matchesTeam(visName, visShort)
+  const hasL = matchesIn(textN, localName, localShort)
+  const hasV = matchesIn(textN, visName, visShort)
   if (hasL && !hasV) return 'local'
   if (hasV && !hasL) return 'visitante'
   if (/\b1x\b/.test(textN)) return 'local'
   if (/\bx2\b/.test(textN)) return 'visitante'
+
+  // Respaldo: cuando mercado omite el equipo (ej. "1H Spread -5.5"), buscar en nota/edge
+  const extraN = norm(`${sel.nota || ''} ${sel.edge || ''}`)
+  if (extraN.trim()) {
+    const firstPos = (haystack, name, corto) => {
+      let best = Infinity
+      if (name && name.length >= 3) {
+        const i = haystack.indexOf(name)
+        if (i !== -1 && i < best) best = i
+      }
+      if (name) {
+        for (const t of name.split(/\s+/).filter((x) => x.length >= 4)) {
+          const i = haystack.indexOf(t)
+          if (i !== -1 && i < best) best = i
+        }
+      }
+      if (corto && corto.length >= 2) {
+        const m = haystack.match(new RegExp(`\\b${corto}\\b`, 'i'))
+        if (m && m.index < best) best = m.index
+      }
+      return best
+    }
+    const pL = firstPos(extraN, localName, localShort)
+    const pV = firstPos(extraN, visName, visShort)
+    if (pL < Infinity && pV === Infinity) return 'local'
+    if (pV < Infinity && pL === Infinity) return 'visitante'
+    if (pL < Infinity && pV < Infinity && pL !== pV) return pL < pV ? 'local' : 'visitante'
+  }
   return null
 }
 
@@ -325,6 +361,19 @@ export function evaluateSelection(sel, score) {
       if (res) return { status: res, earlyPayout: false, bucket: 'Goles +1.5', deporte: depLabel }
     }
 
+    // Hándicap Asiático / Spread en fútbol (ej. "Brighton +0.5", "Benfica -1.0")
+    const socNoOdds = textN.replace(/\([+-]\d{3,4}\)/g, '')
+    const socSpread = socNoOdds.match(/(?:^|\s)([+-](?:0|1|2|3)(?:\.(?:0|25|5|75))?)(?:\s|$|\))/)
+    if (socSpread && side && !hasTotal && !hasDoubleChance) {
+      const line = Number(socSpread[1])
+      if (Number.isFinite(line) && Math.abs(line) <= 4) {
+        const margin = side === 'local' ? sL - sV : sV - sL
+        const adj = margin + line
+        const status = adj > 0 ? 'win' : adj < 0 ? 'loss' : 'push'
+        return { status, earlyPayout: false, bucket: line === 0 ? 'DNB' : '1X / X2', deporte: depLabel }
+      }
+    }
+
     if (hasWin || side) {
       if (side === 'local') {
         const win = sL > sV || paLocal
@@ -347,14 +396,17 @@ export function evaluateSelection(sel, score) {
       if (res) return { status: res, earlyPayout: false, bucket: is1H ? '1H (1ra Mitad)' : 'Under/Over', deporte: depLabel }
     }
 
-    // Spread / Hándicap
-    const spreadMatch = textN.match(/([+-]\d+(?:\.\d+)?)/)
+    // Spread / Hándicap (ignorar cuotas americanas entre paréntesis como (-217))
+    const nbaNoOdds = textN.replace(/\([+-]\d{3,4}\)/g, '')
+    const spreadMatch = nbaNoOdds.match(/([+-]\d+(?:\.\d+)?)/)
     if (spreadMatch && side) {
       const line = Number(spreadMatch[1])
-      const margin = side === 'local' ? sL - sV : sV - sL
-      const adj = margin + line
-      const status = adj > 0 ? 'win' : adj < 0 ? 'loss' : 'push'
-      return { status, earlyPayout: false, bucket: is1H ? '1H (1ra Mitad)' : 'Spread', deporte: depLabel }
+      if (Number.isFinite(line) && Math.abs(line) < 60) {
+        const margin = side === 'local' ? sL - sV : sV - sL
+        const adj = margin + line
+        const status = adj > 0 ? 'win' : adj < 0 ? 'loss' : 'push'
+        return { status, earlyPayout: false, bucket: is1H ? '1H (1ra Mitad)' : 'Spread', deporte: depLabel }
+      }
     }
 
     // ML / Gana
@@ -589,6 +641,46 @@ export async function auditarPendientes({ historial, calibracion, feeds, fechaHo
       ...sgpRes.details,
     ]
     updateRealMarketStats(calibracion, allLegs)
+    const ticketList = [
+      snapshot.futbol?.dobleSegura,
+      snapshot.futbol?.combinada1,
+      snapshot.futbol?.combinada2,
+      snapshot.nba?.dobleSegura,
+      snapshot.nba?.combinada1,
+      snapshot.nba?.combinada2,
+      snapshot.parleySonador,
+      snapshot.parleySonadorCombinado,
+    ].filter((t) => t?.selecciones?.length > 0)
+    let netUnits = 0
+    let gradedTickets = 0
+    for (const tk of ticketList) {
+      const units = Number(tk.unidades) || 0
+      if (units <= 0) continue
+      const evs = tk.selecciones.map((sel) => evaluateSelection(sel, scoresMap.get(sel.partidoId)))
+      if (evs.some((e) => e.status === 'unknown')) continue
+      gradedTickets += 1
+      if (evs.some((e) => e.status === 'loss')) {
+        netUnits -= units
+      } else if (evs.every((e) => e.status === 'win' || e.status === 'push')) {
+        if (evs.every((e) => e.status === 'push')) continue
+        const p = Number(tk.probConjunta)
+        const fairDec = Number.isFinite(p) && p > 5 && p < 95 ? 100 / p : 1.9
+        netUnits += units * Math.max(0.25, Math.min(8, fairDec - 1))
+      }
+    }
+    if (gradedTickets > 0) {
+      const serie = Array.isArray(calibracion.evolucionBankroll) ? [...calibracion.evolucionBankroll] : []
+      const last = serie.at(-1) || { bankroll: 13000, unidades: 100 }
+      const nextU = Number((Number(last.unidades || 100) + netUnits).toFixed(2))
+      const factor = last.unidades > 0 ? last.bankroll / last.unidades : 130
+      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+      const dm = String(snapshot.fecha || '').match(/^(\d{4})-(\d{2})-(\d{2})$/)
+      const fechaShort = dm ? `${dm[3]} ${months[Number(dm[2]) - 1] || dm[2]}` : String(snapshot.fecha || '')
+      if (!serie.some((pt) => pt.fecha === fechaShort)) {
+        serie.push({ fecha: fechaShort, bankroll: Math.round(nextU * factor), unidades: nextU })
+        calibracion.evolucionBankroll = serie.slice(-20)
+      }
+    }
 
     // 2. Gemini SOLO redacta el ajuste táctico usando los resultados YA calculados en código
     let ajuste = 'Ajuste registrado con resultados reales verificados (sin respuesta IA).'
