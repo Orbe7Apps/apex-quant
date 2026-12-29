@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-29T12:57:52.883Z",
+  "actualizadoEn": "2026-12-29T15:32:06.805Z",
   "jornada": "2026-12-29",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
@@ -31,7 +31,7 @@
       },
       "contexto": "Estádio Municipal de Rio Maior · Récord 2-5-8 vs 4-5-6",
       "filtro": "aprobado",
-      "linea": "FCF +155 · O/U 2.5 · 1X 1.53 · X2 1.43"
+      "linea": "FCF +150 · O/U 2.5 · 1X 1.55 · X2 1.41"
     },
     {
       "id": "futbol-401879190",
@@ -59,7 +59,7 @@
       },
       "contexto": "The MKM Stadium · Récord 6-7-4 vs 7-6-4",
       "filtro": "aprobado",
-      "linea": "LEE -125 · O/U 2.5 · 1X 2.04 · X2 1.2"
+      "linea": "LEE -115 · O/U 2.5 · 1X 2 · X2 1.21"
     },
     {
       "id": "futbol-401879186",
@@ -87,7 +87,7 @@
       },
       "contexto": "Tottenham Hotspur Stadium · Récord 6-5-6 vs 10-3-4",
       "filtro": "aprobado",
-      "linea": "BHA +125 · O/U 2.5 · 1X 1.66 · X2 1.38"
+      "linea": "BHA +130 · O/U 2.5 · 1X 1.65 · X2 1.38"
     },
     {
       "id": "futbol-401879192",
@@ -114,8 +114,8 @@
         "record": "10-4-3"
       },
       "contexto": "Hill Dickinson Stadium · Récord 4-6-7 vs 10-4-3",
-      "filtro": "trampa",
-      "linea": "MNC -160 · O/U 2.5 · 1X 2.37 · X2 1.17"
+      "filtro": "aprobado",
+      "linea": "MNC -160 · O/U 2.5 · 1X 2.33 · X2 1.17"
     },
     {
       "id": "futbol-401885350",
@@ -143,7 +143,7 @@
       },
       "contexto": "Estádio da Luz · Récord 13-1-1 vs 10-3-2",
       "filtro": "aprobado",
-      "linea": "SLB -150 · O/U 2.5 · 1X 1.2 · X2 2.22"
+      "linea": "SLB -145 · O/U 2.5 · 1X 1.2 · X2 2.18"
     },
     {
       "id": "nba-401910211",
@@ -198,8 +198,8 @@
         "record": "17-14"
       },
       "contexto": "Spectrum Center · Récord 13-18 vs 17-14",
-      "filtro": "trampa",
-      "linea": "CHA -1.5 · O/U 204.5"
+      "filtro": "aprobado",
+      "linea": "CHA -1.5 · O/U 203.5"
     },
     {
       "id": "nba-401910213",
@@ -227,7 +227,7 @@
       },
       "contexto": "Gainbridge Fieldhouse · Récord 14-18 vs 6-25",
       "filtro": "aprobado",
-      "linea": "IND -6.5 · O/U 224.5"
+      "linea": "IND -7.5 · O/U 224.5"
     },
     {
       "id": "nba-401910214",
@@ -255,7 +255,7 @@
       },
       "contexto": "American Airlines Center · Récord 19-11 vs 20-12",
       "filtro": "aprobado",
-      "linea": "MIA -1.5 · O/U 233.5"
+      "linea": "MIA -1.5 · O/U 232.5"
     },
     {
       "id": "nba-401910215",
@@ -282,7 +282,7 @@
         "record": "28-6"
       },
       "contexto": "FedExForum · Récord 22-12 vs 28-6",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "SA -4.5 · O/U 217.5"
     },
     {
@@ -311,7 +311,7 @@
       },
       "contexto": "Paycom Center · Récord 18-14 vs 5-28",
       "filtro": "aprobado",
-      "linea": "OKC -12.5 · O/U 225.5"
+      "linea": "OKC -12.5 · O/U 226.5"
     },
     {
       "id": "nba-401910217",
@@ -339,7 +339,7 @@
       },
       "contexto": "Moda Center · Récord 17-15 vs 12-20",
       "filtro": "aprobado",
-      "linea": "POR -6.5 · O/U 221.5"
+      "linea": "POR -8.5 · O/U 221.5"
     },
     {
       "id": "nba-401910218",
@@ -367,7 +367,7 @@
       },
       "contexto": "Golden 1 Center · Récord 4-26 vs 21-11",
       "filtro": "aprobado",
-      "linea": "PHI -8.5 · O/U 227.5"
+      "linea": "PHI -9.5 · O/U 228.5"
     },
     {
       "id": "nba-401910219",
