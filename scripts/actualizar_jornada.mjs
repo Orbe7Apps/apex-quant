@@ -1410,9 +1410,9 @@ async function run() {
   if (yesterdayNbaTeams.size > 0) {
     console.log(`   NBA B2B detectados (jugaron ayer): ${Array.from(yesterdayNbaTeams).join(', ')}`)
   }
-  const isAuditOnlyWindow = clock.horaNum >= 2 && clock.horaNum <= 5
+  const isAuditOnlyWindow = clock.horaNum >= 22 || clock.horaNum < 6
   if (isAuditOnlyWindow) {
-    console.log('🛡️ Ventana de auditoría (3:00 AM VET): solo se guarda calibración/historial sin llamar a The Odds API ni emitir boletos del día nuevo.')
+    console.log('🛡️ Ventana de auditoría nocturna (10:00 PM – 5:59 AM VET): solo se guarda calibración/historial sin llamar a The Odds API ni emitir boletos del día nuevo.')
     const auditOnly = {
       ...(previousData || {}),
       actualizadoEn: clock.nowIso,
