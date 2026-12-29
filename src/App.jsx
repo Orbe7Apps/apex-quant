@@ -559,6 +559,7 @@ export default function App() {
                   bankrollCurrency={prefs.bankrollCurrency}
                   theme={prefs.theme}
                   onToast={showToast}
+                  auditorias={data.calibracion?.auditorias}
                   searchQuery={searchQuery}
                   onSearchQueryChange={setSearchQuery}
                   onRefreshingChange={setResultadosRefreshing}

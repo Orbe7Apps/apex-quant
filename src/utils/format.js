@@ -145,3 +145,31 @@ export function formatUpdatedAt(isoString) {
     return isoString
   }
 }
+
+export function computeActiveStreaks(auditorias) {
+  if (!Array.isArray(auditorias) || auditorias.length === 0) return []
+  const sorted = [...auditorias].sort((a, b) =>
+    String(b?.fecha || '').localeCompare(String(a?.fecha || '')),
+  )
+  const defs = [
+    { key: 'dobleSegura', label: 'Doble Segura' },
+    { key: 'combinada1', label: 'Comb. 1' },
+    { key: 'combinada2', label: 'Comb. 2' },
+    { key: 'sonador', label: 'Múltiple' },
+    { key: 'sgp', label: 'SGP' },
+  ]
+  const out = []
+  for (const d of defs) {
+    let count = 0
+    for (const row of sorted) {
+      const val = String(row?.[d.key] || '').trim().toLowerCase()
+      if (!val || val.includes('sin jugada') || val.includes('pendiente')) continue
+      if (val.startsWith('acertada')) count += 1
+      else break
+    }
+    if (count >= 2) {
+      out.push({ key: d.key, label: d.label, count })
+    }
+  }
+  return out.sort((a, b) => b.count - a.count)
+}

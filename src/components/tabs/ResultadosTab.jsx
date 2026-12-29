@@ -12,7 +12,7 @@ import {
   Share2,
 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
-import { formatStakeAmount } from '../../utils/format'
+import { formatStakeAmount, computeActiveStreaks } from '../../utils/format'
 import { normalizeSearchText, buildMatchSearchIndex } from '../../utils/teamSearch'
 import { shareDailyResultsAsImage } from '../../utils/shareTicket'
 
@@ -354,6 +354,7 @@ export function ResultadosTab({
   bankrollCurrency = 'USD',
   theme = 'dark',
   onToast,
+  auditorias = [],
   searchQuery: controlledSearch,
   onSearchQueryChange,
   onRefreshingChange,
@@ -588,6 +589,11 @@ export function ResultadosTab({
     })
   }, [ticketEntries, statusFiltro, searchQuery])
 
+  const activeStreaks = useMemo(() => computeActiveStreaks(auditorias), [auditorias])
+  const topStreakLabel = activeStreaks.length > 0
+    ? `${activeStreaks[0].label} · ${activeStreaks[0].count} seguidas`
+    : null
+
   const handleShareDaily = async (format) => {
     if (sharingDaily || !ticketEntries.length) return
     const selectedEntry = historial.find((h) => h.fecha === selectedFecha)
@@ -600,6 +606,7 @@ export function ResultadosTab({
         tickets: ticketEntries,
         theme,
         format,
+        streakLabel: topStreakLabel,
       })
       if (res?.ok) {
         onToast?.(res.mode === 'share' ? 'Resumen listo para compartir' : 'Resumen descargado')
@@ -780,6 +787,25 @@ export function ResultadosTab({
               )
             })}
           </div>
+          {activeStreaks.length > 0 && (
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              {activeStreaks.slice(0, 2).map((s) => (
+                <span
+                  key={s.key}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10.5px] font-bold tracking-wide ${
+                    theme === 'light'
+                      ? 'border-emerald-600/25 bg-emerald-500/10 text-emerald-700'
+                      : 'border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
+                  }`}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span>
+                    Racha {s.label} · {s.count} seguidas
+                  </span>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

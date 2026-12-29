@@ -170,6 +170,7 @@ export async function shareDailyResultsAsImage({
   tickets = [],
   theme = 'dark',
   format = 'card',
+  streakLabel = null,
 }) {
   if (!Array.isArray(tickets) || tickets.length === 0) {
     return { ok: false, reason: 'empty' }
@@ -289,6 +290,28 @@ export async function shareDailyResultsAsImage({
   ctx.font = '800 40px Inter, system-ui, -apple-system, sans-serif'
   ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF'
   ctx.fillText('Balance del día', innerX + 4, cardTop + 148)
+
+  if (streakLabel) {
+    ctx.font = '700 17px Inter, system-ui, -apple-system, sans-serif'
+    const sText = fitText(ctx, streakLabel, 390)
+    const sw = ctx.measureText(sText).width + 48
+    const sx = W - innerX - sw
+    const sy = cardTop + 148
+    roundRect(ctx, sx, sy - 20, sw, 40, 20)
+    ctx.fillStyle = isLight ? 'rgba(16,185,129,0.12)' : 'rgba(16,185,129,0.14)'
+    ctx.fill()
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = 'rgba(16,185,129,0.38)'
+    ctx.stroke()
+
+    ctx.beginPath()
+    ctx.arc(sx + 20, sy, 5, 0, Math.PI * 2)
+    ctx.fillStyle = '#10B981'
+    ctx.fill()
+
+    ctx.fillStyle = isLight ? '#047857' : '#6EE7B7'
+    ctx.fillText(sText, sx + 34, sy + 1)
+  }
 
   ctx.font = '500 21px Inter, system-ui, -apple-system, sans-serif'
   ctx.fillStyle = isLight ? '#475569' : '#94A3B8'
