@@ -1967,42 +1967,22 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 {sortedEvs.map((ev, i) => {
                   const isAway = ev.side === 'away'
                   const isRed = ev.kind === 'red'
-                  const isOg = ev.kind === 'og'
-                  const isPen = ev.kind === 'pen'
                   const teamAbbr = isAway ? (visitante?.corto || 'VIS') : (local?.corto || 'LOC')
                   const nameColor = isRed ? '#FDA4AF' : isAway ? awayGlow : homeGlow
                   return (
                     <div
                       key={`hdr-ev-${i}`}
-                      className="flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5"
+                      className="flex max-w-full items-center justify-center gap-x-1.5"
                     >
                       <span className="shrink-0 font-mono-num text-[10px] text-slate-400">
                         {ev.minute}
                       </span>
-                      {isRed ? (
-                        <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" title="Tarjeta roja" aria-label="Roja" />
-                      ) : (
-                        <SoccerBallIcon
-                          className={`h-3 w-3 shrink-0 ${isOg ? 'text-rose-400' : 'text-emerald-400'}`}
-                        />
+                      {isRed && (
+                        <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" aria-hidden="true" />
                       )}
                       <span className="truncate font-semibold leading-tight" style={{ color: nameColor }}>
                         {ev.player}
-                        {isPen && <span className="ml-1 font-mono-num text-[9px] font-bold text-slate-400">(P)</span>}
-                        {isOg && <span className="ml-1 font-mono-num text-[9px] font-bold text-rose-400">(AG)</span>}
                       </span>
-                      {ev.assist && (
-                        <span
-                          className="inline-flex min-w-0 items-center gap-0.5 text-[9.5px] font-medium text-slate-400"
-                          title={`Asistencia: ${ev.assist}`}
-                        >
-                          <svg viewBox="0 0 16 16" className="h-2.5 w-2.5 shrink-0 text-sky-400/90" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M3 10.5c1.5-4 5.5-5.5 9.5-4" />
-                            <path d="M10.5 4.2 13 6.6l-2.6 2.1" />
-                          </svg>
-                          <span className="truncate">{ev.assist}</span>
-                        </span>
-                      )}
                       <span className="shrink-0 font-mono-num text-[9px] font-bold uppercase tracking-wide text-slate-500">
                         {teamAbbr}
                       </span>
@@ -2809,6 +2789,58 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               null
 
             const cleanJersey = (j) => String(j || '').replace(/^#+/, '').trim()
+            const normName = (s) =>
+              String(s || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim()
+            const matchEventName = (evName, pl) => {
+              const e = normName(evName)
+              if (!e) return false
+              const full = normName(pl.name)
+              const short = normName(pl.shortName)
+              if (full && (e === full || e.includes(full) || full.includes(e))) return true
+              const eLast = e.split(/\s+/).pop()
+              const fLast = full.split(/\s+/).pop()
+              if (eLast && fLast && eLast.length >= 4 && eLast === fLast) return true
+              if (short && short.length >= 4 && e.includes(short)) return true
+              return false
+            }
+            const getPlayerMatchIcons = (pl) => {
+              if (activeTeam.isProjected || isBasketSport) return { goals: 0, assists: 0, reds: 0 }
+              const getStatVal = (name) => {
+                const st = pl.stats?.find((x) => x.name === name)
+                const n = Number(st?.value)
+                return Number.isFinite(n) ? n : 0
+              }
+              let goals = getStatVal('totalGoals')
+              let assists = getStatVal('goalAssists')
+              let reds = getStatVal('redCards')
+              const teamEvs = (liveStats?.keyEvents || []).filter((ev) => ev.side === activeTeam.side)
+              if (teamEvs.length > 0) {
+                const evGoals = teamEvs.filter(
+                  (ev) => (ev.kind === 'goal' || ev.kind === 'pen') && matchEventName(ev.player, pl),
+                ).length
+                const evAssists = teamEvs.filter(
+                  (ev) => ev.assist && matchEventName(ev.assist, pl),
+                ).length
+                const evReds = teamEvs.filter(
+                  (ev) => ev.kind === 'red' && matchEventName(ev.player, pl),
+                ).length
+                goals = Math.max(goals, evGoals)
+                assists = Math.max(assists, evAssists)
+                reds = Math.max(reds, evReds)
+              }
+              return { goals, assists, reds }
+            }
+            const badgeSurface = isLightTheme ? 'bg-white ring-1 ring-slate-900/10' : 'bg-[#0C1017] ring-1 ring-white/15'
+            const AssistIcon = ({ className = 'h-2.5 w-2.5' }) => (
+              <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 10.5c1.5-4 5.5-5.5 9.5-4" />
+                <path d="M10.5 4.2 13 6.6l-2.6 2.1" />
+              </svg>
+            )
 
             return (
               <div className={modalTabExiting ? 'gq-fade-out space-y-4' : 'gq-fade-up space-y-4'}>
@@ -2876,6 +2908,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         {row.map((pl) => {
                           const isSel = selectedPlayer?.id === pl.id
                           const jerseyNum = cleanJersey(pl.jersey)
+                          const icons = getPlayerMatchIcons(pl)
                           return (
                             <button
                               key={pl.id}
@@ -2883,18 +2916,44 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               onClick={() => setSelectedPlayerId(pl.id)}
                               className="gq-tap group flex w-[64px] flex-col items-center gap-1 focus:outline-none"
                             >
-                              <span
-                                className="flex h-10 w-10 items-center justify-center rounded-full font-mono-num text-[13px] font-black transition-all"
-                                style={{
-                                  color: '#FFFFFF',
-                                  backgroundColor: isSel ? teamColor : `${teamColor}DD`,
-                                  boxShadow: isSel
-                                    ? `0 0 0 2px ${isLightTheme ? '#FFFFFF' : '#000000'}, 0 0 0 4px ${teamColor}, 0 0 18px ${teamColor}66`
-                                    : '0 4px 12px rgba(0,0,0,0.28)',
-                                  transform: isSel ? 'scale(1.08)' : 'scale(1)',
-                                }}
-                              >
-                                {jerseyNum || '·'}
+                              <span className="relative inline-flex">
+                                <span
+                                  className="flex h-10 w-10 items-center justify-center rounded-full font-mono-num text-[13px] font-black transition-all"
+                                  style={{
+                                    color: '#FFFFFF',
+                                    backgroundColor: isSel ? teamColor : `${teamColor}DD`,
+                                    boxShadow: isSel
+                                      ? `0 0 0 2px ${isLightTheme ? '#FFFFFF' : '#000000'}, 0 0 0 4px ${teamColor}, 0 0 18px ${teamColor}66`
+                                      : '0 4px 12px rgba(0,0,0,0.28)',
+                                    transform: isSel ? 'scale(1.08)' : 'scale(1)',
+                                  }}
+                                >
+                                  {jerseyNum || '·'}
+                                </span>
+                                {icons.goals > 0 && (
+                                  <span
+                                    title={`${icons.goals} ${icons.goals === 1 ? 'gol' : 'goles'}`}
+                                    className={`absolute -right-1.5 -top-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-0.5 ${badgeSurface}`}
+                                  >
+                                    <SoccerBallIcon className="h-3 w-3 text-emerald-400" />
+                                  </span>
+                                )}
+                                {icons.assists > 0 && (
+                                  <span
+                                    title={`${icons.assists} ${icons.assists === 1 ? 'asistencia' : 'asistencias'}`}
+                                    className={`absolute -left-1.5 -top-1 flex h-4.5 w-4.5 items-center justify-center rounded-full ${badgeSurface}`}
+                                  >
+                                    <AssistIcon className="h-2.5 w-2.5 text-sky-400" />
+                                  </span>
+                                )}
+                                {icons.reds > 0 && (
+                                  <span
+                                    title="Tarjeta roja"
+                                    className={`absolute -bottom-0.5 -right-1 flex h-3.5 w-3 items-center justify-center rounded-[3px] ${badgeSurface}`}
+                                  >
+                                    <span className="h-2.5 w-2 rounded-[1px] bg-rose-500" />
+                                  </span>
+                                )}
                               </span>
                               <span
                                 className={`max-w-full truncate text-[9.5px] font-bold tracking-tight ${
@@ -2987,6 +3046,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       {grp.list.map((pl) => {
                         const isSel = selectedPlayer?.id === pl.id
                         const jerseyNum = cleanJersey(pl.jersey)
+                        const icons = getPlayerMatchIcons(pl)
                         return (
                           <button
                             key={pl.id}
@@ -3004,8 +3064,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                 {jerseyNum || '·'}
                               </span>
                               <div className="min-w-0">
-                                <p className="truncate text-[12.5px] font-bold text-white">
-                                  {pl.name}
+                                <p className="flex items-center gap-1.5 truncate text-[12.5px] font-bold text-white">
+                                  <span className="truncate">{pl.name}</span>
+                                  {icons.goals > 0 && <SoccerBallIcon className="h-3 w-3 shrink-0 text-emerald-400" />}
+                                  {icons.assists > 0 && <AssistIcon className="h-2.5 w-2.5 shrink-0 text-sky-400" />}
+                                  {icons.reds > 0 && <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" aria-label="Roja" />}
                                 </p>
                                 <p className="text-[10px] uppercase tracking-wide text-zinc-500">
                                   {pl.position || '—'}
