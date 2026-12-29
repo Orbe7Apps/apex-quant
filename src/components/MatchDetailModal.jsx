@@ -493,12 +493,13 @@ function BentoMomentumWave({
           ))}
         </div>
 
-        {/* Interactive marker detail pill */}
+        {/* Interactive marker detail (sin cápsula, centrado debajo de la gráfica) */}
         {activeMarker && (
-          <div className="gq-fade-up mt-2 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-2.5 py-1.5 text-[10.5px]">
+          <div className="gq-fade-up mt-2.5 flex items-center justify-center gap-2 text-center text-[11px]">
             <span className="truncate font-semibold text-white">
               {activeMarker.icon} {activeMarker.label}
             </span>
+            <span className="text-slate-500" aria-hidden="true">·</span>
             <span className="shrink-0 font-mono-num font-bold" style={{ color: activeMarker.side === 'away' ? awayColor : homeColor }}>
               {activeMarker.tag || (activeMarker.side === 'away' ? awayLabel : homeLabel)}
             </span>
