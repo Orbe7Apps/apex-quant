@@ -1957,22 +1957,42 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 {sortedEvs.map((ev, i) => {
                   const isAway = ev.side === 'away'
                   const isRed = ev.kind === 'red'
+                  const isOg = ev.kind === 'og'
+                  const isPen = ev.kind === 'pen'
                   const teamAbbr = isAway ? (visitante?.corto || 'VIS') : (local?.corto || 'LOC')
                   const nameColor = isRed ? '#FDA4AF' : isAway ? awayGlow : homeGlow
                   return (
                     <div
                       key={`hdr-ev-${i}`}
-                      className="flex max-w-full items-center justify-center gap-x-1.5"
+                      className="flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5"
                     >
                       <span className="shrink-0 font-mono-num text-[10px] text-slate-400">
                         {ev.minute}
                       </span>
-                      {isRed && (
-                        <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" aria-hidden="true" />
+                      {isRed ? (
+                        <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" title="Tarjeta roja" aria-label="Roja" />
+                      ) : (
+                        <SoccerBallIcon
+                          className={`h-3 w-3 shrink-0 ${isOg ? 'text-rose-400' : 'text-emerald-400'}`}
+                        />
                       )}
                       <span className="truncate font-semibold leading-tight" style={{ color: nameColor }}>
                         {ev.player}
+                        {isPen && <span className="ml-1 font-mono-num text-[9px] font-bold text-slate-400">(P)</span>}
+                        {isOg && <span className="ml-1 font-mono-num text-[9px] font-bold text-rose-400">(AG)</span>}
                       </span>
+                      {ev.assist && (
+                        <span
+                          className="inline-flex min-w-0 items-center gap-0.5 text-[9.5px] font-medium text-slate-400"
+                          title={`Asistencia: ${ev.assist}`}
+                        >
+                          <svg viewBox="0 0 16 16" className="h-2.5 w-2.5 shrink-0 text-sky-400/90" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M3 10.5c1.5-4 5.5-5.5 9.5-4" />
+                            <path d="M10.5 4.2 13 6.6l-2.6 2.1" />
+                          </svg>
+                          <span className="truncate">{ev.assist}</span>
+                        </span>
+                      )}
                       <span className="shrink-0 font-mono-num text-[9px] font-bold uppercase tracking-wide text-slate-500">
                         {teamAbbr}
                       </span>

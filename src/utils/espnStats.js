@@ -231,6 +231,8 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
 
       const athleteFromParticipants = ev.participants?.[0]?.athlete?.displayName
       const athleteFromInvolved = ev.athletesInvolved?.[0]?.displayName
+      const assistFromParticipants = ev.participants?.[1]?.athlete?.displayName
+      const assistFromInvolved = ev.athletesInvolved?.[1]?.displayName
       const rawShort = String(ev.shortText || ev.text || '')
       const cleanedText = rawShort
         .replace(/\s*\(?\s*(Goal|Own Goal|Penalty|Red Card)\s*\)?\s*/gi, '')
@@ -239,9 +241,13 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
       const player = athleteFromParticipants || athleteFromInvolved || cleanedText || typeText
       const kind = isRed ? 'red' : isOwnGoal ? 'og' : isPenalty ? 'pen' : 'goal'
       const label = isRed ? 'Roja' : isOwnGoal ? 'Autogol' : isPenalty ? 'Penal' : 'Gol'
+      const assistRaw = isScoring && !isOwnGoal && !isPenalty
+        ? (assistFromParticipants || assistFromInvolved || '')
+        : ''
+      const assist = assistRaw && assistRaw !== player ? assistRaw : null
       const minute = ev.clock?.displayValue || ''
       const teamName = ev.team?.shortDisplayName || ev.team?.displayName || ''
-      return { minute, player, kind, label, side, teamName }
+      return { minute, player, assist, kind, label, side, teamName }
     })
     .filter(Boolean)
 
