@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-29T04:18:33.160Z",
-  "jornada": "",
-  "cicloActual": "Auditoría post-jornada y calibración (3:00 AM VET)",
+  "actualizadoEn": "2026-12-29T12:24:21.643Z",
+  "jornada": "2026-12-29",
+  "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "Fútbol: Jornada de Premier League y Primeira Liga con alta densidad competitiva, priorizando doble oportunidad en duelos de máxima tensión y bloqueando paridades engañosas. · NBA: Jornada extendida con múltiples favoritos claros en casa y focos de atención en duelos divisionales de alta anotación.",
+  "notaOperativa": "Fútbol: Jornada de alta exigencia en Premier League y Primeira Liga con duelos directos donde la solidez local y la contundencia ofensiva dictan las mejores ventajas estadísticas.",
   "cartelera": [
     {
       "id": "futbol-401885357",
@@ -59,7 +59,7 @@
       },
       "contexto": "The MKM Stadium · Récord 6-7-4 vs 7-6-4",
       "filtro": "aprobado",
-      "linea": "LEE -115 · O/U 2.5 · 1X 1.98 · X2 1.22"
+      "linea": "LEE -125 · O/U 2.5 · 1X 2.03 · X2 1.2"
     },
     {
       "id": "futbol-401879186",
@@ -87,7 +87,7 @@
       },
       "contexto": "Tottenham Hotspur Stadium · Récord 6-5-6 vs 10-3-4",
       "filtro": "aprobado",
-      "linea": "BHA +145 · O/U 2.5 · 1X 1.57 · X2 1.43"
+      "linea": "BHA +125 · O/U 2.5 · 1X 1.66 · X2 1.38"
     },
     {
       "id": "futbol-401879192",
@@ -114,8 +114,8 @@
         "record": "10-4-3"
       },
       "contexto": "Hill Dickinson Stadium · Récord 4-6-7 vs 10-4-3",
-      "filtro": "aprobado",
-      "linea": "MNC -160 · O/U 2.5 · 1X 2.39 · X2 1.18"
+      "filtro": "trampa",
+      "linea": "MNC -165 · O/U 2.5 · 1X 2.41 · X2 1.17"
     },
     {
       "id": "futbol-401885350",
@@ -142,8 +142,8 @@
         "record": "10-3-2"
       },
       "contexto": "Estádio da Luz · Récord 13-1-1 vs 10-3-2",
-      "filtro": "trampa",
-      "linea": "SLB -170 · O/U 3.5 · 1X 1.18 · X2 2.36"
+      "filtro": "aprobado",
+      "linea": "SLB -150 · O/U 2.5 · 1X 1.2 · X2 2.22"
     },
     {
       "id": "nba-401910211",
@@ -171,7 +171,7 @@
       },
       "contexto": "State Farm Arena · Récord 18-13 vs 13-18",
       "filtro": "aprobado",
-      "linea": "ATL -5.5 · O/U 231.5"
+      "linea": "ATL -5.5 · O/U 233.5"
     },
     {
       "id": "nba-401910212",
@@ -199,7 +199,7 @@
       },
       "contexto": "Spectrum Center · Récord 13-18 vs 17-14",
       "filtro": "trampa",
-      "linea": "CHA -1.5 · O/U 206.5"
+      "linea": "CHA -1.5 · O/U 204.5"
     },
     {
       "id": "nba-401910213",
@@ -254,7 +254,7 @@
         "record": "20-12"
       },
       "contexto": "American Airlines Center · Récord 19-11 vs 20-12",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "MIA -1.5 · O/U 232.5"
     },
     {
@@ -282,8 +282,8 @@
         "record": "28-6"
       },
       "contexto": "FedExForum · Récord 22-12 vs 28-6",
-      "filtro": "aprobado",
-      "linea": "SA -5.5 · O/U 217.5"
+      "filtro": "trampa",
+      "linea": "SA -4.5 · O/U 217.5"
     },
     {
       "id": "nba-401910216",
@@ -394,52 +394,333 @@
         "record": "22-9"
       },
       "contexto": "crypto.com Arena · Récord 24-8 vs 22-9",
-      "filtro": "trampa",
-      "linea": "HOU -1.5 · O/U 225.5"
+      "filtro": "aprobado",
+      "linea": "HOU -3.5 · O/U 226.5"
     }
   ],
   "futbol": {
     "dobleSegura": {
+      "titulo": "Doble Segura · 2 Jugadas",
+      "subtitulo": "Apuestas respaldadas por rendimiento sostenido y cubiertas contra la variabilidad de plazas europeas complejas.",
       "unidades": 1,
-      "selecciones": []
+      "unidadesUnSoloDeporte": 1.5,
+      "probConjunta": 68,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401885357",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Casa Pia",
+            "corto": "CPA",
+            "color": "#000000",
+            "secundario": "#C60000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+            "record": "2-5-8"
+          },
+          "visitante": {
+            "nombre": "FC Famalicao",
+            "corto": "FCF",
+            "color": "#FFFFFF",
+            "secundario": "#183760",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+            "record": "4-5-6"
+          },
+          "mercado": "X2",
+          "probabilidad": 68,
+          "nota": "FC Famalicao visita a un descendido o inestable Casa Pia que apenas suma 2 victorias en 15 juegos y una ofensiva muy limitada de 10 goles. La visita cuenta con G. Koutsias (8 goles), siendo superior en producción ofensiva y puntos acumulados.",
+          "riesgo": "Casa Pia viene de varios empates consecutivos en casa (5 empates en 8 juegos), lo que convierte al local en un especialista en dividir puntos.",
+          "edge": "La cuota X2 a 1.43 aprovecha la diferencia real de rendimiento y la anemia goleadora del conjunto local para asegurar el cobro ante cualquier paridad."
+        }
+      ]
     },
     "combinada1": {
+      "titulo": "Combinada 1 · La Más Segura",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
+      "unidadesUnSoloDeporte": 1,
+      "probConjunta": 0,
       "selecciones": []
     },
     "combinada2": {
+      "titulo": "Combinada 2 · Mejor Pago",
+      "subtitulo": "Cuotas elevadas maximizando rendimientos en duelos de máxima tensión.",
       "unidades": 0.25,
-      "selecciones": []
+      "unidadesUnSoloDeporte": 0.5,
+      "probConjunta": 65,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401879186",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Spurs",
+            "corto": "TOT",
+            "color": "#FFFFFF",
+            "secundario": "#0B1426",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+            "record": "6-5-6"
+          },
+          "visitante": {
+            "nombre": "Brighton",
+            "corto": "BHA",
+            "color": "#0606FA",
+            "secundario": "#005F60",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+            "record": "10-3-4"
+          },
+          "mercado": "Más de 2.5 goles",
+          "probabilidad": 65,
+          "nota": "Tottenham y Brighton se enfrentan en un duelo con antecedentes recientes muy abiertos y promedios altos de anotación, destacando los 36 goles a favor del Brighton en la temporada. Ambas escuadras poseen recursos ofensivos de peso como P. Gross y J. Maddison.",
+          "riesgo": "El cansancio por el calendario navideño con solo 3 días de descanso para la visita podría frenar el ritmo físico en la segunda mitad.",
+          "edge": "La línea de over 2.5 ofrece excelente valor dado el desequilibrio defensivo mostrado por ambos conjuntos en sus últimas salidas."
+        }
+      ]
     },
-    "trampa": []
+    "trampa": [
+      {
+        "partidoId": "futbol-401879192",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Everton",
+          "corto": "EVE",
+          "color": "#0606FA",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "record": "4-6-7"
+        },
+        "visitante": {
+          "nombre": "Man City",
+          "corto": "MNC",
+          "color": "#99C5EA",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "record": "10-4-3"
+        },
+        "motivo": "Partido catalogado como trampa por la cuota extremadamente baja del MoneyLine del Manchester City (-165 / cuota X2 a 1.17) combinada con el riesgo de rotación y fatiga por el corto descanso de 3 días en un estadio históricamente hostil como Goodison Park."
+      }
+    ]
   },
   "nba": {
     "dobleSegura": {
+      "titulo": "Doble Segura · 2 Jugadas",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.75,
+      "unidadesUnSoloDeporte": 1.5,
+      "probConjunta": 0,
       "selecciones": []
     },
     "combinada1": {
+      "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
+      "unidadesUnSoloDeporte": 1,
+      "probConjunta": 0,
       "selecciones": []
     },
     "combinada2": {
+      "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.25,
+      "unidadesUnSoloDeporte": 0.5,
+      "probConjunta": 0,
       "selecciones": []
     },
-    "trampa": [],
+    "trampa": [
+      {
+        "partidoId": "nba-401910212",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Hornets",
+          "corto": "CHA",
+          "color": "#008CA8",
+          "secundario": "#1D1060",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+          "record": "13-18"
+        },
+        "visitante": {
+          "nombre": "Magic",
+          "corto": "ORL",
+          "color": "#0150B5",
+          "secundario": "#9CA0A3",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+          "record": "17-14"
+        },
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 1.5) con múltiples bajas confirmadas en ambos equipos (3 vs 5 Out)."
+      },
+      {
+        "partidoId": "nba-401910215",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Grizzlies",
+          "corto": "MEM",
+          "color": "#5D76A9",
+          "secundario": "#12173F",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+          "record": "22-12"
+        },
+        "visitante": {
+          "nombre": "Spurs",
+          "corto": "SA",
+          "color": "#000000",
+          "secundario": "#C4CED4",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "record": "28-6"
+        },
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 4.5) con múltiples bajas confirmadas en ambos equipos (3 vs 2 Out)."
+      }
+    ],
     "estadoAnalisis": "pendiente-6pm",
     "mensajePendiente": "Análisis NBA programado para las 6:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido)."
   },
   "parleySonador": {
-    "cintillo": "COMBINADO MULTI-DEPORTE",
-    "subtitulo": "Actualizando con nuevos estándares de cuota...",
+    "cintillo": "FÚTBOL EUROPEO",
+    "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "futbol-401885357",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Casa Pia",
+          "corto": "CPA",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+          "record": "2-5-8"
+        },
+        "visitante": {
+          "nombre": "FC Famalicao",
+          "corto": "FCF",
+          "color": "#FFFFFF",
+          "secundario": "#183760",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+          "record": "4-5-6"
+        },
+        "mercado": "FC Famalicao o Empate (X2)",
+        "probabilidad": 72
+      },
+      {
+        "partidoId": "futbol-401885350",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Benfica",
+          "corto": "SLB",
+          "color": "#CA281D",
+          "secundario": "#1A1A1A",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "record": "13-1-1"
+        },
+        "visitante": {
+          "nombre": "Sporting",
+          "corto": "SCP",
+          "color": "#008127",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "record": "10-3-2"
+        },
+        "mercado": "Benfica ML",
+        "probabilidad": 70
+      }
+    ]
   },
   "parleySonadorCombinado": {
-    "subtitulo": "Actualizando con nuevos estándares de cuota...",
+    "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
     "unidades": 0.1,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "futbol-401885350",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Benfica",
+          "corto": "SLB",
+          "color": "#CA281D",
+          "secundario": "#1A1A1A",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "record": "13-1-1"
+        },
+        "visitante": {
+          "nombre": "Sporting",
+          "corto": "SCP",
+          "color": "#008127",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "record": "10-3-2"
+        },
+        "mercado": "Benfica ML",
+        "probabilidad": 70
+      },
+      {
+        "partidoId": "futbol-401885350",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Benfica",
+          "corto": "SLB",
+          "color": "#CA281D",
+          "secundario": "#1A1A1A",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "record": "13-1-1"
+        },
+        "visitante": {
+          "nombre": "Sporting",
+          "corto": "SCP",
+          "color": "#008127",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "record": "10-3-2"
+        },
+        "mercado": "Más de 1.5 goles",
+        "probabilidad": 80
+      },
+      {
+        "partidoId": "futbol-401879190",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Hull",
+          "corto": "HUL",
+          "color": "#F28800",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "record": "6-7-4"
+        },
+        "visitante": {
+          "nombre": "Leeds",
+          "corto": "LEE",
+          "color": "#FFFFFF",
+          "secundario": "#FFCD00",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "record": "7-6-4"
+        },
+        "mercado": "Leeds United Gana o Empata (1X/X2)",
+        "probabilidad": 82
+      },
+      {
+        "partidoId": "futbol-401885357",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Casa Pia",
+          "corto": "CPA",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+          "record": "2-5-8"
+        },
+        "visitante": {
+          "nombre": "FC Famalicao",
+          "corto": "FCF",
+          "color": "#FFFFFF",
+          "secundario": "#183760",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+          "record": "4-5-6"
+        },
+        "mercado": "Más de 1.5 goles",
+        "probabilidad": 76
+      }
+    ]
   },
   "calibracion": {
     "aciertoPorMercado": [
@@ -471,37 +752,37 @@
         "mercado": "1X / X2",
         "deporte": "Fútbol",
         "acierto": 100,
-        "muestra": 5
+        "muestra": 7
       },
       {
         "mercado": "Goles +1.5",
         "deporte": "Fútbol",
-        "acierto": 100,
-        "muestra": 2
+        "acierto": 83,
+        "muestra": 6
       },
       {
         "mercado": "Gana / ML",
         "deporte": "Fútbol",
-        "acierto": 0,
-        "muestra": 1
-      },
-      {
-        "mercado": "ML",
-        "deporte": "NBA",
-        "acierto": 60,
-        "muestra": 15
+        "acierto": 33,
+        "muestra": 3
       },
       {
         "mercado": "Spread",
         "deporte": "NBA",
-        "acierto": 47,
-        "muestra": 15
+        "acierto": 37,
+        "muestra": 19
+      },
+      {
+        "mercado": "ML",
+        "deporte": "NBA",
+        "acierto": 63,
+        "muestra": 16
       },
       {
         "mercado": "Under/Over",
         "deporte": "NBA",
-        "acierto": 44,
-        "muestra": 9
+        "acierto": 55,
+        "muestra": 11
       },
       {
         "mercado": "1H (1ra Mitad)",
@@ -580,6 +861,16 @@
       }
     ],
     "auditorias": [
+      {
+        "fecha": "2026-12-28",
+        "deporte": "Fútbol + NBA",
+        "dobleSegura": "Acertada (2/2)",
+        "combinada1": "Fallada (1/2)",
+        "combinada2": "Acertada (1/1)",
+        "sonador": "Fallada (1/4 patas)",
+        "sgp": "Fallada (3/5 patas)",
+        "ajuste": "Ajuste registrado con resultados reales verificados (sin respuesta IA)."
+      },
       {
         "fecha": "2026-12-27",
         "deporte": "Fútbol + NBA",
@@ -661,8 +952,8 @@
       "NBA|ML": {
         "deporte": "NBA",
         "mercado": "ML",
-        "wins": 9,
-        "total": 15
+        "wins": 10,
+        "total": 16
       },
       "NBA|1H (1ra Mitad)": {
         "deporte": "NBA",
@@ -673,32 +964,32 @@
       "NBA|Under/Over": {
         "deporte": "NBA",
         "mercado": "Under/Over",
-        "wins": 4,
-        "total": 9
+        "wins": 6,
+        "total": 11
       },
       "NBA|Spread": {
         "deporte": "NBA",
         "mercado": "Spread",
         "wins": 7,
-        "total": 15
+        "total": 19
       },
       "Fútbol|1X / X2": {
         "deporte": "Fútbol",
         "mercado": "1X / X2",
-        "wins": 5,
-        "total": 5
+        "wins": 7,
+        "total": 7
       },
       "Fútbol|Gana / ML": {
         "deporte": "Fútbol",
         "mercado": "Gana / ML",
-        "wins": 0,
-        "total": 1
+        "wins": 1,
+        "total": 3
       },
       "Fútbol|Goles +1.5": {
         "deporte": "Fútbol",
         "mercado": "Goles +1.5",
-        "wins": 2,
-        "total": 2
+        "wins": 5,
+        "total": 6
       }
     }
   }
