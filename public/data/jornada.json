@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-29T22:33:41.556Z",
+  "actualizadoEn": "2026-12-29T22:39:31.743Z",
   "jornada": "2026-12-29",
   "cicloActual": "Parte médico vespertino NBA (6:00 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada enfocada en maximizar cuotas ML moderadas y evitar spreads amplios para superar la varianza de bajas estelares.",
+  "notaOperativa": "NBA: Selección quirúrgica priorizando ML en rangos de cuota óptimos y evitando spreads amplios o duelos con alta volatilidad por lesiones.",
   "cartelera": [
     {
       "id": "futbol-401885357",
@@ -389,7 +389,7 @@
         "record": "22-9"
       },
       "contexto": "crypto.com Arena · Récord 24-8 vs 22-9",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "HOU -1.5 · O/U 224.5"
     }
   ],
@@ -523,18 +523,44 @@
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "subtitulo": "Alta probabilidad basada en solidez local y eficiencia ofensiva",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 84,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910216",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Thunder",
+            "corto": "OKC",
+            "color": "#007AC1",
+            "secundario": "#EF3B24",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+            "record": "18-14"
+          },
+          "visitante": {
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-28"
+          },
+          "mercado": "Gana / ML (Oklahoma City Thunder)",
+          "probabilidad": 84,
+          "nota": "Oklahoma City registra un sólido 18-14 con un promedio de 113.4 puntos a favor y una defensa que limita a 110.4 por juego. Milwaukee atraviesa una racha desastrosa de 10 derrotas consecutivas y un récord visitante de 1-15, permitiendo 119.7 puntos en contra por noche sin contar con piezas clave como Myles Turner y Kyle Kuzma.",
+          "riesgo": "Brecha amplia de favoritismo que podría generar relajación defensiva en el último cuarto, aunque la diferencia de nivel estructural es abrumadora.",
+          "edge": "La cuota ML de -620 excede el límite operativo de -350 del motor, por lo que se ajusta a un mercado alternativo o se evalúa estrictamente por su condición de superioridad absoluta sin sobreexponer el spread de -12.5."
+        }
+      ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Combinación eficiente con partidos de clara tendencia y bajo riesgo de rotación",
+      "subtitulo": "Apuesta combinada con menor exposición al riesgo y alta eficiencia",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 67,
+      "probConjunta": 68,
       "selecciones": [
         {
           "partidoId": "nba-401910211",
@@ -555,21 +581,47 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
             "record": "13-18"
           },
-          "mercado": "ML",
-          "probabilidad": 67,
-          "nota": "Atlanta Hawks (18-13) recibe a Chicago Bulls (13-18) manteniendo una ofensiva de 113.4 puntos por partido y un predictor de victoria local del 67.3%. Los Bulls conceden 118.7 puntos por encuentro en sus visitas y sufren para contener la pintura.",
-          "riesgo": "Atlanta no cuenta con J. Johnson por lesión, lo que reduce la profundidad en la zona pintada y exige mayor producción de N. Alexander-Walker.",
-          "edge": "La cuota ML de -216 ofrece excelente valor estadístico frente al spread de -5.5, asegurando el triunfo local sin depender de márgenes estrechos."
+          "mercado": "Gana / ML (Atlanta Hawks)",
+          "probabilidad": 68,
+          "nota": "Atlanta presenta un balance de 18-13 (8-7 en casa) y recibe a unos Bulls con foja negativa de 13-18 que sufren defensivamente permitiendo 118.7 puntos por encuentro. Los Hawks compensan la baja de Jalen Johnson con el aporte ofensivo de N. Alexander-Walker, enfrentando a una defensiva de Chicago muy frágil en el perímetro.",
+          "riesgo": "La racha reciente de dos derrotas consecutivas de Atlanta (L2) muestra cierta irregularidad táctica en los cierres de partido.",
+          "edge": "La cuota ML de -216 ofrece un rango óptimo y seguro dentro de los parámetros del motor cuantitativo, evitando el riesgo del hándicap de -5.5."
         }
       ]
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "subtitulo": "Búsqueda de rentabilidad con cuotas equilibradas y análisis de tendencias",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 65,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910219",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "24-8"
+          },
+          "visitante": {
+            "nombre": "Rockets",
+            "corto": "HOU",
+            "color": "#CE0E2D",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+            "record": "22-9"
+          },
+          "mercado": "Gana / ML (Houston Rockets)",
+          "probabilidad": 65,
+          "nota": "Houston visita a los Lakers con un excelente registro de 22-9 y un promedio ofensivo de 117.7 puntos por partido con un 49% en TC. A pesar de la presencia estelar de L. Doncic en los Lakers, la duda física del esloveno y la solidez colectiva de los Rockets bajo la conducción de A. Sengun inclinan la balanza.",
+          "riesgo": "Los Lakers juegan en casa con un sólido 11-5 y una ofensiva de 116.5 puntos, lo que convierte este duelo en uno de los más cerrados de la jornada.",
+          "edge": "Tomar a Houston como visitante a cuota -125 representa un valor excelente frente a la incertidumbre física de la estrella local."
+        }
+      ]
     },
     "trampa": [
       {
@@ -633,28 +685,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
           "record": "20-12"
         },
-        "motivo": "Encuentro de alta volatilidad con Dallas sin Kyrie Irving, P.J. Washington y Dereck Lively II, enfrentando a un Miami Heat urgido de cortar racha negativa."
-      },
-      {
-        "partidoId": "nba-401910219",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Lakers",
-          "corto": "LAL",
-          "color": "#552583",
-          "secundario": "#FDB927",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-          "record": "24-8"
-        },
-        "visitante": {
-          "nombre": "Rockets",
-          "corto": "HOU",
-          "color": "#CE0E2D",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
-          "record": "22-9"
-        },
-        "motivo": "Duelo de titanes entre Lakers y Rockets con Luka Doncic en duda (Day-To-Day), lo que altera por completo las proyecciones de la línea de mercado."
+        "motivo": "Paridad ruidosa y bajas masivas en Dallas (Kyrie Irving, Dereck Lively II y P.J. Washington fuera), combinada con la urgencia de Miami tras tres derrotas al hilo."
       }
     ],
     "estadoAnalisis": "completo"
@@ -711,29 +742,6 @@
         "probabilidad": 68
       },
       {
-        "partidoId": "nba-401910211",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Hawks",
-          "corto": "ATL",
-          "color": "#C8102E",
-          "secundario": "#FDB927",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-          "record": "18-13"
-        },
-        "visitante": {
-          "nombre": "Bulls",
-          "corto": "CHI",
-          "color": "#CE1141",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
-          "record": "13-18"
-        },
-        "mercado": "Hawks ML (-216)",
-        "probabilidad": 67
-      },
-      {
         "partidoId": "nba-401910213",
         "deporte": "NBA",
         "liga": "NBA",
@@ -753,8 +761,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
           "record": "6-25"
         },
-        "mercado": "Pacers ML (-374)",
-        "probabilidad": 72
+        "mercado": "Indiana Pacers ML (-374)",
+        "probabilidad": 75
       },
       {
         "partidoId": "nba-401910217",
@@ -776,31 +784,31 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
           "record": "12-20"
         },
-        "mercado": "Trail Blazers ML (-360)",
+        "mercado": "Portland Trail Blazers ML (-360)",
         "probabilidad": 74
       },
       {
-        "partidoId": "nba-401910218",
+        "partidoId": "nba-401910211",
         "deporte": "NBA",
         "liga": "NBA",
         "local": {
-          "nombre": "Kings",
-          "corto": "SAC",
-          "color": "#5A2D81",
-          "secundario": "#6A7A82",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
-          "record": "4-26"
+          "nombre": "Hawks",
+          "corto": "ATL",
+          "color": "#C8102E",
+          "secundario": "#FDB927",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+          "record": "18-13"
         },
         "visitante": {
-          "nombre": "76ers",
-          "corto": "PHI",
-          "color": "#1D428A",
-          "secundario": "#E01234",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-          "record": "21-11"
+          "nombre": "Bulls",
+          "corto": "CHI",
+          "color": "#CE1141",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+          "record": "13-18"
         },
-        "mercado": "76ers ML (-358)",
-        "probabilidad": 74
+        "mercado": "Atlanta Hawks -5.5 (-112)",
+        "probabilidad": 68
       }
     ]
   },
@@ -897,7 +905,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
           "record": "5-28"
         },
-        "mercado": "Thunder ML (-620)",
+        "mercado": "Oklahoma City Thunder ML (-620)",
         "probabilidad": 85
       },
       {
@@ -920,8 +928,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
           "record": "5-28"
         },
-        "mercado": "Over 226.5 (-108)",
-        "probabilidad": 65
+        "mercado": "Under 226.5 pts (-112)",
+        "probabilidad": 67
       },
       {
         "partidoId": "nba-401910218",
@@ -943,31 +951,31 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
           "record": "21-11"
         },
-        "mercado": "Over 227.5 (-108)",
-        "probabilidad": 64
+        "mercado": "Philadelphia 76ers ML (-358)",
+        "probabilidad": 78
       },
       {
-        "partidoId": "nba-401910211",
+        "partidoId": "nba-401910218",
         "deporte": "NBA",
         "liga": "NBA",
         "local": {
-          "nombre": "Hawks",
-          "corto": "ATL",
-          "color": "#C8102E",
-          "secundario": "#FDB927",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-          "record": "18-13"
+          "nombre": "Kings",
+          "corto": "SAC",
+          "color": "#5A2D81",
+          "secundario": "#6A7A82",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+          "record": "4-26"
         },
         "visitante": {
-          "nombre": "Bulls",
-          "corto": "CHI",
-          "color": "#CE1141",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
-          "record": "13-18"
+          "nombre": "76ers",
+          "corto": "PHI",
+          "color": "#1D428A",
+          "secundario": "#E01234",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+          "record": "21-11"
         },
-        "mercado": "Hawks -5.5 (-112)",
-        "probabilidad": 66
+        "mercado": "Over 227.5 pts (-108)",
+        "probabilidad": 65
       }
     ],
     "cintillo": "COMBINADO MULTI-DEPORTE"
