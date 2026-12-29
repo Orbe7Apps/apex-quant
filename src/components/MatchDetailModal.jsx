@@ -1206,11 +1206,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const isBasketSport = String(match?.deporte || '').toLowerCase() === 'nba' || String(liga || '').toUpperCase() === 'NBA'
   const allStatsRows = buildStatsWithAverages(match, liveStats, local, visitante)
   const hasLineups = Array.isArray(liveStats?.lineups) && liveStats.lineups.some((l) => l.players?.length > 0)
+  const injuriesCount = (liveStats?.injuries || []).reduce((s, g) => s + (g.items?.length || 0), 0)
   const tabList = [
     { id: 'resumen', label: 'Resumen' },
     { id: 'stats', label: 'Stats' },
     ...(hasLineups ? [{ id: 'alineacion', label: 'Alineación' }] : []),
-    { id: 'bajas', label: 'Bajas', count: (liveStats?.injuries || []).reduce((s, g) => s + (g.items?.length || 0), 0) },
+    ...(injuriesCount > 0 || isBasketSport ? [{ id: 'bajas', label: 'Bajas', count: injuriesCount }] : []),
   ]
   const activeTabIdx = Math.max(0, tabList.findIndex((t) => t.id === modalTab))
   const { home: homeGlow, away: awayGlow } = resolveContrastPair(local?.color, visitante?.color, isLightTheme)

@@ -712,18 +712,32 @@ export function ResultadosTab({
                   )}
                 </button>
                 {shareMenuOpen && (
-                  <div className="gq-fade-up absolute right-0 top-full z-30 mt-2 flex items-center gap-1 rounded-full border border-white/[0.14] bg-[#09090B] p-1 shadow-[0_16px_38px_rgba(0,0,0,0.78)]">
+                  <div
+                    className={`gq-fade-up absolute right-0 top-full z-30 mt-2 flex items-center gap-1 rounded-full border p-1 ${
+                      theme === 'light'
+                        ? 'border-slate-900/12 bg-white shadow-[0_14px_32px_rgba(15,23,42,0.16)]'
+                        : 'border-white/[0.14] bg-[#09090B] shadow-[0_16px_38px_rgba(0,0,0,0.78)]'
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={() => handleShareDaily('card')}
-                      className="whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 transition hover:bg-white/12 hover:text-white"
+                      className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition ${
+                        theme === 'light'
+                          ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+                          : 'text-slate-200 hover:bg-white/12 hover:text-white'
+                      }`}
                     >
                       Tarjeta
                     </button>
                     <button
                       type="button"
                       onClick={() => handleShareDaily('story')}
-                      className="whitespace-nowrap rounded-full bg-[#00C8FF]/18 px-2.5 py-1 text-[10.5px] font-bold text-[#7DD3FC] ring-1 ring-[#38BDF8]/35 transition hover:bg-[#00C8FF]/28"
+                      className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-bold ring-1 transition ${
+                        theme === 'light'
+                          ? 'bg-sky-500/12 text-sky-700 ring-sky-500/30 hover:bg-sky-500/20'
+                          : 'bg-[#00C8FF]/18 text-[#7DD3FC] ring-[#38BDF8]/35 hover:bg-[#00C8FF]/28'
+                      }`}
                     >
                       Story 9:16
                     </button>
