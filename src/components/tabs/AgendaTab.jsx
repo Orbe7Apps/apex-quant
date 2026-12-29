@@ -50,8 +50,8 @@ const CHECKLIST = [
     desc: 'Usar líneas 1H para evitar desplomes en el 4.° cuarto o garbage time en spreads mayores a -9.5.',
   },
   {
-    titulo: 'Piso mínimo de valor (1X/X2 ≥ 1.22 · ML ≥ -350)',
-    desc: 'Bloquea 1X/X2 puros si su cuota derivada baja de 1.22 (o si el ML del favorito es <= -230). Para ML puro y combinadas, el tope es -350.',
+    titulo: 'Piso mínimo de valor (1X/X2/DNB ≥ 1.40 · ML ≥ -350)',
+    desc: 'Bloquea 1X, X2 o DNB (Sin Empate) puros si su cuota real/derivada baja de 1.40 (-250). Para ML puro, el tope es -350.',
   },
   {
     titulo: 'Tope ±4.5 pts en totales NBA',

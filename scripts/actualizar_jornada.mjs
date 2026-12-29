@@ -476,7 +476,18 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
           homeMoneyLine: homeMlRaw,
           drawMoneyLine: drawMlRaw,
           awayMoneyLine: awayMlRaw,
-          ...(dcDerived ? { cuota1X: dcDerived.cuota1XDec, cuotaX2: dcDerived.cuotaX2Dec, cuota1XAm: dcDerived.cuota1XAm, cuotaX2Am: dcDerived.cuotaX2Am } : {}),
+          ...(dcDerived
+            ? {
+                cuota1X: dcDerived.cuota1XDec,
+                cuotaX2: dcDerived.cuotaX2Dec,
+                cuota1XAm: dcDerived.cuota1XAm,
+                cuotaX2Am: dcDerived.cuotaX2Am,
+                cuotaDnbLocal: dcDerived.cuotaDnbLocalDec,
+                cuotaDnbVisita: dcDerived.cuotaDnbVisitaDec,
+                cuotaDnbLocalAm: dcDerived.cuotaDnbLocalAm,
+                cuotaDnbVisitaAm: dcDerived.cuotaDnbVisitaAm,
+              }
+            : {}),
         }
       : null
 
@@ -548,7 +559,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - Veto al -1.5: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB" o "Más de 1.5 goles".
    - Filtro estricto BTTS (Ambos Anotan): PROHIBIDO en "dobleSegura" (solo permitido en "combinada2"). Exige simultáneamente: ambos equipos promediando >= 1.2 goles a favor y >= 1.0 en contra por PJ, referentes ofensivos disponibles (sin baja crítica en ataque), SIN copa ni rotación/descanso <= 3 días, y "lineaMercado.overUnder" >= 2.5. Si falta cualquiera de estas condiciones, reemplaza por "Más de 1.5 goles", "1X/X2" o "DNB".
    - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
-   - Piso mínimo de valor (-230 en 1X/X2 puro · -350 en ML): PROHIBIDO recomendar "1X" o "X2" solos cuando el favorito tenga cuota ML <= -230 (en casas de apuestas esa doble oportunidad pierde valor real), y PROHIBIDO recomendar "ML" puro con cuota <= -350. En esos casos usa "Gana + Más de 1.5/2.5 goles", "1X/X2 + Más de 1.5 goles", "Más de 2.5 goles", "1H" o descarta el partido.
+   - Piso mínimo de valor (1.40 / -250 en 1X/X2/DNB puros · -350 en ML): PROHIBIDO recomendar "1X", "X2" o "DNB (Sin Empate)" solos cuando su cuota real/derivada sea menor a 1.40 (-250) o el ML sea <= -200 (evita cuotas sin ganancia como -275 o -350), y PROHIBIDO recomendar "ML" puro con cuota <= -350. En esos casos usa "Gana + Más de 1.5/2.5 goles", "1X/X2 + Más de 1.5 goles", "Ambos anotan (BTTS)", "Más de 2.5 goles", "Córners" o descarta el partido.
    - Rotación por competición: en copas ("copa") o <=3 días de descanso / doble torneo UEFA, asume equipo mixto y baja probabilidad o márcalo como "trampa".
    - Sé duro con las probabilidades (ej. 58–74%, sin inflar).
    - Marca en "trampa" partidos con paridad engañosa, copa de alto ruido o bajas ofensivas críticas. Cualquier partido con "trampaForzada" está BLOQUEADO.
@@ -564,7 +575,7 @@ Eres el motor cuantitativo especializado en FÚTBOL INTERNACIONAL (Saudi Pro Lea
 Aplica rigor EXTRA anti-ruido porque estas ligas tienen mayor varianza de viaje, altura, localía y menor cobertura de cuotas/bajas en ESPN:
 - Si un partido NO trae "lineaMercado" ni estadísticas suficientes, NO inventes datos ni fuerces jugada: márcalo en "trampa" o descártalo.
 - Veto al -1.5: prefiere "1X", "X2", "DNB", "Gana + Más de 1.5 goles" o "Más de 1.5/2.5 goles" cuando haya respaldo real.
-- Piso mínimo de valor: prohibido recomendar 1X/X2 puros si el favorito tiene ML <= -230, o ML puro si <= -350.
+- Piso mínimo de valor: prohibido recomendar 1X/X2/DNB puros si su cuota baja de 1.40 (-250) o el ML es <= -200; ML puro prohibido si <= -350.
 - En "dobleSegura", "combinada1" y "combinada2" devuelve SOLO picks de altísima convicción real (máximo 1–2 por boleto, o vacío si no hay valor).
 - En CADA selección incluye "nota", "riesgo" y "edge" citando únicamente datos REALES recibidos.
 - Cualquier partido con "trampaForzada" está BLOQUEADO.
@@ -607,7 +618,7 @@ Recibirás únicamente partidos YA FILTRADOS Y LIMPIOS (ninguno de "trampa") de 
 Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra).
 - "parleySonador": 5 a 7 selecciones limpias, máximo 1 jugada por partido, priorizando correlación positiva y diversidad de mercados (ML, 1X/X2, 1H, Totales, Gana +1.5).
 - "parleySonadorCombinado" (SGP alto riesgo): 6 a 10 selecciones limpias permitiendo 2+ jugadas correlacionadas dentro del MISMO partido. Equilibra Fútbol y NBA cuando ambos estén disponibles.
-- Respeta siempre el piso de valor (-230 en 1X/X2 puros · -350 en ML puro) y el tope ±4.5 pts en totales NBA.
+- Respeta siempre el piso de valor (1.40 / -250 en 1X/X2/DNB puros · -350 en ML puro) y el tope ±4.5 pts en totales NBA.
 - No inventes IDs ni partidos. Probabilidades realistas entre 45 y 86.
 `.trim()
 
@@ -807,6 +818,9 @@ function deriveDoubleChanceOdds(homeMl, drawMl, awayMl) {
   const houseFactor = 0.96
   const cuota1XDec = probToDecimal(Math.min(0.985, (fairH + fairD) / houseFactor))
   const cuotaX2Dec = probToDecimal(Math.min(0.985, (fairD + fairA) / houseFactor))
+  const dnbSum = fairH + fairA
+  const cuotaDnbLocalDec = dnbSum > 0 ? probToDecimal(Math.min(0.985, (fairH / dnbSum) / houseFactor)) : null
+  const cuotaDnbVisitaDec = dnbSum > 0 ? probToDecimal(Math.min(0.985, (fairA / dnbSum) / houseFactor)) : null
   if (!cuota1XDec || !cuotaX2Dec) return null
   return {
     prob1X: Number(((fairH + fairD) * 100).toFixed(1)),
@@ -815,6 +829,10 @@ function deriveDoubleChanceOdds(homeMl, drawMl, awayMl) {
     cuotaX2Dec,
     cuota1XAm: decimalToAmerican(cuota1XDec),
     cuotaX2Am: decimalToAmerican(cuotaX2Dec),
+    cuotaDnbLocalDec,
+    cuotaDnbVisitaDec,
+    cuotaDnbLocalAm: cuotaDnbLocalDec ? decimalToAmerican(cuotaDnbLocalDec) : null,
+    cuotaDnbVisitaAm: cuotaDnbVisitaDec ? decimalToAmerican(cuotaDnbVisitaDec) : null,
   }
 }
 
@@ -981,11 +999,14 @@ function isBannedLowValueMarket(match, mercado, extra) {
   const worstFav = candidates.length > 0 ? Math.min(...candidates) : null
 
   if (match.deporte === 'futbol') {
+    const MIN_PROTECTED_DEC = 1.40 // ~ -250 americano (71.4% break-even)
     const isDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/i.test(text)
+    const isDnb = /\b(dnb|sin empate|empate no acci[oó]n|empate anula)\b/i.test(text)
     const hasGoalsOrCombo = /\+|y\s+m[aá]s|y\s+menos|m[aá]s\s+de|menos\s+de|over|under|ambos|btts|goles|1h|1ra|mitad|c[oó]rner/i.test(text)
     const isPureDoubleChance = isDoubleChance && !hasGoalsOrCombo
+    const isPureDnb = isDnb && !hasGoalsOrCombo
 
-    // Capa 1: cuota real/derivada de Doble Oportunidad (1X / X2) < 1.22 decimal (~ -455)
+    // Capa 1: cuota real/derivada de Doble Oportunidad (1X / X2) < 1.40 decimal (~ -250)
     if (isPureDoubleChance) {
       const wants1X = /\b1x\b/i.test(text)
       const wantsX2 = /\bx2\b/i.test(text)
@@ -994,23 +1015,44 @@ function isBannedLowValueMarket(match, mercado, extra) {
         : wantsX2
           ? Number(extra?.lineaMercado?.cuotaX2)
           : null
-      if (Number.isFinite(dcQuote) && dcQuote > 0 && dcQuote < 1.22) {
-        return `Cuota ${wants1X ? '1X' : 'X2'} bloqueada (${dcQuote} < 1.22): "${mercado}" no aporta valor mínimo.`
+      if (Number.isFinite(dcQuote) && dcQuote > 0 && dcQuote < MIN_PROTECTED_DEC) {
+        return `Cuota ${wants1X ? '1X' : 'X2'} bloqueada (${dcQuote} < ${MIN_PROTECTED_DEC}): "${mercado}" no aporta valor mínimo.`
       }
-      // Capa 2: proxy ML <= -230 si no hubo cuota exacta de empate
-      if (worstFav !== null && worstFav <= -230) {
-        return `Cuota bloqueada (${worstFav} <= -230): "${mercado}" (1X/X2 puro) no aporta valor mínimo.`
+      // Capa 2: proxy ML <= -200 si no hubo cuota exacta de empate
+      if (worstFav !== null && worstFav <= -200) {
+        return `Cuota bloqueada (${worstFav} <= -200): "${mercado}" (1X/X2 puro) no aporta valor mínimo.`
       }
-      // Capa 3: respaldo cuando no hay cuota ni en ESPN ni en The Odds API -> proyección ESPN >= 68%
+      // Capa 3: respaldo cuando no hay cuota ni en ESPN ni en The Odds API -> proyección ESPN >= 65%
       if (worstFav === null) {
         const maxProb = parseMaxWinPct(extra?.proyeccion)
-        if (maxProb !== null && maxProb >= 68) {
-          return `Proyección bloqueada (${maxProb}% >= 68% sin cuota): "${mercado}" (1X/X2 puro) sin valor estimado.`
+        if (maxProb !== null && maxProb >= 65) {
+          return `Proyección bloqueada (${maxProb}% >= 65% sin cuota): "${mercado}" (1X/X2 puro) sin valor estimado.`
         }
       }
     }
 
-    if (worstFav !== null && worstFav <= -350 && (isDoubleChance || isPureMl)) {
+    // Capa DNB: cuota real/derivada de Sin Empate (DNB) < 1.40 decimal (~ -250)
+    if (isPureDnb) {
+      const homeName = String(match.local?.nombre || '').toLowerCase()
+      const awayName = String(match.visitante?.nombre || '').toLowerCase()
+      const picksHome = homeName && text.includes(homeName.split(' ')[0])
+      const picksAway = awayName && text.includes(awayName.split(' ')[0])
+      const dnbHome = Number(extra?.lineaMercado?.cuotaDnbLocal)
+      const dnbAway = Number(extra?.lineaMercado?.cuotaDnbVisita)
+      const dnbQuote = picksHome && !picksAway
+        ? dnbHome
+        : picksAway && !picksHome
+          ? dnbAway
+          : Math.min(...[dnbHome, dnbAway].filter((n) => Number.isFinite(n) && n > 0))
+      if (Number.isFinite(dnbQuote) && dnbQuote > 0 && dnbQuote < MIN_PROTECTED_DEC) {
+        return `Cuota DNB bloqueada (${dnbQuote} < ${MIN_PROTECTED_DEC}): "${mercado}" no aporta valor mínimo.`
+      }
+      if (worstFav !== null && worstFav <= -220) {
+        return `Cuota bloqueada (${worstFav} <= -220): "${mercado}" (DNB puro) no aporta valor mínimo.`
+      }
+    }
+
+    if (worstFav !== null && worstFav <= -350 && (isDoubleChance || isPureDnb || isPureMl)) {
       return `Cuota bloqueada (${worstFav} <= -350): "${mercado}" no aporta valor mínimo.`
     }
     return null
