@@ -67,7 +67,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
     return opts
   }, [comboSels])
 
-  const { filteredComboSels, comboProbConjunta, comboHasTrampa, comboByMatch } = useMemo(() => {
+  const { filteredComboSels, comboProbConjunta, comboHasTrampa, comboByMatch, comboSportGroups } = useMemo(() => {
     const activeSport = availableComboSports.some((o) => o.id === comboSport)
       ? comboSport
       : 'todos'
@@ -95,11 +95,19 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
       }
       byMatch.get(sel.partidoId).picks.push(sel)
     }
+    const allMatches = Array.from(byMatch.values())
+    const sportGroups = SPORT_GROUPS.map((g) => {
+      const matches = allMatches.filter((m) => g.match(m.deporte || ''))
+      const picks = matches.flatMap((m) => m.picks)
+      const p = picks.length > 0 ? picks.reduce((acc, s) => acc * (Number(s.probabilidad) / 100), 1) * 100 : 0
+      return { ...g, matches, legCount: picks.length, prob: p }
+    }).filter((g) => g.matches.length > 0)
     return {
       filteredComboSels: filtered,
       comboProbConjunta: filtered.length > 0 ? product * 100 : 0,
       comboHasTrampa: conflict,
-      comboByMatch: Array.from(byMatch.values()),
+      comboByMatch: allMatches,
+      comboSportGroups: sportGroups,
     }
   }, [comboSels, comboSport, availableComboSports, trampaIds])
 
@@ -231,15 +239,20 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                   Sin selecciones limpias hoy para el Múltiple.
                 </div>
               ) : (
-                grouped.map((group) => (
+                grouped.map((group) => {
+                  const groupProb =
+                    group.items.length > 0
+                      ? group.items.reduce((acc, s) => acc * (Number(s.probabilidad) / 100), 1) * 100
+                      : 0
+                  return (
                   <section key={group.key} className="gq-card gq-glass-purple overflow-hidden rounded-[22px]">
                     <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2">
                       <div className="flex items-center gap-2">
                         <span className={`h-2 w-2 rounded-full ${group.dot || 'bg-purple-400'}`} />
                         <h3 className="text-[12.5px] font-bold tracking-tight text-white">{group.label}</h3>
                       </div>
-                      <span className="gq-dark-pill font-mono-num rounded-full px-2 py-0.5 text-[10px] font-semibold text-slate-300">
-                        {group.items.length}
+                      <span className="gq-dark-pill font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-slate-300 whitespace-nowrap">
+                        {group.items.length} {group.items.length === 1 ? 'pata' : 'patas'} · {formatPct(groupProb)}
                       </span>
                     </div>
 
@@ -273,7 +286,8 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                       })}
                     </div>
                   </section>
-                ))
+                  )
+                })
               )}
             </div>
           </>
@@ -307,66 +321,72 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
               </div>
             )}
 
-            {comboByMatch.length > 0 ? (
-              <div className="gq-card gq-glass-rose overflow-hidden rounded-[22px]">
-                <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-3.5 pb-2">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-rose-400" />
-                    <span className="min-w-0 truncate text-[12.5px] font-bold text-white">Combinadas · SGP</span>
-                  </div>
-                  <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-rose-200">
-                    {filteredComboSels.length} {filteredComboSels.length === 1 ? 'pata' : 'patas'} · {comboByMatch.length} {comboByMatch.length === 1 ? 'juego' : 'juegos'}
-                  </span>
-                </div>
-
-                <div className="space-y-1 px-2 pb-2">
-                  {comboByMatch.map((group) => (
-                    <button
-                      key={group.partidoId}
-                      type="button"
-                      onClick={() => onSelectMatch?.(group.partidoId)}
-                      className="flex w-full cursor-pointer flex-col gap-2 rounded-2xl px-2.5 py-2.5 text-left transition hover:bg-rose-500/8"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <MatchupBadges local={group.local} visitante={group.visitante} size="sm" />
-                          <span className="truncate text-[13px] font-semibold text-white">
-                            {group.local.nombre} vs {group.visitante.nombre}
-                          </span>
-                        </div>
-                        <span className="shrink-0 rounded-full border border-rose-400/25 bg-rose-500/12 px-2 py-0.5 font-mono-num text-[10px] font-semibold text-rose-200 whitespace-nowrap">
-                          {group.picks.length} {group.picks.length === 1 ? 'pata' : 'patas'}
+            {comboSportGroups.length > 0 ? (
+              <div className="gq-stagger-fast space-y-3">
+                {comboSportGroups.map((sg) => (
+                  <div key={sg.key} className="gq-card gq-glass-rose overflow-hidden rounded-[22px]">
+                    <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-3.5 pb-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className={`h-2 w-2 shrink-0 rounded-full ${sg.dot || 'bg-rose-400'}`} />
+                        <span className="min-w-0 truncate text-[12.5px] font-bold text-white">
+                          SGP · {sg.label}
                         </span>
                       </div>
+                      <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-rose-200">
+                        {sg.legCount} {sg.legCount === 1 ? 'pata' : 'patas'} · {formatPct(sg.prob)}
+                      </span>
+                    </div>
 
-                      <div className="space-y-1.5 pl-2 pr-0.5">
-                        {group.picks.map((sel, i) => {
-                          const light = getTrafficLight(sel.probabilidad)
-                          const minEv = getMinEvOdds(sel.probabilidad)
-                          return (
-                            <div
-                              key={`${sel.partidoId}-${i}`}
-                              className="flex items-center justify-between gap-2 py-0.5 text-xs"
-                            >
-                              <div className="flex min-w-0 items-center gap-2">
-                                <span className={`h-2 w-2 shrink-0 rounded-full ${light.dot}`} />
-                                <span className="truncate font-semibold text-slate-100">{sel.mercado}</span>
-                              </div>
-                              <div className="flex shrink-0 items-center gap-1.5 font-mono-num">
-                                {minEv && (
-                                  <span className="text-[10px] font-semibold text-emerald-400/90">
-                                    ≥{minEv.decLabel}
-                                  </span>
-                                )}
-                                <span className={`font-bold ${light.text}`}>{sel.probabilidad}%</span>
-                              </div>
+                    <div className="space-y-1 px-2 pb-2">
+                      {sg.matches.map((group) => (
+                        <button
+                          key={group.partidoId}
+                          type="button"
+                          onClick={() => onSelectMatch?.(group.partidoId)}
+                          className="flex w-full cursor-pointer flex-col gap-2 rounded-2xl px-2.5 py-2.5 text-left transition hover:bg-rose-500/8"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex min-w-0 items-center gap-2">
+                              <MatchupBadges local={group.local} visitante={group.visitante} size="sm" />
+                              <span className="truncate text-[13px] font-semibold text-white">
+                                {group.local.nombre} vs {group.visitante.nombre}
+                              </span>
                             </div>
-                          )
-                        })}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+                            <span className="shrink-0 whitespace-nowrap rounded-full border border-rose-400/25 bg-rose-500/12 px-2 py-0.5 font-mono-num text-[10px] font-semibold text-rose-200">
+                              {group.picks.length} {group.picks.length === 1 ? 'pata' : 'patas'}
+                            </span>
+                          </div>
+
+                          <div className="space-y-1.5 pl-2 pr-0.5">
+                            {group.picks.map((sel, i) => {
+                              const light = getTrafficLight(sel.probabilidad)
+                              const minEv = getMinEvOdds(sel.probabilidad)
+                              return (
+                                <div
+                                  key={`${sel.partidoId}-${i}`}
+                                  className="flex items-center justify-between gap-2 py-0.5 text-xs"
+                                >
+                                  <div className="flex min-w-0 items-center gap-2">
+                                    <span className={`h-2 w-2 shrink-0 rounded-full ${light.dot}`} />
+                                    <span className="truncate font-semibold text-slate-100">{sel.mercado}</span>
+                                  </div>
+                                  <div className="flex shrink-0 items-center gap-1.5 font-mono-num">
+                                    {minEv && (
+                                      <span className="text-[10px] font-semibold text-emerald-400/90">
+                                        ≥{minEv.decLabel}
+                                      </span>
+                                    )}
+                                    <span className={`font-bold ${light.text}`}>{sel.probabilidad}%</span>
+                                  </div>
+                                </div>
+                              )
+                            })}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : (
               <div className="gq-card rounded-[22px] px-4 py-6 text-center text-xs text-slate-300">
