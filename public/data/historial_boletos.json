@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-29",
     "auditado": false,
-    "actualizadoEn": "2026-12-29T15:32:06.805Z",
+    "actualizadoEn": "2026-12-29T22:33:41.556Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -169,60 +169,35 @@
       },
       "combinada1": {
         "titulo": "Combinada 1 · La Más Segura",
-        "subtitulo": "Acumulada balanceada utilizando hándicaps moderados y selección de ganadores en plazas favorables.",
+        "subtitulo": "Combinación eficiente con partidos de clara tendencia y bajo riesgo de rotación",
         "unidades": 0.5,
         "unidadesUnSoloDeporte": 1,
-        "probConjunta": 50.4,
+        "probConjunta": 67,
         "selecciones": [
           {
-            "partidoId": "nba-401910213",
+            "partidoId": "nba-401910211",
             "liga": "NBA",
             "local": {
-              "nombre": "Pacers",
-              "corto": "IND",
-              "color": "#0C2340",
-              "secundario": "#FFD520",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-              "record": "14-18"
+              "nombre": "Hawks",
+              "corto": "ATL",
+              "color": "#C8102E",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+              "record": "18-13"
             },
             "visitante": {
-              "nombre": "Clippers",
-              "corto": "LAC",
-              "color": "#12173F",
-              "secundario": "#C8102E",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-              "record": "6-25"
-            },
-            "mercado": "IND -6.5",
-            "probabilidad": 72,
-            "nota": "Indiana promedia 113.5 puntos con un 48% en tiros de campo y recibe a unos Clippers que poseen el peor récord de visitante en la liga (1-14) y ceden 116.1 puntos por encuentro. Los locales mantienen una ofensiva fluida a pesar de las bajas gracias a su profundidad en la rotación.",
-            "riesgo": "La ausencia de Tyrese Haliburton limita la creatividad en la conducción de Indiana, lo que podría generar baches ofensivos en tramos del partido.",
-            "edge": "La debilidad extrema de los Clippers fuera de casa (6-25 global) garantiza que los Pacers dominen el ritmo y cubran el margen de 6.5 puntos con soltura."
-          },
-          {
-            "partidoId": "nba-401910217",
-            "liga": "NBA",
-            "local": {
-              "nombre": "Trail Blazers",
-              "corto": "POR",
-              "color": "#E03A3E",
+              "nombre": "Bulls",
+              "corto": "CHI",
+              "color": "#CE1141",
               "secundario": "#000000",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-              "record": "17-15"
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+              "record": "13-18"
             },
-            "visitante": {
-              "nombre": "Nets",
-              "corto": "BKN",
-              "color": "#000000",
-              "secundario": "#FFFFFF",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-              "record": "12-20"
-            },
-            "mercado": "POR -6.5",
-            "probabilidad": 70,
-            "nota": "Portland promedia 112.4 puntos y recibe a unos Nets con registro negativo de 12-20 y altibajos en carretera (7-9), cediendo 114.1 puntos por juego. Los Trail Blazers buscan cortar su mala racha apoyándose en el rendimiento local y la capacidad reboteadora.",
-            "riesgo": "Portland llega con cuatro derrotas al hilo, lo que evidencia problemas para cerrar los partidos ajustados en los minutos finales.",
-            "edge": "El diferencial de eficiencia en casa frente a un equipo irregular como Brooklyn sitúa el spread de -6.5 en una posición óptima y con valor estadístico."
+            "mercado": "ML",
+            "probabilidad": 67,
+            "nota": "Atlanta Hawks (18-13) recibe a Chicago Bulls (13-18) manteniendo una ofensiva de 113.4 puntos por partido y un predictor de victoria local del 67.3%. Los Bulls conceden 118.7 puntos por encuentro en sus visitas y sufren para contener la pintura.",
+            "riesgo": "Atlanta no cuenta con J. Johnson por lesión, lo que reduce la profundidad en la zona pintada y exige mayor producción de N. Alexander-Walker.",
+            "edge": "La cuota ML de -216 ofrece excelente valor estadístico frente al spread de -5.5, asegurando el triunfo local sin depender de márgenes estrechos."
           }
         ]
       },
@@ -287,7 +262,7 @@
       }
     },
     "parleySonador": {
-      "cintillo": "FÚTBOL EUROPEO",
+      "cintillo": "COMBINADO MULTI-DEPORTE",
       "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
       "unidades": 0.25,
       "selecciones": [
@@ -336,6 +311,98 @@
           },
           "mercado": "Brighton & Hove Albion +0.5 (Handicap Asiático)",
           "probabilidad": 68
+        },
+        {
+          "partidoId": "nba-401910211",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Hawks",
+            "corto": "ATL",
+            "color": "#C8102E",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+            "record": "18-13"
+          },
+          "visitante": {
+            "nombre": "Bulls",
+            "corto": "CHI",
+            "color": "#CE1141",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+            "record": "13-18"
+          },
+          "mercado": "Hawks ML (-216)",
+          "probabilidad": 67
+        },
+        {
+          "partidoId": "nba-401910213",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Pacers",
+            "corto": "IND",
+            "color": "#0C2340",
+            "secundario": "#FFD520",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+            "record": "14-18"
+          },
+          "visitante": {
+            "nombre": "Clippers",
+            "corto": "LAC",
+            "color": "#12173F",
+            "secundario": "#C8102E",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+            "record": "6-25"
+          },
+          "mercado": "Pacers ML (-374)",
+          "probabilidad": 72
+        },
+        {
+          "partidoId": "nba-401910217",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-15"
+          },
+          "visitante": {
+            "nombre": "Nets",
+            "corto": "BKN",
+            "color": "#000000",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+            "record": "12-20"
+          },
+          "mercado": "Trail Blazers ML (-360)",
+          "probabilidad": 74
+        },
+        {
+          "partidoId": "nba-401910218",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Kings",
+            "corto": "SAC",
+            "color": "#5A2D81",
+            "secundario": "#6A7A82",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+            "record": "4-26"
+          },
+          "visitante": {
+            "nombre": "76ers",
+            "corto": "PHI",
+            "color": "#1D428A",
+            "secundario": "#E01234",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+            "record": "21-11"
+          },
+          "mercado": "76ers ML (-358)",
+          "probabilidad": 74
         }
       ]
     },
@@ -411,8 +478,101 @@
           },
           "mercado": "Benfica Gana o Empata y Más de 1.5 goles",
           "probabilidad": 70
+        },
+        {
+          "partidoId": "nba-401910216",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Thunder",
+            "corto": "OKC",
+            "color": "#007AC1",
+            "secundario": "#EF3B24",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+            "record": "18-14"
+          },
+          "visitante": {
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-28"
+          },
+          "mercado": "Thunder ML (-620)",
+          "probabilidad": 85
+        },
+        {
+          "partidoId": "nba-401910216",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Thunder",
+            "corto": "OKC",
+            "color": "#007AC1",
+            "secundario": "#EF3B24",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+            "record": "18-14"
+          },
+          "visitante": {
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-28"
+          },
+          "mercado": "Over 226.5 (-108)",
+          "probabilidad": 65
+        },
+        {
+          "partidoId": "nba-401910218",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Kings",
+            "corto": "SAC",
+            "color": "#5A2D81",
+            "secundario": "#6A7A82",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+            "record": "4-26"
+          },
+          "visitante": {
+            "nombre": "76ers",
+            "corto": "PHI",
+            "color": "#1D428A",
+            "secundario": "#E01234",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+            "record": "21-11"
+          },
+          "mercado": "Over 227.5 (-108)",
+          "probabilidad": 64
+        },
+        {
+          "partidoId": "nba-401910211",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Hawks",
+            "corto": "ATL",
+            "color": "#C8102E",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+            "record": "18-13"
+          },
+          "visitante": {
+            "nombre": "Bulls",
+            "corto": "CHI",
+            "color": "#CE1141",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+            "record": "13-18"
+          },
+          "mercado": "Hawks -5.5 (-112)",
+          "probabilidad": 66
         }
-      ]
+      ],
+      "cintillo": "COMBINADO MULTI-DEPORTE"
     }
   },
   {
