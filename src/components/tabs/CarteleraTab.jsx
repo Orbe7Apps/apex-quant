@@ -588,8 +588,30 @@ export function CarteleraTab({
                       )}
                     </div>
 
+                    {/* Hora / Marcador centrado vertical y horizontalmente en toda la cápsula */}
+                    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
+                      {hasScore ? (
+                        <span
+                          className={`font-mono-num text-[24px] font-black leading-none tracking-tight ${
+                            flashIds.has(match.id) ? 'gq-score-flash ' : ''
+                          }${isLive ? 'text-[#7DD3FC]' : 'text-white'}`}
+                        >
+                          {match.scoreLocal} <span className="text-[14px] font-normal text-slate-500">:</span> {match.scoreVisitante}
+                        </span>
+                      ) : (
+                        <span className="font-mono-num text-[14px] font-extrabold leading-none text-white">
+                          {match.horaVet.replace(' VET', '')}
+                        </span>
+                      )}
+                      {b2bTeams.length > 0 && (isLive || isFinal || isPick) && (
+                        <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-amber-300">
+                          B2B
+                        </span>
+                      )}
+                    </div>
+
                     {/* Layout Apple Sports simétrico 3 columnas */}
-                    <div className="relative z-10 grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                    <div className="relative z-10 grid w-full grid-cols-[minmax(0,1fr)_76px_minmax(0,1fr)] items-center gap-2">
                       <div className="flex min-w-0 flex-col items-center gap-1 text-center">
                         <TeamBadge team={match.local} size="md" />
                         <p className="max-w-full truncate text-[12px] font-bold leading-tight text-white">
@@ -602,26 +624,7 @@ export function CarteleraTab({
                         )}
                       </div>
 
-                      <div className="flex min-w-[76px] flex-col items-center justify-center text-center">
-                        {hasScore ? (
-                          <span
-                            className={`font-mono-num text-[24px] font-black leading-none tracking-tight ${
-                              flashIds.has(match.id) ? 'gq-score-flash ' : ''
-                            }${isLive ? 'text-[#7DD3FC]' : 'text-white'}`}
-                          >
-                            {match.scoreLocal} <span className="text-[14px] font-normal text-slate-500">:</span> {match.scoreVisitante}
-                          </span>
-                        ) : (
-                          <span className="font-mono-num text-[14px] font-extrabold text-white">
-                            {match.horaVet.replace(' VET', '')}
-                          </span>
-                        )}
-                        {b2bTeams.length > 0 && (isLive || isFinal || isPick) && (
-                          <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-amber-300">
-                            B2B
-                          </span>
-                        )}
-                      </div>
+                      <div aria-hidden="true" />
 
                       <div className="flex min-w-0 flex-col items-center gap-1 text-center">
                         <TeamBadge team={match.visitante} size="md" />
