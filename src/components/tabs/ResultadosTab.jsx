@@ -706,10 +706,10 @@ export function ResultadosTab({
                   aria-label="Compartir resumen diario como imagen"
                   aria-expanded={shareMenuOpen}
                   title="Compartir balance del día"
-                  className={`gq-tap inline-flex h-10 w-10 items-center justify-center rounded-full disabled:opacity-50 ${
+                  className={`gq-dark-pill gq-tap inline-flex h-[41px] w-[41px] items-center justify-center rounded-2xl transition disabled:opacity-50 ${
                     shareMenuOpen
                       ? 'text-[#7DD3FC]'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {sharingDaily ? (
