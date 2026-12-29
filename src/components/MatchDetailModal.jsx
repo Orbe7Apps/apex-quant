@@ -1205,7 +1205,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const rules = getAppliedRules(match, picks, trampaInfo)
   const isBasketSport = String(match?.deporte || '').toLowerCase() === 'nba' || String(liga || '').toUpperCase() === 'NBA'
   const allStatsRows = buildStatsWithAverages(match, liveStats, local, visitante)
-  const hasLineups = Array.isArray(liveStats?.lineups) && liveStats.lineups.length > 0
+  const hasLineups = Array.isArray(liveStats?.lineups) && liveStats.lineups.some((l) => l.players?.length > 0)
   const tabList = [
     { id: 'resumen', label: 'Resumen' },
     { id: 'stats', label: 'Stats' },
@@ -2810,10 +2810,31 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   })}
                 </div>
 
-                {activeTeam.formation && (
-                  <p className="text-center text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">
-                    {activeTeam.team} · {activeTeam.formation}
-                  </p>
+                {(activeTeam.formation || activeTeam.isProjected || !isBasketSport) && (
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {activeTeam.isProjected ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                        XI Probable
+                        {activeTeam.projectedMeta?.opponent && (
+                          <span className="font-semibold normal-case tracking-normal text-amber-200/85">
+                            · vs {activeTeam.projectedMeta.opponent}
+                            {activeTeam.projectedMeta.date
+                              ? ` (${new Date(activeTeam.projectedMeta.date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })})`
+                              : ''}
+                          </span>
+                        )}
+                      </span>
+                    ) : !isBasketSport ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                        XI Oficial
+                      </span>
+                    ) : null}
+                    {activeTeam.formation && (
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">
+                        {activeTeam.team} · {activeTeam.formation}
+                      </p>
+                    )}
+                  </div>
                 )}
 
                 {/* Cancha táctica minimalista (Fútbol) */}

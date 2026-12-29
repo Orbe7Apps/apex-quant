@@ -468,54 +468,63 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     PF: 'FALT',
   }
 
+  const parseSoccerRoster = (r, forcedSide = null, opts = {}) => {
+    const tId = r.team?.id ? String(r.team.id) : null
+    const side = forcedSide || r.homeAway || (homeTeamId && tId === homeTeamId ? 'home' : 'away')
+    const stripMatchStats = Boolean(opts.isProjected)
+    const players = (r.roster || []).map((pl) => {
+      const ath = pl.athlete || {}
+      const pos = pl.position?.abbreviation || ath.position?.abbreviation || ''
+      const isGK = pos === 'G' || pos === 'GK'
+      const order = isGK ? SOCCER_GK_ORDER : SOCCER_OUTFIELD_ORDER
+      let curated = []
+      if (!stripMatchStats) {
+        const byName = new Map()
+        ;(pl.stats || []).forEach((st) => {
+          if (!st?.name || st.name === 'appearances' || st.name === 'subIns') return
+          const val = st.displayValue ?? String(st.value ?? '')
+          if (val === '' || val === '—') return
+          byName.set(st.name, {
+            name: st.name,
+            label: PLAYER_STAT_LABELS[st.name] || st.shortDisplayName || st.displayName || st.name,
+            value: val,
+          })
+        })
+        curated = order
+          .map((key) => byName.get(key))
+          .filter(Boolean)
+          .filter((st) => !(st.name === 'redCards' && st.value === '0'))
+      }
+      return {
+        id: String(ath.id || `${side}-${pl.jersey || ''}-${ath.displayName || ''}`),
+        name: ath.displayName || ath.shortName || 'Jugador',
+        shortName: ath.shortName || (ath.displayName || '').split(' ').slice(-1)[0] || 'Jugador',
+        jersey: String(pl.jersey || ath.jersey || '').replace('#', '').trim(),
+        position: pos,
+        starter: Boolean(pl.starter),
+        formationPlace: Number(pl.formationPlace) || 0,
+        headshot: ath.headshot?.href || '',
+        subbedIn: stripMatchStats ? false : Boolean(pl.subbedIn),
+        subbedOut: stripMatchStats ? false : Boolean(pl.subbedOut),
+        stats: curated,
+      }
+    })
+    return {
+      side,
+      team: r.team?.shortDisplayName || r.team?.displayName || (side === 'home' ? localCorto : visitanteCorto) || 'Equipo',
+      abbr: r.team?.abbreviation || (side === 'home' ? localCorto : visitanteCorto) || '',
+      formation: r.formation || '',
+      isProjected: Boolean(opts.isProjected),
+      projectedMeta: opts.projectedMeta || null,
+      players,
+    }
+  }
+
   let lineups = []
   if (Array.isArray(j.rosters) && j.rosters.length > 0) {
     lineups = j.rosters
-      .map((r) => {
-        const tId = r.team?.id
-        const side = r.homeAway || (homeHeader?.id && tId === homeHeader.id ? 'home' : 'away')
-        const players = (r.roster || []).map((pl) => {
-          const ath = pl.athlete || {}
-          const pos = pl.position?.abbreviation || ath.position?.abbreviation || ''
-          const isGK = pos === 'G' || pos === 'GK'
-          const order = isGK ? SOCCER_GK_ORDER : SOCCER_OUTFIELD_ORDER
-          const byName = new Map()
-          ;(pl.stats || []).forEach((st) => {
-            if (!st?.name || st.name === 'appearances' || st.name === 'subIns') return
-            const val = st.displayValue ?? String(st.value ?? '')
-            if (val === '' || val === '—') return
-            byName.set(st.name, {
-              name: st.name,
-              label: PLAYER_STAT_LABELS[st.name] || st.shortDisplayName || st.displayName || st.name,
-              value: val,
-            })
-          })
-          const curated = order
-            .map((key) => byName.get(key))
-            .filter(Boolean)
-            .filter((st) => !(st.name === 'redCards' && st.value === '0'))
-          return {
-            id: String(ath.id || `${side}-${pl.jersey || ''}-${ath.displayName || ''}`),
-            name: ath.displayName || ath.shortName || 'Jugador',
-            shortName: ath.shortName || (ath.displayName || '').split(' ').slice(-1)[0] || 'Jugador',
-            jersey: String(pl.jersey || ath.jersey || '').replace('#', '').trim(),
-            position: pos,
-            starter: Boolean(pl.starter),
-            formationPlace: Number(pl.formationPlace) || 0,
-            headshot: ath.headshot?.href || '',
-            subbedIn: Boolean(pl.subbedIn),
-            subbedOut: Boolean(pl.subbedOut),
-            stats: curated,
-          }
-        })
-        return {
-          side,
-          team: r.team?.shortDisplayName || r.team?.displayName || (side === 'home' ? localCorto : visitanteCorto) || 'Equipo',
-          abbr: r.team?.abbreviation || (side === 'home' ? localCorto : visitanteCorto) || '',
-          formation: r.formation || '',
-          players,
-        }
-      })
+      .map((r) => parseSoccerRoster(r))
+      .filter((l) => l.players.length > 0)
       .sort((a, b) => (a.side === 'home' ? -1 : 1) - (b.side === 'home' ? -1 : 1))
   } else if (Array.isArray(j.boxscore?.players) && j.boxscore.players.length > 0) {
     lineups = j.boxscore.players
@@ -560,6 +569,53 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
           players,
         }
       })
+      .sort((a, b) => (a.side === 'home' ? -1 : 1) - (b.side === 'home' ? -1 : 1))
+  }
+
+  // Si fútbol pre-partido aún no tiene XI oficial, armamos XI Probable desde el último partido jugado
+  if (mapping.sport === 'soccer' && lineups.length === 0 && Array.isArray(j.lastFiveGames) && j.lastFiveGames.length > 0) {
+    const projected = await Promise.all(
+      j.lastFiveGames.map(async (g) => {
+        const gTeamId = g.team?.id ? String(g.team.id) : null
+        const side = gTeamId && homeTeamId && gTeamId === homeTeamId
+          ? 'home'
+          : gTeamId && awayTeamId && gTeamId === awayTeamId
+            ? 'away'
+            : null
+        if (!side) return null
+
+        const latest = [...(g.events || [])]
+          .filter((ev) => ev?.id && ev?.gameDate)
+          .sort((a, b) => new Date(b.gameDate) - new Date(a.gameDate))[0]
+        if (!latest?.id) return null
+
+        const evSlug = latest.league?.slug || mapping.slug
+        try {
+          let r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${evSlug}/summary?event=${latest.id}`)
+          if (!r.ok && evSlug !== mapping.slug) {
+            r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${mapping.slug}/summary?event=${latest.id}`)
+          }
+          if (!r.ok) return null
+          const lj = await r.json()
+          const rawRoster = (lj.rosters || []).find((x) => String(x.team?.id || '') === gTeamId)
+          if (!rawRoster?.roster?.length) return null
+
+          const parsedRoster = parseSoccerRoster(rawRoster, side, {
+            isProjected: true,
+            projectedMeta: {
+              opponent: latest.opponent?.shortDisplayName || latest.opponent?.abbreviation || '',
+              date: latest.gameDate || '',
+              score: latest.score || '',
+            },
+          })
+          return parsedRoster.players.length > 0 ? parsedRoster : null
+        } catch {
+          return null
+        }
+      }),
+    )
+    lineups = projected
+      .filter(Boolean)
       .sort((a, b) => (a.side === 'home' ? -1 : 1) - (b.side === 'home' ? -1 : 1))
   }
 
