@@ -141,8 +141,9 @@ function evaluateSelection(sel, scoreInfo) {
       : { status: 'loss', label: 'No se dio' }
   }
 
-  // Doble oportunidad 1X / X2
-  if (m.includes('1x')) {
+  // Doble oportunidad 1X / X2 (incluye "o empate", "gana o empata", "empata o gana")
+  const hasProseDc = /o\s+empate|empate\s+o|gana\s+o\s+empata|empata\s+o\s+gana/.test(m)
+  if (m.includes('1x') || (hasProseDc && hasLocal && !hasVisit)) {
     const ok = h >= a
     if ((m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
       return ok && total > Number(overMatch[1])
@@ -151,7 +152,7 @@ function evaluateSelection(sel, scoreInfo) {
     }
     return ok ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
   }
-  if (m.includes('x2')) {
+  if (m.includes('x2') || (hasProseDc && hasVisit && !hasLocal)) {
     const ok = a >= h
     if ((m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
       return ok && total > Number(overMatch[1])

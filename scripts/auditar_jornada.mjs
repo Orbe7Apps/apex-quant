@@ -298,7 +298,7 @@ export function evaluateSelection(sel, score) {
 
     // Combinadas tipo "Gana X y Más de 1.5 goles" o "1X y Más de 1.5 goles"
     const hasTotal = /(?:mas\s+de|menos\s+de|over|under)\s*\d/.test(textN)
-    const hasDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/.test(textN)
+    const hasDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana|o empate|empate o)\b/.test(textN)
     const hasWin = /\b(gana|ml|moneyline|victoria)\b/.test(textN)
 
     if ((hasDoubleChance || hasWin) && hasTotal) {
