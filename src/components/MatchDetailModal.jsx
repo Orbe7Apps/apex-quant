@@ -2812,22 +2812,14 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
 
                 {(activeTeam.formation || activeTeam.isProjected || !isBasketSport) && (
-                  <div className="flex flex-wrap items-center justify-center gap-2">
+                  <div className="flex flex-col items-center gap-1 text-center">
                     {activeTeam.isProjected ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                        XI Probable
-                        {activeTeam.projectedMeta?.opponent && (
-                          <span className="font-semibold normal-case tracking-normal text-amber-200/85">
-                            · vs {activeTeam.projectedMeta.opponent}
-                            {activeTeam.projectedMeta.date
-                              ? ` (${new Date(activeTeam.projectedMeta.date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })})`
-                              : ''}
-                          </span>
-                        )}
+                      <span className="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                        Probable
                       </span>
                     ) : !isBasketSport ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                        XI Oficial
+                      <span className="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                        Oficial
                       </span>
                     ) : null}
                     {activeTeam.formation && (
