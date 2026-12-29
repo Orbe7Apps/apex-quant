@@ -1503,7 +1503,7 @@ async function run() {
 
   const sameDayAsPrevious = previousData?.jornada === clock.fecha
   const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 22
-  const isBeforeEveningWindow = clock.horaNum >= 5 && clock.horaNum < 15
+  const isBeforeEveningWindow = clock.horaNum >= 6 && clock.horaNum < 15
   const hasExistingMorningPicks =
     sameDayAsPrevious &&
     isBeforeEveningWindow &&
