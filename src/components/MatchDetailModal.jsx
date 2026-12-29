@@ -544,17 +544,19 @@ function BentoDoubleRing({
   const R_IN = 31
 
   return (
-    <div className="flex h-full flex-col justify-between px-1 pt-4 pb-2">
+    <div className="flex h-full flex-col justify-between px-1 pt-3 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">
           {title}
         </p>
-        <p className="mt-0.5 font-mono-num text-[14px] font-extrabold leading-tight tracking-tight text-white">
-          {homeDisplay} <span className="font-normal text-slate-500">—</span> {awayDisplay}
+        <p className="mt-0.5 font-mono-num text-[14.5px] font-extrabold leading-tight tracking-tight sm:text-[15px]">
+          <span style={{ color: homeColor }}>{homeDisplay}</span>
+          <span className="mx-1 text-[11px] font-semibold text-slate-500">–</span>
+          <span style={{ color: awayColor }}>{awayDisplay}</span>
         </p>
       </div>
 
-      <div className="relative mx-auto my-2 flex h-[116px] w-[116px] items-center justify-center">
+      <div className="relative mx-auto my-2 flex h-[112px] w-[112px] items-center justify-center sm:h-[120px] sm:w-[120px]">
         <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
           {/* Outer track & arc (Local / Cyan) */}
           <circle cx="50" cy="50" r={R_OUT} fill="none" stroke={trackColor} strokeWidth="6.5" />
@@ -588,13 +590,13 @@ function BentoDoubleRing({
           />
         </svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center font-mono-num">
-          <span className="text-[14px] font-extrabold leading-none" style={{ color: homeColor }}>{homeDisplay}</span>
-          <span className="mt-1 text-[12px] font-bold leading-none" style={{ color: awayColor }}>{awayDisplay}</span>
+          <span className="text-[13.5px] font-extrabold leading-none" style={{ color: homeColor }}>{homeDisplay}</span>
+          <span className="mt-1 text-[11.5px] font-bold leading-none" style={{ color: awayColor }}>{awayDisplay}</span>
         </div>
       </div>
 
       {captions.length > 0 && (
-        <div className="space-y-0.5 text-[10px] leading-snug text-slate-400">
+        <div className="space-y-0.5 text-[9.5px] leading-snug text-slate-400">
           {captions.map((c, idx) => (
             <p key={idx} className="truncate font-mono-num">{c}</p>
           ))}
@@ -626,14 +628,14 @@ function BentoDotMatrix({
     <div className="flex flex-1 flex-col justify-between px-1 pt-3 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
-        <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
+        <p className="mt-0.5 font-mono-num text-[14.5px] font-extrabold leading-tight sm:text-[15px]">
           <span style={{ color: homeColor }}>{homeDisplay ?? h}</span>
-          <span className="mx-1 text-[11px] font-semibold text-slate-500">vs</span>
+          <span className="mx-1 text-[11px] font-semibold text-slate-500">–</span>
           <span style={{ color: awayColor }}>{awayDisplay ?? a}</span>
         </p>
       </div>
 
-      <div className="my-3">
+      <div className="my-2.5">
         <div
           className="flex h-[8px] w-full gap-[3px] overflow-hidden rounded-full"
           style={{ backgroundColor: trackBg }}
@@ -694,14 +696,14 @@ function BentoMiniSparkline({
     <div className="flex flex-1 flex-col justify-between px-1 pt-3 pb-2">
       <div>
         <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-slate-400">{title}</p>
-        <p className="mt-0.5 font-mono-num text-[15px] font-extrabold leading-tight text-white">
+        <p className="mt-0.5 font-mono-num text-[14.5px] font-extrabold leading-tight sm:text-[15px]">
           <span style={{ color: homeColor }}>{homeDisplay ?? h}</span>
           <span className="mx-1 text-[11px] font-semibold text-slate-500">–</span>
           <span style={{ color: awayColor }}>{awayDisplay ?? a}</span>
         </p>
       </div>
 
-      <div className="my-3">
+      <div className="my-2.5">
         <div
           className="flex h-[8px] w-full gap-[3px] overflow-hidden rounded-full"
           style={{ backgroundColor: trackBg }}
@@ -2200,7 +2202,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
               {/* 3. BENTO ASIMÉTRICO 2 COLUMNAS: DoubleRing + (DotMatrix / MiniSparkline) */}
               {(bentoTiles.ring || bentoTiles.dot || bentoTiles.spark) && (
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 items-stretch gap-x-4 gap-y-2.5">
                   <div className="min-w-0">
                     <BentoDoubleRing
                       title={bentoTiles.ring.title}
