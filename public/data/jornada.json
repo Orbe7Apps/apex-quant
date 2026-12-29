@@ -1,6 +1,6 @@
 {
   "actualizadoEn": "2026-12-29T12:24:21.643Z",
-  "jornada": "2026-12-29",
+  "jornada": "",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
   "notaOperativa": "Fútbol: Jornada de alta exigencia en Premier League y Primeira Liga con duelos directos donde la solidez local y la contundencia ofensiva dictan las mejores ventajas estadísticas.",
@@ -400,104 +400,18 @@
   ],
   "futbol": {
     "dobleSegura": {
-      "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Apuestas respaldadas por rendimiento sostenido y cubiertas contra la variabilidad de plazas europeas complejas.",
       "unidades": 1,
-      "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 68,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401885357",
-          "liga": "Primeira Liga",
-          "local": {
-            "nombre": "Casa Pia",
-            "corto": "CPA",
-            "color": "#000000",
-            "secundario": "#C60000",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
-            "record": "2-5-8"
-          },
-          "visitante": {
-            "nombre": "FC Famalicao",
-            "corto": "FCF",
-            "color": "#FFFFFF",
-            "secundario": "#183760",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
-            "record": "4-5-6"
-          },
-          "mercado": "X2",
-          "probabilidad": 68,
-          "nota": "FC Famalicao visita a un descendido o inestable Casa Pia que apenas suma 2 victorias en 15 juegos y una ofensiva muy limitada de 10 goles. La visita cuenta con G. Koutsias (8 goles), siendo superior en producción ofensiva y puntos acumulados.",
-          "riesgo": "Casa Pia viene de varios empates consecutivos en casa (5 empates en 8 juegos), lo que convierte al local en un especialista en dividir puntos.",
-          "edge": "La cuota X2 a 1.43 aprovecha la diferencia real de rendimiento y la anemia goleadora del conjunto local para asegurar el cobro ante cualquier paridad."
-        }
-      ]
+      "selecciones": []
     },
     "combinada1": {
-      "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
-      "unidadesUnSoloDeporte": 1,
-      "probConjunta": 0,
       "selecciones": []
     },
     "combinada2": {
-      "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Cuotas elevadas maximizando rendimientos en duelos de máxima tensión.",
       "unidades": 0.25,
-      "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 65,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401879186",
-          "liga": "Premier League",
-          "local": {
-            "nombre": "Spurs",
-            "corto": "TOT",
-            "color": "#FFFFFF",
-            "secundario": "#0B1426",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-            "record": "6-5-6"
-          },
-          "visitante": {
-            "nombre": "Brighton",
-            "corto": "BHA",
-            "color": "#0606FA",
-            "secundario": "#005F60",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-            "record": "10-3-4"
-          },
-          "mercado": "Más de 2.5 goles",
-          "probabilidad": 65,
-          "nota": "Tottenham y Brighton se enfrentan en un duelo con antecedentes recientes muy abiertos y promedios altos de anotación, destacando los 36 goles a favor del Brighton en la temporada. Ambas escuadras poseen recursos ofensivos de peso como P. Gross y J. Maddison.",
-          "riesgo": "El cansancio por el calendario navideño con solo 3 días de descanso para la visita podría frenar el ritmo físico en la segunda mitad.",
-          "edge": "La línea de over 2.5 ofrece excelente valor dado el desequilibrio defensivo mostrado por ambos conjuntos en sus últimas salidas."
-        }
-      ]
+      "selecciones": []
     },
-    "trampa": [
-      {
-        "partidoId": "futbol-401879192",
-        "liga": "Premier League",
-        "local": {
-          "nombre": "Everton",
-          "corto": "EVE",
-          "color": "#0606FA",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-          "record": "4-6-7"
-        },
-        "visitante": {
-          "nombre": "Man City",
-          "corto": "MNC",
-          "color": "#99C5EA",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-          "record": "10-4-3"
-        },
-        "motivo": "Partido catalogado como trampa por la cuota extremadamente baja del MoneyLine del Manchester City (-165 / cuota X2 a 1.17) combinada con el riesgo de rotación y fatiga por el corto descanso de 3 días en un estadio históricamente hostil como Goodison Park."
-      }
-    ]
+    "trampa": []
   },
   "nba": {
     "dobleSegura": {
@@ -573,154 +487,14 @@
   },
   "parleySonador": {
     "cintillo": "FÚTBOL EUROPEO",
-    "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+    "subtitulo": "Actualizando con lógica auditada...",
     "unidades": 0.25,
-    "selecciones": [
-      {
-        "partidoId": "futbol-401885357",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Casa Pia",
-          "corto": "CPA",
-          "color": "#000000",
-          "secundario": "#C60000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
-          "record": "2-5-8"
-        },
-        "visitante": {
-          "nombre": "FC Famalicao",
-          "corto": "FCF",
-          "color": "#FFFFFF",
-          "secundario": "#183760",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
-          "record": "4-5-6"
-        },
-        "mercado": "FC Famalicao o Empate (X2)",
-        "probabilidad": 72
-      },
-      {
-        "partidoId": "futbol-401885350",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Benfica",
-          "corto": "SLB",
-          "color": "#CA281D",
-          "secundario": "#1A1A1A",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-          "record": "13-1-1"
-        },
-        "visitante": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "10-3-2"
-        },
-        "mercado": "Benfica ML",
-        "probabilidad": 70
-      }
-    ]
+    "selecciones": []
   },
   "parleySonadorCombinado": {
-    "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
+    "subtitulo": "Actualizando con lógica auditada...",
     "unidades": 0.1,
-    "selecciones": [
-      {
-        "partidoId": "futbol-401885350",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Benfica",
-          "corto": "SLB",
-          "color": "#CA281D",
-          "secundario": "#1A1A1A",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-          "record": "13-1-1"
-        },
-        "visitante": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "10-3-2"
-        },
-        "mercado": "Benfica ML",
-        "probabilidad": 70
-      },
-      {
-        "partidoId": "futbol-401885350",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Benfica",
-          "corto": "SLB",
-          "color": "#CA281D",
-          "secundario": "#1A1A1A",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-          "record": "13-1-1"
-        },
-        "visitante": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "10-3-2"
-        },
-        "mercado": "Más de 1.5 goles",
-        "probabilidad": 80
-      },
-      {
-        "partidoId": "futbol-401879190",
-        "deporte": "Fútbol",
-        "liga": "Premier League",
-        "local": {
-          "nombre": "Hull",
-          "corto": "HUL",
-          "color": "#F28800",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-          "record": "6-7-4"
-        },
-        "visitante": {
-          "nombre": "Leeds",
-          "corto": "LEE",
-          "color": "#FFFFFF",
-          "secundario": "#FFCD00",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-          "record": "7-6-4"
-        },
-        "mercado": "Leeds United Gana o Empata (1X/X2)",
-        "probabilidad": 82
-      },
-      {
-        "partidoId": "futbol-401885357",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Casa Pia",
-          "corto": "CPA",
-          "color": "#000000",
-          "secundario": "#C60000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
-          "record": "2-5-8"
-        },
-        "visitante": {
-          "nombre": "FC Famalicao",
-          "corto": "FCF",
-          "color": "#FFFFFF",
-          "secundario": "#183760",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
-          "record": "4-5-6"
-        },
-        "mercado": "Más de 1.5 goles",
-        "probabilidad": 76
-      }
-    ]
+    "selecciones": []
   },
   "calibracion": {
     "aciertoPorMercado": [

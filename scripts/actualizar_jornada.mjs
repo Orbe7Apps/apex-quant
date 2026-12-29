@@ -559,14 +559,14 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - Veto al -1.5: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB" o "Más de 1.5 goles".
    - Filtro estricto BTTS (Ambos Anotan): PROHIBIDO en "dobleSegura" (solo permitido en "combinada2"). Exige simultáneamente: ambos equipos promediando >= 1.2 goles a favor y >= 1.0 en contra por PJ, referentes ofensivos disponibles (sin baja crítica en ataque), SIN copa ni rotación/descanso <= 3 días, y "lineaMercado.overUnder" >= 2.5. Si falta cualquiera de estas condiciones, reemplaza por "Más de 1.5 goles", "1X/X2" o "DNB".
    - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
-   - Piso mínimo de valor (1.40 / -250 en 1X/X2/DNB puros · -350 en ML): PROHIBIDO recomendar "1X", "X2" o "DNB (Sin Empate)" solos cuando su cuota real/derivada sea menor a 1.40 (-250) o el ML sea <= -200 (evita cuotas sin ganancia como -275 o -350), y PROHIBIDO recomendar "ML" puro con cuota <= -350. En esos casos usa "Gana + Más de 1.5/2.5 goles", "1X/X2 + Más de 1.5 goles", "Ambos anotan (BTTS)", "Más de 2.5 goles", "Córners" o "ML" si la cuota ML es jugable (entre -100 y -349). IMPORTANTE: un ML entre -120 y -220 (ej. -165 ≈ 1.61 dec) NO es una cuota baja ni motivo de "trampa": solo descarta el X2/DNB puro.
+   - Piso mínimo de valor (1.40 / -250 en 1X/X2/DNB puros · -350 en ML): PROHIBIDO recomendar "1X", "X2" o "DNB (Sin Empate)" solos cuando su cuota real/derivada sea menor a 1.40 (-250) o el ML sea <= -200 (evita cuotas sin ganancia como -275 o -350), y PROHIBIDO recomendar "ML" puro con cuota <= -350. En esos casos usa "Gana + Más de 1.5/2.5 goles", "1X/X2 + Más de 1.5 goles", "Más de 2.5 goles", "Córners", "Ambos anotan (BTTS, solo en combinada2)" o "ML" si la cuota ML es jugable (entre -100 y -349). IMPORTANTE: un ML entre -120 y -220 (ej. -165 ≈ 1.61 dec) NO es una cuota baja ni motivo de "trampa": solo descarta el X2/DNB puro.
    - Rotación por competición: en copas ("copa") o <=3 días de descanso / doble torneo UEFA, asume equipo mixto y baja probabilidad o márcalo como "trampa".
    - Sé duro con las probabilidades (ej. 58–74%, sin inflar).
    - Marca en "trampa" partidos con paridad engañosa, copa de alto ruido o bajas ofensivas críticas. Cualquier partido con "trampaForzada" está BLOQUEADO.
 4. Regla híbrida de no repetición:
-   - Con 5+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
-   - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura".
-   - "combinada2" (Mejor Pago) NUNCA repite partidos de "dobleSegura".
+   - Con 7+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
+   - Con 5–6 partidos limpios: "combinada1" NO repite partidos de "dobleSegura"; "combinada2" tampoco repite de "dobleSegura".
+   - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura"; "combinada2" NUNCA repite de "dobleSegura".
 5. No inventes datos ni mezcles estadísticas de otros partidos. Respeta "leccionesPrevias" si viene incluido.
 `.trim()
 
@@ -985,6 +985,32 @@ async function fetchTheOddsApiSoccerOdds(matches) {
   return out
 }
 
+function detectPickedSide(text, match) {
+  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const t = norm(text)
+  const stripPrefixes = (name) =>
+    norm(name).replace(/\b(fc|sc|ac|cf|cd|ud|sd|rc|as|ca|club|sporting|atletico|real|manchester|united|city)\b/g, ' ').trim()
+  const hFull = norm(match?.local?.nombre)
+  const aFull = norm(match?.visitante?.nombre)
+  const hKey = stripPrefixes(match?.local?.nombre).split(/\s+/).filter((w) => w.length >= 3)[0] || ''
+  const aKey = stripPrefixes(match?.visitante?.nombre).split(/\s+/).filter((w) => w.length >= 3)[0] || ''
+  const hCode = norm(match?.local?.corto)
+  const aCode = norm(match?.visitante?.corto)
+
+  const hitsHome =
+    (hFull && t.includes(hFull)) ||
+    (hKey && t.includes(hKey)) ||
+    (hCode && new RegExp(`\\b${hCode}\\b`).test(t))
+  const hitsAway =
+    (aFull && t.includes(aFull)) ||
+    (aKey && t.includes(aKey)) ||
+    (aCode && new RegExp(`\\b${aCode}\\b`).test(t))
+
+  if (hitsHome && !hitsAway) return 'home'
+  if (hitsAway && !hitsHome) return 'away'
+  return null
+}
+
 function isBannedLowValueMarket(match, mercado, extra) {
   if (!match) return null
   const text = String(mercado || '').toLowerCase()
@@ -997,6 +1023,13 @@ function isBannedLowValueMarket(match, mercado, extra) {
   const parsedMl = parseSoccerMoneyline(extra?.lineaMercado?.detalle)
   const candidates = [homeMl, awayMl, parsedMl?.odds].filter((n) => Number.isFinite(n))
   const worstFav = candidates.length > 0 ? Math.min(...candidates) : null
+  const pickedSide = detectPickedSide(text, match)
+  const pickedMl =
+    pickedSide === 'home' && Number.isFinite(homeMl)
+      ? homeMl
+      : pickedSide === 'away' && Number.isFinite(awayMl)
+        ? awayMl
+        : null
 
   if (match.deporte === 'futbol') {
     const MIN_PROTECTED_DEC = 1.40 // ~ -250 americano (71.4% break-even)
@@ -1008,61 +1041,73 @@ function isBannedLowValueMarket(match, mercado, extra) {
 
     // Capa 1: cuota real/derivada de Doble Oportunidad (1X / X2) < 1.40 decimal (~ -250)
     if (isPureDoubleChance) {
-      const wants1X = /\b1x\b/i.test(text)
-      const wantsX2 = /\bx2\b/i.test(text)
+      const wants1X = /\b1x\b/i.test(text) || (!/\bx2\b/i.test(text) && pickedSide === 'home')
+      const wantsX2 = /\bx2\b/i.test(text) || (!/\b1x\b/i.test(text) && pickedSide === 'away')
+      const c1X = Number(extra?.lineaMercado?.cuota1X)
+      const cX2 = Number(extra?.lineaMercado?.cuotaX2)
       const dcQuote = wants1X
-        ? Number(extra?.lineaMercado?.cuota1X)
+        ? c1X
         : wantsX2
-          ? Number(extra?.lineaMercado?.cuotaX2)
-          : null
-      if (Number.isFinite(dcQuote) && dcQuote > 0 && dcQuote < MIN_PROTECTED_DEC) {
-        return `Cuota ${wants1X ? '1X' : 'X2'} bloqueada (${dcQuote} < ${MIN_PROTECTED_DEC}): "${mercado}" no aporta valor mínimo.`
-      }
-      // Capa 2: proxy ML <= -200 si no hubo cuota exacta de empate
-      if (worstFav !== null && worstFav <= -200) {
-        return `Cuota bloqueada (${worstFav} <= -200): "${mercado}" (1X/X2 puro) no aporta valor mínimo.`
-      }
-      // Capa 3: respaldo cuando no hay cuota ni en ESPN ni en The Odds API -> proyección ESPN >= 65%
-      if (worstFav === null) {
-        const maxProb = parseMaxWinPct(extra?.proyeccion)
-        if (maxProb !== null && maxProb >= 65) {
-          return `Proyección bloqueada (${maxProb}% >= 65% sin cuota): "${mercado}" (1X/X2 puro) sin valor estimado.`
+          ? cX2
+          : Math.min(...[c1X, cX2].filter((n) => Number.isFinite(n) && n > 0))
+      if (Number.isFinite(dcQuote) && dcQuote > 0) {
+        if (dcQuote < MIN_PROTECTED_DEC) {
+          return `Cuota ${wants1X ? '1X' : wantsX2 ? 'X2' : '1X/X2'} bloqueada (${dcQuote} < ${MIN_PROTECTED_DEC}): "${mercado}" no aporta valor mínimo.`
+        }
+      } else {
+        // Capa 2: proxy ML solo si no hay cuota exacta de empate (nunca bloquea al underdog)
+        const refMl = pickedMl ?? worstFav
+        if (refMl !== null && refMl <= -200) {
+          return `Cuota bloqueada (${refMl} <= -200): "${mercado}" (1X/X2 puro) no aporta valor mínimo.`
+        }
+        // Capa 3: respaldo sin cuotas -> proyección ESPN >= 65%
+        if (refMl === null) {
+          const maxProb = parseMaxWinPct(extra?.proyeccion)
+          if (maxProb !== null && maxProb >= 65) {
+            return `Proyección bloqueada (${maxProb}% >= 65% sin cuota): "${mercado}" (1X/X2 puro) sin valor estimado.`
+          }
         }
       }
     }
 
     // Capa DNB: cuota real/derivada de Sin Empate (DNB) < 1.40 decimal (~ -250)
     if (isPureDnb) {
-      const homeName = String(match.local?.nombre || '').toLowerCase()
-      const awayName = String(match.visitante?.nombre || '').toLowerCase()
-      const picksHome = homeName && text.includes(homeName.split(' ')[0])
-      const picksAway = awayName && text.includes(awayName.split(' ')[0])
       const dnbHome = Number(extra?.lineaMercado?.cuotaDnbLocal)
       const dnbAway = Number(extra?.lineaMercado?.cuotaDnbVisita)
-      const dnbQuote = picksHome && !picksAway
-        ? dnbHome
-        : picksAway && !picksHome
-          ? dnbAway
-          : Math.min(...[dnbHome, dnbAway].filter((n) => Number.isFinite(n) && n > 0))
-      if (Number.isFinite(dnbQuote) && dnbQuote > 0 && dnbQuote < MIN_PROTECTED_DEC) {
-        return `Cuota DNB bloqueada (${dnbQuote} < ${MIN_PROTECTED_DEC}): "${mercado}" no aporta valor mínimo.`
-      }
-      if (worstFav !== null && worstFav <= -220) {
-        return `Cuota bloqueada (${worstFav} <= -220): "${mercado}" (DNB puro) no aporta valor mínimo.`
+      const dnbQuote =
+        pickedSide === 'home'
+          ? dnbHome
+          : pickedSide === 'away'
+            ? dnbAway
+            : Math.min(...[dnbHome, dnbAway].filter((n) => Number.isFinite(n) && n > 0))
+      if (Number.isFinite(dnbQuote) && dnbQuote > 0) {
+        if (dnbQuote < MIN_PROTECTED_DEC) {
+          return `Cuota DNB bloqueada (${dnbQuote} < ${MIN_PROTECTED_DEC}): "${mercado}" no aporta valor mínimo.`
+        }
+      } else {
+        const refMl = pickedMl ?? worstFav
+        if (refMl !== null && refMl <= -220) {
+          return `Cuota bloqueada (${refMl} <= -220): "${mercado}" (DNB puro) no aporta valor mínimo.`
+        }
       }
     }
 
-    if (worstFav !== null && worstFav <= -350 && (isDoubleChance || isPureDnb || isPureMl)) {
-      return `Cuota bloqueada (${worstFav} <= -350): "${mercado}" no aporta valor mínimo.`
+    // ML puro: solo bloquea si el equipo elegido es mega-favorito (<= -350)
+    if (isPureMl) {
+      const refMl = pickedMl ?? worstFav
+      if (refMl !== null && refMl <= -350) {
+        return `Cuota bloqueada (${refMl} <= -350): "${mercado}" no aporta valor mínimo.`
+      }
     }
     return null
   }
 
   if (match.deporte === 'nba') {
-    if (worstFav === null || worstFav > -350) return null
+    const refMl = pickedMl ?? worstFav
+    if (refMl === null || refMl > -350) return null
     const hasSpreadOrTotal = /[+-]\d+(?:\.\d+)?|m[aá]s\s+de|menos\s+de|over|under|1h|1ra|mitad/i.test(text)
     if (isPureMl && !hasSpreadOrTotal) {
-      return `Cuota NBA bloqueada (${worstFav} <= -350): "${mercado}" es mega-favorito sin valor mínimo.`
+      return `Cuota NBA bloqueada (${refMl} <= -350): "${mercado}" es mega-favorito sin valor mínimo.`
     }
     return null
   }
@@ -1160,6 +1205,10 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     const altTotalErr = isExtremeAltTotal(m, s.mercado, extra)
     if (altTotalErr) {
       console.warn(`   [GUARDRAIL:${ticketLabel}] ${altTotalErr}`)
+      return false
+    }
+    if (ticketLabel === 'futbol.dobleSegura' && /\b(btts|ambos\s+anotan)\b/i.test(String(s.mercado || ''))) {
+      console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): BTTS prohibido en Doble Segura.`)
       return false
     }
     usedIds.add(s.partidoId)
