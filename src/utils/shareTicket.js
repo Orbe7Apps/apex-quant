@@ -27,6 +27,106 @@ const VARIANT_COLORS = {
   comb2: '#F59E0B',
 }
 
+function drawApexLogo(ctx, cx, cy, size, isLight = false) {
+  const s = size / 64
+  ctx.save()
+  ctx.translate(cx - 32 * s, cy - 32 * s)
+  ctx.scale(s, s)
+
+  // Hexágono exterior
+  const strokeGrad = ctx.createLinearGradient(6, 4, 58, 60)
+  if (isLight) {
+    strokeGrad.addColorStop(0, '#0EA5E9')
+    strokeGrad.addColorStop(0.5, '#0284C7')
+    strokeGrad.addColorStop(1, '#0369A1')
+  } else {
+    strokeGrad.addColorStop(0, '#7DD3FC')
+    strokeGrad.addColorStop(0.5, '#00C8FF')
+    strokeGrad.addColorStop(1, 'rgba(0,200,255,0.72)')
+  }
+
+  const fillGrad = ctx.createLinearGradient(12, 10, 52, 54)
+  if (isLight) {
+    fillGrad.addColorStop(0, 'rgba(14,165,233,0.16)')
+    fillGrad.addColorStop(1, 'rgba(3,105,161,0.12)')
+  } else {
+    fillGrad.addColorStop(0, 'rgba(0,200,255,0.22)')
+    fillGrad.addColorStop(1, 'rgba(6,20,35,0.95)')
+  }
+
+  ctx.beginPath()
+  ctx.moveTo(32, 3)
+  ctx.lineTo(57, 17.5)
+  ctx.lineTo(57, 46.5)
+  ctx.lineTo(32, 61)
+  ctx.lineTo(7, 46.5)
+  ctx.lineTo(7, 17.5)
+  ctx.closePath()
+  ctx.fillStyle = fillGrad
+  ctx.fill()
+  ctx.lineWidth = 2.8
+  ctx.lineJoin = 'round'
+  ctx.strokeStyle = strokeGrad
+  ctx.stroke()
+
+  // Facetas internas tipo prisma cristalino
+  const facets = [
+    [[32, 3], [32, 23]],
+    [[32, 3], [16, 25]],
+    [[32, 3], [48, 25]],
+    [[7, 17.5], [16, 25]],
+    [[57, 17.5], [48, 25]],
+    [[16, 25], [32, 23], [48, 25]],
+    [[16, 25], [19, 44], [32, 61]],
+    [[48, 25], [45, 44], [32, 61]],
+    [[32, 23], [32, 61]],
+    [[7, 46.5], [19, 44]],
+    [[57, 46.5], [45, 44]],
+    [[16, 25], [32, 41], [48, 25]],
+  ]
+  ctx.beginPath()
+  for (const poly of facets) {
+    ctx.moveTo(poly[0][0], poly[0][1])
+    for (let i = 1; i < poly.length; i += 1) {
+      ctx.lineTo(poly[i][0], poly[i][1])
+    }
+  }
+  ctx.lineWidth = 1.5
+  ctx.lineJoin = 'round'
+  ctx.strokeStyle = isLight ? 'rgba(2,132,199,0.68)' : 'rgba(125,211,252,0.78)'
+  ctx.stroke()
+
+  // Núcleo brillante
+  ctx.beginPath()
+  ctx.moveTo(32, 16)
+  ctx.lineTo(44, 28)
+  ctx.lineTo(32, 48)
+  ctx.lineTo(20, 28)
+  ctx.closePath()
+  ctx.fillStyle = isLight ? 'rgba(14,165,233,0.18)' : 'rgba(0,200,255,0.18)'
+  ctx.fill()
+
+  ctx.beginPath()
+  ctx.arc(32, 23, 2.3, 0, Math.PI * 2)
+  ctx.fillStyle = isLight ? '#0284C7' : 'rgba(255,255,255,0.92)'
+  ctx.fill()
+
+  ctx.restore()
+}
+
+function drawApexBrand(ctx, x, cy, logoSize, isLight = false) {
+  drawApexLogo(ctx, x + logoSize / 2, cy, logoSize, isLight)
+  ctx.textBaseline = 'middle'
+  ctx.textAlign = 'left'
+  ctx.font = '800 28px Inter, system-ui, -apple-system, sans-serif'
+  const tx = x + logoSize + 14
+  ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF'
+  ctx.fillText('Apex ', tx, cy + 1)
+  const apexW = ctx.measureText('Apex ').width
+  ctx.fillStyle = isLight ? '#0284C7' : '#38BDF8'
+  ctx.fillText('Quant', tx + apexW, cy + 1)
+}
+
 async function exportCanvasBlob(canvas, fileName, shareTitle) {
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
   if (!blob) return { ok: false, reason: 'blob' }
@@ -154,21 +254,10 @@ export async function shareDailyResultsAsImage({
   ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.09)'
   ctx.stroke()
 
-  // Marca Apex Quant + logo prisma
-  const lx = innerX + 6
-  const ly = cardTop + 58
-  ctx.beginPath()
-  ctx.moveTo(lx + 18, ly - 17)
-  ctx.lineTo(lx + 38, ly + 17)
-  ctx.lineTo(lx - 2, ly + 17)
-  ctx.closePath()
-  ctx.fillStyle = '#00C8FF'
-  ctx.fill()
-
-  ctx.textBaseline = 'middle'
-  ctx.font = '800 27px Inter, system-ui, -apple-system, sans-serif'
-  ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF'
-  ctx.fillText('APEX QUANT', lx + 54, ly + 1)
+  // Marca Apex Quant con prisma real
+  const lx = innerX + 4
+  const ly = cardTop + 56
+  drawApexBrand(ctx, lx, ly, 46, isLight)
 
   // Fecha + estado auditoría arriba a la derecha
   const badgeText = auditado ? 'AUDITADO' : 'EN CURSO'
@@ -399,21 +488,10 @@ export async function shareTicketAsImage({
   ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.09)' : 'rgba(255,255,255,0.12)'
   ctx.stroke()
 
-  // Marca Apex Quant + logo prisma simplificado
-  const lx = padX + 20
-  const ly = cardTop + 60
-  ctx.beginPath()
-  ctx.moveTo(lx + 18, ly - 18)
-  ctx.lineTo(lx + 38, ly + 18)
-  ctx.lineTo(lx - 2, ly + 18)
-  ctx.closePath()
-  ctx.fillStyle = '#00C8FF'
-  ctx.fill()
-
-  ctx.textBaseline = 'middle'
-  ctx.font = '800 28px Inter, system-ui, -apple-system, sans-serif'
-  ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF'
-  ctx.fillText('APEX QUANT', lx + 54, ly + 2)
+  // Marca Apex Quant con prisma real
+  const lx = padX + 16
+  const ly = cardTop + 56
+  drawApexBrand(ctx, lx, ly, 46, isLight)
 
   // Fecha arriba a la derecha
   const fechaLabel = fecha ? String(fecha) : new Date().toISOString().slice(0, 10)
