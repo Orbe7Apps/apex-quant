@@ -127,6 +127,49 @@ function getNextDayVet() {
   }
 }
 
+function parseHoraVetToMs(horaVet, nowMs) {
+  const m = String(horaVet || '').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i)
+  if (!m) return 0
+  let hh = parseInt(m[1], 10)
+  const mm = parseInt(m[2], 10)
+  const mer = m[3].toUpperCase()
+  if (mer === 'PM' && hh < 12) hh += 12
+  if (mer === 'AM' && hh === 12) hh = 0
+  try {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('es-VE', {
+        timeZone: 'America/Caracas',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      })
+        .formatToParts(new Date(nowMs))
+        .map((p) => [p.type, p.value]),
+    )
+    const iso = `${parts.year}-${parts.month}-${parts.day}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00-04:00`
+    const ts = new Date(iso).getTime()
+    return Number.isFinite(ts) ? ts : 0
+  } catch {
+    return 0
+  }
+}
+
+function getCountdownInfo(match, nowMs) {
+  const startTs = Number(match?.startTs) || parseHoraVetToMs(match?.horaVet, nowMs)
+  if (!startTs) return null
+  const diffMin = Math.round((startTs - nowMs) / 60000)
+  if (diffMin <= 0 || diffMin > 24 * 60) return null
+  if (diffMin < 60) {
+    return { label: `En ${diffMin} min`, soon: true }
+  }
+  const h = Math.floor(diffMin / 60)
+  const m = diffMin % 60
+  if (h < 3 && m > 0) {
+    return { label: `En ${h}h ${m}m`, soon: false }
+  }
+  return { label: `En ${h}h`, soon: false }
+}
+
 export function CarteleraTab({
   cartelera,
   pickMatchIds,
@@ -148,6 +191,7 @@ export function CarteleraTab({
   const searchQuery = typeof controlledSearch === 'string' ? controlledSearch : internalSearch
   const setSearchQuery = onSearchQueryChange || setInternalSearch
   const [liveMap, setLiveMap] = useState(new Map())
+  const [nowMs, setNowMs] = useState(() => Date.now())
   const [refreshing, setRefreshing] = useState(false)
   const [flashIds, setFlashIds] = useState(() => new Set())
   const prevScoresRef = useRef(new Map())
@@ -178,6 +222,7 @@ export function CarteleraTab({
               scoreLocal: h.score ?? null,
               scoreVisitante: a.score ?? null,
               detail: ev.status?.type?.shortDetail || '',
+              startTs: ev.date ? new Date(ev.date).getTime() || 0 : 0,
             })
           }
         } catch {
@@ -202,6 +247,7 @@ export function CarteleraTab({
         flashTimerRef.current = window.setTimeout(() => setFlashIds(new Set()), 720)
       }
     }
+    setNowMs(Date.now())
     setRefreshing(false)
   }, [])
 
@@ -232,6 +278,7 @@ export function CarteleraTab({
         scoreLocal: live.scoreLocal,
         scoreVisitante: live.scoreVisitante,
         liveDetail: live.detail,
+        startTs: live.startTs || m.startTs || 0,
       }
     })
   }, [cartelera, liveMap])
@@ -598,11 +645,31 @@ export function CarteleraTab({
                         >
                           {match.scoreLocal} <span className="text-[14px] font-normal text-slate-500">:</span> {match.scoreVisitante}
                         </span>
-                      ) : (
-                        <span className="font-mono-num text-[14px] font-extrabold leading-none text-white">
-                          {match.horaVet.replace(' VET', '')}
-                        </span>
-                      )}
+                      ) : (() => {
+                        const cd = !isLive && !isFinal ? getCountdownInfo(match, nowMs) : null
+                        return (
+                          <>
+                            <span className="font-mono-num text-[14px] font-extrabold leading-none text-white">
+                              {match.horaVet.replace(' VET', '')}
+                            </span>
+                            {cd && (
+                              <span
+                                className={`mt-1 font-mono-num text-[9.5px] font-bold leading-none ${
+                                  cd.soon
+                                    ? isLightTheme
+                                      ? 'text-amber-600'
+                                      : 'text-amber-300'
+                                    : isLightTheme
+                                      ? 'text-slate-500'
+                                      : 'text-slate-400'
+                                }`}
+                              >
+                                {cd.label}
+                              </span>
+                            )}
+                          </>
+                        )
+                      })()}
                       {b2bTeams.length > 0 && (isLive || isFinal || isPick) && (
                         <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-amber-300">
                           B2B
