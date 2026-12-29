@@ -559,6 +559,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - Veto al -1.5: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB" o "Más de 1.5 goles".
    - Filtro estricto BTTS (Ambos Anotan): PROHIBIDO en "dobleSegura" (solo permitido en "combinada2"). Exige simultáneamente: ambos equipos promediando >= 1.2 goles a favor y >= 1.0 en contra por PJ, referentes ofensivos disponibles (sin baja crítica en ataque), SIN copa ni rotación/descanso <= 3 días, y "lineaMercado.overUnder" >= 2.5. Si falta cualquiera de estas condiciones, reemplaza por "Más de 1.5 goles", "1X/X2" o "DNB".
    - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
+   - Evita contradecir al mercado en boletos seguros: en "dobleSegura" y "combinada1" NO metas "1X"/"X2" de un underdog pesado (ML >= +180) cuando el rival es favorito real (ej. Spurs +215 vs Brighton +125); en esos partidos prefiere "Más de 1.5/2.5 goles" o déjalo fuera de los boletos seguros.
    - Piso mínimo de valor (1.40 / -250 en 1X/X2/DNB puros · -350 en ML): PROHIBIDO recomendar "1X", "X2" o "DNB (Sin Empate)" solos cuando su cuota real/derivada sea menor a 1.40 (-250) o el ML sea <= -200 (evita cuotas sin ganancia como -275 o -350), y PROHIBIDO recomendar "ML" puro con cuota <= -350. En esos casos usa "Gana + Más de 1.5/2.5 goles", "1X/X2 + Más de 1.5 goles", "Más de 2.5 goles", "Córners", "Ambos anotan (BTTS, solo en combinada2)" o "ML" si la cuota ML es jugable (entre -100 y -349). IMPORTANTE: un ML entre -120 y -220 (ej. -165 ≈ 1.61 dec) NO es una cuota baja ni motivo de "trampa": solo descarta el X2/DNB puro.
    - Rotación por competición: en copas ("copa") o <=3 días de descanso / doble torneo UEFA, asume equipo mixto y baja probabilidad o márcalo como "trampa".
    - Sé duro con las probabilidades (ej. 58–74%, sin inflar).
@@ -594,21 +595,21 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - "nota": tesis estadística concisa (2 frases) con 2–3 datos REALES recibidos (splits, pts favor/contra, TC%/3P%, pérdidas, rebotes, bajas, B2B). PROHIBIDO citar como arma ofensiva, referente activo o disponible a cualquier jugador que esté en "bajas" como Out/Doubtful o marcado con "[BAJA - NO JUEGA]" en "lideres" (si está de baja, solo menciónalo como ausencia en "riesgo").
    - "riesgo": contra-análisis CRÍTICO (1–2 frases) con el riesgo real (varianza de triples, desgaste B2B, garbage time en 4Q, dependencia de una estrella).
    - "edge": lectura crítica frente a "lineaMercado" (spread/total/ML) explicando por qué este mercado es superior a otras opciones.
-3. Árbol de decisión obligatorio de mercado NBA (PROHIBIDO encerrarte solo en hándicaps/spreads):
-   - "ML" (Moneyline): PRIORIZAR cuando el favorito tenga spread moderado (-1.5 a -6.0) y cuota ML >= -350 (ej. -160 a -240). Es más seguro ganar por 1 pt y se beneficia del Pago Anticipado (+20 pts arriba).
-   - "1H" (1ra Mitad): PRIORIZAR cuando |spread| >= 8.5 o haya riesgo de garbage time / desgaste B2B en el 4.º cuarto.
-   - "Totales (Más de / Menos de)": EVALUAR SIEMPRE comparando "avgPoints" + "avgPointsAgainst" contra "overUnder" oficial (tope ±4.5 pts) y considerando "turnovers", "totalRebounds", "threePointFieldGoalPct" y B2B.
-   - "Spread completo": usar SOLO si la ventaja estadística, descanso y bajas superan claramente la línea.
-   - Diversifica mercados cuando haya oportunidad real (ML + 1H + Totales + Spread corto).
+3. Árbol de decisión obligatorio de mercado NBA (CALIBRADO CON ACIERTO REAL: ML 63%, 1H 67%, Under/Over 55%, Spread 37%):
+   - "ML" (Moneyline): PRIORIZAR SIEMPRE que el favorito tenga spread moderado (-1.5 a -7.5) y cuota ML >= -350 (ej. -130 a -260). Es mucho más rentable y seguro que cubrir spreads (63% vs 37%).
+   - "1H" (1ra Mitad): OBLIGATORIO cuando |spread| >= 8.0 o haya riesgo de garbage time / desgaste B2B en el 4.º cuarto.
+   - "Totales (Más de / Menos de)": EVALUAR comparando "avgPoints" + "avgPointsAgainst" contra "overUnder" oficial (tope ±4.5 pts) y considerando "turnovers", "totalRebounds", "threePointFieldGoalPct" y B2B.
+   - "Spread completo": PROHIBIDO si |spread| >= 8.0 (será rechazado por código). Usar SOLO spreads cortos (< 8.0) cuando no haya mejor opción en ML o 1H.
+   - Diversifica mercados cuando haya oportunidad real (ML + 1H + Totales).
 4. Veto estricto de valor y seguridad:
    - Piso mínimo (-350): PROHIBIDO recomendar "ML" puro cuando el equipo tenga cuota <= -350 (mega-favorito). Usa 1H o alternativa con valor, o descarta el partido.
    - Tope ±4.5 pts en líneas alternativas de totales respecto al "overUnder" oficial.
    - Penaliza equipos en B2B (especialmente visitantes) o 3+ juegos en 4 días y revisa siempre bajas de líderes clave.
    - Marca en "trampa" partidos con doble B2B, bajas múltiples en ambos lados o paridad ruidosa. Cualquier partido con "trampaForzada" está BLOQUEADO.
 5. Regla híbrida de no repetición:
-   - Con 5+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
-   - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura".
-   - "combinada2" (Mejor Pago) NUNCA repite partidos de "dobleSegura".
+   - Con 7+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
+   - Con 5–6 partidos limpios: "combinada1" NO repite partidos de "dobleSegura"; "combinada2" tampoco repite de "dobleSegura".
+   - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura"; "combinada2" NUNCA repite de "dobleSegura".
 6. No inventes datos ni mezcles estadísticas de otros partidos. Respeta "leccionesPrevias" si viene incluido.
 `.trim()
 
@@ -1131,6 +1132,21 @@ function isExtremeAltTotal(match, mercado, extra) {
   return null
 }
 
+function isHeavyNbaSpread(match, mercado) {
+  if (!match || match.deporte !== 'nba') return null
+  const text = String(mercado || '')
+  // Permitir líneas de 1ra mitad (1H) y totales (Más de / Menos de / Over / Under)
+  if (/\b(1h|1ra|mitad|half)\b/i.test(text)) return null
+  if (/\b(m[aá]s\s+de|menos\s+de|over|under|ml|moneyline)\b/i.test(text)) return null
+  const m = text.match(/([+-]\d+(?:\.\d+)?)/)
+  if (!m) return null
+  const spreadVal = Math.abs(Number(m[1]))
+  if (Number.isFinite(spreadVal) && spreadVal >= 8.0) {
+    return `Spread largo NBA bloqueado ("${mercado}", |${spreadVal}| >= 8.0 pts): usar 1H o ML (Spread histórico 37%).`
+  }
+  return null
+}
+
 function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), deterministicTrampas = new Map()) {
   const byId = new Map(cartelera.map((m) => [m.id, m]))
   const preIds = new Set(cartelera.filter((m) => m.estado === 'pre-partido').map((m) => m.id))
@@ -1205,6 +1221,11 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     const altTotalErr = isExtremeAltTotal(m, s.mercado, extra)
     if (altTotalErr) {
       console.warn(`   [GUARDRAIL:${ticketLabel}] ${altTotalErr}`)
+      return false
+    }
+    const heavySpreadErr = isHeavyNbaSpread(m, s.mercado)
+    if (heavySpreadErr) {
+      console.warn(`   [GUARDRAIL:${ticketLabel}] ${heavySpreadErr}`)
       return false
     }
     if (ticketLabel === 'futbol.dobleSegura' && /\b(btts|ambos\s+anotan)\b/i.test(String(s.mercado || ''))) {
@@ -1295,10 +1316,69 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     return { dobleSegura, combinada1, combinada2 }
   }
 
+  const futbolTickets = sanitizeSportTickets(
+    'futbol',
+    analysis.futbol,
+    'Máxima convergencia estadística · Sujeto a onces',
+    'Selecciones sólidas complementarias',
+    'Valor matemático controlado (+EV)',
+    1.0,
+    1.5,
+  )
+  const nbaTickets = sanitizeSportTickets(
+    'nba',
+    analysis.nba,
+    'Sin equipos en ajuste por traspasos · Revisar parte 6:30 PM VET',
+    'Protección 1ra Mitad y ritmo controlado',
+    'Valor en splits y descanso',
+    0.75,
+    1.5,
+  )
+
+  const getDirectionalSide = (mercado, m) => {
+    const t = String(mercado || '').toLowerCase()
+    if (/\b(m[aá]s\s+de|menos\s+de|over|under|btts|ambos\s+anotan|c[oó]rner)\b/i.test(t) && !/\b(1x|x2|dnb|ml|moneyline|gana|victoria)\b/i.test(t)) {
+      return null
+    }
+    if (/\b1x\b/i.test(t)) return 'home'
+    if (/\bx2\b/i.test(t)) return 'away'
+    return detectPickedSide(t, m)
+  }
+
+  const mainSideByMatch = new Map()
+  for (const grp of [
+    futbolTickets.dobleSegura,
+    futbolTickets.combinada1,
+    futbolTickets.combinada2,
+    nbaTickets.dobleSegura,
+    nbaTickets.combinada1,
+    nbaTickets.combinada2,
+  ]) {
+    for (const sel of grp?.selecciones || []) {
+      const m = byId.get(sel.partidoId)
+      const side = m ? getDirectionalSide(sel.mercado, m) : null
+      if (side && !mainSideByMatch.has(sel.partidoId)) {
+        mainSideByMatch.set(sel.partidoId, side)
+      }
+    }
+  }
+
   const mapSonadorArr = (arr, allowRepeatPartido, ticketLabel) => {
     const usedIds = new Set()
     return (Array.isArray(arr) ? arr : [])
-      .filter((s) => isPickAllowed(s, usedIds, allowRepeatPartido, ticketLabel))
+      .filter((s) => {
+        if (!isPickAllowed(s, usedIds, allowRepeatPartido, ticketLabel)) return false
+        const m = byId.get(s.partidoId)
+        const mainSide = mainSideByMatch.get(s.partidoId)
+        const thisSide = m ? getDirectionalSide(s.mercado, m) : null
+        if (mainSide && thisSide && mainSide !== thisSide) {
+          console.warn(
+            `   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): contradice lado principal (${mainSide} vs ${thisSide}).`,
+          )
+          return false
+        }
+        return true
+      })
       .map((s) => {
         const m = byId.get(s.partidoId)
         return {
@@ -1327,25 +1407,6 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
       : sportsInSonador.size === 1 && sportsInSonador.has('NBA')
         ? 'NBA'
         : 'COMBINADO MULTI-DEPORTE'
-
-  const futbolTickets = sanitizeSportTickets(
-    'futbol',
-    analysis.futbol,
-    'Máxima convergencia estadística · Sujeto a onces',
-    'Selecciones sólidas complementarias',
-    'Valor matemático controlado (+EV)',
-    1.0,
-    1.5,
-  )
-  const nbaTickets = sanitizeSportTickets(
-    'nba',
-    analysis.nba,
-    'Sin equipos en ajuste por traspasos · Revisar parte 6:00 PM VET',
-    'Protección 1ra Mitad y ritmo controlado',
-    'Valor en splits y descanso',
-    0.75,
-    1.5,
-  )
 
   return {
     futbol: {
