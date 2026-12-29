@@ -712,7 +712,7 @@ export function ResultadosTab({
                   )}
                 </button>
                 {shareMenuOpen && (
-                  <div className="gq-fade-up absolute right-0 top-full z-30 mt-2 flex items-center gap-1 rounded-full border border-white/15 bg-[#0C1017]/95 p-1 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+                  <div className="gq-fade-up absolute right-0 top-full z-30 mt-2 flex items-center gap-1 rounded-full border border-white/[0.14] bg-[#09090B] p-1 shadow-[0_16px_38px_rgba(0,0,0,0.78)]">
                     <button
                       type="button"
                       onClick={() => handleShareDaily('card')}
