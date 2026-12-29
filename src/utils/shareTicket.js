@@ -294,7 +294,7 @@ export async function shareDailyResultsAsImage({
   if (streakLabel) {
     ctx.font = '700 17px Inter, system-ui, -apple-system, sans-serif'
     const sText = fitText(ctx, streakLabel, 390)
-    const sw = ctx.measureText(sText).width + 48
+    const sw = ctx.measureText(sText).width + 36
     const sx = W - innerX - sw
     const sy = cardTop + 148
     roundRect(ctx, sx, sy - 20, sw, 40, 20)
@@ -304,13 +304,10 @@ export async function shareDailyResultsAsImage({
     ctx.strokeStyle = 'rgba(16,185,129,0.38)'
     ctx.stroke()
 
-    ctx.beginPath()
-    ctx.arc(sx + 20, sy, 5, 0, Math.PI * 2)
-    ctx.fillStyle = '#10B981'
-    ctx.fill()
-
+    ctx.textAlign = 'center'
     ctx.fillStyle = isLight ? '#047857' : '#6EE7B7'
-    ctx.fillText(sText, sx + 34, sy + 1)
+    ctx.fillText(sText, sx + sw / 2, sy + 1)
+    ctx.textAlign = 'left'
   }
 
   ctx.font = '500 21px Inter, system-ui, -apple-system, sans-serif'

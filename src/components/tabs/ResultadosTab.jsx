@@ -788,20 +788,17 @@ export function ResultadosTab({
             })}
           </div>
           {activeStreaks.length > 0 && (
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <div className="flex flex-nowrap items-center justify-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {activeStreaks.slice(0, 2).map((s) => (
                 <span
                   key={s.key}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10.5px] font-bold tracking-wide ${
+                  className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-bold tracking-wide sm:px-3 sm:text-[10.5px] ${
                     theme === 'light'
                       ? 'border-emerald-600/25 bg-emerald-500/10 text-emerald-700'
                       : 'border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
                   }`}
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  <span>
-                    Racha {s.label} · {s.count} seguidas
-                  </span>
+                  {s.label} · {s.count} seguidas
                 </span>
               ))}
             </div>
