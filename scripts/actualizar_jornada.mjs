@@ -1015,9 +1015,10 @@ function detectPickedSide(text, match) {
 function isBannedLowValueMarket(match, mercado, extra, minProtectedDec = 1.40) {
   if (!match) return null
   const text = String(mercado || '').toLowerCase()
+  const textNoOdds = text.replace(/\([+-]\d{3,4}\)/g, '')
   const isPureMl =
-    /\b(ml|moneyline|gana|victoria)\b/i.test(text) &&
-    !/\+|y\s+m[aá]s|m[aá]s\s+de|menos\s+de|over|under|h[aá]ndicap|spread|1h|1ra|mitad|c[oó]rner/i.test(text)
+    /\b(ml|moneyline|gana|victoria)\b/i.test(textNoOdds) &&
+    !/\+|\b(y\s+m[aá]s|m[aá]s\s+de|menos\s+de|over|under|h[aá]ndicap|spread|1h|1ra|mitad|c[oó]rner)\b/i.test(textNoOdds)
 
   const homeMl = Number(extra?.lineaMercado?.homeMoneyLine)
   const awayMl = Number(extra?.lineaMercado?.awayMoneyLine)
@@ -1107,7 +1108,7 @@ function isBannedLowValueMarket(match, mercado, extra, minProtectedDec = 1.40) {
   if (match.deporte === 'nba') {
     const refMl = pickedMl ?? worstFav
     if (refMl === null || refMl > -350) return null
-    const hasSpreadOrTotal = /[+-]\d+(?:\.\d+)?|m[aá]s\s+de|menos\s+de|over|under|1h|1ra|mitad/i.test(text)
+    const hasSpreadOrTotal = /[+-]\d+(?:\.\d+)?|\b(m[aá]s\s+de|menos\s+de|over|under|1h|1ra|mitad)\b/i.test(textNoOdds)
     if (isPureMl && !hasSpreadOrTotal) {
       return `Cuota NBA bloqueada (${refMl} <= -350): "${mercado}" es mega-favorito sin valor mínimo.`
     }

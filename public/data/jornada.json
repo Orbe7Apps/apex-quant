@@ -526,34 +526,8 @@
       "subtitulo": "Alta probabilidad basada en solidez local y eficiencia ofensiva",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 84,
-      "selecciones": [
-        {
-          "partidoId": "nba-401910216",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Thunder",
-            "corto": "OKC",
-            "color": "#007AC1",
-            "secundario": "#EF3B24",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
-            "record": "18-14"
-          },
-          "visitante": {
-            "nombre": "Bucks",
-            "corto": "MIL",
-            "color": "#00471B",
-            "secundario": "#EEE1C6",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-            "record": "5-28"
-          },
-          "mercado": "Gana / ML (Oklahoma City Thunder)",
-          "probabilidad": 84,
-          "nota": "Oklahoma City registra un sólido 18-14 con un promedio de 113.4 puntos a favor y una defensa que limita a 110.4 por juego. Milwaukee atraviesa una racha desastrosa de 10 derrotas consecutivas y un récord visitante de 1-15, permitiendo 119.7 puntos en contra por noche sin contar con piezas clave como Myles Turner y Kyle Kuzma.",
-          "riesgo": "Brecha amplia de favoritismo que podría generar relajación defensiva en el último cuarto, aunque la diferencia de nivel estructural es abrumadora.",
-          "edge": "La cuota ML de -620 excede el límite operativo de -350 del motor, por lo que se ajusta a un mercado alternativo o se evalúa estrictamente por su condición de superioridad absoluta sin sobreexponer el spread de -12.5."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
@@ -742,52 +716,6 @@
         "probabilidad": 68
       },
       {
-        "partidoId": "nba-401910213",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Pacers",
-          "corto": "IND",
-          "color": "#0C2340",
-          "secundario": "#FFD520",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-          "record": "14-18"
-        },
-        "visitante": {
-          "nombre": "Clippers",
-          "corto": "LAC",
-          "color": "#12173F",
-          "secundario": "#C8102E",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-          "record": "6-25"
-        },
-        "mercado": "Indiana Pacers ML (-374)",
-        "probabilidad": 75
-      },
-      {
-        "partidoId": "nba-401910217",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Trail Blazers",
-          "corto": "POR",
-          "color": "#E03A3E",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-          "record": "17-15"
-        },
-        "visitante": {
-          "nombre": "Nets",
-          "corto": "BKN",
-          "color": "#000000",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-          "record": "12-20"
-        },
-        "mercado": "Portland Trail Blazers ML (-360)",
-        "probabilidad": 74
-      },
-      {
         "partidoId": "nba-401910211",
         "deporte": "NBA",
         "liga": "NBA",
@@ -905,54 +833,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
           "record": "5-28"
         },
-        "mercado": "Oklahoma City Thunder ML (-620)",
-        "probabilidad": 85
-      },
-      {
-        "partidoId": "nba-401910216",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Thunder",
-          "corto": "OKC",
-          "color": "#007AC1",
-          "secundario": "#EF3B24",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
-          "record": "18-14"
-        },
-        "visitante": {
-          "nombre": "Bucks",
-          "corto": "MIL",
-          "color": "#00471B",
-          "secundario": "#EEE1C6",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-          "record": "5-28"
-        },
         "mercado": "Under 226.5 pts (-112)",
         "probabilidad": 67
-      },
-      {
-        "partidoId": "nba-401910218",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Kings",
-          "corto": "SAC",
-          "color": "#5A2D81",
-          "secundario": "#6A7A82",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
-          "record": "4-26"
-        },
-        "visitante": {
-          "nombre": "76ers",
-          "corto": "PHI",
-          "color": "#1D428A",
-          "secundario": "#E01234",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-          "record": "21-11"
-        },
-        "mercado": "Philadelphia 76ers ML (-358)",
-        "probabilidad": 78
       },
       {
         "partidoId": "nba-401910218",
