@@ -27,6 +27,303 @@ const VARIANT_COLORS = {
   comb2: '#F59E0B',
 }
 
+async function exportCanvasBlob(canvas, fileName, shareTitle) {
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+  if (!blob) return { ok: false, reason: 'blob' }
+
+  const file = new File([blob], fileName, { type: 'image/png' })
+
+  if (typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: shareTitle,
+      })
+      return { ok: true, mode: 'share' }
+    } catch (err) {
+      if (err?.name === 'AbortError') return { ok: false, reason: 'cancelled' }
+    }
+  }
+
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return { ok: true, mode: 'download' }
+}
+
+const DAILY_STATUS_META = {
+  win: { label: 'SE DIO', darkText: '#6EE7B7', lightText: '#047857', dot: '#10B981', bgDark: 'rgba(16,185,129,0.16)', bgLight: 'rgba(16,185,129,0.13)', border: 'rgba(16,185,129,0.38)' },
+  loss: { label: 'NO SE DIO', darkText: '#FDA4AF', lightText: '#BE123C', dot: '#F43F5E', bgDark: 'rgba(244,63,94,0.16)', bgLight: 'rgba(244,63,94,0.12)', border: 'rgba(244,63,94,0.38)' },
+  live: { label: 'EN CURSO', darkText: '#7DD3FC', lightText: '#0369A1', dot: '#38BDF8', bgDark: 'rgba(56,189,248,0.16)', bgLight: 'rgba(14,165,233,0.12)', border: 'rgba(56,189,248,0.38)' },
+  manual: { label: 'CONFIRMAR', darkText: '#FCD34D', lightText: '#B45309', dot: '#F59E0B', bgDark: 'rgba(245,158,11,0.16)', bgLight: 'rgba(245,158,11,0.13)', border: 'rgba(245,158,11,0.38)' },
+  pending: { label: 'PENDIENTE', darkText: '#CBD5E1', lightText: '#475569', dot: '#64748B', bgDark: 'rgba(148,163,184,0.12)', bgLight: 'rgba(15,23,42,0.06)', border: 'rgba(148,163,184,0.28)' },
+}
+
+export async function shareDailyResultsAsImage({
+  fecha,
+  auditado = false,
+  tickets = [],
+  theme = 'dark',
+  format = 'card',
+}) {
+  if (!Array.isArray(tickets) || tickets.length === 0) {
+    return { ok: false, reason: 'empty' }
+  }
+
+  const isLight = theme === 'light'
+  const isStory = format === 'story'
+  const fechaLabel = fecha ? String(fecha) : new Date().toISOString().slice(0, 10)
+
+  const wins = tickets.filter((t) => t.status === 'win').length
+  const losses = tickets.filter((t) => t.status === 'loss').length
+  const activeOrPending = tickets.filter((t) => t.status === 'live' || t.status === 'pending' || t.status === 'manual').length
+  const decided = wins + losses
+  const hitRate = decided > 0 ? Math.round((wins / decided) * 100) : null
+  const unitsNet = tickets.reduce((acc, t) => {
+    const u = Number(t.ticket?.unidades) || 0
+    if (t.status === 'loss') return acc - u
+    return acc
+  }, 0)
+
+  const visibleTickets = isStory ? tickets.slice(0, 10) : tickets
+  const W = 1080
+  const padX = 64
+  const innerX = padX + 16
+  const innerW = W - innerX * 2
+
+  const headerH = isStory ? 228 : 210
+  const kpiH = 128
+  const kpiGap = 28
+  const rowH = isStory ? 96 : 90
+  const rowGap = isStory ? 14 : 12
+  const extraMoreH = visibleTickets.length < tickets.length ? 40 : 0
+  const footerH = isStory ? 128 : 112
+  const cardInnerH = headerH + kpiH + kpiGap + visibleTickets.length * (rowH + rowGap) + extraMoreH + footerH
+  const H = isStory ? Math.max(1920, cardInnerH + 260) : cardInnerH + 72
+  const cardTop = isStory ? Math.max(140, Math.round((H - cardInnerH) / 2)) : 36
+  const cardHeight = cardInnerH
+
+  const canvas = document.createElement('canvas')
+  canvas.width = W
+  canvas.height = H
+  const ctx = canvas.getContext('2d')
+
+  // Fondo principal Pizarra/Grafito o Light Frosted
+  const bg = ctx.createLinearGradient(0, 0, W, H)
+  if (isLight) {
+    bg.addColorStop(0, '#F4F7FB')
+    bg.addColorStop(0.5, '#EDF2F7')
+    bg.addColorStop(1, '#E8EEF5')
+  } else {
+    bg.addColorStop(0, '#10141C')
+    bg.addColorStop(0.5, '#0C1017')
+    bg.addColorStop(1, '#0A0D12')
+  }
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, W, H)
+
+  // Sutil acento superior de atmósfera (esmeralda si balance positivo, cielo si neutro/en curso, rosa si negativo)
+  const accentColor = hitRate !== null
+    ? hitRate >= 60 ? '#10B981' : hitRate >= 45 ? '#38BDF8' : '#F43F5E'
+    : '#38BDF8'
+  const glow = ctx.createRadialGradient(W * 0.8, isStory ? 240 : 80, 20, W * 0.8, isStory ? 240 : 80, isStory ? 540 : 400)
+  glow.addColorStop(0, isLight ? 'rgba(14,165,233,0.10)' : `${accentColor}1F`)
+  glow.addColorStop(1, 'rgba(0,0,0,0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, W, isStory ? 840 : 480)
+
+  if (isStory) {
+    ctx.textBaseline = 'middle'
+    ctx.textAlign = 'center'
+    ctx.font = '700 22px Inter, system-ui, -apple-system, sans-serif'
+    ctx.fillStyle = isLight ? '#0284C7' : '#7DD3FC'
+    ctx.fillText('RESUMEN DIARIO · 9:16', W / 2, Math.max(82, cardTop - 54))
+    ctx.textAlign = 'left'
+  }
+
+  // Tarjeta principal Glass Sutil
+  roundRect(ctx, 36, cardTop, W - 72, cardHeight, 40)
+  ctx.fillStyle = isLight ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.04)'
+  ctx.fill()
+  ctx.lineWidth = 2
+  ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.09)'
+  ctx.stroke()
+
+  // Marca Apex Quant + logo prisma
+  const lx = innerX + 6
+  const ly = cardTop + 58
+  ctx.beginPath()
+  ctx.moveTo(lx + 18, ly - 17)
+  ctx.lineTo(lx + 38, ly + 17)
+  ctx.lineTo(lx - 2, ly + 17)
+  ctx.closePath()
+  ctx.fillStyle = '#00C8FF'
+  ctx.fill()
+
+  ctx.textBaseline = 'middle'
+  ctx.font = '800 27px Inter, system-ui, -apple-system, sans-serif'
+  ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF'
+  ctx.fillText('APEX QUANT', lx + 54, ly + 1)
+
+  // Fecha + estado auditoría arriba a la derecha
+  const badgeText = auditado ? 'AUDITADO' : 'EN CURSO'
+  const badgeMeta = auditado ? DAILY_STATUS_META.win : DAILY_STATUS_META.manual
+  ctx.font = '700 18px Inter, system-ui, -apple-system, sans-serif'
+  const bwBadge = ctx.measureText(badgeText).width + 32
+  const bxBadge = W - innerX - bwBadge
+  roundRect(ctx, bxBadge, ly - 18, bwBadge, 36, 18)
+  ctx.fillStyle = isLight ? badgeMeta.bgLight : badgeMeta.bgDark
+  ctx.fill()
+  ctx.lineWidth = 1.5
+  ctx.strokeStyle = badgeMeta.border
+  ctx.stroke()
+  ctx.fillStyle = isLight ? badgeMeta.lightText : badgeMeta.darkText
+  ctx.textAlign = 'center'
+  ctx.fillText(badgeText, bxBadge + bwBadge / 2, ly + 1)
+  ctx.textAlign = 'left'
+
+  ctx.font = '600 21px Inter, system-ui, -apple-system, sans-serif'
+  ctx.fillStyle = isLight ? '#475569' : '#94A3B8'
+  const fw = ctx.measureText(fechaLabel).width
+  ctx.fillText(fechaLabel, bxBadge - 18 - fw, ly + 1)
+
+  // Separador
+  ctx.fillStyle = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)'
+  ctx.fillRect(innerX, cardTop + 100, innerW, 2)
+
+  // Título y subtítulo
+  ctx.font = '800 40px Inter, system-ui, -apple-system, sans-serif'
+  ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF'
+  ctx.fillText('Balance del día', innerX + 4, cardTop + 148)
+
+  ctx.font = '500 21px Inter, system-ui, -apple-system, sans-serif'
+  ctx.fillStyle = isLight ? '#475569' : '#94A3B8'
+  const subParts = [`${tickets.length} ${tickets.length === 1 ? 'boleto' : 'boletos'} publicados`]
+  if (decided > 0) subParts.push(`${decided} ${decided === 1 ? 'resuelto' : 'resueltos'}`)
+  if (unitsNet < 0 && activeOrPending === 0 && wins === 0) subParts.push('transparencia total')
+  ctx.fillText(subParts.join(' · '), innerX + 4, cardTop + 186)
+
+  // KPI strip (4 tarjetas compactas)
+  const kpiY = cardTop + headerH
+  const kpiCardGap = 14
+  const kpiW = (innerW - kpiCardGap * 3) / 4
+  const kpis = [
+    { label: 'ACERTADOS', value: String(wins), color: isLight ? '#047857' : '#6EE7B7' },
+    { label: 'FALLADOS', value: String(losses), color: isLight ? '#BE123C' : '#FDA4AF' },
+    { label: 'EN CURSO', value: String(activeOrPending), color: isLight ? '#0369A1' : '#7DD3FC' },
+    { label: '% ACIERTO', value: hitRate !== null ? `${hitRate}%` : '—', color: isLight ? '#0F172A' : '#FFFFFF' },
+  ]
+  kpis.forEach((k, idx) => {
+    const kx = innerX + idx * (kpiW + kpiCardGap)
+    roundRect(ctx, kx, kpiY, kpiW, kpiH, 24)
+    ctx.fillStyle = isLight ? 'rgba(15,23,42,0.035)' : 'rgba(255,255,255,0.045)'
+    ctx.fill()
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.07)' : 'rgba(255,255,255,0.08)'
+    ctx.stroke()
+
+    ctx.textAlign = 'center'
+    ctx.font = '800 42px Inter, system-ui, -apple-system, sans-serif'
+    ctx.fillStyle = k.color
+    ctx.fillText(k.value, kx + kpiW / 2, kpiY + 52)
+
+    ctx.font = '700 15px Inter, system-ui, -apple-system, sans-serif'
+    ctx.fillStyle = isLight ? '#64748B' : '#94A3B8'
+    ctx.fillText(k.label, kx + kpiW / 2, kpiY + 96)
+  })
+  ctx.textAlign = 'left'
+
+  // Lista de boletos
+  let curY = kpiY + kpiH + kpiGap
+  visibleTickets.forEach((entry) => {
+    const meta = DAILY_STATUS_META[entry.status] || DAILY_STATUS_META.pending
+    roundRect(ctx, innerX, curY, innerW, rowH, 22)
+    ctx.fillStyle = isLight ? 'rgba(15,23,42,0.03)' : 'rgba(255,255,255,0.035)'
+    ctx.fill()
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.07)' : 'rgba(255,255,255,0.07)'
+    ctx.stroke()
+
+    // Punto sólido de estado (sin halo)
+    ctx.beginPath()
+    ctx.arc(innerX + 30, curY + rowH / 2, 7.5, 0, Math.PI * 2)
+    ctx.fillStyle = meta.dot
+    ctx.fill()
+
+    // Pill derecha
+    ctx.font = '800 17px Inter, system-ui, -apple-system, sans-serif'
+    const pw = Math.max(128, ctx.measureText(meta.label).width + 36)
+    const px = innerX + innerW - 22 - pw
+    roundRect(ctx, px, curY + (rowH - 42) / 2, pw, 42, 21)
+    ctx.fillStyle = isLight ? meta.bgLight : meta.bgDark
+    ctx.fill()
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = meta.border
+    ctx.stroke()
+    ctx.textAlign = 'center'
+    ctx.fillStyle = isLight ? meta.lightText : meta.darkText
+    ctx.fillText(meta.label, px + pw / 2, curY + rowH / 2 + 1)
+    ctx.textAlign = 'left'
+
+    const textMaxW = px - (innerX + 54) - 18
+    ctx.font = '700 24px Inter, system-ui, -apple-system, sans-serif'
+    ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF'
+    ctx.fillText(fitText(ctx, entry.title, textMaxW), innerX + 54, curY + rowH / 2 - 13)
+
+    const units = Number(entry.ticket?.unidades) || 0
+    const legTotal = Number(entry.totalLegs) || entry.ticket?.selecciones?.length || 0
+    const legWins = Number(entry.winCount) || 0
+    const metaLine = entry.hasResolvedLeg
+      ? `${units.toFixed(2)} U · ${legWins}/${legTotal} ${legTotal === 1 ? 'pata' : 'patas'}`
+      : `${units.toFixed(2)} U · ${legTotal} ${legTotal === 1 ? 'pata' : 'patas'}`
+    ctx.font = '500 18px Inter, system-ui, -apple-system, sans-serif'
+    ctx.fillStyle = isLight ? '#64748B' : '#94A3B8'
+    ctx.fillText(fitText(ctx, metaLine, textMaxW), innerX + 54, curY + rowH / 2 + 16)
+
+    curY += rowH + rowGap
+  })
+
+  if (visibleTickets.length < tickets.length) {
+    ctx.textAlign = 'center'
+    ctx.font = '600 18px Inter, system-ui, -apple-system, sans-serif'
+    ctx.fillStyle = isLight ? '#64748B' : '#94A3B8'
+    ctx.fillText(`+ ${tickets.length - visibleTickets.length} boletos adicionales en la app`, W / 2, curY + 14)
+    ctx.textAlign = 'left'
+  }
+
+  // Footer
+  const fy = cardTop + cardHeight - 52
+  ctx.fillStyle = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)'
+  ctx.fillRect(innerX, fy - 34, innerW, 2)
+
+  ctx.font = '500 19px Inter, system-ui, -apple-system, sans-serif'
+  ctx.fillStyle = isLight ? '#64748B' : '#94A3B8'
+  ctx.fillText('Transparencia total · Solo con fines informativos', innerX + 4, fy + 2)
+
+  ctx.font = '700 19px Inter, system-ui, -apple-system, sans-serif'
+  ctx.fillStyle = isLight ? '#0284C7' : '#7DD3FC'
+  const rText = 'Marcadores ESPN'
+  const rw = ctx.measureText(rText).width
+  ctx.fillText(rText, W - innerX - 4 - rw, fy + 2)
+
+  if (isStory) {
+    ctx.textAlign = 'center'
+    ctx.font = '600 20px Inter, system-ui, -apple-system, sans-serif'
+    ctx.fillStyle = isLight ? '#475569' : '#64748B'
+    ctx.fillText('Apex Quant · Inteligencia cuantitativa deportiva', W / 2, H - 72)
+    ctx.textAlign = 'left'
+  }
+
+  const suffix = isStory ? '-story' : ''
+  const fileName = `apex-quant-resumen${suffix}-${fechaLabel}.png`
+  return exportCanvasBlob(canvas, fileName, `Apex Quant · Balance ${fechaLabel}`)
+}
+
 export async function shareTicketAsImage({
   ticket,
   title,
@@ -235,36 +532,11 @@ export async function shareTicketAsImage({
     ctx.textAlign = 'left'
   }
 
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
-  if (!blob) return { ok: false, reason: 'blob' }
-
   const slug = String(title || 'boleto')
     .toLowerCase()
     .replace(/[^a-z0-9]+/gi, '-')
     .replace(/^-|-$/g, '')
   const suffix = isStory ? '-story' : ''
   const fileName = `apex-quant-${slug || 'boleto'}${suffix}-${fechaLabel}.png`
-  const file = new File([blob], fileName, { type: 'image/png' })
-
-  if (typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
-    try {
-      await navigator.share({
-        files: [file],
-        title: `Apex Quant · ${title || 'Boleto'}`,
-      })
-      return { ok: true, mode: 'share' }
-    } catch (err) {
-      if (err?.name === 'AbortError') return { ok: false, reason: 'cancelled' }
-    }
-  }
-
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = fileName
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-  return { ok: true, mode: 'download' }
+  return exportCanvasBlob(canvas, fileName, `Apex Quant · ${title || 'Boleto'}`)
 }

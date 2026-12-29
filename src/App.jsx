@@ -557,6 +557,8 @@ export default function App() {
                 <ResultadosTab
                   bankroll={prefs.bankroll}
                   bankrollCurrency={prefs.bankrollCurrency}
+                  theme={prefs.theme}
+                  onToast={showToast}
                   searchQuery={searchQuery}
                   onSearchQueryChange={setSearchQuery}
                   onRefreshingChange={setResultadosRefreshing}

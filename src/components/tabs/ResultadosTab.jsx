@@ -9,10 +9,12 @@ import {
   Loader2,
   Info,
   ChevronDown,
+  Share2,
 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { formatStakeAmount } from '../../utils/format'
 import { normalizeSearchText, buildMatchSearchIndex } from '../../utils/teamSearch'
+import { shareDailyResultsAsImage } from '../../utils/shareTicket'
 
 const SCOREBOARD_FEEDS = [
   { deporte: 'futbol', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard' },
@@ -350,6 +352,8 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
 export function ResultadosTab({
   bankroll = 0,
   bankrollCurrency = 'USD',
+  theme = 'dark',
+  onToast,
   searchQuery: controlledSearch,
   onSearchQueryChange,
   onRefreshingChange,
@@ -359,6 +363,9 @@ export function ResultadosTab({
   const [selectedFecha, setSelectedFecha] = useState('')
   const [dateMenuOpen, setDateMenuOpen] = useState(false)
   const dateMenuRef = useRef(null)
+  const [shareMenuOpen, setShareMenuOpen] = useState(false)
+  const [sharingDaily, setSharingDaily] = useState(false)
+  const shareMenuRef = useRef(null)
   const [scoresMap, setScoresMap] = useState(new Map())
   const [loading, setLoading] = useState(true)
   const [loadingScores, setLoadingScores] = useState(false)
@@ -390,15 +397,18 @@ export function ResultadosTab({
   }, [])
 
   useEffect(() => {
-    if (!dateMenuOpen) return undefined
+    if (!dateMenuOpen && !shareMenuOpen) return undefined
     const onDocClick = (e) => {
       if (dateMenuRef.current && !dateMenuRef.current.contains(e.target)) {
         setDateMenuOpen(false)
       }
+      if (shareMenuRef.current && !shareMenuRef.current.contains(e.target)) {
+        setShareMenuOpen(false)
+      }
     }
     document.addEventListener('mousedown', onDocClick)
     return () => document.removeEventListener('mousedown', onDocClick)
-  }, [dateMenuOpen])
+  }, [dateMenuOpen, shareMenuOpen])
 
   const fetchScores = useCallback(async (fechaIso) => {
     if (!fechaIso) return
@@ -533,6 +543,9 @@ export function ResultadosTab({
           evaluateSelection(sel, scoresMap.get(sel.partidoId)),
         )
         const status = getTicketStatus(evals).key
+        const winCount = evals.filter((e) => e.status === 'win').length
+        const totalLegs = d.ticket.selecciones.length
+        const hasResolvedLeg = evals.some((e) => e.status === 'win' || e.status === 'loss' || e.status === 'push')
         const searchBlob = normalizeSearchText(
           [
             d.title,
@@ -551,7 +564,7 @@ export function ResultadosTab({
             .filter(Boolean)
             .join(' '),
         )
-        return { ...d, status, searchBlob }
+        return { ...d, status, winCount, totalLegs, hasResolvedLeg, searchBlob }
       })
   }, [snapshot, scoresMap])
 
@@ -575,78 +588,147 @@ export function ResultadosTab({
     })
   }, [ticketEntries, statusFiltro, searchQuery])
 
+  const handleShareDaily = async (format) => {
+    if (sharingDaily || !ticketEntries.length) return
+    const selectedEntry = historial.find((h) => h.fecha === selectedFecha)
+    setSharingDaily(true)
+    setShareMenuOpen(false)
+    try {
+      const res = await shareDailyResultsAsImage({
+        fecha: selectedFecha,
+        auditado: Boolean(selectedEntry?.auditado),
+        tickets: ticketEntries,
+        theme,
+        format,
+      })
+      if (res?.ok) {
+        onToast?.(res.mode === 'share' ? 'Resumen listo para compartir' : 'Resumen descargado')
+      } else if (res?.reason && res.reason !== 'cancelled') {
+        onToast?.('No se pudo generar la imagen')
+      }
+    } catch {
+      onToast?.('No se pudo generar la imagen')
+    } finally {
+      setSharingDaily(false)
+    }
+  }
+
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       {historial.length > 0 && (() => {
         const selectedEntry = historial.find((h) => h.fecha === selectedFecha)
         return (
-          <div ref={dateMenuRef} className="relative mx-auto w-full sm:max-w-xs">
-            <button
-              type="button"
-              onClick={() => setDateMenuOpen((v) => !v)}
-              aria-haspopup="listbox"
-              aria-expanded={dateMenuOpen}
-              aria-label="Fecha de auditoría"
-              className="gq-dark-pill gq-tap flex w-full items-center justify-between gap-2.5 rounded-2xl px-4 py-2.5 text-[12.5px] font-bold text-white transition"
-            >
-              <span className="flex min-w-0 items-center gap-2.5">
-                <CalendarDays className="h-4 w-4 shrink-0 text-[#38BDF8]" />
-                <span className="font-mono-num truncate">{selectedFecha || 'Seleccionar fecha'}</span>
-                {selectedEntry && (
-                  <span
-                    className={`shrink-0 text-[11px] font-semibold ${
-                      selectedEntry.auditado ? 'text-emerald-400' : 'text-amber-300'
-                    }`}
-                  >
-                    · {selectedEntry.auditado ? 'Auditado' : 'En curso'}
-                  </span>
-                )}
-              </span>
-              <ChevronDown
-                className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                  dateMenuOpen ? 'rotate-180 text-[#38BDF8]' : ''
-                }`}
-              />
-            </button>
-
-            {dateMenuOpen && (
-              <div
-                role="listbox"
-                aria-label="Auditorías disponibles"
-                className="gq-fade-up absolute inset-x-0 top-full z-30 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#09090B] p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.65)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          <div className="mx-auto flex w-full items-center justify-center gap-2 sm:max-w-sm">
+            <div ref={dateMenuRef} className="relative min-w-0 flex-1">
+              <button
+                type="button"
+                onClick={() => setDateMenuOpen((v) => !v)}
+                aria-haspopup="listbox"
+                aria-expanded={dateMenuOpen}
+                aria-label="Fecha de auditoría"
+                className="gq-dark-pill gq-tap flex w-full items-center justify-between gap-2.5 rounded-2xl px-4 py-2.5 text-[12.5px] font-bold text-white transition"
               >
-                {historial.map((h) => {
-                  const active = h.fecha === selectedFecha
-                  return (
-                    <button
-                      key={h.fecha}
-                      type="button"
-                      role="option"
-                      aria-selected={active}
-                      onClick={() => {
-                        setSelectedFecha(h.fecha)
-                        setDateMenuOpen(false)
-                      }}
-                      className={`gq-tap flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-[12.5px] transition ${
-                        active
-                          ? 'bg-white/[0.1] font-bold text-white'
-                          : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <CalendarDays className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                  <span className="font-mono-num truncate">{selectedFecha || 'Seleccionar fecha'}</span>
+                  {selectedEntry && (
+                    <span
+                      className={`shrink-0 text-[11px] font-semibold ${
+                        selectedEntry.auditado ? 'text-emerald-400' : 'text-amber-300'
                       }`}
                     >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className="font-mono-num">{h.fecha}</span>
-                        <span
-                          className={`text-[11px] font-semibold ${
-                            h.auditado ? 'text-emerald-400' : 'text-amber-300'
-                          }`}
-                        >
-                          · {h.auditado ? 'Auditado' : 'En curso'}
+                      · {selectedEntry.auditado ? 'Auditado' : 'En curso'}
+                    </span>
+                  )}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                    dateMenuOpen ? 'rotate-180 text-[#38BDF8]' : ''
+                  }`}
+                />
+              </button>
+
+              {dateMenuOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Auditorías disponibles"
+                  className="gq-fade-up absolute inset-x-0 top-full z-30 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#09090B] p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.65)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  {historial.map((h) => {
+                    const active = h.fecha === selectedFecha
+                    return (
+                      <button
+                        key={h.fecha}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onClick={() => {
+                          setSelectedFecha(h.fecha)
+                          setDateMenuOpen(false)
+                        }}
+                        className={`gq-tap flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-[12.5px] transition ${
+                          active
+                            ? 'bg-white/[0.1] font-bold text-white'
+                            : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span className="font-mono-num">{h.fecha}</span>
+                          <span
+                            className={`text-[11px] font-semibold ${
+                              h.auditado ? 'text-emerald-400' : 'text-amber-300'
+                            }`}
+                          >
+                            · {h.auditado ? 'Auditado' : 'En curso'}
+                          </span>
                         </span>
-                      </span>
-                      {active && <Check className="h-4 w-4 shrink-0 text-[#38BDF8]" />}
+                        {active && <Check className="h-4 w-4 shrink-0 text-[#38BDF8]" />}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
+            {!loading && !loadingScores && ticketEntries.length > 0 && (
+              <div ref={shareMenuRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShareMenuOpen((v) => !v)}
+                  disabled={sharingDaily}
+                  aria-label="Compartir resumen diario como imagen"
+                  aria-expanded={shareMenuOpen}
+                  title="Compartir balance del día"
+                  className={`gq-tap inline-flex h-10 w-10 items-center justify-center rounded-full disabled:opacity-50 ${
+                    shareMenuOpen
+                      ? 'text-[#7DD3FC]'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {sharingDaily ? (
+                    <Loader2 className="h-4 w-4 animate-spin text-[#38BDF8]" />
+                  ) : (
+                    <Share2 className="h-4 w-4" />
+                  )}
+                </button>
+                {shareMenuOpen && (
+                  <div className="gq-fade-up absolute right-0 top-full z-30 mt-2 flex items-center gap-1 rounded-full border border-white/15 bg-[#0C1017]/95 p-1 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+                    <button
+                      type="button"
+                      onClick={() => handleShareDaily('card')}
+                      className="whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 transition hover:bg-white/12 hover:text-white"
+                    >
+                      Tarjeta
                     </button>
-                  )
-                })}
+                    <button
+                      type="button"
+                      onClick={() => handleShareDaily('story')}
+                      className="whitespace-nowrap rounded-full bg-[#00C8FF]/18 px-2.5 py-1 text-[10.5px] font-bold text-[#7DD3FC] ring-1 ring-[#38BDF8]/35 transition hover:bg-[#00C8FF]/28"
+                    >
+                      Story 9:16
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
