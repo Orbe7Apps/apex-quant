@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { ShieldAlert, ChevronRight, ChevronDown, Clock, Share2 } from 'lucide-react'
 import { MatchupBadges } from './TeamBadge'
-import { formatPct, formatStakeAmount } from '../utils/format'
+import { formatPct, formatStakeAmount, getMinEvOdds } from '../utils/format'
 import { shareTicketAsImage } from '../utils/shareTicket'
 
 const BLOCK_STYLES = {
@@ -145,6 +145,7 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
           ticket.selecciones.map((sel, idx) => {
             const noteKey = `${sel.partidoId}-${idx}`
             const noteOpen = expandedNotes.has(noteKey)
+            const minEv = getMinEvOdds(sel.probabilidad)
             return (
               <div
                 key={noteKey}
@@ -169,6 +170,11 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
                       <p className="mt-0.5 truncate text-[11.5px] text-slate-400">
                         {sel.local.nombre} vs {sel.visitante.nombre}
                       </p>
+                      {minEv && (
+                        <p className="mt-0.5 font-mono-num text-[10.5px] font-semibold text-emerald-400/90">
+                          Cuota mín. +EV <span className="font-bold">{minEv.label}</span>
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -234,9 +240,15 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
           }`}
         />
         <span className="truncate font-medium tracking-wide text-slate-300/80">Toca un partido para análisis</span>
-        <span className={`shrink-0 whitespace-nowrap rounded-full bg-white/[0.06] px-2.5 py-1 font-mono-num text-[11px] font-extrabold ${style.accentText}`}>
-          Conjunta {formatPct(ticket.probConjunta)}
-        </span>
+        {(() => {
+          const jointEv = ticket.selecciones.length >= 2 ? getMinEvOdds(ticket.probConjunta) : null
+          return (
+            <span className={`shrink-0 whitespace-nowrap rounded-full bg-white/[0.06] px-2.5 py-1 font-mono-num text-[11px] font-extrabold ${style.accentText}`}>
+              Conjunta {formatPct(ticket.probConjunta)}
+              {jointEv && <span className="ml-1.5 text-emerald-400/90">· {jointEv.decLabel}+</span>}
+            </span>
+          )
+        })()}
       </div>
     </div>
   )

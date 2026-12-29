@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { AlertTriangle, Flame, Sparkles } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
-import { formatPct, formatStakeAmount, getTrafficLight } from '../../utils/format'
+import { formatPct, formatStakeAmount, getMinEvOdds, getTrafficLight } from '../../utils/format'
 
 const SPORT_GROUPS = [
   {
@@ -246,6 +246,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                     <div className="gq-stagger-fast space-y-1 px-2 pb-2">
                       {group.items.map((sel, idx) => {
                         const light = getTrafficLight(sel.probabilidad)
+                        const minEv = getMinEvOdds(sel.probabilidad)
                         return (
                           <button
                             key={`${sel.partidoId}-${idx}`}
@@ -259,6 +260,11 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                               <div className="min-w-0">
                                 <p className="text-[13.5px] font-semibold leading-snug text-white">{sel.mercado}</p>
                                 <p className="truncate text-[11px] text-slate-400">{sel.local.nombre} vs {sel.visitante.nombre}</p>
+                                {minEv && (
+                                  <p className="font-mono-num text-[10px] font-semibold text-emerald-400/90">
+                                    Mín. +EV <span className="font-bold">{minEv.label}</span>
+                                  </p>
+                                )}
                               </div>
                             </div>
                             <span className={`shrink-0 font-mono-num text-[12.5px] font-bold ${light.text}`}>{sel.probabilidad}%</span>
@@ -336,6 +342,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                       <div className="space-y-1.5 pl-2 pr-0.5">
                         {group.picks.map((sel, i) => {
                           const light = getTrafficLight(sel.probabilidad)
+                          const minEv = getMinEvOdds(sel.probabilidad)
                           return (
                             <div
                               key={`${sel.partidoId}-${i}`}
@@ -345,7 +352,14 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                                 <span className={`h-2 w-2 shrink-0 rounded-full ${light.dot}`} />
                                 <span className="truncate font-semibold text-slate-100">{sel.mercado}</span>
                               </div>
-                              <span className={`shrink-0 font-mono-num font-bold ${light.text}`}>{sel.probabilidad}%</span>
+                              <div className="flex shrink-0 items-center gap-1.5 font-mono-num">
+                                {minEv && (
+                                  <span className="text-[10px] font-semibold text-emerald-400/90">
+                                    ≥{minEv.decLabel}
+                                  </span>
+                                )}
+                                <span className={`font-bold ${light.text}`}>{sel.probabilidad}%</span>
+                              </div>
                             </div>
                           )
                         })}

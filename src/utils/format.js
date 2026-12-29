@@ -71,6 +71,27 @@ export function americanToDecimal(odds) {
   return 1 + num / 100
 }
 
+export function decimalToAmerican(dec) {
+  const d = Number(dec)
+  if (!Number.isFinite(d) || d <= 1.01) return null
+  if (d >= 2) return `+${Math.round((d - 1) * 100)}`
+  return `${Math.round(-100 / (d - 1))}`
+}
+
+export function getMinEvOdds(probPct) {
+  const p = Number(probPct)
+  if (!Number.isFinite(p) || p <= 1 || p >= 99) return null
+  const dec = Math.ceil((100 / p) * 100) / 100
+  const am = decimalToAmerican(dec)
+  if (!am) return null
+  return {
+    decimal: dec,
+    decLabel: dec.toFixed(2),
+    american: am,
+    label: `≥ ${dec.toFixed(2)} (${am})`,
+  }
+}
+
 export function getTrafficLight(probPct) {
   if (probPct >= 70) {
     return {
