@@ -1,6 +1,6 @@
 {
   "actualizadoEn": "2026-12-29T12:34:32.872Z",
-  "jornada": "2026-12-29",
+  "jornada": "",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
   "notaOperativa": "Fútbol: Jornada de alta exigencia en Premier League y Primeira Liga con duelos directos donde la solidez en casa y la jerarquía ofensiva marcan la ventaja estadística.",
@@ -400,129 +400,18 @@
   ],
   "futbol": {
     "dobleSegura": {
-      "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selecciones con alta solidez local y respaldo en líneas de mercado óptimas.",
       "unidades": 1,
-      "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 72,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401885350",
-          "liga": "Primeira Liga",
-          "local": {
-            "nombre": "Benfica",
-            "corto": "SLB",
-            "color": "#CA281D",
-            "secundario": "#1A1A1A",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-            "record": "13-1-1"
-          },
-          "visitante": {
-            "nombre": "Sporting",
-            "corto": "SCP",
-            "color": "#008127",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-            "record": "10-3-2"
-          },
-          "mercado": "Benfica Gana + Más de 1.5 goles",
-          "probabilidad": 72,
-          "nota": "Benfica promedia una cuota dominante en casa con V. Pavlidis liderando el ataque con 18 goles en 15 partidos, enfrentando a un Sporting que viene con seguidilla de partidos cercanos. Las águilas suman 46 goles a favor en la temporada.",
-          "riesgo": "El derbi lisboeta siempre implica máxima fricción táctica y Sporting cuenta con L. Suárez (9 goles) capaz de aprovechar cualquier desajuste defensivo.",
-          "edge": "La línea de mercado en -150 para el triunfo local se complementa perfectamente con el over de 1.5 goles dado el promedio goleador masivo del Benfica en casa."
-        }
-      ]
-    },
-    "combinada1": {
-      "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Acumulada con respaldo de rendimiento y menor exposición al riesgo.",
-      "unidades": 0.5,
-      "unidadesUnSoloDeporte": 1,
-      "probConjunta": 44.2,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401879192",
-          "liga": "Premier League",
-          "local": {
-            "nombre": "Everton",
-            "corto": "EVE",
-            "color": "#0606FA",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-            "record": "4-6-7"
-          },
-          "visitante": {
-            "nombre": "Man City",
-            "corto": "MNC",
-            "color": "#99C5EA",
-            "secundario": "#000000",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-            "record": "10-4-3"
-          },
-          "mercado": "Manchester City Gana + Más de 1.5 goles",
-          "probabilidad": 68,
-          "nota": "Manchester City visita a un Everton irregular con 7 derrotas y una defensa que ha concedido 25 goles. E. Haaland lidera la ofensiva citizen con 16 anotaciones en 17 partidos.",
-          "riesgo": "Everton en Goodison Park buscará cerrar espacios con bloque bajo, y el corto tiempo de descanso del City (3 días) puede mermar la intensidad inicial.",
-          "edge": "La cuota ML de -165 es perfectamente operable al agregar el over de 1.5 goles, reflejando la abrumadora superioridad en asistencias y creación de juego visitante."
-        },
-        {
-          "partidoId": "futbol-401879186",
-          "liga": "Premier League",
-          "local": {
-            "nombre": "Spurs",
-            "corto": "TOT",
-            "color": "#FFFFFF",
-            "secundario": "#0B1426",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-            "record": "6-5-6"
-          },
-          "visitante": {
-            "nombre": "Brighton",
-            "corto": "BHA",
-            "color": "#0606FA",
-            "secundario": "#005F60",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-            "record": "10-3-4"
-          },
-          "mercado": "1X (Spurs o Empate)",
-          "probabilidad": 65,
-          "nota": "Tottenham recibe a un Brighton que, a pesar de su gran campaña, acumula viajes y partidos consecutivos con solo 3 días de descanso. Spurs cuenta con J. Maddison y M. Kudus para sostener el medio campo en casa.",
-          "riesgo": "Brighton posee una diferencia de goles superior (+25) y una ofensiva letal liderada por P. Gross que puede castigar errores en la zaga local.",
-          "edge": "La cuota de 1.66 para el doble oportunidad local aprovecha la condición de local del Tottenham frente a un Brighton exigido por el calendario."
-        }
-      ]
-    },
-    "combinada2": {
-      "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
-      "unidades": 0.25,
-      "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 0,
       "selecciones": []
     },
-    "trampa": [
-      {
-        "partidoId": "futbol-401885357",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Casa Pia",
-          "corto": "CPA",
-          "color": "#000000",
-          "secundario": "#C60000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
-          "record": "2-5-8"
-        },
-        "visitante": {
-          "nombre": "FC Famalicao",
-          "corto": "FCF",
-          "color": "#FFFFFF",
-          "secundario": "#183760",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
-          "record": "4-5-6"
-        },
-        "motivo": "Partido de baja previsibilidad en la Primeira Liga debido a la irregularidad extrema de Casa Pia como local (2-5-8) y los altibajos de Famalicao fuera de casa, generando un riesgo elevado de empate táctico cerrado."
-      }
-    ]
+    "combinada1": {
+      "unidades": 0.5,
+      "selecciones": []
+    },
+    "combinada2": {
+      "unidades": 0.25,
+      "selecciones": []
+    },
+    "trampa": []
   },
   "nba": {
     "dobleSegura": {
@@ -598,131 +487,14 @@
   },
   "parleySonador": {
     "cintillo": "FÚTBOL EUROPEO",
-    "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+    "subtitulo": "Actualizando con lógica mejorada...",
     "unidades": 0.25,
-    "selecciones": [
-      {
-        "partidoId": "futbol-401885350",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Benfica",
-          "corto": "SLB",
-          "color": "#CA281D",
-          "secundario": "#1A1A1A",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-          "record": "13-1-1"
-        },
-        "visitante": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "10-3-2"
-        },
-        "mercado": "Más de 1.5 Goles",
-        "probabilidad": 80
-      }
-    ]
+    "selecciones": []
   },
   "parleySonadorCombinado": {
-    "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
+    "subtitulo": "Actualizando con lógica mejorada...",
     "unidades": 0.1,
-    "selecciones": [
-      {
-        "partidoId": "futbol-401885350",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Benfica",
-          "corto": "SLB",
-          "color": "#CA281D",
-          "secundario": "#1A1A1A",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-          "record": "13-1-1"
-        },
-        "visitante": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "10-3-2"
-        },
-        "mercado": "Benfica Moneyline",
-        "probabilidad": 68
-      },
-      {
-        "partidoId": "futbol-401885350",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Benfica",
-          "corto": "SLB",
-          "color": "#CA281D",
-          "secundario": "#1A1A1A",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-          "record": "13-1-1"
-        },
-        "visitante": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "10-3-2"
-        },
-        "mercado": "Benfica Más de 1.5 Goles",
-        "probabilidad": 70
-      },
-      {
-        "partidoId": "futbol-401879192",
-        "deporte": "Fútbol",
-        "liga": "Premier League",
-        "local": {
-          "nombre": "Everton",
-          "corto": "EVE",
-          "color": "#0606FA",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-          "record": "4-6-7"
-        },
-        "visitante": {
-          "nombre": "Man City",
-          "corto": "MNC",
-          "color": "#99C5EA",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-          "record": "10-4-3"
-        },
-        "mercado": "Manchester City Moneyline",
-        "probabilidad": 72
-      },
-      {
-        "partidoId": "futbol-401879192",
-        "deporte": "Fútbol",
-        "liga": "Premier League",
-        "local": {
-          "nombre": "Everton",
-          "corto": "EVE",
-          "color": "#0606FA",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-          "record": "4-6-7"
-        },
-        "visitante": {
-          "nombre": "Man City",
-          "corto": "MNC",
-          "color": "#99C5EA",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-          "record": "10-4-3"
-        },
-        "mercado": "Más de 2.5 Goles",
-        "probabilidad": 65
-      }
-    ]
+    "selecciones": []
   },
   "calibracion": {
     "aciertoPorMercado": [
