@@ -634,7 +634,7 @@ export default function App() {
           aria-live="polite"
           className="gq-fade-up pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-6"
         >
-          <div className="gq-toast rounded-full border border-white/16 bg-[#0B1426]/92 px-4 py-2 text-[12px] font-semibold text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md">
+          <div className="gq-toast rounded-2xl border border-white/[0.12] bg-[#0C1017]/90 px-4 py-2.5 text-[12px] font-bold tracking-tight text-white shadow-[0_14px_34px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl">
             {toast}
           </div>
         </div>
