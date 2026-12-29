@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-29T12:34:32.872Z",
-  "jornada": "",
+  "actualizadoEn": "2026-12-29T12:57:52.883Z",
+  "jornada": "2026-12-29",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "Fútbol: Jornada de alta exigencia en Premier League y Primeira Liga con duelos directos donde la solidez en casa y la jerarquía ofensiva marcan la ventaja estadística.",
+  "notaOperativa": "Fútbol: Jornada europea marcada por alta exigencia física tras el Boxing Day y duelos directos de máxima tensión en Portugal.",
   "cartelera": [
     {
       "id": "futbol-401885357",
@@ -30,7 +30,7 @@
         "record": "4-5-6"
       },
       "contexto": "Estádio Municipal de Rio Maior · Récord 2-5-8 vs 4-5-6",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "FCF +155 · O/U 2.5 · 1X 1.53 · X2 1.43"
     },
     {
@@ -59,7 +59,7 @@
       },
       "contexto": "The MKM Stadium · Récord 6-7-4 vs 7-6-4",
       "filtro": "aprobado",
-      "linea": "LEE -125 · O/U 2.5 · 1X 2.03 · X2 1.2"
+      "linea": "LEE -125 · O/U 2.5 · 1X 2.04 · X2 1.2"
     },
     {
       "id": "futbol-401879186",
@@ -114,8 +114,8 @@
         "record": "10-4-3"
       },
       "contexto": "Hill Dickinson Stadium · Récord 4-6-7 vs 10-4-3",
-      "filtro": "aprobado",
-      "linea": "MNC -165 · O/U 2.5 · 1X 2.4 · X2 1.17"
+      "filtro": "trampa",
+      "linea": "MNC -160 · O/U 2.5 · 1X 2.37 · X2 1.17"
     },
     {
       "id": "futbol-401885350",
@@ -255,7 +255,7 @@
       },
       "contexto": "American Airlines Center · Récord 19-11 vs 20-12",
       "filtro": "aprobado",
-      "linea": "MIA -1.5 · O/U 232.5"
+      "linea": "MIA -1.5 · O/U 233.5"
     },
     {
       "id": "nba-401910215",
@@ -367,7 +367,7 @@
       },
       "contexto": "Golden 1 Center · Récord 4-26 vs 21-11",
       "filtro": "aprobado",
-      "linea": "PHI -8.5 · O/U 228.5"
+      "linea": "PHI -8.5 · O/U 227.5"
     },
     {
       "id": "nba-401910219",
@@ -400,18 +400,130 @@
   ],
   "futbol": {
     "dobleSegura": {
+      "titulo": "Doble Segura · 2 Jugadas",
+      "subtitulo": "Alta solidez estadística con control de margen y líneas protegidas.",
       "unidades": 1,
-      "selecciones": []
+      "unidadesUnSoloDeporte": 1.5,
+      "probConjunta": 72,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401885350",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Benfica",
+            "corto": "SLB",
+            "color": "#CA281D",
+            "secundario": "#1A1A1A",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+            "record": "13-1-1"
+          },
+          "visitante": {
+            "nombre": "Sporting",
+            "corto": "SCP",
+            "color": "#008127",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+            "record": "10-3-2"
+          },
+          "mercado": "Benfica o Empate y Más de 1.5 goles",
+          "probabilidad": 72,
+          "nota": "Benfica exhibe una dominante localía con 13 triunfos en 15 jornadas respaldado por V. Pavlidis (18 goles), enfrentando a un Sporting con corta ventaja de descanso. La línea de gol cubre el choque directo de titanes en la Primeira Liga.",
+          "riesgo": "El Sporting CP cuenta con L. Suárez (9 goles) y mantiene solidez defensiva, pudiendo plantear un esquema ultradefensivo de visitante.",
+          "edge": "La cuota combinada de la doble oportunidad con el umbral mínimo de goles ofrece valor estadístico ante el poderío anotador de ambos líderes."
+        }
+      ]
     },
     "combinada1": {
+      "titulo": "Combinada 1 · La Más Segura",
+      "subtitulo": "Selección eficiente basada en tendencias de rendimiento local y visitante.",
       "unidades": 0.5,
-      "selecciones": []
+      "unidadesUnSoloDeporte": 1,
+      "probConjunta": 67,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401885357",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Casa Pia",
+            "corto": "CPA",
+            "color": "#000000",
+            "secundario": "#C60000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+            "record": "2-5-8"
+          },
+          "visitante": {
+            "nombre": "FC Famalicao",
+            "corto": "FCF",
+            "color": "#FFFFFF",
+            "secundario": "#183760",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+            "record": "4-5-6"
+          },
+          "mercado": "FC Famalicao Gana o Empate (X2)",
+          "probabilidad": 67,
+          "nota": "FC Famalicao comanda mejores registros ofensivos con G. Koutsias (8 goles) visitando a un Casa Pia estancado en el fondo con récord local de 2-5-8. El visitante llega con mayor rodaje y producción en ataque.",
+          "riesgo": "Casa Pia acumula empates recientes y podría priorizar la solidez defensiva para frenar la racha visitante.",
+          "edge": "El X2 aprovecha la debilidad general de los locales en su feudo sin arriesgar el triunfo directo."
+        }
+      ]
     },
     "combinada2": {
+      "titulo": "Combinada 2 · Mejor Pago",
+      "subtitulo": "Búsqueda de rentabilidad con mercados BTTS estrictamente validados.",
       "unidades": 0.25,
-      "selecciones": []
+      "unidadesUnSoloDeporte": 0.5,
+      "probConjunta": 65,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401879186",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Spurs",
+            "corto": "TOT",
+            "color": "#FFFFFF",
+            "secundario": "#0B1426",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+            "record": "6-5-6"
+          },
+          "visitante": {
+            "nombre": "Brighton",
+            "corto": "BHA",
+            "color": "#0606FA",
+            "secundario": "#005F60",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+            "record": "10-3-4"
+          },
+          "mercado": "Ambos Anotan (BTTS)",
+          "probabilidad": 65,
+          "nota": "Tottenham (18 goles a favor y 17 en contra) recibe a un Brighton altamente productivo (36 goles a favor) con M. De Cuyper (6 asistencias) y P. Gross (6 goles). Ambos equipos cumplen los umbrales de promedio goleador superior a 1.2 a favor y 1.0 en contra.",
+          "riesgo": "El desgaste físico tras el periodo navideño y la alta fricción táctica en el mediocampo pueden reducir la eficacia de cara al arco.",
+          "edge": "La línea de mercado y las estadísticas de ofensivas disponibles justifican la alta probabilidad de intercambio de anotaciones."
+        }
+      ]
     },
-    "trampa": []
+    "trampa": [
+      {
+        "partidoId": "futbol-401879192",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Everton",
+          "corto": "EVE",
+          "color": "#0606FA",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "record": "4-6-7"
+        },
+        "visitante": {
+          "nombre": "Man City",
+          "corto": "MNC",
+          "color": "#99C5EA",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "record": "10-4-3"
+        },
+        "motivo": "Everton vs Manchester City presenta una cuota ML visitante castigada por el calendario inmediato y la urgencia local de puntos, convirtiendo el spread corto en una trampa de alta volatilidad."
+      }
+    ]
   },
   "nba": {
     "dobleSegura": {
@@ -487,14 +599,131 @@
   },
   "parleySonador": {
     "cintillo": "FÚTBOL EUROPEO",
-    "subtitulo": "Actualizando con lógica mejorada...",
+    "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "futbol-401885357",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Casa Pia",
+          "corto": "CPA",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+          "record": "2-5-8"
+        },
+        "visitante": {
+          "nombre": "FC Famalicao",
+          "corto": "FCF",
+          "color": "#FFFFFF",
+          "secundario": "#183760",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+          "record": "4-5-6"
+        },
+        "mercado": "FC Famalicao X2 (Doble Oportunidad)",
+        "probabilidad": 72
+      },
+      {
+        "partidoId": "futbol-401879186",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Spurs",
+          "corto": "TOT",
+          "color": "#FFFFFF",
+          "secundario": "#0B1426",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+          "record": "6-5-6"
+        },
+        "visitante": {
+          "nombre": "Brighton",
+          "corto": "BHA",
+          "color": "#0606FA",
+          "secundario": "#005F60",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "record": "10-3-4"
+        },
+        "mercado": "Brighton & Hove Albion +0.5 (Handicap Asiático)",
+        "probabilidad": 68
+      }
+    ]
   },
   "parleySonadorCombinado": {
-    "subtitulo": "Actualizando con lógica mejorada...",
+    "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
     "unidades": 0.1,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "futbol-401885357",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Casa Pia",
+          "corto": "CPA",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+          "record": "2-5-8"
+        },
+        "visitante": {
+          "nombre": "FC Famalicao",
+          "corto": "FCF",
+          "color": "#FFFFFF",
+          "secundario": "#183760",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+          "record": "4-5-6"
+        },
+        "mercado": "FC Famalicao X2",
+        "probabilidad": 72
+      },
+      {
+        "partidoId": "futbol-401885357",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Casa Pia",
+          "corto": "CPA",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+          "record": "2-5-8"
+        },
+        "visitante": {
+          "nombre": "FC Famalicao",
+          "corto": "FCF",
+          "color": "#FFFFFF",
+          "secundario": "#183760",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+          "record": "4-5-6"
+        },
+        "mercado": "Más de 1.5 goles",
+        "probabilidad": 75
+      },
+      {
+        "partidoId": "futbol-401885350",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Benfica",
+          "corto": "SLB",
+          "color": "#CA281D",
+          "secundario": "#1A1A1A",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "record": "13-1-1"
+        },
+        "visitante": {
+          "nombre": "Sporting",
+          "corto": "SCP",
+          "color": "#008127",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "record": "10-3-2"
+        },
+        "mercado": "Benfica Gana o Empata y Más de 1.5 goles",
+        "probabilidad": 70
+      }
+    ]
   },
   "calibracion": {
     "aciertoPorMercado": [
