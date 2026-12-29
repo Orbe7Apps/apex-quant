@@ -355,7 +355,7 @@ function BentoMomentumWave({
       </div>
 
       <div className="relative">
-        <svg viewBox={`0 0 ${W} ${H + 8}`} className="h-[98px] w-full overflow-visible">
+        <svg viewBox={`0 0 ${W} ${H + 12}`} className="block h-auto w-full overflow-visible">
           <defs>
             <linearGradient id={`wave-up-${uid}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={homeColor} stopOpacity="0.52" />
@@ -495,9 +495,18 @@ function BentoMomentumWave({
 
         {/* Interactive marker detail (sin cápsula, centrado debajo de la gráfica) */}
         {activeMarker && (
-          <div className="gq-fade-up mt-2.5 flex items-center justify-center gap-2 text-center text-[11px]">
+          <div className="gq-fade-up mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px]">
+            {activeMarker.kind === 'red' ? (
+              <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" aria-hidden="true" />
+            ) : activeMarker.kind === 'goal' || activeMarker.kind === 'pen' || activeMarker.kind === 'og' ? (
+              <SoccerBallIcon
+                className={`h-3 w-3 shrink-0 ${activeMarker.kind === 'og' ? 'text-rose-400' : 'text-emerald-400'}`}
+              />
+            ) : activeMarker.icon ? (
+              <span className="text-[10px] leading-none" aria-hidden="true">{activeMarker.icon}</span>
+            ) : null}
             <span className="truncate font-semibold text-white">
-              {activeMarker.icon} {activeMarker.label}
+              {activeMarker.label}
             </span>
             <span className="text-slate-500" aria-hidden="true">·</span>
             <span className="shrink-0 font-mono-num font-bold" style={{ color: activeMarker.side === 'away' ? awayColor : homeColor }}>
