@@ -617,9 +617,9 @@ const SYSTEM_SONADOR = `
 Eres el estructurador de boletos de alto rendimiento (Parley Soñador y SGP) de Apex Quant.
 Recibirás únicamente partidos YA FILTRADOS Y LIMPIOS (ninguno de "trampa") de Fútbol Europeo y NBA con sus métricas y líneas reales.
 Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra).
-- "parleySonador": 5 a 7 selecciones limpias, máximo 1 jugada por partido, priorizando correlación positiva y diversidad de mercados (ML, 1X/X2, 1H, Totales, Gana +1.5).
-- "parleySonadorCombinado" (SGP alto riesgo): 6 a 10 selecciones limpias permitiendo 2+ jugadas correlacionadas dentro del MISMO partido. Equilibra Fútbol y NBA cuando ambos estén disponibles.
-- Respeta siempre el piso de valor (1.40 / -250 en 1X/X2/DNB puros · -350 en ML puro) y el tope ±4.5 pts en totales NBA.
+- "parleySonador": 5 a 7 selecciones limpias, máximo 1 jugada por partido, priorizando correlación positiva y diversidad de mercados (ML, 1X/X2, +0.5, DNB, 1H, Totales, Gana +1.5).
+- "parleySonadorCombinado" (SGP alto riesgo): 6 a 10 selecciones limpias permitiendo 2+ jugadas correlacionadas dentro del MISMO partido (sin repetir exactamente el mismo mercado ni contradecir el lado elegido). Equilibra Fútbol y NBA cuando ambos estén disponibles.
+- Respeta siempre el piso de valor para que cada pata sume sin ser relleno ultra-bajo: mínimo 1.30 (-333) en 1X/X2/+0.5/DNB puros dentro de Soñador/SGP, -350 en ML puro y tope ±4.5 pts en totales NBA.
 - No inventes IDs ni partidos. Probabilidades realistas entre 45 y 86.
 `.trim()
 
@@ -1012,7 +1012,7 @@ function detectPickedSide(text, match) {
   return null
 }
 
-function isBannedLowValueMarket(match, mercado, extra) {
+function isBannedLowValueMarket(match, mercado, extra, minProtectedDec = 1.40) {
   if (!match) return null
   const text = String(mercado || '').toLowerCase()
   const isPureMl =
@@ -1033,10 +1033,11 @@ function isBannedLowValueMarket(match, mercado, extra) {
         : null
 
   if (match.deporte === 'futbol') {
-    const MIN_PROTECTED_DEC = 1.40 // ~ -250 americano (71.4% break-even)
-    const isDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/i.test(text)
+    const MIN_PROTECTED_DEC = minProtectedDec
+    const isPlusHalfAh = /(?:^|\s)\+0\.5(?:\b|\s|$)/.test(text)
+    const isDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/i.test(text) || isPlusHalfAh
     const isDnb = /\b(dnb|sin empate|empate no acci[oó]n|empate anula)\b/i.test(text)
-    const hasGoalsOrCombo = /\+|y\s+m[aá]s|y\s+menos|m[aá]s\s+de|menos\s+de|over|under|ambos|btts|goles|1h|1ra|mitad|c[oó]rner/i.test(text)
+    const hasGoalsOrCombo = /(?<!\+0\.5)(?:\by\s+m[aá]s\b|\by\s+menos\b|\bm[aá]s\s+de\b|\bmenos\s+de\b|\bover\b|\bunder\b|\bambos\b|\bbtts\b|\bgoles\b|\b1h\b|\b1ra\b|\bmitad\b|\bc[oó]rner)/i.test(text)
     const isPureDoubleChance = isDoubleChance && !hasGoalsOrCombo
     const isPureDnb = isDnb && !hasGoalsOrCombo
 
@@ -1213,7 +1214,8 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     }
     const m = byId.get(s.partidoId)
     const extra = enrichedById.get(s.partidoId)
-    const lowValErr = isBannedLowValueMarket(m, s.mercado, extra)
+    const isAccumulator = ticketLabel === 'parleySonador' || ticketLabel === 'parleySonadorCombinado'
+    const lowValErr = isBannedLowValueMarket(m, s.mercado, extra, isAccumulator ? 1.30 : 1.40)
     if (lowValErr) {
       console.warn(`   [GUARDRAIL:${ticketLabel}] ${lowValErr}`)
       return false
@@ -1365,17 +1367,41 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
 
   const mapSonadorArr = (arr, allowRepeatPartido, ticketLabel) => {
     const usedIds = new Set()
+    const localSideByMatch = new Map()
+    const seenMarketKeys = new Set()
     return (Array.isArray(arr) ? arr : [])
       .filter((s) => {
         if (!isPickAllowed(s, usedIds, allowRepeatPartido, ticketLabel)) return false
         const m = byId.get(s.partidoId)
+        const normMkt = String(s.mercado || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9+.-]+/g, ' ')
+          .trim()
+        const mktKey = `${s.partidoId}|${normMkt}`
+        if (seenMarketKeys.has(mktKey)) {
+          console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): pata duplicada exacta.`)
+          return false
+        }
         const mainSide = mainSideByMatch.get(s.partidoId)
+        const localSide = localSideByMatch.get(s.partidoId)
         const thisSide = m ? getDirectionalSide(s.mercado, m) : null
         if (mainSide && thisSide && mainSide !== thisSide) {
           console.warn(
             `   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): contradice lado principal (${mainSide} vs ${thisSide}).`,
           )
           return false
+        }
+        if (localSide && thisSide && localSide !== thisSide) {
+          console.warn(
+            `   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): contradice otra pata del mismo boleto (${localSide} vs ${thisSide}).`,
+          )
+          return false
+        }
+        seenMarketKeys.add(mktKey)
+        if (thisSide && !localSideByMatch.has(s.partidoId)) {
+          localSideByMatch.set(s.partidoId, thisSide)
         }
         return true
       })
@@ -1388,7 +1414,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
           local: m.local,
           visitante: m.visitante,
           mercado: s.mercado || 'ML',
-          probabilidad: Math.max(45, Math.min(92, Math.round(Number(s.probabilidad) || 60))),
+          probabilidad: Math.max(45, Math.min(86, Math.round(Number(s.probabilidad) || 60))),
         }
       })
   }
