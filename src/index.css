@@ -1371,3 +1371,44 @@ body::-webkit-scrollbar,
   background: #ffffff;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22), 0 0 0 2px rgba(15, 23, 42, 0.06);
 }
+
+/* Tarjeta flotante del tutorial interactivo (Pizarra/Grafito oscuro y Escarchado claro) */
+.gq-tour-card {
+  background-color: rgba(14, 18, 26, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+[data-theme="light"] .gq-tour-card {
+  background-color: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+[data-theme="light"] .gq-tour-card .gq-tour-title {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .gq-tour-card .gq-tour-desc {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .gq-tour-card .gq-tour-muted {
+  color: #64748B !important;
+}
+
+[data-theme="light"] .gq-tour-card .gq-tour-chip {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  color: #334155 !important;
+}
+
+[data-theme="light"] .gq-tour-card .gq-tour-dot {
+  background-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+[data-theme="light"] .gq-tour-card .gq-tour-track {
+  background-color: rgba(15, 23, 42, 0.10) !important;
+}

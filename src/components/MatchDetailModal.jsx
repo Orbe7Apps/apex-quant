@@ -895,7 +895,7 @@ function buildStatsWithAverages(match, liveStats, local, visitante) {
   return base
 }
 
-export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'suave' }) {
+export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'suave', forcedTab = null }) {
   const [liveStats, setLiveStats] = useState(null)
   const [statsLoading, setStatsLoading] = useState(false)
   const [modalTab, setModalTab] = useState('resumen')
@@ -1227,6 +1227,14 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     ...(injuriesCount > 0 || isBasketSport ? [{ id: 'bajas', label: 'Bajas', count: injuriesCount }] : []),
   ]
   const activeTabIdx = Math.max(0, tabList.findIndex((t) => t.id === modalTab))
+  useEffect(() => {
+    if (!open || !forcedTab) return
+    if (tabList.some((t) => t.id === forcedTab)) {
+      switchModalTab(forcedTab)
+    } else if (forcedTab === 'alineacion' && tabList.some((t) => t.id === 'bajas')) {
+      switchModalTab('bajas')
+    }
+  }, [open, forcedTab, hasLineups, injuriesCount])
   const { home: homeGlow, away: awayGlow } = resolveContrastPair(local?.color, visitante?.color, isLightTheme)
 
   const getStatCategory = (name) => {

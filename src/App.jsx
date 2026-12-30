@@ -100,6 +100,32 @@ export default function App() {
   const [selectedMatchId, setSelectedMatchId] = useState(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [tourOpen, setTourOpen] = useState(false)
+  const [tourForcedTab, setTourForcedTab] = useState(null)
+  const tourOpenedMatchRef = useRef(false)
+  const handleDemoMatch = useCallback(
+    (shouldOpen, tabName) => {
+      if (shouldOpen) {
+        const list = data?.cartelera || []
+        const demoMatch =
+          list.find((m) => m.deporte === 'futbol' && m.estado === 'in') ||
+          list.find((m) => m.deporte === 'futbol') ||
+          list[0]
+        if (!demoMatch) return
+        setSelectedMatchId((prev) => {
+          if (!prev) tourOpenedMatchRef.current = true
+          return prev || demoMatch.id
+        })
+        setTourForcedTab(tabName || 'resumen')
+      } else {
+        setTourForcedTab(null)
+        if (tourOpenedMatchRef.current) {
+          tourOpenedMatchRef.current = false
+          setSelectedMatchId(null)
+        }
+      }
+    },
+    [data],
+  )
   const [liveCount, setLiveCount] = useState(0)
   const [soloPrepartido, setSoloPrepartido] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -597,7 +623,12 @@ export default function App() {
             partidoId={selectedMatchId}
             data={data}
             motion={prefs.motion}
-            onClose={() => setSelectedMatchId(null)}
+            forcedTab={tourForcedTab}
+            onClose={() => {
+              tourOpenedMatchRef.current = false
+              setTourForcedTab(null)
+              setSelectedMatchId(null)
+            }}
           />
         )}
         {settingsOpen && (
@@ -616,6 +647,7 @@ export default function App() {
         open={tourOpen}
         onClose={() => setTourOpen(false)}
         onSelectTab={handleSelectTab}
+        onDemoMatch={handleDemoMatch}
         motion={prefs.motion}
       />
 
