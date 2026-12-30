@@ -1,159 +1,148 @@
 import React, { useEffect, useState } from 'react'
-import {
-  Calendar,
-  Radio,
-  Dribbble,
-  Sparkles,
-  CheckCheck,
-  BarChart3,
-  Wallet,
-  BookOpen,
-  CalendarClock,
-  Sliders,
-  Activity,
-  Users,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  Compass,
-  Play,
-} from 'lucide-react'
-import { SoccerBallIcon } from './Icons'
+import { ChevronLeft, ChevronRight, X, ArrowUpRight } from 'lucide-react'
 import { Logo } from './Logo'
 
 export const ONBOARDING_STORAGE_KEY = 'aq_onboarding_done_v2'
+
+const WELCOME_TILES = [
+  {
+    step: 1,
+    num: '01',
+    title: 'Cartelera y Live',
+    sub: 'Hora VET y pulsos reales',
+  },
+  {
+    step: 2,
+    num: '02',
+    title: 'Partido real',
+    sub: 'Momentum, stats y XI',
+    accent: true,
+  },
+  {
+    step: 6,
+    num: '03',
+    title: 'Boletos y Múltiple',
+    sub: 'Fútbol, NBA y SGP',
+  },
+  {
+    step: 9,
+    num: '04',
+    title: 'Auditoría y Banca',
+    sub: 'Métricas y control 1 U',
+  },
+]
 
 const TOUR_STEPS = [
   {
     id: 'bienvenida',
     tab: null,
     matchTab: null,
-    icon: Compass,
-    title: 'Bienvenido a Apex Quant',
-    badge: 'Guía rápida',
     isWelcome: true,
-    desc: 'En menos de 1 minuto te mostramos todas las secciones y abrimos un partido real para que veas cada dato en acción.',
-    highlights: ['Cartelera', 'Partido real', 'Boletos', 'Resultados', 'Banca'],
   },
   {
     id: 'cartelera',
     tab: 'cartelera',
     matchTab: null,
-    icon: Calendar,
-    title: 'Cartelera (Hora VET)',
-    badge: 'Inicio',
-    desc: 'Todos los partidos del día con buscador, filtro En vivo / Pre-partido y cuenta regresiva debajo de la hora (se resalta cuando falta menos de 1 hora).',
+    title: 'Cartelera VET',
+    desc: 'Buscador, filtros y cuenta regresiva bajo la hora. Toca cualquier juego para analizarlo.',
   },
   {
     id: 'match-resumen',
     tab: 'cartelera',
     matchTab: 'resumen',
-    icon: Play,
-    title: 'Dentro del partido · Resumen',
-    badge: 'Demo en vivo',
-    desc: 'Abrimos un partido real: aquí ves probabilidad ESPN, marcador, línea de momentum (toca un gol para ver su detalle), líderes y picks sugeridos.',
+    isMatchGroup: true,
+    title: 'Partido · Resumen',
+    desc: 'Probabilidad ESPN, momentum (toca un gol), líderes y picks del encuentro.',
   },
   {
     id: 'match-stats',
     tab: 'cartelera',
     matchTab: 'stats',
-    icon: Activity,
-    title: 'Dentro del partido · Stats',
-    badge: 'Demo en vivo',
-    desc: 'Comparativa equipo vs equipo en tiempo real: remates, posesión, tiros al arco (o porcentajes, rebotes y pérdidas en NBA) junto a promedios y filtros.',
+    isMatchGroup: true,
+    title: 'Partido · Stats',
+    desc: 'Comparativa real equipo vs equipo con filtros por ataque, control o tiro.',
   },
   {
     id: 'match-alineacion',
     tab: 'cartelera',
     matchTab: 'alineacion',
-    icon: Users,
-    title: 'Alineación y Bajas',
-    badge: 'Demo en vivo',
-    desc: 'Cancha con XI Probable u Oficial, formación e íconos de gol, asistencia y roja sobre cada jugador. En NBA muestra automáticamente las Bajas médicas.',
+    isMatchGroup: true,
+    title: 'Partido · Alineación',
+    desc: 'XI Probable u Oficial con goles, asistencias y rojas. En NBA abre Bajas.',
   },
   {
     id: 'live',
     tab: 'live',
     matchTab: null,
-    icon: Radio,
     title: 'Apuestas Live',
-    badge: 'Tiempo real',
-    desc: 'Seguimiento automático de juegos en curso con pulso verde suave cuando cambia un marcador y señales detectadas al instante.',
+    desc: 'Refresco automático cada 30 s y pulso verde sutil cuando cambia un marcador.',
   },
   {
     id: 'futbol',
     tab: 'futbol',
     matchTab: null,
-    icon: SoccerBallIcon,
     title: 'Boletos · Fútbol',
-    badge: 'Boletos',
-    desc: 'Picks organizados en Doble Segura, Combinada 1 y Combinada 2 con pisos mínimos de cuota, más los partidos bloqueados como Trampa.',
+    desc: 'Doble Segura, Combinadas con cuota mínima y juegos marcados como Trampa.',
   },
   {
     id: 'nba',
     tab: 'nba',
     matchTab: null,
-    icon: Dribbble,
-    title: 'Boletos · Basket (NBA)',
-    badge: 'Boletos',
-    desc: 'Separado en dos tandas para evitar bajas sorpresa: 6:30 PM VET (juegos tempranos) y 9:30 PM VET (Costa Oeste con parte médico tardío).',
+    title: 'Boletos · NBA',
+    desc: 'Dos tandas reales: 6:30 PM (tempranos) y 9:30 PM VET (Costa Oeste).',
   },
   {
     id: 'sonador',
     tab: 'sonador',
     matchTab: null,
-    icon: Sparkles,
+    accentHex: '#A855F7',
     title: 'Múltiple y SGP',
-    badge: 'Alto pago',
-    accentClass: 'text-purple-400',
-    desc: 'Alterna entre Múltiple estándar y SGP correlacionado, ahora separados por deporte (Fútbol, NBA y futuro Baseball) para no mezclar horarios.',
+    desc: 'Separados por deporte para no mezclar partidos de la mañana con la noche.',
+    pills: ['Fútbol', 'NBA', 'Baseball (pronto)'],
   },
   {
     id: 'resultados',
     tab: 'resultados',
     matchTab: null,
-    icon: CheckCheck,
     title: 'Resultados',
-    badge: 'Verificación',
-    desc: 'Boletos auditados contra marcadores oficiales de ESPN, rachas activas reales y botón para compartir el balance diario en PNG (Tarjeta o Story).',
+    desc: 'Validado con ESPN, rachas activas y tarjeta PNG compartible en 1 toque.',
   },
   {
     id: 'calibracion',
     tab: 'calibracion',
     matchTab: null,
-    icon: BarChart3,
     title: 'Calibración',
-    badge: 'Métricas reales',
-    desc: 'Rendimiento real por mercado, deporte y radar, evolución del bankroll y auditorías con fallback de IA tras cada jornada.',
+    desc: 'Acierto real por mercado, deporte, radar y evolución de bankroll.',
   },
   {
     id: 'banca',
     tab: 'banca',
     matchTab: null,
-    icon: Wallet,
     title: 'Banca y Riesgo',
-    badge: 'Gestión',
-    desc: 'Ingresa tu monto (USD o Bs) y mueve la píldora de riesgo (0.25%–5% con marca Rec. 1.0%) para calcular 1 U, reserva y cuánto apostar en cada jugada.',
+    desc: 'Ajusta la píldora de riesgo y mira al instante 1 U, reserva y cada jugada.',
+    pills: ['0.25%', 'Rec. 1.0%', '5.0%'],
   },
   {
     id: 'agenda',
     tab: 'agenda',
     matchTab: null,
-    icon: CalendarClock,
-    title: 'Agenda',
-    badge: '5 corridas VET',
-    desc: 'Horarios automáticos del día: 7:30 AM (Fútbol), 6:30 PM (NBA), 9:30 PM (Costa Oeste), 10:30 PM (vigilante de bajas) y 3:00 AM (auditoría).',
+    title: 'Agenda VET',
+    desc: 'Cinco ciclos automáticos con vigilante de bajas NBA a las 10:30 PM.',
+    pills: ['7:30', '18:30', '21:30', '22:30', '03:00'],
   },
   {
-    id: 'siglas-ajustes',
+    id: 'siglas',
     tab: 'siglas',
     matchTab: null,
-    icon: BookOpen,
     title: 'Siglas y Ajustes',
-    badge: 'Personaliza',
-    desc: 'En Siglas tienes el glosario (1X, X2, DNB, 1H, BTTS). En Ajustes (arriba a la derecha) cambias tema claro/oscuro, color, ligas o repites esta guía.',
-    footerHint: 'Puedes volver a abrir este tutorial desde Ajustes cuando quieras.',
+    desc: 'Glosario rápido (1X, X2, DNB, 1H). En Ajustes cambias tema, color o repites esta guía.',
   },
+]
+
+const MATCH_SWITCH = [
+  { step: 2, label: 'Resumen' },
+  { step: 3, label: 'Stats' },
+  { step: 4, label: 'Alineación' },
 ]
 
 export function OnboardingTour({
@@ -167,10 +156,10 @@ export function OnboardingTour({
   const [closing, setClosing] = useState(false)
 
   const step = TOUR_STEPS[stepIdx]
+  const totalGuideSteps = TOUR_STEPS.length - 1
   const isFirst = stepIdx === 0
   const isLast = stepIdx === TOUR_STEPS.length - 1
-  const progressPct = ((stepIdx + 1) / TOUR_STEPS.length) * 100
-  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 200 : 320
+  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 180 : 280
 
   useEffect(() => {
     if (!open) return
@@ -217,170 +206,254 @@ export function OnboardingTour({
 
   if (!open) return null
 
-  const Icon = step.icon
   const isWelcome = Boolean(step.isWelcome)
-  const iconColor = step.accentClass || 'text-[#38BDF8]'
+  const accent = step.accentHex || 'var(--gq-accent)'
+
+  // ── Portada Bento interactiva ──
+  if (isWelcome) {
+    return (
+      <div
+        className={`fixed inset-0 z-[80] flex items-center justify-center bg-black/62 p-4 backdrop-blur-[4px] ${
+          closing ? 'gq-backdrop-out' : 'gq-backdrop-in'
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Bienvenido a Apex Quant"
+      >
+        <div
+          className={`gq-tour-card relative w-full max-w-sm overflow-hidden rounded-[28px] p-5 ${
+            closing ? 'gq-modal-out' : 'gq-modal-in'
+          }`}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <Logo size={34} />
+              <div>
+                <h2 className="gq-tour-title text-[20px] font-black leading-none tracking-tight text-white">
+                  Apex <span style={{ color: 'var(--gq-accent)' }}>Quant</span>
+                </h2>
+                <p className="gq-tour-muted mt-1 text-[11.5px] font-medium text-zinc-400">
+                  Datos reales. Sin relleno.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={finish}
+              className="gq-tour-chip gq-tap inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.05] text-zinc-400 transition hover:text-white"
+              aria-label="Omitir recorrido"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <p className="gq-tour-desc mt-4 text-[12.5px] leading-relaxed text-zinc-300">
+            Elige por dónde empezar o recorre la app en orden. Abriremos un partido real en vivo durante la guía.
+          </p>
+
+          {/* Cuadrícula Bento 2×2 interactiva */}
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            {WELCOME_TILES.map((t) => (
+              <button
+                key={t.num}
+                type="button"
+                onClick={() => setStepIdx(t.step)}
+                className="gq-tour-tile gq-tap group flex flex-col justify-between rounded-2xl p-3 text-left transition"
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className="font-mono-num text-[10px] font-bold tracking-wider"
+                    style={{ color: t.accent ? '#34D399' : 'var(--gq-accent)' }}
+                  >
+                    {t.num}
+                  </span>
+                  <ArrowUpRight className="gq-tour-muted h-3.5 w-3.5 text-zinc-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+                <div className="mt-3">
+                  <p className="gq-tour-title text-[12.5px] font-extrabold leading-tight text-white">
+                    {t.title}
+                  </p>
+                  <p className="gq-tour-muted mt-0.5 text-[10.5px] leading-snug text-zinc-400">
+                    {t.sub}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-4 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={finish}
+              className="gq-tour-muted gq-tap px-2 py-2 text-[12px] font-semibold text-zinc-400 transition hover:text-white"
+            >
+              Omitir
+            </button>
+            <button
+              type="button"
+              onClick={() => setStepIdx(1)}
+              className="gq-tap inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-extrabold text-[#04131A] shadow-sm transition hover:brightness-105 active:scale-[0.98]"
+              style={{ backgroundColor: 'var(--gq-accent)' }}
+            >
+              Recorrer todo
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // ── Coach Dock compacto y 100% opaco ──
+  const stepNumStr = String(stepIdx).padStart(2, '0')
 
   return (
     <div
-      className={`fixed inset-0 z-[80] flex justify-center p-3 sm:p-5 ${
-        isWelcome
-          ? 'items-center bg-black/55 backdrop-blur-[3px] pb-[max(0.85rem,env(safe-area-inset-bottom))]'
-          : step.matchTab
-            ? 'pointer-events-none items-end pb-[max(0.75rem,env(safe-area-inset-bottom))]'
-            : 'pointer-events-none items-end pb-[max(5.2rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:pb-5'
-      } ${closing ? 'gq-backdrop-out' : isWelcome ? 'gq-backdrop-in' : ''}`}
+      className={`pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-center px-3 sm:px-5 ${
+        step.matchTab
+          ? 'pb-[max(0.7rem,env(safe-area-inset-bottom))]'
+          : 'pb-[max(5.15rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:pb-5'
+      }`}
       role="dialog"
-      aria-modal={isWelcome ? 'true' : 'false'}
+      aria-modal="false"
       aria-label="Guía interactiva de Apex Quant"
     >
       <div
-        className={`gq-tour-card pointer-events-auto relative w-full max-w-md overflow-hidden rounded-[24px] p-3.5 sm:p-4 ${
-          closing ? 'gq-modal-out' : 'gq-modal-in'
+        className={`gq-tour-card pointer-events-auto w-full max-w-md overflow-hidden rounded-[22px] px-4 pt-3 pb-3.5 ${
+          closing ? 'gq-modal-out' : ''
         }`}
       >
-        {/* Barra superior de progreso integrada */}
-        {!isWelcome && (
-          <div className="gq-tour-track -mx-3.5 -mt-3.5 mb-3 h-1 overflow-hidden bg-white/[0.08] sm:-mx-4 sm:-mt-4">
-            <div
-              className="h-full rounded-r-full transition-all duration-300 ease-out"
-              style={{
-                width: `${progressPct}%`,
-                backgroundColor: step.accentClass ? '#A855F7' : 'var(--gq-accent)',
-              }}
-            />
-          </div>
-        )}
-
-        {/* Cabecera */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            {isWelcome ? (
-              <Logo size={28} />
-            ) : (
-              <span className="gq-tour-chip flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.06]">
-                <Icon className={`h-4 w-4 ${iconColor}`} />
-              </span>
-            )}
-            <div className="flex items-center gap-1.5">
-              <span
-                className={`gq-tour-chip rounded-full border border-white/[0.10] bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-300 ${
-                  step.matchTab ? '!border-emerald-500/35 !bg-emerald-500/15 !text-emerald-400' : ''
-                }`}
+        {/* Barra segmentada tipo story (tocable para saltar a cualquier paso) */}
+        <div className="mb-3 flex items-center gap-1">
+          {TOUR_STEPS.slice(1).map((s, idx) => {
+            const target = idx + 1
+            const done = target < stepIdx
+            const active = target === stepIdx
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setStepIdx(target)}
+                aria-label={`Paso ${target}: ${s.title}`}
+                className="group flex h-2 flex-1 items-center"
               >
-                {step.badge}
+                <span
+                  className={`gq-tour-seg block h-[2.5px] w-full rounded-full transition-all duration-200 ${
+                    active || done ? '' : 'bg-white/14 group-hover:bg-white/30'
+                  }`}
+                  style={
+                    active || done
+                      ? {
+                          backgroundColor: active ? accent : 'rgba(255,255,255,0.42)',
+                          opacity: done ? 0.65 : 1,
+                        }
+                      : undefined
+                  }
+                />
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Cabecera minimalista: índice + título + cerrar */}
+        <div className="flex items-start justify-between gap-2">
+          <div key={step.id} className="gq-fade-up min-w-0">
+            <div className="flex items-baseline gap-2">
+              <span
+                className="font-mono-num shrink-0 text-[11px] font-black tracking-wide"
+                style={{ color: accent }}
+              >
+                {stepNumStr}
               </span>
-              {!isWelcome && (
-                <span className="gq-tour-muted font-mono-num text-[11px] font-semibold text-zinc-400">
-                  {stepIdx} / {TOUR_STEPS.length - 1}
-                </span>
-              )}
+              <h3 className="gq-tour-title truncate text-[15px] font-extrabold tracking-tight text-white">
+                {step.title}
+              </h3>
+              <span className="gq-tour-muted shrink-0 font-mono-num text-[10px] font-semibold text-zinc-500">
+                /{totalGuideSteps}
+              </span>
             </div>
+            <p className="gq-tour-desc mt-1 text-[12px] leading-snug text-zinc-300">
+              {step.desc}
+            </p>
           </div>
 
           <button
             type="button"
             onClick={finish}
-            className="gq-tour-chip gq-tap inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/[0.10] bg-white/[0.06] text-zinc-300 transition hover:bg-white/[0.14] hover:text-white"
+            className="gq-tour-chip gq-tap inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.05] text-zinc-400 transition hover:text-white"
             aria-label="Cerrar guía"
           >
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        {/* Contenido animado */}
-        <div key={step.id} className="gq-fade-up mt-3">
-          <h3 className="gq-tour-title text-[17px] font-extrabold tracking-tight text-white">
-            {step.title}
-          </h3>
-          <p className="gq-tour-desc mt-1.5 text-[12.5px] leading-relaxed text-zinc-300">
-            {step.desc}
-          </p>
-
-          {step.highlights && (
-            <div className="mt-3.5 flex flex-wrap gap-1.5">
-              {step.highlights.map((label) => (
+        {/* Fila inferior: controles contextuales (izquierda) + navegación compacta (derecha) */}
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {step.isMatchGroup ? (
+              <div className="gq-tour-chip inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.05] p-0.5">
+                {MATCH_SWITCH.map((ms) => {
+                  const active = stepIdx === ms.step
+                  return (
+                    <button
+                      key={ms.step}
+                      type="button"
+                      onClick={() => setStepIdx(ms.step)}
+                      className={`gq-tap whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
+                        active ? 'bg-white text-zinc-950 shadow-sm' : 'gq-tour-muted text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      {ms.label}
+                    </button>
+                  )
+                })}
+              </div>
+            ) : step.pills ? (
+              step.pills.map((p) => (
                 <span
-                  key={label}
-                  className="gq-tour-chip rounded-full border border-white/[0.10] bg-white/[0.05] px-2.5 py-1 text-[10.5px] font-semibold text-zinc-200"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {step.footerHint && (
-            <p className="gq-tour-muted mt-2.5 flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
-              <Sliders className="h-3 w-3 shrink-0" />
-              {step.footerHint}
-            </p>
-          )}
-        </div>
-
-        {/* Puntos indicadores */}
-        {!isWelcome && (
-          <div className="mt-3.5 flex items-center justify-center gap-1">
-            {TOUR_STEPS.slice(1).map((s, idx) => {
-              const target = idx + 1
-              const active = target === stepIdx
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setStepIdx(target)}
-                  aria-label={`Ir a ${s.title}`}
-                  className={`h-1.5 rounded-full transition-all duration-200 ${
-                    active ? 'w-4' : 'gq-tour-dot w-1.5 bg-white/20 hover:bg-white/35'
+                  key={p}
+                  className={`gq-tour-chip whitespace-nowrap rounded-full border px-2 py-0.5 font-mono-num text-[10px] font-bold ${
+                    p.startsWith('Rec.')
+                      ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-400'
+                      : 'border-white/[0.08] bg-white/[0.04] text-zinc-300'
                   }`}
-                  style={
-                    active
-                      ? { backgroundColor: s.accentClass ? '#A855F7' : 'var(--gq-accent)' }
-                      : undefined
-                  }
-                />
-              )
-            })}
+                >
+                  {p}
+                </span>
+              ))
+            ) : (
+              <button
+                type="button"
+                onClick={finish}
+                className="gq-tour-muted gq-tap whitespace-nowrap text-[11px] font-semibold text-zinc-500 transition hover:text-white"
+              >
+                Omitir guía
+              </button>
+            )}
           </div>
-        )}
 
-        {/* Navegación */}
-        <div className="mt-4 flex items-center justify-between gap-2">
-          {isFirst ? (
-            <button
-              type="button"
-              onClick={finish}
-              className="gq-tour-muted gq-tap rounded-full px-3 py-2 text-xs font-semibold text-zinc-400 transition hover:text-white"
-            >
-              Omitir
-            </button>
-          ) : (
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
-              className="gq-tour-chip gq-tap inline-flex items-center gap-1 rounded-full border border-white/[0.10] bg-white/[0.06] px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/[0.12]"
+              aria-label="Paso anterior"
+              className="gq-tour-btn-sec gq-tap inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.10] bg-white/[0.06] text-zinc-200 transition hover:bg-white/[0.12]"
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
-              Anterior
+              <ChevronLeft className="h-4 w-4" />
             </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => {
-              if (isLast) finish()
-              else setStepIdx((i) => Math.min(TOUR_STEPS.length - 1, i + 1))
-            }}
-            className="gq-tap inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-zinc-950 shadow-sm transition hover:brightness-95 active:scale-[0.98]"
-            style={
-              isLast || isWelcome
-                ? { backgroundColor: 'var(--gq-accent)', color: '#03131A' }
-                : undefined
-            }
-          >
-            {isWelcome ? 'Iniciar recorrido' : isLast ? 'Empezar' : 'Siguiente'}
-            {!isLast && <ChevronRight className="h-3.5 w-3.5" />}
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (isLast) finish()
+                else setStepIdx((i) => Math.min(TOUR_STEPS.length - 1, i + 1))
+              }}
+              className="gq-tap inline-flex h-8 items-center gap-1 rounded-full px-3.5 text-[11.5px] font-extrabold text-[#04131A] transition hover:brightness-105 active:scale-[0.97]"
+              style={{ backgroundColor: isLast ? accent : '#FFFFFF', color: isLast ? '#04131A' : '#09090B' }}
+            >
+              {isLast ? 'Listo' : 'Siguiente'}
+              {!isLast && <ChevronRight className="h-3.5 w-3.5" />}
+            </button>
+          </div>
         </div>
       </div>
     </div>
