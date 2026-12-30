@@ -620,7 +620,7 @@ Eres el estructurador de boletos de alto rendimiento (Parley Soñador y SGP) de 
 Recibirás únicamente partidos YA FILTRADOS Y LIMPIOS (ninguno de "trampa") de Fútbol Europeo y NBA con sus métricas y líneas reales.
 Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra).
 - "parleySonador": 5 a 7 selecciones limpias, máximo 1 jugada por partido, priorizando correlación positiva y diversidad de mercados (ML, 1X/X2, +0.5, DNB, 1H, Totales, Gana +1.5).
-- "parleySonadorCombinado" (SGP alto riesgo): 6 a 10 selecciones limpias permitiendo 2+ jugadas correlacionadas dentro del MISMO partido (sin repetir exactamente el mismo mercado ni contradecir el lado elegido). Equilibra Fútbol y NBA cuando ambos estén disponibles.
+- "parleySonadorCombinado" (SGP alto riesgo): 6 a 10 selecciones limpias permitiendo 2+ jugadas correlacionadas dentro del MISMO partido (sin repetir exactamente el mismo mercado ni contradecir el lado o Over/Under elegido). NO copies exactamente la misma jugada (mismo partido y mismo mercado) que ya pusiste en "parleySonador". Equilibra Fútbol y NBA cuando ambos estén disponibles.
 - Respeta siempre el piso de valor para que cada pata sume sin ser relleno ultra-bajo: mínimo 1.30 (-333) en 1X/X2/+0.5/DNB puros dentro de Soñador/SGP, -350 en ML puro y tope ±4.5 pts en totales NBA.
 - No inventes IDs ni partidos. Probabilidades realistas entre 45 y 86.
 `.trim()
@@ -1350,7 +1350,19 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     return detectPickedSide(t, m)
   }
 
+  const getTotalDirection = (mercado) => {
+    const t = String(mercado || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+    if (!/\d/.test(t)) return null
+    if (/\b(mas\s+de|over)\s*\d/.test(t)) return 'over'
+    if (/\b(menos\s+de|under)\s*\d/.test(t)) return 'under'
+    return null
+  }
+
   const mainSideByMatch = new Map()
+  const mainTotalDirByMatch = new Map()
   for (const grp of [
     futbolTickets.dobleSegura,
     futbolTickets.combinada1,
@@ -1365,26 +1377,40 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
       if (side && !mainSideByMatch.has(sel.partidoId)) {
         mainSideByMatch.set(sel.partidoId, side)
       }
+      const tDir = getTotalDirection(sel.mercado)
+      if (tDir && !mainTotalDirByMatch.has(sel.partidoId)) {
+        mainTotalDirByMatch.set(sel.partidoId, tDir)
+      }
     }
   }
 
-  const mapSonadorArr = (arr, allowRepeatPartido, ticketLabel) => {
+  const normalizeMktKey = (partidoId, mercado) => {
+    const normMkt = String(mercado || '')
+      .toLowerCase()
+      .replace(/\([+-]\d{3,4}\)/g, '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9+.-]+/g, ' ')
+      .trim()
+    return `${partidoId}|${normMkt}`
+  }
+
+  const mapSonadorArr = (arr, allowRepeatPartido, ticketLabel, excludedMarketKeys = null) => {
     const usedIds = new Set()
     const localSideByMatch = new Map()
+    const localTotalDirByMatch = new Map()
     const seenMarketKeys = new Set()
-    return (Array.isArray(arr) ? arr : [])
+    const sels = (Array.isArray(arr) ? arr : [])
       .filter((s) => {
         if (!isPickAllowed(s, usedIds, allowRepeatPartido, ticketLabel)) return false
         const m = byId.get(s.partidoId)
-        const normMkt = String(s.mercado || '')
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/[^a-z0-9+.-]+/g, ' ')
-          .trim()
-        const mktKey = `${s.partidoId}|${normMkt}`
+        const mktKey = normalizeMktKey(s.partidoId, s.mercado)
         if (seenMarketKeys.has(mktKey)) {
           console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): pata duplicada exacta.`)
+          return false
+        }
+        if (excludedMarketKeys?.has(mktKey)) {
+          console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): ya incluida en Múltiple (sin repetir entre Múltiple y SGP).`)
           return false
         }
         const mainSide = mainSideByMatch.get(s.partidoId)
@@ -1402,9 +1428,27 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
           )
           return false
         }
+        const mainTDir = mainTotalDirByMatch.get(s.partidoId)
+        const localTDir = localTotalDirByMatch.get(s.partidoId)
+        const thisTDir = getTotalDirection(s.mercado)
+        if (mainTDir && thisTDir && mainTDir !== thisTDir) {
+          console.warn(
+            `   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): contradice total principal (${mainTDir} vs ${thisTDir}).`,
+          )
+          return false
+        }
+        if (localTDir && thisTDir && localTDir !== thisTDir) {
+          console.warn(
+            `   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): contradice otro total del mismo boleto (${localTDir} vs ${thisTDir}).`,
+          )
+          return false
+        }
         seenMarketKeys.add(mktKey)
         if (thisSide && !localSideByMatch.has(s.partidoId)) {
           localSideByMatch.set(s.partidoId, thisSide)
+        }
+        if (thisTDir && !localTotalDirByMatch.has(s.partidoId)) {
+          localTotalDirByMatch.set(s.partidoId, thisTDir)
         }
         return true
       })
@@ -1420,13 +1464,19 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
           probabilidad: Math.max(45, Math.min(86, Math.round(Number(s.probabilidad) || 60))),
         }
       })
+    return { sels, marketKeys: seenMarketKeys }
   }
 
-  const sonadorSels = mapSonadorArr(analysis.parleySonador?.selecciones, false, 'parleySonador')
-  const sonadorCombinadoSels = mapSonadorArr(
+  const { sels: sonadorSels, marketKeys: sonadorMarketKeys } = mapSonadorArr(
+    analysis.parleySonador?.selecciones,
+    false,
+    'parleySonador',
+  )
+  const { sels: sonadorCombinadoSels } = mapSonadorArr(
     analysis.parleySonadorCombinado?.selecciones,
     true,
     'parleySonadorCombinado',
+    sonadorMarketKeys,
   )
 
   const sportsInSonador = new Set(sonadorSels.map((s) => s.deporte))
