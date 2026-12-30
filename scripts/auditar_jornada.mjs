@@ -213,9 +213,37 @@ function detectPickedSide(textN, sel) {
   const localShort = norm(sel.local?.corto || '')
   const visShort = norm(sel.visitante?.corto || '')
 
+  const ALIAS_GROUPS = [
+    ['man utd', 'manchester united', 'manchester utd'],
+    ['man city', 'manchester city'],
+    ['nottm forest', 'nottingham forest', 'nottm', 'nottingham'],
+    ['wolves', 'wolverhampton'],
+    ['spurs', 'tottenham', 'tottenham hotspur'],
+    ['c palace', 'crystal palace'],
+    ['west ham', 'west ham united'],
+    ['brighton', 'brighton & hove albion', 'brighton and hove'],
+    ['newcastle', 'newcastle united'],
+    ['atletico', 'atletico madrid', 'atl madrid'],
+    ['psg', 'paris saint-germain', 'paris saint germain', 'paris sg'],
+    ['barca', 'barcelona', 'fc barcelona'],
+    ['inter', 'inter milan', 'internazionale'],
+    ['ac milan', 'milan'],
+  ]
+
+  const expandAliases = (name) => {
+    const out = name ? [name] : []
+    for (const grp of ALIAS_GROUPS) {
+      if (name && grp.some((a) => name.includes(a) || a.includes(name))) {
+        for (const a of grp) if (!out.includes(a)) out.push(a)
+      }
+    }
+    return out
+  }
+
   const matchesIn = (haystack, name, corto) => {
     if (!haystack) return false
-    if (name && name.length >= 3 && haystack.includes(name)) return true
+    const aliases = expandAliases(name)
+    if (aliases.some((a) => a.length >= 3 && haystack.includes(a))) return true
     if (name) {
       const tokens = name.split(/\s+/).filter((t) => t.length >= 4)
       if (tokens.some((t) => haystack.includes(t))) return true
@@ -243,9 +271,11 @@ function detectPickedSide(textN, sel) {
   if (extraN.trim()) {
     const firstPos = (haystack, name, corto) => {
       let best = Infinity
-      if (name && name.length >= 3) {
-        const i = haystack.indexOf(name)
-        if (i !== -1 && i < best) best = i
+      for (const alias of expandAliases(name)) {
+        if (alias.length >= 3) {
+          const i = haystack.indexOf(alias)
+          if (i !== -1 && i < best) best = i
+        }
       }
       if (name) {
         for (const t of name.split(/\s+/).filter((x) => x.length >= 4)) {

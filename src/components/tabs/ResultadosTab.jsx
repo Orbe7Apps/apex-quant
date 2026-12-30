@@ -61,11 +61,16 @@ function evaluateSelection(sel, scoreInfo) {
     return { status: 'pending', label: 'Por confirmar' }
   }
 
-  const m = String(sel.mercado || '').toLowerCase()
-  const localName = String(sel.local?.nombre || '').toLowerCase()
-  const visitName = String(sel.visitante?.nombre || '').toLowerCase()
-  const localShort = String(sel.local?.corto || '').toLowerCase()
-  const visitShort = String(sel.visitante?.corto || '').toLowerCase()
+  const normText = (s) =>
+    String(s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+  const m = normText(sel.mercado)
+  const localName = normText(sel.local?.nombre)
+  const visitName = normText(sel.visitante?.nombre)
+  const localShort = normText(sel.local?.corto)
+  const visitShort = normText(sel.visitante?.corto)
   const total = h + a
 
   const isFirstHalf = m.includes('1h') || m.includes('1ra mitad') || m.includes('primera mitad')
@@ -73,9 +78,37 @@ function evaluateSelection(sel, scoreInfo) {
   const a1 = scoreInfo.firstHalfVisitante
   const has1H = Number.isFinite(h1) && Number.isFinite(a1)
 
+  const ALIAS_GROUPS = [
+    ['man utd', 'manchester united', 'manchester utd'],
+    ['man city', 'manchester city'],
+    ['nottm forest', 'nottingham forest', 'nottm', 'nottingham'],
+    ['wolves', 'wolverhampton'],
+    ['spurs', 'tottenham', 'tottenham hotspur'],
+    ['c palace', 'crystal palace'],
+    ['west ham', 'west ham united'],
+    ['brighton', 'brighton & hove albion', 'brighton and hove'],
+    ['newcastle', 'newcastle united'],
+    ['atletico', 'atletico madrid', 'atl madrid'],
+    ['psg', 'paris saint-germain', 'paris saint germain', 'paris sg'],
+    ['barca', 'barcelona', 'fc barcelona'],
+    ['inter', 'inter milan', 'internazionale'],
+    ['ac milan', 'milan'],
+  ]
+
+  const expandAliases = (name) => {
+    const out = name ? [name] : []
+    for (const grp of ALIAS_GROUPS) {
+      if (name && grp.some((a) => name.includes(a) || a.includes(name))) {
+        for (const a of grp) if (!out.includes(a)) out.push(a)
+      }
+    }
+    return out
+  }
+
   const matchesIn = (haystack, full, short) => {
     if (!haystack) return false
-    if (full && haystack.includes(full)) return true
+    const aliases = expandAliases(full)
+    if (aliases.some((a) => a.length >= 3 && haystack.includes(a))) return true
     if (full) {
       const tokens = full.split(/\s+/).filter((t) => t.length >= 4)
       if (tokens.some((t) => haystack.includes(t))) return true
@@ -92,13 +125,63 @@ function evaluateSelection(sel, scoreInfo) {
   }
   let hasLocal = matchesIn(m, localName, localShort)
   let hasVisit = matchesIn(m, visitName, visitShort)
-  if (!hasLocal && !hasVisit) {
-    const extra = String(`${sel.nota || ''} ${sel.edge || ''}`).toLowerCase()
+
+  // BTTS / Ambos anotan
+  if (m.includes('btts') || m.includes('ambos anotan')) {
+    return h > 0 && a > 0
+      ? { status: 'win', label: 'Se dio' }
+      : { status: 'loss', label: 'No se dio' }
+  }
+
+  // Más de / Over X.5
+  const overMatch = m.match(/(?:mas de|over|\+)\s*(\d+(?:\.\d+)?)/)
+  const underMatch = m.match(/(?:menos de|under)\s*(\d+(?:\.\d+)?)/)
+
+  const isMl = m.includes('ml') || m.includes('moneyline') || m.includes('gana') || m.includes('a ganar') || m.includes('victoria')
+  const hasProseDc = /o\s+empate|empate\s+o|gana\s+o\s+empata|empata\s+o\s+gana/.test(m)
+  const isPureTotal =
+    (overMatch || underMatch) &&
+    !isMl &&
+    !hasProseDc &&
+    !m.includes('1x') &&
+    !m.includes('x2') &&
+    !m.includes('dnb') &&
+    !m.includes('empate no acci') &&
+    !m.includes('corner') &&
+    !m.includes('tarjeta')
+
+  // Totales puros Over / Under (evaluar ANTES del respaldo de nota/edge para no contaminar hasLocal/hasVisit)
+  if (isPureTotal && !hasLocal && !hasVisit) {
+    if (overMatch) {
+      const line = Number(overMatch[1])
+      if (line >= 150 && scoreInfo.deporte === 'nba') {
+        return total > line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
+      }
+      if (line < 10 && scoreInfo.deporte === 'futbol') {
+        return total > line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
+      }
+    }
+    if (underMatch) {
+      const line = Number(underMatch[1])
+      if (line >= 150 && scoreInfo.deporte === 'nba') {
+        return total < line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
+      }
+      if (line < 10 && scoreInfo.deporte === 'futbol') {
+        return total < line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
+      }
+    }
+  }
+
+  // Respaldo nota/edge solo cuando mercado necesita lado de equipo (ej. "1H Spread -5.5")
+  if (!hasLocal && !hasVisit && !isPureTotal) {
+    const extra = normText(`${sel.nota || ''} ${sel.edge || ''}`)
     const firstPos = (haystack, full, short) => {
       let best = Infinity
-      if (full && full.length >= 3) {
-        const i = haystack.indexOf(full)
-        if (i !== -1 && i < best) best = i
+      for (const alias of expandAliases(full)) {
+        if (alias.length >= 3) {
+          const i = haystack.indexOf(alias)
+          if (i !== -1 && i < best) best = i
+        }
       }
       if (full) {
         for (const t of full.split(/\s+/).filter((x) => x.length >= 4)) {
@@ -119,21 +202,8 @@ function evaluateSelection(sel, scoreInfo) {
     else if (pV < Infinity && pV < pL) hasVisit = true
   }
 
-  // BTTS / Ambos anotan
-  if (m.includes('btts') || m.includes('ambos anotan')) {
-    return h > 0 && a > 0
-      ? { status: 'win', label: 'Se dio' }
-      : { status: 'loss', label: 'No se dio' }
-  }
-
-  // Más de / Over X.5
-  const overMatch = m.match(/(?:más de|mas de|over|\+)\s*(\d+(?:\.\d+)?)/)
-  const underMatch = m.match(/(?:menos de|under)\s*(\d+(?:\.\d+)?)/)
-
-  const isMl = m.includes('ml') || m.includes('moneyline') || m.includes('gana') || m.includes('a ganar') || m.includes('victoria')
-
   // Combinada "Gana + Más de 1.5 goles"
-  if (isMl && (m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
+  if (isMl && (m.includes('mas de') || m.includes('over')) && overMatch) {
     const line = Number(overMatch[1])
     const sideWin = hasVisit && !hasLocal ? a > h : h > a
     return sideWin && total > line
@@ -142,10 +212,9 @@ function evaluateSelection(sel, scoreInfo) {
   }
 
   // Doble oportunidad 1X / X2 (incluye "o empate", "gana o empata", "empata o gana")
-  const hasProseDc = /o\s+empate|empate\s+o|gana\s+o\s+empata|empata\s+o\s+gana/.test(m)
   if (m.includes('1x') || (hasProseDc && hasLocal && !hasVisit)) {
     const ok = h >= a
-    if ((m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
+    if ((m.includes('mas de') || m.includes('over')) && overMatch) {
       return ok && total > Number(overMatch[1])
         ? { status: 'win', label: 'Se dio' }
         : { status: 'loss', label: 'No se dio' }
@@ -154,7 +223,7 @@ function evaluateSelection(sel, scoreInfo) {
   }
   if (m.includes('x2') || (hasProseDc && hasVisit && !hasLocal)) {
     const ok = a >= h
-    if ((m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
+    if ((m.includes('mas de') || m.includes('over')) && overMatch) {
       return ok && total > Number(overMatch[1])
         ? { status: 'win', label: 'Se dio' }
         : { status: 'loss', label: 'No se dio' }
@@ -167,26 +236,6 @@ function evaluateSelection(sel, scoreInfo) {
     if (h === a) return { status: 'push', label: 'Reembolso' }
     const sideWin = hasVisit && !hasLocal ? a > h : h > a
     return sideWin ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
-  }
-
-  // Totales puros Over / Under
-  if (overMatch && !m.includes('córner') && !m.includes('corner') && !m.includes('tarjeta') && !hasLocal && !hasVisit) {
-    const line = Number(overMatch[1])
-    if (line >= 150 && scoreInfo.deporte === 'nba') {
-      return total > line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
-    }
-    if (line < 10 && scoreInfo.deporte === 'futbol') {
-      return total > line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
-    }
-  }
-  if (underMatch && !m.includes('córner') && !m.includes('corner')) {
-    const line = Number(underMatch[1])
-    if (line >= 150 && scoreInfo.deporte === 'nba') {
-      return total < line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
-    }
-    if (line < 10 && scoreInfo.deporte === 'futbol') {
-      return total < line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
-    }
   }
 
   // Spread / Hándicap (ej. "San Antonio Spurs -1.5 (1H)", "1H Spread -5.5", "OKC -12.5")
