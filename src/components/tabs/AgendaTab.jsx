@@ -14,16 +14,32 @@ const SCHEDULE = [
     horaVet: '6:30 PM VET',
     utc: '22:30 UTC',
     cron: '30 22 * * *',
-    titulo: 'Parte Médico Oficial · NBA',
-    desc: 'Corre tras el reporte oficial de lesiones NBA (5:00 PM ET), conserva intactos los boletos de Fútbol y suma los análisis nocturnos.',
+    titulo: 'Parte Médico Oficial · NBA (< 10:00 PM)',
+    desc: 'Corre tras el reporte oficial de lesiones NBA (5:00 PM ET), conserva intactos los boletos de Fútbol y analiza solo los juegos antes de las 10:00 PM VET.',
     color: 'border-[#F59E0B]/45 text-amber-400',
+  },
+  {
+    horaVet: '9:30 PM VET',
+    utc: '01:30 UTC',
+    cron: '30 1 * * *',
+    titulo: 'Parte Médico Tardío · Costa Oeste (≥ 10:00 PM)',
+    desc: 'Descarga el parte actualizado de lesiones y emite únicamente los boletos de los juegos tardíos NBA, fusionándolos sin tocar Fútbol ni los picks previos.',
+    color: 'border-orange-400/45 text-orange-400',
+  },
+  {
+    horaVet: '10:30 PM VET',
+    utc: '02:30 UTC',
+    cron: '30 2 * * *',
+    titulo: 'Vigilante Rápido de Bajas · NBA',
+    desc: 'Compara el estado actual en ESPN contra la foto de las 9:30 PM (sin llamar a Gemini). Si cambia una baja clave, marca alerta en la jugada.',
+    color: 'border-rose-400/45 text-rose-400',
   },
   {
     horaVet: '3:00 AM VET',
     utc: '07:00 UTC',
     cron: '0 7 * * *',
     titulo: 'Auditoría Post-Jornada y Calibración',
-    desc: 'Solo audita juegos finalizados (incluidos costa oeste NBA y América), guarda lecciones y no toca ni emite boletos nuevos.',
+    desc: 'Solo audita juegos finalizados (incluidos costa oeste NBA y América), guarda lecciones con fallback de modelos y no emite boletos nuevos.',
     color: 'border-[#7C3AED]/55 text-purple-300',
   },
 ]
@@ -67,7 +83,7 @@ export function AgendaTab() {
   return (
     <div className="space-y-4">
       <section className="space-y-3">
-        <div className="gq-stagger-fast grid gap-3 md:grid-cols-3">
+        <div className="gq-stagger-fast grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {SCHEDULE.map((s) => (
             <div key={s.horaVet} className="gq-card rounded-[22px] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
