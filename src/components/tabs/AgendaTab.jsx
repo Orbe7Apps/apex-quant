@@ -11,11 +11,11 @@ const SCHEDULE = [
     color: 'border-[#00C8FF]/45 text-[#00C8FF]',
   },
   {
-    horaVet: '6:30 PM VET',
-    utc: '22:30 UTC',
-    cron: '30 22 * * *',
+    horaVet: '7:00 PM VET',
+    utc: '23:00 UTC',
+    cron: '0 23 * * *',
     titulo: 'Parte Médico Oficial · NBA (< 10:00 PM)',
-    desc: 'Corre tras el reporte oficial de lesiones NBA (5:00 PM ET), conserva intactos los boletos de Fútbol y analiza solo los juegos antes de las 10:00 PM VET.',
+    desc: 'Corre 1 h antes de los juegos de las 8:00 PM VET, conserva intactos los boletos de Fútbol y analiza solo los juegos antes de las 10:00 PM VET.',
     color: 'border-[#F59E0B]/45 text-amber-400',
   },
   {

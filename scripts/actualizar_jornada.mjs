@@ -69,7 +69,7 @@ function getVenezuelaClock() {
   const parts = Object.fromEntries(formatter.formatToParts(now).map((p) => [p.type, p.value]))
   const hora = Number(parts.hour)
   let ciclo = 'Estudio inicial y auditoría (7:00 AM VET)'
-  if (hora >= 15 && hora < 21) ciclo = 'Parte médico vespertino NBA (6:30 PM VET)'
+  if (hora >= 15 && hora < 21) ciclo = 'Parte médico vespertino NBA (7:00 PM VET)'
   else if (hora === 21) ciclo = 'Parte médico tardío NBA · Costa Oeste (9:30 PM VET)'
   else if (hora === 22) ciclo = 'Vigilante rápido de bajas NBA (10:30 PM VET)'
   else if (hora >= 23 || hora < 5) ciclo = 'Auditoría post-jornada y calibración (3:00 AM VET)'
@@ -427,7 +427,10 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
 
     const outPlayerIds = new Set()
     const outPlayerNames = new Set()
+    const gtdPlayerIds = new Set()
+    const gtdPlayerNames = new Set()
     const OUT_STATUS_RE = /\b(out|doubtful|baja|suspend|inactive|ir|injur)/i
+    const GTD_STATUS_RE = /\b(questionable|day-to-day|day to day|gtd|duda)/i
 
     const bajas = (j.injuries || [])
       .map((g) => ({
@@ -437,9 +440,13 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
           .map((it) => {
             const name = it.athlete?.displayName || 'Jugador'
             const status = it.status || 'Duda'
+            const nKey = name.toLowerCase().trim()
             if (OUT_STATUS_RE.test(status)) {
               if (it.athlete?.id) outPlayerIds.add(String(it.athlete.id))
-              outPlayerNames.add(name.toLowerCase().trim())
+              outPlayerNames.add(nKey)
+            } else if (GTD_STATUS_RE.test(status)) {
+              if (it.athlete?.id) gtdPlayerIds.add(String(it.athlete.id))
+              gtdPlayerNames.add(nKey)
             }
             return `${name} (${status})`
           }),
@@ -506,20 +513,48 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
     const splitsLocal = (homeH?.record || []).map((r) => `${r.type || 'gen'}:${r.summary}`).filter(Boolean)
     const splitsVisita = (awayH?.record || []).map((r) => `${r.type || 'gen'}:${r.summary}`).filter(Boolean)
 
+    const estrellasEstado = { local: [], visitante: [] }
     const lideres = (j.leaders || [])
-      .map((g) => ({
-        equipo: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
-        top: (g.leaders || []).slice(0, 2).map((cat) => {
+      .map((g) => {
+        const teamId = g.team?.id ? String(g.team.id) : ''
+        const sideKey =
+          teamId && homeH?.id && teamId === String(homeH.id)
+            ? 'local'
+            : teamId && awayH?.id && teamId === String(awayH.id)
+              ? 'visitante'
+              : null
+        const topItems = (g.leaders || []).slice(0, 2).map((cat, idx) => {
           const top = cat.leaders?.[0]
-          const fullName = String(top?.athlete?.displayName || '').toLowerCase().trim()
+          const rawName = String(top?.athlete?.displayName || '').trim()
+          const fullName = rawName.toLowerCase()
           const athleteId = top?.athlete?.id ? String(top.athlete.id) : ''
           const isOut =
             (athleteId && outPlayerIds.has(athleteId)) ||
             (fullName && outPlayerNames.has(fullName))
-          const label = top?.athlete?.shortName || top?.athlete?.displayName || '—'
-          return `${cat.displayName || cat.name}: ${label} (${top?.displayValue || ''})${isOut ? ' [BAJA - NO JUEGA]' : ''}`
-        }),
-      }))
+          const isGtd =
+            !isOut &&
+            ((athleteId && gtdPlayerIds.has(athleteId)) ||
+              (fullName && gtdPlayerNames.has(fullName)))
+          const estado = isOut ? 'OUT' : isGtd ? 'GTD' : 'OK'
+          const label = top?.athlete?.shortName || rawName || '—'
+          if (sideKey && rawName) {
+            estrellasEstado[sideKey].push({
+              rank: idx + 1,
+              nombre: rawName,
+              corto: label,
+              categoria: cat.displayName || cat.name || '',
+              valor: top?.displayValue || '',
+              estado,
+            })
+          }
+          const tag = isOut ? ' [BAJA - NO JUEGA]' : isGtd ? ' [GTD - EN DUDA]' : ''
+          return `${cat.displayName || cat.name}: ${label} (${top?.displayValue || ''})${tag}`
+        })
+        return {
+          equipo: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
+          top: topItems,
+        }
+      })
       .filter((g) => g.top.length > 0)
 
     return {
@@ -537,6 +572,7 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
       statsLocal: pickStats(homeH, match.local.corto, wanted),
       statsVisita: pickStats(awayH, match.visitante.corto, wanted),
       lideres,
+      estrellasEstado: match.deporte === 'nba' ? estrellasEstado : undefined,
       bajas,
       ultimos5,
     }
@@ -606,7 +642,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
 4. Veto estricto de valor y seguridad:
    - Piso mínimo (-350): PROHIBIDO recomendar "ML" puro cuando el equipo tenga cuota <= -350 (mega-favorito). Usa 1H o alternativa con valor, o descarta el partido.
    - Tope ±4.5 pts en líneas alternativas de totales respecto al "overUnder" oficial.
-   - Penaliza equipos en B2B (especialmente visitantes) o 3+ juegos en 4 días y revisa siempre bajas de líderes clave.
+   - Penaliza equipos en B2B (especialmente visitantes) o 3+ juegos en 4 días. Revisa SIEMPRE "estrellasEstado": si la figura #1 de un equipo está OUT, NO lo pongas a ganar en Doble Segura/Combinada 1; si está GTD/Questionable, evítalo o márcalo en "trampa".
    - Marca en "trampa" partidos con doble B2B, bajas múltiples en ambos lados o paridad ruidosa. Cualquier partido con "trampaForzada" está BLOQUEADO.
 5. Regla híbrida de no repetición:
    - Con 7+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
@@ -779,6 +815,15 @@ function computeDeterministicTrampa(match, extra) {
     const spread = Math.abs(Number(extra?.lineaMercado?.spread))
     const outLoc = countOutInjuries(extra?.bajas, match.local?.nombre)
     const outVis = countOutInjuries(extra?.bajas, match.visitante?.nombre)
+    const topStarLocal = extra?.estrellasEstado?.local?.[0]
+    const topStarVis = extra?.estrellasEstado?.visitante?.[0]
+    if (topStarLocal?.estado === 'GTD' || topStarVis?.estado === 'GTD') {
+      const who = [
+        topStarLocal?.estado === 'GTD' ? `${topStarLocal.corto} (${match.local?.corto || match.local?.nombre})` : null,
+        topStarVis?.estado === 'GTD' ? `${topStarVis.corto} (${match.visitante?.corto || match.visitante?.nombre})` : null,
+      ].filter(Boolean).join(' · ')
+      return `Filtro automático Estrella GTD: ${who} está en duda (Questionable/GTD); esperar confirmación oficial antes de entrar.`
+    }
     if (Number.isFinite(spread) && spread <= 4.5 && outLoc >= 2 && outVis >= 2) {
       return `Filtro automático Anti-Trampa: partido cerrado (spread ${spread}) con múltiples bajas confirmadas en ambos equipos (${outLoc} vs ${outVis} Out).`
     }
@@ -1218,6 +1263,23 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     const m = byId.get(s.partidoId)
     const extra = enrichedById.get(s.partidoId)
     const isAccumulator = ticketLabel === 'parleySonador' || ticketLabel === 'parleySonadorCombinado'
+    // Candado NBA: prohibido apostar a ganar (ML/Spread/1H) a un equipo cuya figura #1 está OUT en boletos principales
+    if (
+      m.deporte === 'nba' &&
+      (ticketLabel === 'dobleSegura' || ticketLabel === 'combinada1')
+    ) {
+      const pickSide = detectPickedSide(String(s.mercado || '').toLowerCase(), m)
+      const isTotal = /\b(over|under|m[aá]s\s+de|menos\s+de)\s*\d/i.test(String(s.mercado || ''))
+      if (!isTotal && pickSide) {
+        const star = pickSide === 'home' ? extra?.estrellasEstado?.local?.[0] : extra?.estrellasEstado?.visitante?.[0]
+        if (star?.estado === 'OUT') {
+          console.warn(
+            `   [GUARDRAIL:${ticketLabel}:ESTRELLA-OUT] Rechazado ${s.partidoId} (${s.mercado}): figura #1 ${star.corto} está OUT.`,
+          )
+          return false
+        }
+      }
+    }
     const lowValErr = isBannedLowValueMarket(m, s.mercado, extra, isAccumulator ? 1.30 : 1.40)
     if (lowValErr) {
       console.warn(`   [GUARDRAIL:${ticketLabel}] ${lowValErr}`)
@@ -1333,7 +1395,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
   const nbaTickets = sanitizeSportTickets(
     'nba',
     analysis.nba,
-    'Sin equipos en ajuste por traspasos · Revisar parte 6:30 PM VET',
+    'Sin equipos en ajuste por traspasos · Revisar parte 7:00 PM VET',
     'Protección 1ra Mitad y ritmo controlado',
     'Valor en splits y descanso',
     0.75,
@@ -1746,10 +1808,22 @@ async function run() {
       const list = []
       for (const g of m.bajas) {
         const equipo = g?.equipo || ''
+        const starNames = new Set([
+          ...(m.estrellasEstado?.local || []).map((s) => String(s.nombre || '').toLowerCase().trim()),
+          ...(m.estrellasEstado?.visitante || []).map((s) => String(s.nombre || '').toLowerCase().trim()),
+        ])
         for (const j of (g?.jugadores || [])) {
-          const nombre = String(j?.nombre || j || '').trim()
-          const estado = String(j?.estado || '').trim()
-          if (nombre) list.push({ equipo, nombre, estado })
+          let nombre = ''
+          let estado = ''
+          if (typeof j === 'string') {
+            const pm = j.match(/^(.+?)\s*\(([^)]+)\)\s*$/)
+            nombre = pm ? pm[1].trim() : j.trim()
+            estado = pm ? pm[2].trim() : ''
+          } else {
+            nombre = String(j?.nombre || '').trim()
+            estado = String(j?.estado || '').trim()
+          }
+          if (nombre) list.push({ equipo, nombre, estado, estrella: starNames.has(nombre.toLowerCase()) })
         }
       }
       snap[m.id] = list
@@ -1775,8 +1849,10 @@ async function run() {
       for (const [k, prevEstado] of prevMap.entries()) {
         const currEstado = currMap.get(k) || 'Disponible'
         if (isOutLike(prevEstado) !== isOutLike(currEstado)) {
-          const nombre = prevList.find((x) => `${x.equipo}::${x.nombre}`.toLowerCase() === k)?.nombre || k
-          diffs.push(`${nombre}: ${prevEstado || 'Disponible'} → ${currEstado}`)
+          const entry = prevList.find((x) => `${x.equipo}::${x.nombre}`.toLowerCase() === k)
+          const nombre = entry?.nombre || k
+          const tag = entry?.estrella ? '[FIGURA CLAVE] ' : ''
+          diffs.push(`${tag}${nombre}: ${prevEstado || 'Disponible'} → ${currEstado}`)
         }
       }
       for (const [k, currEstado] of currMap.entries()) {
@@ -1878,14 +1954,14 @@ async function run() {
   let nbaMensajePendiente = null
   const notasDiagnostico = []
 
-  // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 6:30 PM VET)
+  // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 7:00 PM VET)
   let futbolPromise = null
   const isNbaOnlyWindow = isNbaEveningWindow || isNbaLateWindow
   if (isNbaOnlyWindow && previousData?.futbol) {
     console.log(
       isNbaLateWindow
         ? '⚽ [FÚTBOL] Tanda tardía NBA (9:30 PM VET): se conserva el análisis matutino de Fútbol sin cambios.'
-        : '⚽ [FÚTBOL] Ventana vespertina NBA (6:30 PM VET): se conserva el análisis matutino de Fútbol sin cambios.',
+        : '⚽ [FÚTBOL] Ventana vespertina NBA (7:00 PM VET): se conserva el análisis matutino de Fútbol sin cambios.',
     )
     futbolParsed = previousData.futbol
   } else if (futbolMatches.length > 0) {
@@ -1944,13 +2020,13 @@ Devuelve exactamente:
 
   // Motor independiente 2: NBA
   // - Mañana (< 3:00 PM VET): solo juegos tempranos (< 6:00 PM VET).
-  // - 6:30 PM VET: solo juegos antes de las 10:00 PM VET (difiere Costa Oeste a las 9:30 PM VET).
+  // - 7:00 PM VET: solo juegos antes de las 10:00 PM VET (difiere Costa Oeste a las 9:30 PM VET).
   // - 9:30 PM VET: analiza juegos tardíos (>= 10:00 PM VET) y los fusiona con los previos.
   let nbaPromise = null
   if (isBeforeEveningWindow && nbaMatches.length > 0 && earlyNbaMatches.length === 0) {
-    console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 6:30 PM VET (evita ruido).')
+    console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 7:00 PM VET (evita ruido).')
     nbaEstadoAnalisis = 'pendiente-6pm'
-    nbaMensajePendiente = 'Análisis NBA programado para las 6:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
+    nbaMensajePendiente = 'Análisis NBA programado para las 7:00 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
     nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   } else if (isNbaEveningWindow && nbaMatches.length > 0 && regularNbaMatches.length === 0) {
     console.log('🏀 [NBA] Todos los juegos NBA son >= 10:00 PM VET (Costa Oeste): diferidos al ciclo de las 9:30 PM VET.')
@@ -1971,7 +2047,7 @@ Devuelve exactamente:
   } else if (nbaToAnalyze.length > 0) {
     if (isBeforeEveningWindow && eveningNbaCount > 0) {
       nbaEstadoAnalisis = 'parcial-temprano'
-      nbaMensajePendiente = `Mostrando solo juegos NBA antes de las 6:00 PM VET. Los ${eveningNbaCount} nocturnos se analizan a las 6:30 PM VET.`
+      nbaMensajePendiente = `Mostrando solo juegos NBA antes de las 6:00 PM VET. Los ${eveningNbaCount} nocturnos se analizan a las 7:00 PM VET.`
     } else if (isNbaEveningWindow && lateNbaCount > 0) {
       nbaEstadoAnalisis = 'parcial-tardio'
       nbaMensajePendiente = `Mostrando juegos NBA antes de las 10:00 PM VET. Los ${lateNbaCount} de la Costa Oeste (≥ 10:00 PM VET) se analizan a las 9:30 PM VET.`
