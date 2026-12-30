@@ -244,21 +244,21 @@ export function BancaTab({
 
           <div className="relative pb-6">
             <div className="relative flex h-5 items-center">
-              {/* Pista visual con relleno proporcional sólido */}
+              {/* Pista visual con relleno proporcional sólido alineado al centro de la píldora (28px) */}
               <div className="pointer-events-none relative h-2.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                 <div
                   className="h-full rounded-full transition-all duration-100"
                   style={{
-                    width: `${sliderProgressPct}%`,
+                    width: `calc(14px + (100% - 28px) * ${sliderProgressPct / 100})`,
                     backgroundColor: riskMeta.hex,
                   }}
                 />
               </div>
 
-              {/* Marca del valor recomendado (1.0%) sobre la línea */}
+              {/* Marca del valor recomendado (1.0%) alineada exactamente al centro de la píldora */}
               <div
                 className="pointer-events-none absolute top-0 flex -translate-x-1/2 flex-col items-center"
-                style={{ left: `${recMarkerPct}%` }}
+                style={{ left: `calc(14px + (100% - 28px) * ${recMarkerPct / 100})` }}
               >
                 <span className="h-5 w-[2px] rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]" />
                 <span className="mt-1 whitespace-nowrap font-mono-num text-[9.5px] font-bold text-emerald-400">
