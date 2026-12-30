@@ -1,8 +1,319 @@
 [
   {
-    "fecha": "2026-12-29",
+    "fecha": "2026-12-30",
     "auditado": false,
-    "actualizadoEn": "2026-12-29T22:39:31.743Z",
+    "actualizadoEn": "2026-12-30T12:13:30.478Z",
+    "futbol": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Selecciones con alta consistencia de puntos y menor exposición al riesgo.",
+        "unidades": 1,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 74,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401879191",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Fulham",
+              "corto": "FUL",
+              "color": "#FFFFFF",
+              "secundario": "#CC0000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+              "record": "2-7-8"
+            },
+            "visitante": {
+              "nombre": "Arsenal",
+              "corto": "ARS",
+              "color": "#E20520",
+              "secundario": "#003399",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+              "record": "11-5-1"
+            },
+            "mercado": "Arsenal Gana o Empata y Más de 1.5 goles",
+            "probabilidad": 74,
+            "nota": "Arsenal promedia 1.70 goles por partido y visita a un Fulham estancado con diferencia de -12. Los gunners cuentan con K. Havertz (7 goles) y D. Rice (6 asistencias) en plena forma.",
+            "riesgo": "El Fulham acumula empates recientes y un descanso de 4 días, lo que podría traducirse en un bloque bajo muy difícil de demoler temprano.",
+            "edge": "La cuota X2 combinada con alta línea de goles protege contra la solidez puntual del local en Craven Cottage."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Apuesta combinada con respaldo estadístico sólido en duelos de Premier League.",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 72,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401879189",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Ipswich",
+              "corto": "IPS",
+              "color": "#0000FA",
+              "secundario": "#F5F2DC",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+              "record": "3-4-10"
+            },
+            "visitante": {
+              "nombre": "Chelsea",
+              "corto": "CHE",
+              "color": "#144992",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+              "record": "8-2-7"
+            },
+            "mercado": "Chelsea Gana o Empata y Más de 1.5 goles",
+            "probabilidad": 72,
+            "nota": "Chelsea promedia casi 2 goles por encuentro con João Pedro anotando 8 dianas, enfrentando a un Ipswich Town con 10 derrotas y peor defensa del torneo. La visita registra 8 victorias en 17 fechas.",
+            "riesgo": "Ipswich ha sumado empates sufridos en casa y Chelsea acumula un desgaste físico importante con menos de 72 horas de descanso.",
+            "edge": "Asegurar la doble oportunidad visitante con un piso mínimo de dos tantos mitiga el riesgo de un partido cerrado."
+          }
+        ]
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Combinación con cuotas elevadas aprovechando tendencias goleadoras.",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 39,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401879194",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Aston Villa",
+              "corto": "AVL",
+              "color": "#660E36",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+              "record": "7-7-3"
+            },
+            "visitante": {
+              "nombre": "Liverpool",
+              "corto": "LIV",
+              "color": "#D11317",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+              "record": "8-6-3"
+            },
+            "mercado": "Más de 2.5 goles",
+            "probabilidad": 65,
+            "nota": "Aston Villa y Liverpool promedian más de 1.5 goles a favor por partido, con N. Jackson acumulando 10 goles y A. Isak con 7 por parte de los reds. Ambos equipos se ubican en la parte alta de la tabla con defensas que conceden espacios.",
+            "riesgo": "Un planteamiento táctico ultra prudente de Jürgen Klopp o Unai Emery en duelo directo europeo puede frenar la cuota goleadora.",
+            "edge": "La línea de 3.5 en el mercado principal deja el over de 2.5 con un margen excelente de cobertura estadística."
+          },
+          {
+            "partidoId": "futbol-401879188",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Man Utd",
+              "corto": "MAN",
+              "color": "#DA020E",
+              "secundario": "#4169E1",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+              "record": "3-5-9"
+            },
+            "visitante": {
+              "nombre": "Sunderland",
+              "corto": "SUN",
+              "color": "#EB172B",
+              "secundario": "#FFB6C1",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+              "record": "4-5-8"
+            },
+            "mercado": "Manchester United Gana",
+            "probabilidad": 60,
+            "nota": "Manchester United recibe a Sunderland con Bruno Fernandes liderando en goles (7) y asistencias (5). Los locales buscan repuntar en Old Trafford frente a un visitante irregular fuera de casa.",
+            "riesgo": "La irregularidad defensiva de los Red Devils (35 goles encajados) puede comprometer la ventaja ante cualquier descuido.",
+            "edge": "La localía y la jerarquía de plantilla inclinan la balanza a favor del triunfo directo del United."
+          }
+        ]
+      }
+    },
+    "nba": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.75,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 0,
+        "selecciones": []
+      }
+    },
+    "parleySonador": {
+      "cintillo": "FÚTBOL EUROPEO",
+      "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+      "unidades": 0.25,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401878730",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Coventry",
+            "corto": "COV",
+            "color": "#87CCED",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+            "record": "5-1-11"
+          },
+          "visitante": {
+            "nombre": "Brentford",
+            "corto": "BRE",
+            "color": "#F42727",
+            "secundario": "#0F1C3F",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+            "record": "6-8-3"
+          },
+          "mercado": "Brentford DNB (Cuota 1.34)",
+          "probabilidad": 75
+        }
+      ]
+    },
+    "parleySonadorCombinado": {
+      "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
+      "unidades": 0.1,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401878730",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Coventry",
+            "corto": "COV",
+            "color": "#87CCED",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+            "record": "5-1-11"
+          },
+          "visitante": {
+            "nombre": "Brentford",
+            "corto": "BRE",
+            "color": "#F42727",
+            "secundario": "#0F1C3F",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+            "record": "6-8-3"
+          },
+          "mercado": "Brentford DNB",
+          "probabilidad": 75
+        },
+        {
+          "partidoId": "futbol-401878730",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Coventry",
+            "corto": "COV",
+            "color": "#87CCED",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+            "record": "5-1-11"
+          },
+          "visitante": {
+            "nombre": "Brentford",
+            "corto": "BRE",
+            "color": "#F42727",
+            "secundario": "#0F1C3F",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+            "record": "6-8-3"
+          },
+          "mercado": "Más de 1.5 goles",
+          "probabilidad": 72
+        },
+        {
+          "partidoId": "futbol-401879188",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Man Utd",
+            "corto": "MAN",
+            "color": "#DA020E",
+            "secundario": "#4169E1",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+            "record": "3-5-9"
+          },
+          "visitante": {
+            "nombre": "Sunderland",
+            "corto": "SUN",
+            "color": "#EB172B",
+            "secundario": "#FFB6C1",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+            "record": "4-5-8"
+          },
+          "mercado": "Manchester United Gana",
+          "probabilidad": 65
+        },
+        {
+          "partidoId": "futbol-401879187",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Newcastle",
+            "corto": "NEW",
+            "color": "#000000",
+            "secundario": "#0B1B3D",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+            "record": "7-4-6"
+          },
+          "visitante": {
+            "nombre": "Nottm Forest",
+            "corto": "NFO",
+            "color": "#C8102E",
+            "secundario": "#1B3624",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+            "record": "4-6-7"
+          },
+          "mercado": "Newcastle DNB",
+          "probabilidad": 74
+        },
+        {
+          "partidoId": "futbol-401879189",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Ipswich",
+            "corto": "IPS",
+            "color": "#0000FA",
+            "secundario": "#F5F2DC",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+            "record": "3-4-10"
+          },
+          "visitante": {
+            "nombre": "Chelsea",
+            "corto": "CHE",
+            "color": "#144992",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+            "record": "8-2-7"
+          },
+          "mercado": "Chelsea Gana",
+          "probabilidad": 68
+        }
+      ]
+    }
+  },
+  {
+    "fecha": "2026-12-29",
+    "auditado": true,
+    "actualizadoEn": "2026-12-30T02:53:14.054Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
