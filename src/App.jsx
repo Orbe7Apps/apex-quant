@@ -62,6 +62,7 @@ const DEFAULT_PREFS = {
   showNoteMobile: true,
   bankroll: 0,
   bankrollCurrency: 'USD',
+  unitPct: 1,
   modoExposicion: 'unico',
   enabledLeagues: DEFAULT_ENABLED_LEAGUES,
 }
@@ -577,6 +578,8 @@ export default function App() {
                   onCurrencyChange={(bankrollCurrency) => handlePrefsChange({ bankrollCurrency })}
                   modoExposicion={prefs.modoExposicion || 'unico'}
                   onModoChange={(modoExposicion) => handlePrefsChange({ modoExposicion })}
+                  unitPct={Number(prefs.unitPct) || 1}
+                  onUnitPctChange={(unitPct) => handlePrefsChange({ unitPct })}
                 />
               )}
               {activeTab === 'siglas' && <SiglasTab />}

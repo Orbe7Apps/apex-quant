@@ -1304,3 +1304,70 @@ body::-webkit-scrollbar,
 [data-theme="light"] .gq-scrollbar::-webkit-scrollbar-track {
   background: rgba(241, 245, 249, 0.8);
 }
+
+/* Slider con píldora deslizable para ajustar riesgo por unidad (Banca) */
+.gq-risk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.gq-risk-slider:focus {
+  outline: none;
+}
+
+.gq-risk-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.gq-risk-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.gq-risk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 18px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--gq-thumb-color, #38bdf8);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.12);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gq-risk-slider:active::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 0 5px rgba(56, 189, 248, 0.22);
+}
+
+.gq-risk-slider::-moz-range-thumb {
+  width: 28px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--gq-thumb-color, #38bdf8);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.12);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gq-risk-slider:active::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
+[data-theme="light"] .gq-risk-slider::-webkit-slider-thumb {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22), 0 0 0 2px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .gq-risk-slider::-moz-range-thumb {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22), 0 0 0 2px rgba(15, 23, 42, 0.06);
+}

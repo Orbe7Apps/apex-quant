@@ -22,6 +22,10 @@ const PRESETS_BY_CURRENCY = {
   Bs: [500, 1000, 2500, 5000, 10000],
 }
 
+const MIN_UNIT_PCT = 0.25
+const MAX_UNIT_PCT = 5.0
+const REC_UNIT_PCT = 1.0
+
 export function BancaTab({
   bankroll = 0,
   currency = 'USD',
@@ -29,6 +33,8 @@ export function BancaTab({
   onCurrencyChange,
   modoExposicion = 'unico',
   onModoChange,
+  unitPct = REC_UNIT_PCT,
+  onUnitPctChange,
 }) {
   const [cuotaA, setCuotaA] = useState('-110')
   const [cuotaB, setCuotaB] = useState('-110')
@@ -37,8 +43,25 @@ export function BancaTab({
 
   const hasBankroll = Number(bankroll) > 0
   const effectiveBankroll = hasBankroll ? Number(bankroll) : 0
-  const unit = effectiveBankroll * 0.01
+  const safeUnitPct = Math.min(
+    MAX_UNIT_PCT,
+    Math.max(MIN_UNIT_PCT, Number.isFinite(Number(unitPct)) ? Number(unitPct) : REC_UNIT_PCT),
+  )
+  const unit = effectiveBankroll * (safeUnitPct / 100)
   const presets = PRESETS_BY_CURRENCY[currency] || PRESETS_BY_CURRENCY.USD
+  const isRecommended = Math.abs(safeUnitPct - REC_UNIT_PCT) < 0.01
+
+  const sliderProgressPct = ((safeUnitPct - MIN_UNIT_PCT) / (MAX_UNIT_PCT - MIN_UNIT_PCT)) * 100
+  const recMarkerPct = ((REC_UNIT_PCT - MIN_UNIT_PCT) / (MAX_UNIT_PCT - MIN_UNIT_PCT)) * 100
+
+  const riskMeta =
+    safeUnitPct < 0.85
+      ? { label: 'Conservador', color: 'text-[#38BDF8]', badge: 'bg-[#38BDF8]/15 text-[#7DD3FC]', hex: '#38BDF8' }
+      : safeUnitPct <= 1.15
+        ? { label: 'Recomendado', color: 'text-emerald-400', badge: 'bg-emerald-500/15 text-emerald-300', hex: '#34D399' }
+        : safeUnitPct <= 2.0
+          ? { label: 'Moderado', color: 'text-amber-400', badge: 'bg-amber-500/15 text-amber-300', hex: '#FBBF24' }
+          : { label: 'Agresivo', color: 'text-rose-400', badge: 'bg-rose-500/15 text-rose-300', hex: '#F43F5E' }
 
   const rows = useMemo(() => {
     if (modoExposicion === 'unico') {
@@ -63,9 +86,10 @@ export function BancaTab({
   }, [modoExposicion])
 
   const totalU = useMemo(() => rows.reduce((s, r) => s + r.u, 0), [rows])
+  const totalRiskPct = totalU * safeUnitPct
   const totalEnJuego = totalU * unit
   const totalReserva = Math.max(0, effectiveBankroll - totalEnJuego)
-  const reservaPct = Math.max(0, 100 - totalU)
+  const reservaPct = Math.max(0, 100 - totalRiskPct)
 
   // Condensed segments for the visual bar (aggregate same-color categories cleanly in Dividida mode)
   const barSegments = useMemo(() => {
@@ -223,10 +247,90 @@ export function BancaTab({
           })}
         </div>
 
+        {/* Línea interactiva con píldora para ajustar el riesgo de la banca */}
+        <div className="gq-card space-y-3 rounded-2xl p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="flex items-center gap-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-400">
+                  Riesgo por unidad (1 U)
+                </p>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${riskMeta.badge}`}>
+                  {riskMeta.label}
+                </span>
+              </div>
+              <p className="mt-0.5 text-[11.5px] text-zinc-500">
+                Desliza la píldora para ajustar cuánto arriesgar en cada jugada.
+              </p>
+            </div>
+            <div className="flex items-center gap-2 font-mono-num">
+              <span className={`text-lg font-black ${riskMeta.color}`}>
+                {safeUnitPct.toFixed(2)}%
+              </span>
+              {!isRecommended && (
+                <button
+                  type="button"
+                  onClick={() => onUnitPctChange?.(REC_UNIT_PCT)}
+                  className="gq-tap rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold text-emerald-300 transition hover:bg-emerald-500/25"
+                >
+                  Recomendado 1%
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="relative pb-6">
+            <div className="relative flex h-5 items-center">
+              {/* Pista visual con relleno proporcional */}
+              <div className="pointer-events-none relative h-2.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                <div
+                  className="h-full rounded-full transition-all duration-100"
+                  style={{
+                    width: `${sliderProgressPct}%`,
+                    background: `linear-gradient(90deg, #38BDF8 0%, ${riskMeta.hex} 100%)`,
+                  }}
+                />
+              </div>
+
+              {/* Marca del valor recomendado (1.0%) sobre la línea */}
+              <div
+                className="pointer-events-none absolute top-0 flex -translate-x-1/2 flex-col items-center"
+                style={{ left: `${recMarkerPct}%` }}
+              >
+                <span className="h-5 w-[2px] rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]" />
+                <span className="mt-1 whitespace-nowrap font-mono-num text-[9.5px] font-bold text-emerald-400">
+                  Rec. 1.0%
+                </span>
+              </div>
+
+              {/* Input range accesible con píldora deslizable */}
+              <input
+                type="range"
+                min={MIN_UNIT_PCT}
+                max={MAX_UNIT_PCT}
+                step="0.05"
+                value={safeUnitPct}
+                onChange={(e) => onUnitPctChange?.(Number(e.target.value))}
+                aria-label="Porcentaje de banca por unidad (1 U)"
+                className="gq-risk-slider absolute inset-x-0 top-0 h-5 w-full"
+                style={{ '--gq-thumb-color': riskMeta.hex }}
+              />
+            </div>
+
+            {/* Etiquetas de extremos */}
+            <div className="pointer-events-none mt-1 flex items-center justify-between font-mono-num text-[10px] font-semibold text-zinc-500">
+              <span>{MIN_UNIT_PCT.toFixed(2)}%</span>
+              <span>{MAX_UNIT_PCT.toFixed(1)}%</span>
+            </div>
+          </div>
+        </div>
+
         {/* Resumen rápido: 1 U · En juego hoy · En reserva */}
         <div className="gq-stagger-fast grid grid-cols-3 gap-2">
           <div className="gq-card rounded-2xl px-3 py-3 text-center">
-            <p className="text-[9.5px] font-bold uppercase tracking-wider text-zinc-500">1 U (1%)</p>
+            <p className="text-[9.5px] font-bold uppercase tracking-wider text-zinc-500">
+              1 U ({safeUnitPct.toFixed(2)}%)
+            </p>
             <p className="font-mono-num mt-1 truncate text-[13.5px] font-black text-white sm:text-[15px]">
               {hasBankroll ? formatMoney(unit, currency) : '—'}
             </p>
@@ -234,7 +338,7 @@ export function BancaTab({
           <div className="gq-card gq-glass-sky rounded-2xl px-3 py-3 text-center">
             <p className="text-[9.5px] font-bold uppercase tracking-wider text-[#7DD3FC]">En juego hoy</p>
             <p className="font-mono-num mt-1 truncate text-[13.5px] font-black text-[#38BDF8] sm:text-[15px]">
-              {hasBankroll ? formatMoney(totalEnJuego, currency) : `${totalU.toFixed(2)}%`}
+              {hasBankroll ? formatMoney(totalEnJuego, currency) : `${totalRiskPct.toFixed(2)}%`}
             </p>
           </div>
           <div className="gq-card gq-glass-emerald rounded-2xl px-3 py-3 text-center">
@@ -313,7 +417,7 @@ export function BancaTab({
                     <div className="min-w-0">
                       <p className="truncate font-semibold text-zinc-100">{r.label}</p>
                       <p className="font-mono-num text-[10px] text-zinc-500">
-                        {sharePct}% del día · {r.u.toFixed(2)}% de tu banca
+                        {sharePct}% del día · {(r.u * safeUnitPct).toFixed(2)}% de tu banca
                       </p>
                     </div>
                   </div>
@@ -333,7 +437,7 @@ export function BancaTab({
               <div>
                 <p className="text-white">Exposición Total Diaria</p>
                 <p className="font-mono-num text-[10px] font-medium text-zinc-400">
-                  {totalU.toFixed(2)}% en juego · {reservaPct.toFixed(2)}% protegido
+                  {totalRiskPct.toFixed(2)}% en juego · {reservaPct.toFixed(2)}% protegido
                 </p>
               </div>
               <div className="flex shrink-0 flex-col items-end font-mono-num">
