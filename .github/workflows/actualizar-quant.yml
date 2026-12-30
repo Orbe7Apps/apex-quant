@@ -6,8 +6,12 @@ on:
     - cron: '0 7 * * *'
     # 7:30 AM VET (11:30 UTC) - Estudio inicial Fútbol (+ NBA temprana)
     - cron: '30 11 * * *'
-    # 6:30 PM VET (22:30 UTC) - Parte médico oficial NBA y juegos nocturnos
+    # 6:30 PM VET (22:30 UTC) - Parte médico oficial NBA (juegos < 10:00 PM VET)
     - cron: '30 22 * * *'
+    # 9:30 PM VET (01:30 UTC) - Parte médico tardío NBA (Costa Oeste >= 10:00 PM VET)
+    - cron: '30 1 * * *'
+    # 10:30 PM VET (02:30 UTC) - Vigilante rápido de bajas NBA (sin Gemini)
+    - cron: '30 2 * * *'
   workflow_dispatch:
 
 permissions:

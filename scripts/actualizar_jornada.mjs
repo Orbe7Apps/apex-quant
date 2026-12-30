@@ -69,8 +69,10 @@ function getVenezuelaClock() {
   const parts = Object.fromEntries(formatter.formatToParts(now).map((p) => [p.type, p.value]))
   const hora = Number(parts.hour)
   let ciclo = 'Estudio inicial y auditoría (7:00 AM VET)'
-  if (hora >= 15 && hora < 22) ciclo = 'Parte médico vespertino NBA (6:00 PM VET)'
-  else if (hora >= 22 || hora < 5) ciclo = 'Auditoría post-jornada y calibración (3:00 AM VET)'
+  if (hora >= 15 && hora < 21) ciclo = 'Parte médico vespertino NBA (6:30 PM VET)'
+  else if (hora === 21) ciclo = 'Parte médico tardío NBA · Costa Oeste (9:30 PM VET)'
+  else if (hora === 22) ciclo = 'Vigilante rápido de bajas NBA (10:30 PM VET)'
+  else if (hora >= 23 || hora < 5) ciclo = 'Auditoría post-jornada y calibración (3:00 AM VET)'
 
   return {
     nowIso: now.toISOString(),
@@ -1589,9 +1591,9 @@ async function run() {
   if (yesterdayNbaTeams.size > 0) {
     console.log(`   NBA B2B detectados (jugaron ayer): ${Array.from(yesterdayNbaTeams).join(', ')}`)
   }
-  const isAuditOnlyWindow = clock.horaNum >= 22 || clock.horaNum < 6
+  const isAuditOnlyWindow = clock.horaNum >= 23 || clock.horaNum < 6
   if (isAuditOnlyWindow) {
-    console.log('🛡️ Ventana de auditoría nocturna (10:00 PM – 5:59 AM VET): solo se guarda calibración/historial sin llamar a The Odds API ni emitir boletos del día nuevo.')
+    console.log('🛡️ Ventana de auditoría nocturna (11:00 PM – 5:59 AM VET): solo se guarda calibración/historial sin llamar a The Odds API ni emitir boletos del día nuevo.')
     const auditOnly = {
       ...(previousData || {}),
       actualizadoEn: clock.nowIso,
@@ -1649,6 +1651,7 @@ async function run() {
         liga: p.liga,
         horaVet: p.horaVet,
         esTempranoNba: p.deporte === 'nba' ? ((getVetHour(p.horaUtc) ?? 20) < 18) : false,
+        esTardioNba: p.deporte === 'nba' ? ((getVetHour(p.horaUtc) ?? 20) >= 22 || (getVetHour(p.horaUtc) ?? 20) < 4) : false,
         local: p.local.nombre,
         visitante: p.visitante.nombre,
         recordLocal: p.localRecord,
@@ -1681,8 +1684,102 @@ async function run() {
   )
 
   const sameDayAsPrevious = previousData?.jornada === clock.fecha
-  const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 22
+  const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 21
+  const isNbaLateWindow = sameDayAsPrevious && clock.horaNum === 21
+  const isInjuryWatchWindow = sameDayAsPrevious && clock.horaNum === 22
   const isBeforeEveningWindow = clock.horaNum >= 6 && clock.horaNum < 15
+
+  const buildBajasSnapshot = (matches) => {
+    const snap = {}
+    for (const m of matches) {
+      if (m.deporte !== 'nba' || !Array.isArray(m.bajas)) continue
+      const list = []
+      for (const g of m.bajas) {
+        const equipo = g?.equipo || ''
+        for (const j of (g?.jugadores || [])) {
+          const nombre = String(j?.nombre || j || '').trim()
+          const estado = String(j?.estado || '').trim()
+          if (nombre) list.push({ equipo, nombre, estado })
+        }
+      }
+      snap[m.id] = list
+    }
+    return snap
+  }
+
+  const isOutLike = (estado) => /out|doubtful|fuera|dudoso|baja/i.test(String(estado || ''))
+
+  if (isInjuryWatchWindow) {
+    const prevSnap = previousData?.nba?.bajasSnapshot || {}
+    const freshSnap = buildBajasSnapshot(compactMatches)
+    const cambios = {}
+    const alertasResumen = []
+
+    for (const [pid, currList] of Object.entries(freshSnap)) {
+      const prevList = prevSnap[pid]
+      if (!Array.isArray(prevList)) continue
+      const prevMap = new Map(prevList.map((x) => [`${x.equipo}::${x.nombre}`.toLowerCase(), x.estado]))
+      const currMap = new Map(currList.map((x) => [`${x.equipo}::${x.nombre}`.toLowerCase(), x.estado]))
+      const diffs = []
+
+      for (const [k, prevEstado] of prevMap.entries()) {
+        const currEstado = currMap.get(k) || 'Disponible'
+        if (isOutLike(prevEstado) !== isOutLike(currEstado)) {
+          const nombre = prevList.find((x) => `${x.equipo}::${x.nombre}`.toLowerCase() === k)?.nombre || k
+          diffs.push(`${nombre}: ${prevEstado || 'Disponible'} → ${currEstado}`)
+        }
+      }
+      for (const [k, currEstado] of currMap.entries()) {
+        if (prevMap.has(k)) continue
+        if (isOutLike(currEstado)) {
+          const nombre = currList.find((x) => `${x.equipo}::${x.nombre}`.toLowerCase() === k)?.nombre || k
+          diffs.push(`${nombre}: Disponible → ${currEstado}`)
+        }
+      }
+      if (diffs.length > 0) {
+        cambios[pid] = `Cambio de parte médico (${clock.horaVet}): ${diffs.join(' · ')}`
+        alertasResumen.push({ partidoId: pid, mensaje: cambios[pid], detectadoEn: clock.horaVet })
+      }
+    }
+
+    const annotateSels = (ticket) => {
+      if (!ticket?.selecciones?.length) return ticket
+      return {
+        ...ticket,
+        selecciones: ticket.selecciones.map((s) =>
+          cambios[s.partidoId] ? { ...s, alertaBaja: cambios[s.partidoId] } : s,
+        ),
+      }
+    }
+
+    const prevNba = previousData?.nba || {}
+    const nextNba = {
+      ...prevNba,
+      dobleSegura: annotateSels(prevNba.dobleSegura),
+      combinada1: annotateSels(prevNba.combinada1),
+      combinada2: annotateSels(prevNba.combinada2),
+      bajasSnapshot: { ...prevSnap, ...freshSnap },
+      parteMedicoHora: clock.horaVet,
+      ...(alertasResumen.length > 0 ? { alertasBajas: alertasResumen } : {}),
+    }
+
+    const watched = {
+      ...(previousData || {}),
+      actualizadoEn: clock.nowIso,
+      cicloActual: clock.ciclo,
+      cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
+      nba: nextNba,
+      calibracion,
+    }
+    await fs.writeFile(OUTPUT_PATH, JSON.stringify(watched, null, 2) + '\n', 'utf8')
+    console.log(
+      alertasResumen.length > 0
+        ? `🚨 [VIGILANTE BAJAS 10:30 PM] ${alertasResumen.length} cambio(s) crítico(s) detectado(s) y marcados en los picks NBA.`
+        : '✅ [VIGILANTE BAJAS 10:30 PM] Sin cambios críticos de bajas respecto al parte de las 9:30 PM VET.',
+    )
+    return
+  }
+
   const hasExistingMorningPicks =
     sameDayAsPrevious &&
     isBeforeEveningWindow &&
@@ -1711,8 +1808,17 @@ async function run() {
   const intlMatches = compactMatches.filter((m) => m.deporte === 'futbol' && (m.region === 'arabe' || m.region === 'america'))
   const nbaMatches = compactMatches.filter((m) => m.deporte === 'nba')
   const earlyNbaMatches = nbaMatches.filter((m) => m.esTempranoNba)
+  const regularNbaMatches = nbaMatches.filter((m) => !m.esTardioNba)
+  const lateNbaMatches = nbaMatches.filter((m) => m.esTardioNba)
   const eveningNbaCount = nbaMatches.length - earlyNbaMatches.length
-  const nbaToAnalyze = isBeforeEveningWindow ? earlyNbaMatches : nbaMatches
+  const lateNbaCount = lateNbaMatches.length
+  const nbaToAnalyze = isBeforeEveningWindow
+    ? earlyNbaMatches
+    : isNbaLateWindow
+      ? lateNbaMatches
+      : isNbaEveningWindow
+        ? regularNbaMatches
+        : nbaMatches
 
   let futbolParsed = null
   let nbaParsed = null
@@ -1724,8 +1830,13 @@ async function run() {
 
   // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 6:30 PM VET)
   let futbolPromise = null
-  if (isNbaEveningWindow && previousData?.futbol) {
-    console.log('⚽ [FÚTBOL] Ventana vespertina NBA (6:30 PM VET): se conserva el análisis matutino de Fútbol sin cambios.')
+  const isNbaOnlyWindow = isNbaEveningWindow || isNbaLateWindow
+  if (isNbaOnlyWindow && previousData?.futbol) {
+    console.log(
+      isNbaLateWindow
+        ? '⚽ [FÚTBOL] Tanda tardía NBA (9:30 PM VET): se conserva el análisis matutino de Fútbol sin cambios.'
+        : '⚽ [FÚTBOL] Ventana vespertina NBA (6:30 PM VET): se conserva el análisis matutino de Fútbol sin cambios.',
+    )
     futbolParsed = previousData.futbol
   } else if (futbolMatches.length > 0) {
     const futbolPrompt = `
@@ -1753,7 +1864,7 @@ Devuelve exactamente:
   }
 
   // Motor independiente 1B: FÚTBOL INTERNACIONAL (Árabe + América) — aislado de Europa
-  const intlPromise = !isNbaEveningWindow && intlMatches.length > 0 ? (() => {
+  const intlPromise = !isNbaOnlyWindow && intlMatches.length > 0 ? (() => {
     const intlPrompt = `
 Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
 Ciclo: ${clock.ciclo}${leccionesText}
@@ -1782,17 +1893,38 @@ Devuelve exactamente:
   })() : null
 
   // Motor independiente 2: NBA
-  // Antes de las 6:30 PM VET solo analiza juegos tempranos (< 6:00 PM) para evitar ruido de bajas no confirmadas
+  // - Mañana (< 3:00 PM VET): solo juegos tempranos (< 6:00 PM VET).
+  // - 6:30 PM VET: solo juegos antes de las 10:00 PM VET (difiere Costa Oeste a las 9:30 PM VET).
+  // - 9:30 PM VET: analiza juegos tardíos (>= 10:00 PM VET) y los fusiona con los previos.
   let nbaPromise = null
   if (isBeforeEveningWindow && nbaMatches.length > 0 && earlyNbaMatches.length === 0) {
     console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 6:30 PM VET (evita ruido).')
     nbaEstadoAnalisis = 'pendiente-6pm'
     nbaMensajePendiente = 'Análisis NBA programado para las 6:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
     nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
+  } else if (isNbaEveningWindow && nbaMatches.length > 0 && regularNbaMatches.length === 0) {
+    console.log('🏀 [NBA] Todos los juegos NBA son >= 10:00 PM VET (Costa Oeste): diferidos al ciclo de las 9:30 PM VET.')
+    nbaEstadoAnalisis = 'pendiente-930pm'
+    nbaMensajePendiente = `Análisis de los ${lateNbaCount} juegos de la Costa Oeste (≥ 10:00 PM VET) programado para las 9:30 PM VET con el parte médico tardío.`
+    nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
+  } else if (isNbaLateWindow && lateNbaMatches.length === 0) {
+    console.log('🏀 [NBA] Sin juegos tardíos pendientes (>= 10:00 PM VET) a las 9:30 PM VET; se conservan los boletos ya emitidos.')
+    const keptLate = {
+      ...(previousData || {}),
+      actualizadoEn: clock.nowIso,
+      cicloActual: clock.ciclo,
+      cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
+      calibracion,
+    }
+    await fs.writeFile(OUTPUT_PATH, JSON.stringify(keptLate, null, 2) + '\n', 'utf8')
+    return
   } else if (nbaToAnalyze.length > 0) {
     if (isBeforeEveningWindow && eveningNbaCount > 0) {
       nbaEstadoAnalisis = 'parcial-temprano'
       nbaMensajePendiente = `Mostrando solo juegos NBA antes de las 6:00 PM VET. Los ${eveningNbaCount} nocturnos se analizan a las 6:30 PM VET.`
+    } else if (isNbaEveningWindow && lateNbaCount > 0) {
+      nbaEstadoAnalisis = 'parcial-tardio'
+      nbaMensajePendiente = `Mostrando juegos NBA antes de las 10:00 PM VET. Los ${lateNbaCount} de la Costa Oeste (≥ 10:00 PM VET) se analizan a las 9:30 PM VET.`
     }
     const nbaPrompt = `
 Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
@@ -1904,37 +2036,78 @@ Devuelve exactamente:
   }
   const sanitized = sanitizeOutput(combinedParsed, cartelera, enrichedById, deterministicTrampas)
 
-  const finalFutbol = isNbaEveningWindow && previousData?.futbol ? previousData.futbol : sanitized.futbol
+  const finalFutbol = isNbaOnlyWindow && previousData?.futbol ? previousData.futbol : sanitized.futbol
+
+  const mergeTicketSels = (prevTicket, nextTicket) => {
+    if (!isNbaLateWindow || !prevTicket?.selecciones?.length) return nextTicket
+    const merged = []
+    const seen = new Set()
+    for (const sel of [...prevTicket.selecciones, ...(nextTicket?.selecciones || [])]) {
+      const key = `${sel.partidoId || ''}::${String(sel.mercado || '').toLowerCase().trim()}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      merged.push(sel)
+    }
+    return {
+      ...(nextTicket || prevTicket),
+      selecciones: merged,
+    }
+  }
+
+  const mergeNbaLate = (prevNba, nextNba) => {
+    if (!isNbaLateWindow || !prevNba) return nextNba
+    const trampas = []
+    const seenT = new Set()
+    for (const t of [...(prevNba.trampa || []), ...(nextNba.trampa || [])]) {
+      if (!t?.partidoId || seenT.has(t.partidoId)) continue
+      seenT.add(t.partidoId)
+      trampas.push(t)
+    }
+    return {
+      ...nextNba,
+      dobleSegura: mergeTicketSels(prevNba.dobleSegura, nextNba.dobleSegura),
+      combinada1: mergeTicketSels(prevNba.combinada1, nextNba.combinada1),
+      combinada2: mergeTicketSels(prevNba.combinada2, nextNba.combinada2),
+      trampa: trampas,
+    }
+  }
 
   const mergeSonadorTickets = (prevTicket, nextTicket) => {
-    if (!isNbaEveningWindow || !prevTicket?.selecciones?.length) return nextTicket
+    if (!isNbaOnlyWindow || !prevTicket?.selecciones?.length) return nextTicket
     const isFutbolSel = (s) => {
       const pid = String(s?.partidoId || '').toLowerCase()
       const dep = String(s?.deporte || '').toLowerCase()
       return pid.startsWith('futbol-') || dep.includes('fút') || dep.includes('fut')
     }
-    const keptFutbol = prevTicket.selecciones.filter(isFutbolSel)
-    const newNonFutbol = (nextTicket?.selecciones || []).filter((s) => !isFutbolSel(s))
+    const keptPrev = isNbaLateWindow
+      ? prevTicket.selecciones
+      : prevTicket.selecciones.filter(isFutbolSel)
+    const newLegs = isNbaLateWindow
+      ? (nextTicket?.selecciones || [])
+      : (nextTicket?.selecciones || []).filter((s) => !isFutbolSel(s))
     const merged = []
     const seen = new Set()
-    for (const sel of [...keptFutbol, ...newNonFutbol]) {
+    for (const sel of [...keptPrev, ...newLegs]) {
       const key = `${sel.partidoId || ''}::${String(sel.mercado || '').toLowerCase().trim()}`
       if (seen.has(key)) continue
       seen.add(key)
       merged.push(sel)
     }
     if (merged.length === 0) return nextTicket
+    const hasFut = merged.some(isFutbolSel)
+    const hasOther = merged.some((s) => !isFutbolSel(s))
     return {
       ...(nextTicket || prevTicket),
-      cintillo:
-        keptFutbol.length > 0 && newNonFutbol.length > 0
-          ? 'COMBINADO MULTI-DEPORTE'
-          : keptFutbol.length > 0
-            ? 'FÚTBOL'
-            : 'NBA',
+      cintillo: hasFut && hasOther ? 'COMBINADO MULTI-DEPORTE' : hasFut ? 'FÚTBOL' : 'NBA',
       selecciones: merged,
     }
   }
+
+  const finalNbaCore = mergeNbaLate(previousData?.nba, sanitized.nba)
+  const freshBajasSnap = buildBajasSnapshot(compactMatches)
+  const finalBajasSnap = isNbaLateWindow
+    ? { ...(previousData?.nba?.bajasSnapshot || {}), ...freshBajasSnap }
+    : freshBajasSnap
 
   const finalSonador = mergeSonadorTickets(previousData?.parleySonador, sanitized.parleySonador)
   const finalSonadorCombinado = mergeSonadorTickets(
@@ -1953,8 +2126,10 @@ Devuelve exactamente:
     cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
     futbol: finalFutbol,
     nba: {
-      ...sanitized.nba,
+      ...finalNbaCore,
       estadoAnalisis: nbaEstadoAnalisis,
+      parteMedicoHora: clock.horaVet,
+      bajasSnapshot: finalBajasSnap,
       ...(nbaMensajePendiente ? { mensajePendiente: nbaMensajePendiente } : {}),
     },
     parleySonador: finalSonador,

@@ -705,23 +705,48 @@ Devuelve EXCLUSIVAMENTE JSON válido:
 { "ajuste": "1 frase práctica y concreta explicando qué falló o qué funcionó y qué ajustar en los próximos picks." }
 `.trim()
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(45000),
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0, responseMimeType: 'application/json' },
-        }),
-      })
-      if (res.ok) {
-        const payload = await res.json()
-        const text = payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || ''
-        if (text) {
-          const parsed = extractJson(text)
-          if (parsed?.ajuste) ajuste = String(parsed.ajuste).trim()
+      const candidateModels = Array.from(
+        new Set([model, 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'].filter(Boolean)),
+      )
+      for (const candidate of candidateModels) {
+        let gotResult = false
+        for (let attempt = 1; attempt <= 2; attempt += 1) {
+          try {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(apiKey)}`
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: AbortSignal.timeout(25000),
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0, responseMimeType: 'application/json' },
+              }),
+            })
+            if (res.ok) {
+              const payload = await res.json()
+              const text = payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || ''
+              if (text) {
+                const parsed = extractJson(text)
+                if (parsed?.ajuste) {
+                  ajuste = String(parsed.ajuste).trim()
+                  gotResult = true
+                }
+              }
+              break
+            }
+            if ((res.status === 429 || res.status === 503) && attempt === 1) {
+              await new Promise((r) => setTimeout(r, 1200))
+              continue
+            }
+            break
+          } catch {
+            if (attempt === 1) {
+              await new Promise((r) => setTimeout(r, 800))
+              continue
+            }
+          }
         }
+        if (gotResult) break
       }
     } catch {
       // Mantiene ajuste determinístico de respaldo
