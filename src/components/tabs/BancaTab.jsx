@@ -247,7 +247,7 @@ export function BancaTab({
               {/* Pista visual con relleno proporcional sólido alineado al centro de la píldora (28px) */}
               <div className="pointer-events-none relative h-2.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                 <div
-                  className="h-full rounded-full transition-all duration-100"
+                  className="h-full rounded-full transition-colors duration-150"
                   style={{
                     width: `calc(14px + (100% - 28px) * ${sliderProgressPct / 100})`,
                     backgroundColor: riskMeta.hex,
