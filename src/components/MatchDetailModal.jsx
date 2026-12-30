@@ -2818,7 +2818,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               return false
             }
             const getPlayerMatchIcons = (pl) => {
-              if (activeTeam.isProjected || isBasketSport) return { goals: 0, assists: 0, reds: 0 }
+              if (activeTeam.isProjected || isBasketSport) {
+                return { goals: 0, assists: 0, yellows: 0, reds: 0, subbedIn: false, subbedOut: false }
+              }
               const getStatVal = (name) => {
                 const st = pl.stats?.find((x) => x.name === name)
                 const n = Number(st?.value)
@@ -2826,6 +2828,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               }
               let goals = getStatVal('totalGoals')
               let assists = getStatVal('goalAssists')
+              let yellows = getStatVal('yellowCards')
               let reds = getStatVal('redCards')
               const teamEvs = (liveStats?.keyEvents || []).filter((ev) => ev.side === activeTeam.side)
               if (teamEvs.length > 0) {
@@ -2842,13 +2845,37 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 assists = Math.max(assists, evAssists)
                 reds = Math.max(reds, evReds)
               }
-              return { goals, assists, reds }
+              const teamYellowEvs = (liveStats?.yellowEvents || []).filter((ev) => ev.side === activeTeam.side)
+              if (teamYellowEvs.length > 0) {
+                const evYellows = teamYellowEvs.filter((ev) => matchEventName(ev.player, pl)).length
+                yellows = Math.max(yellows, evYellows)
+              }
+              return {
+                goals,
+                assists,
+                yellows,
+                reds,
+                subbedIn: Boolean(pl.subbedIn),
+                subbedOut: Boolean(pl.subbedOut),
+              }
             }
-            const badgeSurface = isLightTheme ? 'bg-white ring-1 ring-slate-900/10' : 'bg-[#0C1017] ring-1 ring-white/15'
+            const badgeSurface = isLightTheme ? 'bg-white ring-1 ring-slate-900/12' : 'bg-[#0C1017] ring-1 ring-white/15'
             const AssistIcon = ({ className = 'h-2.5 w-2.5' }) => (
               <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 10.5c1.5-4 5.5-5.5 9.5-4" />
                 <path d="M10.5 4.2 13 6.6l-2.6 2.1" />
+              </svg>
+            )
+            const SubOutIcon = ({ className = 'h-2.5 w-2.5' }) => (
+              <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M8 3v9.5" />
+                <path d="M4.2 8.8 8 12.6l3.8-3.8" />
+              </svg>
+            )
+            const SubInIcon = ({ className = 'h-2.5 w-2.5' }) => (
+              <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M8 13V3.5" />
+                <path d="M4.2 7.2 8 3.4l3.8 3.8" />
               </svg>
             )
 
@@ -2943,25 +2970,64 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                 {icons.goals > 0 && (
                                   <span
                                     title={`${icons.goals} ${icons.goals === 1 ? 'gol' : 'goles'}`}
-                                    className={`absolute -right-1.5 -top-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-0.5 ${badgeSurface}`}
+                                    className="absolute -right-1.5 -top-1 flex items-center"
                                   >
-                                    <SoccerBallIcon className="h-3 w-3 text-emerald-400" />
+                                    {Array.from({ length: Math.min(icons.goals, 4) }).map((_, idx) => (
+                                      <span
+                                        key={idx}
+                                        className={`flex h-4.5 w-4.5 items-center justify-center rounded-full ${badgeSurface} ${idx > 0 ? '-ml-2.5' : ''}`}
+                                        style={{ zIndex: idx + 1 }}
+                                      >
+                                        <SoccerBallIcon className="h-3 w-3 text-emerald-400" />
+                                      </span>
+                                    ))}
                                   </span>
                                 )}
                                 {icons.assists > 0 && (
                                   <span
                                     title={`${icons.assists} ${icons.assists === 1 ? 'asistencia' : 'asistencias'}`}
-                                    className={`absolute -left-1.5 -top-1 flex h-4.5 w-4.5 items-center justify-center rounded-full ${badgeSurface}`}
+                                    className="absolute -left-1.5 -top-1 flex items-center"
                                   >
-                                    <AssistIcon className="h-2.5 w-2.5 text-sky-400" />
+                                    {Array.from({ length: Math.min(icons.assists, 4) }).map((_, idx) => (
+                                      <span
+                                        key={idx}
+                                        className={`flex h-4.5 w-4.5 items-center justify-center rounded-full ${badgeSurface} ${idx > 0 ? '-ml-2.5' : ''}`}
+                                        style={{ zIndex: idx + 1 }}
+                                      >
+                                        <AssistIcon className="h-2.5 w-2.5 text-sky-400" />
+                                      </span>
+                                    ))}
                                   </span>
                                 )}
-                                {icons.reds > 0 && (
+                                {(icons.yellows > 0 || icons.reds > 0) && (
                                   <span
-                                    title="Tarjeta roja"
-                                    className={`absolute -bottom-0.5 -right-1 flex h-3.5 w-3 items-center justify-center rounded-[3px] ${badgeSurface}`}
+                                    title={
+                                      icons.reds > 0 && icons.yellows > 0
+                                        ? 'Tarjeta amarilla y roja'
+                                        : icons.reds > 0
+                                          ? 'Tarjeta roja'
+                                          : 'Tarjeta amarilla'
+                                    }
+                                    className={`absolute -bottom-0.5 -right-1 flex h-3.5 items-center justify-center rounded-[3px] px-0.5 ${badgeSurface}`}
                                   >
-                                    <span className="h-2.5 w-2 rounded-[1px] bg-rose-500" />
+                                    {icons.yellows > 0 && (
+                                      <span className="h-2.5 w-2 rounded-[1px] bg-amber-400" />
+                                    )}
+                                    {icons.reds > 0 && (
+                                      <span className={`h-2.5 w-2 rounded-[1px] bg-rose-500 ${icons.yellows > 0 ? '-ml-1' : ''}`} />
+                                    )}
+                                  </span>
+                                )}
+                                {(icons.subbedOut || icons.subbedIn) && (
+                                  <span
+                                    title={icons.subbedOut ? 'Sustituido (sale)' : 'Entró de cambio'}
+                                    className={`absolute -bottom-0.5 -left-1.5 flex h-4 w-4 items-center justify-center rounded-full ${badgeSurface}`}
+                                  >
+                                    {icons.subbedOut ? (
+                                      <SubOutIcon className="h-2.5 w-2.5 text-rose-400" />
+                                    ) : (
+                                      <SubInIcon className="h-2.5 w-2.5 text-emerald-400" />
+                                    )}
                                   </span>
                                 )}
                               </span>
@@ -3076,9 +3142,52 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               <div className="min-w-0">
                                 <p className="flex items-center gap-1.5 truncate text-[12.5px] font-bold text-white">
                                   <span className="truncate">{pl.name}</span>
-                                  {icons.goals > 0 && <SoccerBallIcon className="h-3 w-3 shrink-0 text-emerald-400" />}
-                                  {icons.assists > 0 && <AssistIcon className="h-2.5 w-2.5 shrink-0 text-sky-400" />}
-                                  {icons.reds > 0 && <span className="h-2.5 w-2 shrink-0 rounded-[2px] bg-rose-500" aria-label="Roja" />}
+                                  {icons.goals > 0 && (
+                                    <span className="inline-flex shrink-0 items-center" title={`${icons.goals} ${icons.goals === 1 ? 'gol' : 'goles'}`}>
+                                      {Array.from({ length: Math.min(icons.goals, 4) }).map((_, idx) => (
+                                        <span
+                                          key={idx}
+                                          className={`inline-flex rounded-full ${badgeSurface} ${idx > 0 ? '-ml-1.5' : ''}`}
+                                          style={{ zIndex: idx + 1 }}
+                                        >
+                                          <SoccerBallIcon className="h-3 w-3 text-emerald-400" />
+                                        </span>
+                                      ))}
+                                    </span>
+                                  )}
+                                  {icons.assists > 0 && (
+                                    <span className="inline-flex shrink-0 items-center" title={`${icons.assists} ${icons.assists === 1 ? 'asistencia' : 'asistencias'}`}>
+                                      {Array.from({ length: Math.min(icons.assists, 4) }).map((_, idx) => (
+                                        <span
+                                          key={idx}
+                                          className={`inline-flex rounded-full p-0.5 ${badgeSurface} ${idx > 0 ? '-ml-1.5' : ''}`}
+                                          style={{ zIndex: idx + 1 }}
+                                        >
+                                          <AssistIcon className="h-2.5 w-2.5 text-sky-400" />
+                                        </span>
+                                      ))}
+                                    </span>
+                                  )}
+                                  {(icons.yellows > 0 || icons.reds > 0) && (
+                                    <span className="inline-flex shrink-0 items-center">
+                                      {icons.yellows > 0 && (
+                                        <span className="h-2.5 w-2 rounded-[2px] bg-amber-400" aria-label="Amarilla" title="Tarjeta amarilla" />
+                                      )}
+                                      {icons.reds > 0 && (
+                                        <span className={`h-2.5 w-2 rounded-[2px] bg-rose-500 ${icons.yellows > 0 ? '-ml-0.5 ring-1 ring-[#0C1017]' : ''}`} aria-label="Roja" title="Tarjeta roja" />
+                                      )}
+                                    </span>
+                                  )}
+                                  {icons.subbedIn && (
+                                    <span className="inline-flex shrink-0 items-center text-emerald-400" title="Entró de cambio" aria-label="Entra">
+                                      <SubInIcon className="h-3 w-3" />
+                                    </span>
+                                  )}
+                                  {icons.subbedOut && (
+                                    <span className="inline-flex shrink-0 items-center text-rose-400" title="Sustituido (sale)" aria-label="Sale">
+                                      <SubOutIcon className="h-3 w-3" />
+                                    </span>
+                                  )}
                                 </p>
                                 <p className="text-[10px] uppercase tracking-wide text-zinc-500">
                                   {pl.position || '—'}

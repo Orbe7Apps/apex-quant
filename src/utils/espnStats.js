@@ -251,6 +251,27 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     })
     .filter(Boolean)
 
+  const yellowEvents = rawKeyEvents
+    .map((ev) => {
+      const typeText = String(ev.type?.text || '')
+      if (!typeText.toLowerCase().includes('yellow card')) return null
+      const teamId = ev.team?.id ? String(ev.team.id) : null
+      const side = teamId && homeTeamId && teamId === homeTeamId
+        ? 'home'
+        : teamId && awayTeamId && teamId === awayTeamId
+          ? 'away'
+          : 'neutral'
+      const player =
+        ev.participants?.[0]?.athlete?.displayName ||
+        ev.athletesInvolved?.[0]?.displayName ||
+        String(ev.shortText || ev.text || '')
+          .replace(/\s*\(?\s*Yellow Card\s*\)?\s*/gi, '')
+          .trim()
+      if (!player) return null
+      return { minute: ev.clock?.displayValue || '', player, side }
+    })
+    .filter(Boolean)
+
   const formLocal = homeHeader?.form ? homeHeader.form.split('').map(mapResultLetter) : []
   const formVisita = awayHeader?.form ? awayHeader.form.split('').map(mapResultLetter) : []
 
@@ -633,6 +654,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     venueImage,
     live,
     keyEvents,
+    yellowEvents,
     stats,
     predictor,
     odds,
