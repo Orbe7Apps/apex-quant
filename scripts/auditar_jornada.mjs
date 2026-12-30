@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { normPickText, detectPickedSide, checkTotalCondition } from '../src/utils/evaluatePick.js'
 
 const HISTORIAL_PATH = path.resolve(process.cwd(), 'public/data/historial_boletos.json')
 
@@ -201,111 +202,7 @@ async function fetchScoresForDate(fechaIso, feeds, neededIds = null) {
 }
 
 function norm(str) {
-  return String(str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-}
-
-function detectPickedSide(textN, sel) {
-  const localName = norm(sel.local?.nombre || '')
-  const visName = norm(sel.visitante?.nombre || '')
-  const localShort = norm(sel.local?.corto || '')
-  const visShort = norm(sel.visitante?.corto || '')
-
-  const ALIAS_GROUPS = [
-    ['man utd', 'manchester united', 'manchester utd'],
-    ['man city', 'manchester city'],
-    ['nottm forest', 'nottingham forest', 'nottm', 'nottingham'],
-    ['wolves', 'wolverhampton'],
-    ['spurs', 'tottenham', 'tottenham hotspur'],
-    ['c palace', 'crystal palace'],
-    ['west ham', 'west ham united'],
-    ['brighton', 'brighton & hove albion', 'brighton and hove'],
-    ['newcastle', 'newcastle united'],
-    ['atletico', 'atletico madrid', 'atl madrid'],
-    ['psg', 'paris saint-germain', 'paris saint germain', 'paris sg'],
-    ['barca', 'barcelona', 'fc barcelona'],
-    ['inter', 'inter milan', 'internazionale'],
-    ['ac milan', 'milan'],
-  ]
-
-  const expandAliases = (name) => {
-    const out = name ? [name] : []
-    for (const grp of ALIAS_GROUPS) {
-      if (name && grp.some((a) => name.includes(a) || a.includes(name))) {
-        for (const a of grp) if (!out.includes(a)) out.push(a)
-      }
-    }
-    return out
-  }
-
-  const matchesIn = (haystack, name, corto) => {
-    if (!haystack) return false
-    const aliases = expandAliases(name)
-    if (aliases.some((a) => a.length >= 3 && haystack.includes(a))) return true
-    if (name) {
-      const tokens = name.split(/\s+/).filter((t) => t.length >= 4)
-      if (tokens.some((t) => haystack.includes(t))) return true
-    }
-    if (corto && corto.length >= 2) {
-      if (new RegExp(`\\b${corto}\\b`, 'i').test(haystack)) return true
-      // Alias cortos comunes (ej. SA vs SAS, GS vs GSW, NY vs NYK, NO vs NOP)
-      if (corto.length === 3 && (corto.endsWith('s') || corto.endsWith('w') || corto.endsWith('k') || corto.endsWith('p'))) {
-        const two = corto.slice(0, 2)
-        if (new RegExp(`\\b${two}\\b`, 'i').test(haystack)) return true
-      }
-    }
-    return false
-  }
-
-  const hasL = matchesIn(textN, localName, localShort)
-  const hasV = matchesIn(textN, visName, visShort)
-  if (hasL && !hasV) return 'local'
-  if (hasV && !hasL) return 'visitante'
-  if (/\b1x\b/.test(textN)) return 'local'
-  if (/\bx2\b/.test(textN)) return 'visitante'
-
-  // Respaldo: cuando mercado omite el equipo (ej. "1H Spread -5.5"), buscar en nota/edge
-  const extraN = norm(`${sel.nota || ''} ${sel.edge || ''}`)
-  if (extraN.trim()) {
-    const firstPos = (haystack, name, corto) => {
-      let best = Infinity
-      for (const alias of expandAliases(name)) {
-        if (alias.length >= 3) {
-          const i = haystack.indexOf(alias)
-          if (i !== -1 && i < best) best = i
-        }
-      }
-      if (name) {
-        for (const t of name.split(/\s+/).filter((x) => x.length >= 4)) {
-          const i = haystack.indexOf(t)
-          if (i !== -1 && i < best) best = i
-        }
-      }
-      if (corto && corto.length >= 2) {
-        const m = haystack.match(new RegExp(`\\b${corto}\\b`, 'i'))
-        if (m && m.index < best) best = m.index
-      }
-      return best
-    }
-    const pL = firstPos(extraN, localName, localShort)
-    const pV = firstPos(extraN, visName, visShort)
-    if (pL < Infinity && pV === Infinity) return 'local'
-    if (pV < Infinity && pL === Infinity) return 'visitante'
-    if (pL < Infinity && pV < Infinity && pL !== pV) return pL < pV ? 'local' : 'visitante'
-  }
-  return null
-}
-
-function checkTotalCondition(textN, totalPoints) {
-  const m = textN.match(/(?:mas\s+de|menos\s+de|over|under)\s*(\d+(?:\.\d+)?)/i)
-  if (!m) return null
-  const line = Number(m[1])
-  if (!Number.isFinite(line)) return null
-  const isOver = /mas\s+de|over/.test(m[0])
-  if (totalPoints === line) return 'push'
-  return isOver ? (totalPoints > line ? 'win' : 'loss') : (totalPoints < line ? 'win' : 'loss')
+  return normPickText(str)
 }
 
 export function evaluateSelection(sel, score) {

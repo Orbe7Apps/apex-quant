@@ -37,6 +37,9 @@ jobs:
       - name: Instalar dependencias
         run: npm install --no-audit --no-fund
 
+      - name: Verificar evaluador de resultados
+        run: npm run test:evaluador
+
       - name: Compilar aplicación
         run: npm run build
 

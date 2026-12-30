@@ -15,6 +15,7 @@ import { MatchupBadges } from '../TeamBadge'
 import { formatStakeAmount, computeActiveStreaks } from '../../utils/format'
 import { normalizeSearchText, buildMatchSearchIndex } from '../../utils/teamSearch'
 import { shareDailyResultsAsImage } from '../../utils/shareTicket'
+import { normPickText, detectPickedSide, isPureTotalMarket } from '../../utils/evaluatePick'
 
 const SCOREBOARD_FEEDS = [
   { deporte: 'futbol', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard' },
@@ -61,16 +62,7 @@ function evaluateSelection(sel, scoreInfo) {
     return { status: 'pending', label: 'Por confirmar' }
   }
 
-  const normText = (s) =>
-    String(s || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-  const m = normText(sel.mercado)
-  const localName = normText(sel.local?.nombre)
-  const visitName = normText(sel.visitante?.nombre)
-  const localShort = normText(sel.local?.corto)
-  const visitShort = normText(sel.visitante?.corto)
+  const m = normPickText(sel.mercado)
   const total = h + a
 
   const isFirstHalf = m.includes('1h') || m.includes('1ra mitad') || m.includes('primera mitad')
@@ -78,53 +70,9 @@ function evaluateSelection(sel, scoreInfo) {
   const a1 = scoreInfo.firstHalfVisitante
   const has1H = Number.isFinite(h1) && Number.isFinite(a1)
 
-  const ALIAS_GROUPS = [
-    ['man utd', 'manchester united', 'manchester utd'],
-    ['man city', 'manchester city'],
-    ['nottm forest', 'nottingham forest', 'nottm', 'nottingham'],
-    ['wolves', 'wolverhampton'],
-    ['spurs', 'tottenham', 'tottenham hotspur'],
-    ['c palace', 'crystal palace'],
-    ['west ham', 'west ham united'],
-    ['brighton', 'brighton & hove albion', 'brighton and hove'],
-    ['newcastle', 'newcastle united'],
-    ['atletico', 'atletico madrid', 'atl madrid'],
-    ['psg', 'paris saint-germain', 'paris saint germain', 'paris sg'],
-    ['barca', 'barcelona', 'fc barcelona'],
-    ['inter', 'inter milan', 'internazionale'],
-    ['ac milan', 'milan'],
-  ]
-
-  const expandAliases = (name) => {
-    const out = name ? [name] : []
-    for (const grp of ALIAS_GROUPS) {
-      if (name && grp.some((a) => name.includes(a) || a.includes(name))) {
-        for (const a of grp) if (!out.includes(a)) out.push(a)
-      }
-    }
-    return out
-  }
-
-  const matchesIn = (haystack, full, short) => {
-    if (!haystack) return false
-    const aliases = expandAliases(full)
-    if (aliases.some((a) => a.length >= 3 && haystack.includes(a))) return true
-    if (full) {
-      const tokens = full.split(/\s+/).filter((t) => t.length >= 4)
-      if (tokens.some((t) => haystack.includes(t))) return true
-    }
-    if (short) {
-      const esc = short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      if (new RegExp(`\\b${esc}\\b`, 'i').test(haystack)) return true
-      if (short.length === 3 && (short.endsWith('s') || short.endsWith('w') || short.endsWith('k') || short.endsWith('p'))) {
-        const two = short.slice(0, 2)
-        if (new RegExp(`\\b${two}\\b`, 'i').test(haystack)) return true
-      }
-    }
-    return false
-  }
-  let hasLocal = matchesIn(m, localName, localShort)
-  let hasVisit = matchesIn(m, visitName, visitShort)
+  const sideRaw = detectPickedSide(m, sel, { allowNoteFallback: false })
+  let hasLocal = sideRaw === 'local'
+  let hasVisit = sideRaw === 'visitante'
 
   // BTTS / Ambos anotan
   if (m.includes('btts') || m.includes('ambos anotan')) {
@@ -139,16 +87,7 @@ function evaluateSelection(sel, scoreInfo) {
 
   const isMl = m.includes('ml') || m.includes('moneyline') || m.includes('gana') || m.includes('a ganar') || m.includes('victoria')
   const hasProseDc = /o\s+empate|empate\s+o|gana\s+o\s+empata|empata\s+o\s+gana/.test(m)
-  const isPureTotal =
-    (overMatch || underMatch) &&
-    !isMl &&
-    !hasProseDc &&
-    !m.includes('1x') &&
-    !m.includes('x2') &&
-    !m.includes('dnb') &&
-    !m.includes('empate no acci') &&
-    !m.includes('corner') &&
-    !m.includes('tarjeta')
+  const isPureTotal = isPureTotalMarket(m)
 
   // Totales puros Over / Under (evaluar ANTES del respaldo de nota/edge para no contaminar hasLocal/hasVisit)
   if (isPureTotal && !hasLocal && !hasVisit) {
@@ -174,32 +113,9 @@ function evaluateSelection(sel, scoreInfo) {
 
   // Respaldo nota/edge solo cuando mercado necesita lado de equipo (ej. "1H Spread -5.5")
   if (!hasLocal && !hasVisit && !isPureTotal) {
-    const extra = normText(`${sel.nota || ''} ${sel.edge || ''}`)
-    const firstPos = (haystack, full, short) => {
-      let best = Infinity
-      for (const alias of expandAliases(full)) {
-        if (alias.length >= 3) {
-          const i = haystack.indexOf(alias)
-          if (i !== -1 && i < best) best = i
-        }
-      }
-      if (full) {
-        for (const t of full.split(/\s+/).filter((x) => x.length >= 4)) {
-          const i = haystack.indexOf(t)
-          if (i !== -1 && i < best) best = i
-        }
-      }
-      if (short) {
-        const esc = short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        const mShort = haystack.match(new RegExp(`\\b${esc}\\b`, 'i'))
-        if (mShort && mShort.index < best) best = mShort.index
-      }
-      return best
-    }
-    const pL = firstPos(extra, localName, localShort)
-    const pV = firstPos(extra, visitName, visitShort)
-    if (pL < Infinity && pL < pV) hasLocal = true
-    else if (pV < Infinity && pV < pL) hasVisit = true
+    const sideFb = detectPickedSide(m, sel, { allowNoteFallback: true })
+    if (sideFb === 'local') hasLocal = true
+    else if (sideFb === 'visitante') hasVisit = true
   }
 
   // Combinada "Gana + Más de 1.5 goles"
