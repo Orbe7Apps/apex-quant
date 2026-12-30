@@ -17,11 +17,6 @@ import {
   formatPct,
 } from '../../utils/format'
 
-const PRESETS_BY_CURRENCY = {
-  USD: [50, 100, 250, 500, 1000],
-  Bs: [500, 1000, 2500, 5000, 10000],
-}
-
 const MIN_UNIT_PCT = 0.25
 const MAX_UNIT_PCT = 5.0
 const REC_UNIT_PCT = 1.0
@@ -48,7 +43,6 @@ export function BancaTab({
     Math.max(MIN_UNIT_PCT, Number.isFinite(Number(unitPct)) ? Number(unitPct) : REC_UNIT_PCT),
   )
   const unit = effectiveBankroll * (safeUnitPct / 100)
-  const presets = PRESETS_BY_CURRENCY[currency] || PRESETS_BY_CURRENCY.USD
   const isRecommended = Math.abs(safeUnitPct - REC_UNIT_PCT) < 0.01
 
   const sliderProgressPct = ((safeUnitPct - MIN_UNIT_PCT) / (MAX_UNIT_PCT - MIN_UNIT_PCT)) * 100
@@ -129,11 +123,6 @@ export function BancaTab({
       isPosEV: ev !== null && ev > 0,
     }
   }, [cuotaA, cuotaB, probReal])
-
-  const formatPreset = (val) => {
-    if (currency === 'Bs') return val.toLocaleString('es-VE')
-    return `$${val.toLocaleString('en-US')}`
-  }
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -219,32 +208,6 @@ export function BancaTab({
               </button>
             )}
           </div>
-          {hasBankroll && (
-            <p className="px-1 font-mono-num text-[11px] font-semibold text-zinc-400">
-              Total registrado: <span className="text-white">{formatMoney(effectiveBankroll, currency)}</span>
-            </p>
-          )}
-        </div>
-
-        {/* Atajos rápidos de monto */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {presets.map((val) => {
-            const active = Number(bankroll) === val
-            return (
-              <button
-                key={val}
-                type="button"
-                onClick={() => onBankrollChange?.(val)}
-                className={`gq-tap shrink-0 rounded-full px-3 py-1.5 font-mono-num text-[11.5px] font-bold transition-all ${
-                  active
-                    ? 'bg-white text-black shadow-sm'
-                    : 'bg-white/[0.06] text-zinc-300 hover:bg-white/[0.12] hover:text-white'
-                }`}
-              >
-                {formatPreset(val)}
-              </button>
-            )
-          })}
         </div>
 
         {/* Línea interactiva con píldora para ajustar el riesgo de la banca */}
@@ -281,13 +244,13 @@ export function BancaTab({
 
           <div className="relative pb-6">
             <div className="relative flex h-5 items-center">
-              {/* Pista visual con relleno proporcional */}
+              {/* Pista visual con relleno proporcional sólido */}
               <div className="pointer-events-none relative h-2.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                 <div
                   className="h-full rounded-full transition-all duration-100"
                   style={{
                     width: `${sliderProgressPct}%`,
-                    background: `linear-gradient(90deg, #38BDF8 0%, ${riskMeta.hex} 100%)`,
+                    backgroundColor: riskMeta.hex,
                   }}
                 />
               </div>
