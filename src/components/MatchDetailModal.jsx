@@ -1037,21 +1037,37 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     data?.futbol?.descartados?.find((t) => t.partidoId === partidoId) ||
     data?.nba?.descartados?.find((t) => t.partidoId === partidoId) ||
     null
+  const nbaEstado = data?.nba?.estadoAnalisis
+  const isLateNbaHour = (() => {
+    if (match?.esTardioNba === true) return true
+    const m = String(match?.horaVet || '').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i)
+    if (!m) return false
+    let h = parseInt(m[1], 10)
+    const ampm = m[3].toUpperCase()
+    if (ampm === 'PM' && h < 12) h += 12
+    if (ampm === 'AM' && h === 12) h = 0
+    return h >= 22 || h < 4
+  })()
   const isDeferredNba =
     !trampaInfo &&
     !esperaInfo &&
     picks.length === 0 &&
     isNbaMatch &&
     match?.estado === 'pre-partido' &&
-    (data?.nba?.estadoAnalisis === 'pendiente-6pm' || data?.nba?.estadoAnalisis === 'pendiente-930pm')
+    (nbaEstado === 'pendiente-6pm' ||
+      nbaEstado === 'pendiente-930pm' ||
+      (nbaEstado === 'parcial-tardio' && isLateNbaHour))
   const effectiveEsperaInfo =
     esperaInfo ||
     (isDeferredNba
       ? {
           partidoId,
+          esCorridaPendiente: true,
           motivo:
-            data?.nba?.mensajePendiente ||
-            'Retenido hasta el próximo corte para confirmar el parte médico oficial.',
+            nbaEstado === 'parcial-tardio'
+              ? 'Aún no analizado: partido de la Costa Oeste (≥ 10:00 PM VET), se evalúa en la corrida de las 9:30 PM VET.'
+              : data?.nba?.mensajePendiente ||
+                'Aún no analizado: pendiente de su corrida programada para confirmar el parte médico oficial.',
         }
       : null)
   const descartadoInfo =
@@ -1929,7 +1945,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <div className="mt-1.5 flex justify-center">
                   <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/18 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30 backdrop-blur-md">
                     <Clock className="h-3 w-3 shrink-0" />
-                    Esperando Parte
+                    {effectiveEsperaInfo.esCorridaPendiente ? 'Pendiente' : 'Esperando Parte'}
                   </span>
                 </div>
               )}
@@ -2531,7 +2547,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   }}
                 >
                   <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-amber-300">
-                    <Clock className="h-3.5 w-3.5 shrink-0" /> Esperando Parte Médico
+                    <Clock className="h-3.5 w-3.5 shrink-0" />{' '}
+                    {effectiveEsperaInfo.esCorridaPendiente ? 'Pendiente de Análisis' : 'Esperando Parte Médico'}
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-zinc-200">{effectiveEsperaInfo.motivo}</p>
                 </div>

@@ -2594,9 +2594,19 @@ Devuelve exactamente:
       parteMedicoHora: clock.horaVet,
       bajasSnapshot: finalBajasSnap,
       enEsperaParteMedico,
-      descartados: (finalNbaCore.descartados || []).filter(
-        (d) => !enEsperaParteMedico.some((e) => e.partidoId === d.partidoId),
-      ),
+      descartados: (() => {
+        if (nbaEstadoAnalisis === 'pendiente-6pm' || nbaEstadoAnalisis === 'pendiente-930pm') {
+          return []
+        }
+        const heldIds = new Set(enEsperaParteMedico.map((e) => e.partidoId))
+        const latePendingIds =
+          nbaEstadoAnalisis === 'parcial-tardio'
+            ? new Set(lateNbaMatches.map((m) => m.id))
+            : new Set()
+        return (finalNbaCore.descartados || []).filter(
+          (d) => !heldIds.has(d.partidoId) && !latePendingIds.has(d.partidoId),
+        )
+      })(),
       ...(nbaMensajePendiente ? { mensajePendiente: nbaMensajePendiente } : {}),
     },
     parleySonador: finalSonador,
