@@ -223,8 +223,6 @@ export function CarteleraTab({
               scoreVisitante: a.score ?? null,
               detail: ev.status?.type?.shortDetail || '',
               startTs: ev.date ? new Date(ev.date).getTime() || 0 : 0,
-              formLocal: String(h.form || '').toUpperCase().replace(/[^WDLGEP]/g, '').slice(-5),
-              formVisita: String(a.form || '').toUpperCase().replace(/[^WDLGEP]/g, '').slice(-5),
             })
           }
         } catch {
@@ -281,8 +279,6 @@ export function CarteleraTab({
         scoreVisitante: live.scoreVisitante,
         liveDetail: live.detail,
         startTs: live.startTs || m.startTs || 0,
-        formLocal: live.formLocal || m.formLocal || '',
-        formVisita: live.formVisita || m.formVisita || '',
       }
     })
   }, [cartelera, liveMap])
@@ -709,19 +705,6 @@ export function CarteleraTab({
                             {match.local.record}
                           </span>
                         )}
-                        {match.formLocal && (
-                          <div className="mt-0.5 flex items-center justify-center gap-0.5" aria-label="Racha local">
-                            {match.formLocal.split('').map((ch, fi) => {
-                              const letter = ch === 'W' || ch === 'G' ? 'G' : ch === 'D' || ch === 'E' ? 'E' : 'P'
-                              const cls = letter === 'G' ? 'bg-emerald-500/20 text-emerald-300 ring-emerald-400/30' : letter === 'E' ? 'bg-amber-500/20 text-amber-300 ring-amber-400/30' : 'bg-rose-500/20 text-rose-300 ring-rose-400/30'
-                              return (
-                                <span key={fi} className={`inline-flex h-[13px] w-[13px] items-center justify-center rounded-[4px] text-[7.5px] font-extrabold leading-none ring-1 ${cls}`}>
-                                  {letter}
-                                </span>
-                              )
-                            })}
-                          </div>
-                        )}
                       </div>
 
                       <div aria-hidden="true" />
@@ -735,19 +718,6 @@ export function CarteleraTab({
                           <span className="font-mono-num text-[9.5px] text-slate-400">
                             {match.visitante.record}
                           </span>
-                        )}
-                        {match.formVisita && (
-                          <div className="mt-0.5 flex items-center justify-center gap-0.5" aria-label="Racha visitante">
-                            {match.formVisita.split('').map((ch, fi) => {
-                              const letter = ch === 'W' || ch === 'G' ? 'G' : ch === 'D' || ch === 'E' ? 'E' : 'P'
-                              const cls = letter === 'G' ? 'bg-emerald-500/20 text-emerald-300 ring-emerald-400/30' : letter === 'E' ? 'bg-amber-500/20 text-amber-300 ring-amber-400/30' : 'bg-rose-500/20 text-rose-300 ring-rose-400/30'
-                              return (
-                                <span key={fi} className={`inline-flex h-[13px] w-[13px] items-center justify-center rounded-[4px] text-[7.5px] font-extrabold leading-none ring-1 ${cls}`}>
-                                  {letter}
-                                </span>
-                              )
-                            })}
-                          </div>
                         )}
                       </div>
                     </div>
