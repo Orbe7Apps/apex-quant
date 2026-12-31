@@ -91,7 +91,7 @@ export function AjustesSheet({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-end justify-center overscroll-none bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4 ${
+      className={`fixed inset-0 z-[60] flex items-end justify-center overscroll-none bg-black/82 p-0 backdrop-blur-sm sm:items-center sm:p-4 ${
         closing ? 'gq-backdrop-out' : 'gq-backdrop-in'
       }`}
       onClick={handleClose}
@@ -100,13 +100,13 @@ export function AjustesSheet({
       aria-label="Ajustes y apariencia"
     >
       <div
-        className={`gq-scrollbar relative max-h-[86vh] w-full max-w-md overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-[30px] border border-white/[0.10] bg-[#0C1017] shadow-[0_-20px_60px_rgba(0,0,0,0.72)] sm:rounded-[28px] ${
+        className={`gq-scrollbar relative max-h-[86vh] w-full max-w-md overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-[30px] border border-white/[0.10] bg-[#0F131A] shadow-[0_-20px_60px_rgba(0,0,0,0.78)] sm:rounded-[28px] ${
           closing ? 'gq-modal-out' : 'gq-modal-in'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera Pizarra limpia */}
-        <div className="sticky top-0 z-10 bg-[#0C1017]/92 px-5 pt-3 pb-3 backdrop-blur-xl">
+        <div className="sticky top-0 z-10 border-b border-white/[0.06] bg-[#0F131A] px-5 pt-3 pb-3">
           <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-white/18 sm:hidden" />
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">

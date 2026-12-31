@@ -130,8 +130,12 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
             </>
           )}
           <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 sm:text-xs">
-            {units.toFixed(2)} U
-            {stakeLabel && <span className="text-[#7DD3FC]"> · {stakeLabel}</span>}
+            {ticket.selecciones.length === 0 ? '0.00 U' : (
+              <>
+                {units.toFixed(2)} U
+                {stakeLabel && <span className="text-[#7DD3FC]"> · {stakeLabel}</span>}
+              </>
+            )}
           </span>
         </div>
       </div>
@@ -232,30 +236,32 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
         )}
       </div>
 
-      <div className="relative flex items-center justify-between gap-2 border-t border-dashed border-white/[0.14] bg-black/25 px-4 py-3 text-[11px] text-slate-400 sm:px-5">
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute -left-2 -top-2 h-4 w-4 rounded-full ring-1 ${
-            theme === 'light' ? 'bg-[#EDF2F7] ring-slate-900/[0.08]' : 'bg-[#0C1017] ring-white/[0.10]'
-          }`}
-        />
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute -right-2 -top-2 h-4 w-4 rounded-full ring-1 ${
-            theme === 'light' ? 'bg-[#EDF2F7] ring-slate-900/[0.08]' : 'bg-[#0C1017] ring-white/[0.10]'
-          }`}
-        />
-        <span className="truncate font-medium tracking-wide text-slate-300/80">Toca un partido para análisis</span>
-        {(() => {
-          const jointEv = ticket.selecciones.length >= 2 ? getMinEvOdds(ticket.probConjunta) : null
-          return (
-            <span className={`shrink-0 whitespace-nowrap rounded-full bg-white/[0.06] px-2.5 py-1 font-mono-num text-[11px] font-extrabold ${style.accentText}`}>
-              Conjunta {formatPct(ticket.probConjunta)}
-              {jointEv && <span className="ml-1.5 text-emerald-400/90">· {jointEv.decLabel}+</span>}
-            </span>
-          )
-        })()}
-      </div>
+      {ticket.selecciones.length > 0 && (
+        <div className="relative flex items-center justify-between gap-2 border-t border-dashed border-white/[0.14] bg-black/25 px-4 py-3 text-[11px] text-slate-400 sm:px-5">
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute -left-2 -top-2 h-4 w-4 rounded-full ring-1 ${
+              theme === 'light' ? 'bg-[#EDF2F7] ring-slate-900/[0.08]' : 'bg-[#0C1017] ring-white/[0.10]'
+            }`}
+          />
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute -right-2 -top-2 h-4 w-4 rounded-full ring-1 ${
+              theme === 'light' ? 'bg-[#EDF2F7] ring-slate-900/[0.08]' : 'bg-[#0C1017] ring-white/[0.10]'
+            }`}
+          />
+          <span className="truncate font-medium tracking-wide text-slate-300/80">Toca un partido para análisis</span>
+          {(() => {
+            const jointEv = ticket.selecciones.length >= 2 ? getMinEvOdds(ticket.probConjunta) : null
+            return (
+              <span className={`shrink-0 whitespace-nowrap rounded-full bg-white/[0.06] px-2.5 py-1 font-mono-num text-[11px] font-extrabold ${style.accentText}`}>
+                Conjunta {formatPct(ticket.probConjunta)}
+                {jointEv && <span className="ml-1.5 text-emerald-400/90">· {jointEv.decLabel}+</span>}
+              </span>
+            )
+          })()}
+        </div>
+      )}
     </div>
   )
 }

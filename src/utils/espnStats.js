@@ -85,12 +85,15 @@ const STAT_LABELS = {
   blocks: 'Tapones',
   fouls: 'Faltas personales',
   technicalFouls: 'Faltas técnicas',
+  totalTechnicalFouls: 'Faltas técnicas',
   flagrantFouls: 'Faltas flagrantes',
   fastBreakPoints: 'Pts contraataque',
   pointsInPaint: 'Pts en pintura',
   turnoverPoints: 'Pts tras pérdida',
   largestLead: 'Mayor ventaja',
   leadChanges: 'Cambios de líder',
+  percentLed: '% en ventaja',
+  leadPercentage: '% en ventaja',
   benchPoints: 'Pts de banca',
 }
 
