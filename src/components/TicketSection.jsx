@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ShieldAlert, Ban, ChevronRight, ChevronDown, Clock, Share2 } from 'lucide-react'
+import { ShieldAlert, CircleMinus, ChevronRight, ChevronDown, Clock, Share2 } from 'lucide-react'
 import { MatchupBadges } from './TeamBadge'
 import { formatPct, formatStakeAmount, getMinEvOdds } from '../utils/format'
 import { shareTicketAsImage } from '../utils/shareTicket'
@@ -419,7 +419,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
               <div className="flex min-w-0 items-center gap-2">
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-400" />
                 <h3 className="flex min-w-0 items-center gap-1.5 truncate text-[13px] font-bold tracking-tight text-slate-200 sm:text-base">
-                  <Ban className="h-4 w-4 shrink-0 text-slate-400" />
+                  <CircleMinus className="h-4 w-4 shrink-0 text-slate-400" />
                   Partidos Descartados
                 </h3>
               </div>

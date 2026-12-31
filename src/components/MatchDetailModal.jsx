@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { X, ChevronLeft, ShieldAlert, Clock, Ban, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
+import { X, ChevronLeft, ShieldAlert, Clock, CircleMinus, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
 import { TeamBadge } from './TeamBadge'
 import { LeagueBadge } from './LeagueBadge'
 import { SoccerBallIcon } from './Icons'
@@ -1920,7 +1920,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {trampaInfo && (
                 <div className="mt-1.5 flex justify-center">
                   <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/18 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-md">
-                    <ShieldAlert className="h-3 w-3" />
+                    <ShieldAlert className="h-3 w-3 shrink-0" />
                     Trampa
                   </span>
                 </div>
@@ -1928,7 +1928,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {!trampaInfo && effectiveEsperaInfo && (
                 <div className="mt-1.5 flex justify-center">
                   <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/18 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30 backdrop-blur-md">
-                    <Clock className="h-3 w-3" />
+                    <Clock className="h-3 w-3 shrink-0" />
                     Esperando Parte
                   </span>
                 </div>
@@ -1936,7 +1936,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {!trampaInfo && !effectiveEsperaInfo && descartadoInfo && (
                 <div className="mt-1.5 flex justify-center">
                   <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/20 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-slate-200 ring-1 ring-white/20 backdrop-blur-md">
-                    <Ban className="h-3 w-3" />
+                    <CircleMinus className="h-3 w-3 shrink-0" />
                     Descartado
                   </span>
                 </div>
@@ -2512,7 +2512,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   }}
                 >
                   <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-rose-300">
-                    <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
+                    <ShieldAlert className="h-3.5 w-3.5 shrink-0" /> No Tocar · Trampa
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-zinc-200">{trampaInfo.motivo}</p>
                 </div>
@@ -2531,7 +2531,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   }}
                 >
                   <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-amber-300">
-                    <Clock className="h-3.5 w-3.5" /> Esperando Parte Médico
+                    <Clock className="h-3.5 w-3.5 shrink-0" /> Esperando Parte Médico
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-zinc-200">{effectiveEsperaInfo.motivo}</p>
                 </div>
@@ -2550,7 +2550,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   }}
                 >
                   <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-300">
-                    <Ban className="h-3.5 w-3.5" /> Descartado · Sin Boleto
+                    <CircleMinus className="h-3.5 w-3.5 shrink-0" /> Descartado · Sin Boleto
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-zinc-200">{descartadoInfo.motivo}</p>
                 </div>
@@ -2770,7 +2770,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                             className="px-1 pt-5 pb-2"
                           >
                             <p className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-100">
-                              <Trophy className="h-3 w-3" style={{ color: gColor }} /> {group.team}
+                              <Trophy className="h-3 w-3 shrink-0" style={{ color: gColor }} /> {group.team}
                             </p>
                             <div className="space-y-1.5">
                               {group.items.map((item, i) => (
