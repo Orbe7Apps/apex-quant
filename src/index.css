@@ -737,60 +737,10 @@ body {
   }
 }
 
-/* Propaga el color principal elegido a acentos cian de la UI manteniendo el fondo obsidian puro */
-[data-accent]:not([data-accent="cyan"]) body {
-  background-color: #000000;
-  background-image: none;
-}
-
-[data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\]:not(.font-mono-num),
-[data-accent]:not([data-accent="cyan"]) .text-\[\#00C8FF\]:not(.font-mono-num),
-[data-accent]:not([data-accent="cyan"]) .text-\[\#7DD3FC\]:not(.font-mono-num) {
-  color: var(--gq-accent-light) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\]\/80:not(.font-mono-num),
-[data-accent]:not([data-accent="cyan"]) .text-\[\#7DD3FC\]\/90:not(.font-mono-num) {
-  color: rgba(var(--gq-accent-rgb), 0.85) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/15,
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/18,
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/20,
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/22,
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#38BDF8\]\/12,
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#38BDF8\]\/15 {
-  background-color: rgba(var(--gq-accent-rgb), 0.18) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/\[0\.06\],
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/12 {
-  background-color: rgba(var(--gq-accent-rgb), 0.1) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#38BDF8\],
-[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\] {
-  background-color: var(--gq-accent) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .border-\[\#38BDF8\]\/25,
-[data-accent]:not([data-accent="cyan"]) .border-\[\#38BDF8\]\/30,
-[data-accent]:not([data-accent="cyan"]) .border-\[\#38BDF8\]\/35,
-[data-accent]:not([data-accent="cyan"]) .border-\[\#38BDF8\]\/40,
-[data-accent]:not([data-accent="cyan"]) .border-\[\#00C8FF\]\/35,
-[data-accent]:not([data-accent="cyan"]) .border-\[\#00C8FF\]\/60 {
-  border-color: rgba(var(--gq-accent-rgb), 0.42) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .ring-\[\#38BDF8\]\/35,
-[data-accent]:not([data-accent="cyan"]) .ring-\[\#38BDF8\] {
-  --tw-ring-color: rgba(var(--gq-accent-rgb), 0.45) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .shadow-\[0_0_10px_\#38BDF8\],
-[data-accent]:not([data-accent="cyan"]) .shadow-\[0_0_8px_\#38BDF8\] {
-  box-shadow: 0 0 12px rgba(var(--gq-accent-rgb), 0.8) !important;
-}
+/* El acento elegido en Ajustes se aplica solo a detalles sutiles de marca y navegación
+   (Logo, wordmark Quant, píldora activa del menú inferior, Ajustes y brillo ambiental superior).
+   Los colores semánticos de boletos, porcentajes, estados en vivo y el fondo Pizarra/Grafito
+   se mantienen siempre intactos. */
 
 html,
 body,
@@ -937,7 +887,7 @@ body::-webkit-scrollbar,
 [data-theme="light"] .text-\[\#00C8FF\],
 [data-theme="light"] .text-\[\#BAE6FD\],
 [data-theme="light"] .text-cyan-300,
-[data-theme="light"] .text-cyan-200 { color: var(--gq-accent-light) !important; }
+[data-theme="light"] .text-cyan-200 { color: #0284C7 !important; }
 [data-theme="light"] .text-emerald-100,
 [data-theme="light"] .text-emerald-100\/95,
 [data-theme="light"] .text-emerald-100\/90,
