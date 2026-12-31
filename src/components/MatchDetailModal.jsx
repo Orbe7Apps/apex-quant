@@ -2359,7 +2359,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <div className="space-y-3 pt-1">
                   {picks.map((p, idx) => {
                     const labelLow = String(p.boleto || '').toLowerCase()
-                    const ticketTheme = labelLow.includes('doble')
+                    const ticketTheme = labelLow.includes('principal') || labelLow.includes('doble')
                       ? {
                           bg: isLightTheme ? 'rgba(224, 242, 254, 0.72)' : 'rgba(56, 189, 248, 0.065)',
                           border: isLightTheme ? 'rgba(14, 165, 233, 0.22)' : 'rgba(255, 255, 255, 0.13)',
@@ -2368,7 +2368,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           dot: '#38BDF8',
                           text: 'text-[#7DD3FC]',
                         }
-                      : labelLow.includes('combinada 1')
+                      : labelLow.includes('conservadora') || labelLow.includes('combinada 1')
                         ? {
                             bg: isLightTheme ? 'rgba(209, 250, 229, 0.68)' : 'rgba(16, 185, 129, 0.065)',
                             border: isLightTheme ? 'rgba(16, 185, 129, 0.22)' : 'rgba(255, 255, 255, 0.13)',
@@ -2377,7 +2377,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                             dot: '#34D399',
                             text: 'text-emerald-300',
                           }
-                        : labelLow.includes('combinada 2')
+                        : labelLow.includes('agresiva') || labelLow.includes('combinada 2')
                           ? {
                               bg: isLightTheme ? 'rgba(254, 243, 199, 0.72)' : 'rgba(245, 158, 11, 0.065)',
                               border: isLightTheme ? 'rgba(245, 158, 11, 0.24)' : 'rgba(255, 255, 255, 0.13)',
@@ -2386,14 +2386,23 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               dot: '#FBBF24',
                               text: 'text-amber-300',
                             }
-                          : {
-                              bg: isLightTheme ? 'rgba(237, 233, 254, 0.72)' : 'rgba(147, 51, 234, 0.065)',
-                              border: isLightTheme ? 'rgba(139, 92, 246, 0.22)' : 'rgba(255, 255, 255, 0.13)',
-                              pillBg: isLightTheme ? 'rgba(221, 214, 254, 0.62)' : 'rgba(147, 51, 234, 0.15)',
-                              pillBorder: isLightTheme ? 'rgba(124, 58, 237, 0.28)' : 'rgba(192, 132, 252, 0.30)',
-                              dot: '#C084FC',
-                              text: 'text-purple-300',
-                            }
+                          : labelLow.includes('sgp')
+                            ? {
+                                bg: isLightTheme ? 'rgba(255, 228, 230, 0.72)' : 'rgba(244, 63, 94, 0.065)',
+                                border: isLightTheme ? 'rgba(244, 63, 94, 0.24)' : 'rgba(255, 255, 255, 0.13)',
+                                pillBg: isLightTheme ? 'rgba(254, 205, 211, 0.62)' : 'rgba(244, 63, 94, 0.14)',
+                                pillBorder: isLightTheme ? 'rgba(225, 29, 72, 0.28)' : 'rgba(251, 113, 133, 0.30)',
+                                dot: '#F43F5E',
+                                text: 'text-rose-300',
+                              }
+                            : {
+                                bg: isLightTheme ? 'rgba(237, 233, 254, 0.72)' : 'rgba(147, 51, 234, 0.065)',
+                                border: isLightTheme ? 'rgba(139, 92, 246, 0.22)' : 'rgba(255, 255, 255, 0.13)',
+                                pillBg: isLightTheme ? 'rgba(221, 214, 254, 0.62)' : 'rgba(147, 51, 234, 0.15)',
+                                pillBorder: isLightTheme ? 'rgba(124, 58, 237, 0.28)' : 'rgba(192, 132, 252, 0.30)',
+                                dot: '#C084FC',
+                                text: 'text-purple-300',
+                              }
                     return (
                       <div
                         key={`${p.boleto}-${idx}`}
