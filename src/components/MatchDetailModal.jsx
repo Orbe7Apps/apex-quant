@@ -1053,13 +1053,15 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const isDeferredNba =
     !trampaInfo &&
     !esperaInfo &&
+    !descartadoRaw &&
     picks.length === 0 &&
     isNbaMatch &&
     match?.estado === 'pre-partido' &&
     (nbaEstado === 'pendiente-6pm' ||
       nbaEstado === 'pendiente-930pm' ||
       (nbaEstado === 'parcial-temprano' && isEveningOrLateNbaHour) ||
-      (nbaEstado === 'parcial-tardio' && isLateNbaHour))
+      (nbaEstado === 'parcial-tardio' && isLateNbaHour) ||
+      nbaEstado === 'completo')
   const effectiveEsperaInfo =
     esperaInfo ||
     (isDeferredNba
@@ -1071,19 +1073,15 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               ? 'Aún no analizado: partido de la Costa Oeste (≥ 10:00 PM VET), se evalúa en el análisis de las 9:30 PM VET.'
               : nbaEstado === 'parcial-temprano'
                 ? 'Aún no analizado: partido nocturno, se evalúa en el análisis de las 7:30 PM VET.'
-                : data?.nba?.mensajePendiente ||
-                  'Aún no analizado: pendiente de su análisis programado para confirmar el parte médico oficial.',
+                : nbaEstado === 'completo'
+                  ? 'Aún no analizado: pendiente de su ventana de análisis previa (T-60 min) para confirmar bajas y cuotas.'
+                  : data?.nba?.mensajePendiente ||
+                    'Aún no analizado: pendiente de su análisis programado para confirmar el parte médico oficial.',
         }
       : null)
   const descartadoInfo =
     !trampaInfo && !effectiveEsperaInfo && picks.length === 0
-      ? descartadoRaw ||
-        (match?.estado === 'pre-partido'
-          ? {
-              partidoId,
-              motivo: 'Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día.',
-            }
-          : null)
+      ? descartadoRaw || null
       : null
   const local = match?.local || picks[0]?.local || trampaInfo?.local || descartadoInfo?.local
   const visitante = match?.visitante || picks[0]?.visitante || trampaInfo?.visitante || descartadoInfo?.visitante
