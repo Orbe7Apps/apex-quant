@@ -343,19 +343,19 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
             {
               key: 'doble',
               ticket: data.dobleSegura,
-              shortTitle: `Doble Segura · ${shortSport || title}`,
+              shortTitle: `Principal · ${shortSport || title}`,
               variant: 'doble',
             },
             {
               key: 'comb1',
               ticket: data.combinada1,
-              shortTitle: 'Combinada 1 · Segura',
+              shortTitle: 'Conservadora · Alta Prob.',
               variant: 'comb1',
             },
             {
               key: 'comb2',
               ticket: data.combinada2,
-              shortTitle: 'Combinada 2 · Mejor Pago',
+              shortTitle: 'Agresiva · Mejor Pago',
               variant: 'comb2',
             },
           ]

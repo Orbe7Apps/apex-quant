@@ -82,7 +82,7 @@ const TOUR_STEPS = [
     tab: 'futbol',
     matchTab: null,
     title: 'Boletos · Fútbol',
-    desc: 'Doble Segura, Combinadas con cuota mínima y juegos marcados como Trampa.',
+    desc: 'Principal, Conservadora y Agresiva con cuota mínima y juegos marcados como Trampa.',
   },
   {
     id: 'nba',

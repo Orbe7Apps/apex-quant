@@ -1021,12 +1021,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const picks = []
   if (data && partidoId) {
     const collect = (t, label, color) => t?.selecciones?.forEach((s) => { if (s.partidoId === partidoId) picks.push({ ...s, boleto: label, color }) })
-    collect(data.futbol?.dobleSegura, 'Fútbol · Doble Segura', 'text-[#7DD3FC]')
-    collect(data.futbol?.combinada1, 'Fútbol · Combinada 1', 'text-emerald-300')
-    collect(data.futbol?.combinada2, 'Fútbol · Combinada 2', 'text-amber-300')
-    collect(data.nba?.dobleSegura, 'NBA · Doble Segura', 'text-[#7DD3FC]')
-    collect(data.nba?.combinada1, 'NBA · Combinada 1', 'text-emerald-300')
-    collect(data.nba?.combinada2, 'NBA · Combinada 2', 'text-amber-300')
+    collect(data.futbol?.dobleSegura, 'Fútbol · Principal', 'text-[#7DD3FC]')
+    collect(data.futbol?.combinada1, 'Fútbol · Conservadora', 'text-emerald-300')
+    collect(data.futbol?.combinada2, 'Fútbol · Agresiva', 'text-amber-300')
+    collect(data.nba?.dobleSegura, 'NBA · Principal', 'text-[#7DD3FC]')
+    collect(data.nba?.combinada1, 'NBA · Conservadora', 'text-emerald-300')
+    collect(data.nba?.combinada2, 'NBA · Agresiva', 'text-amber-300')
     collect(data.parleySonador, 'Múltiple', 'text-purple-300')
     collect(data.parleySonadorCombinado, 'SGP (Alto Riesgo)', 'text-rose-300')
   }

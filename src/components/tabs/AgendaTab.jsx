@@ -67,7 +67,7 @@ const CHECKLIST = [
   },
   {
     titulo: 'Veto NBA por traspasos recientes',
-    desc: 'Ningún equipo con traspaso importante en su quinteto titular entra en Doble Segura durante sus primeros 2–3 partidos de ajuste.',
+    desc: 'Ningún equipo con traspaso importante en su quinteto titular entra en Principal durante sus primeros 2–3 partidos de ajuste.',
   },
   {
     titulo: 'Protección 1H (1ra Mitad en NBA)',
@@ -83,7 +83,7 @@ const CHECKLIST = [
   },
   {
     titulo: 'Anti-Trampa automático y unicidad',
-    desc: 'Se bloquean por código paridad engañosa (favorito fuerte con récords iguales), doble B2B y bajas múltiples en ambos lados. No se repite partido en Doble/Combinadas/Múltiple (solo en SGP).',
+    desc: 'Se bloquean por código paridad engañosa (favorito fuerte con récords iguales), doble B2B y bajas múltiples en ambos lados. No se repite partido en Principal/Conservadora/Agresiva/Múltiple (solo en SGP).',
   },
 ]
 

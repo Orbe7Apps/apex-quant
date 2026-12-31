@@ -303,12 +303,12 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
         t?.selecciones?.forEach((s) => {
           if (s.partidoId === match.id) prePicks.push({ ...s, boleto: label })
         })
-      collect(appData.futbol?.dobleSegura, 'Fútbol · Doble Segura')
-      collect(appData.futbol?.combinada1, 'Fútbol · Comb. 1')
-      collect(appData.futbol?.combinada2, 'Fútbol · Comb. 2')
-      collect(appData.nba?.dobleSegura, 'NBA · Doble Segura')
-      collect(appData.nba?.combinada1, 'NBA · Comb. 1')
-      collect(appData.nba?.combinada2, 'NBA · Comb. 2')
+      collect(appData.futbol?.dobleSegura, 'Fútbol · Principal')
+      collect(appData.futbol?.combinada1, 'Fútbol · Conservadora')
+      collect(appData.futbol?.combinada2, 'Fútbol · Agresiva')
+      collect(appData.nba?.dobleSegura, 'NBA · Principal')
+      collect(appData.nba?.combinada1, 'NBA · Conservadora')
+      collect(appData.nba?.combinada2, 'NBA · Agresiva')
       collect(appData.parleySonador, 'Múltiple')
     }
     const trampa =

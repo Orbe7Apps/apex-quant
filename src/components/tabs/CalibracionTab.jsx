@@ -313,9 +313,9 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
       }
     }
     return [
-      calc('dobleSegura', 'Doble Segura (Base)', '#00C8FF'),
-      calc('combinada1', 'Combinada 1 · La Más Segura', '#22C55E'),
-      calc('combinada2', 'Combinada 2 · Mejor Pago', '#F59E0B'),
+      calc('dobleSegura', 'Principal (Base)', '#00C8FF'),
+      calc('combinada1', 'Conservadora · Alta Prob.', '#22C55E'),
+      calc('combinada2', 'Agresiva · Mejor Pago', '#F59E0B'),
       calc('sonador', 'Múltiple (0.25 U)', '#9333EA'),
     ]
   }, [calibracion.auditorias])
@@ -943,9 +943,9 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
               const key = `${a.fecha}-${a.deporte}-${idx}`
               const isOpen = openAuditKey === null ? idx === 0 : openAuditKey === key
               const tickets = [
-                { label: 'Doble Segura', value: a.dobleSegura },
-                { label: 'Combinada 1', value: a.combinada1 },
-                { label: 'Combinada 2', value: a.combinada2 },
+                { label: 'Principal', value: a.dobleSegura },
+                { label: 'Conservadora', value: a.combinada1 },
+                { label: 'Agresiva', value: a.combinada2 },
                 { label: 'Múltiple', value: a.sonador },
               ]
               const statuses = tickets.map((t) => parseAuditStatus(t.value).kind)

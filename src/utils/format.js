@@ -153,9 +153,9 @@ export function computeActiveStreaks(auditorias) {
     String(b?.fecha || '').localeCompare(String(a?.fecha || '')),
   )
   const defs = [
-    { key: 'dobleSegura', label: 'Doble Segura' },
-    { key: 'combinada1', label: 'Comb. 1' },
-    { key: 'combinada2', label: 'Comb. 2' },
+    { key: 'dobleSegura', label: 'Principal' },
+    { key: 'combinada1', label: 'Conservadora' },
+    { key: 'combinada2', label: 'Agresiva' },
     { key: 'sonador', label: 'Múltiple' },
     { key: 'sgp', label: 'SGP' },
   ]

@@ -310,9 +310,9 @@ export default function App() {
         : {
             estadoAnalisis: 'pendiente-6pm',
             mensajePendiente: 'Activá "NBA" en Ajustes → Ligas y competiciones para ver sus análisis.',
-            dobleSegura: { titulo: 'Doble Segura · 2 Jugadas', unidades: 0.75, unidadesUnSoloDeporte: 1.5, probConjunta: 0, selecciones: [] },
-            combinada1: { titulo: 'Combinada 1 · La Más Segura', unidades: 0.5, unidadesUnSoloDeporte: 1.0, probConjunta: 0, selecciones: [] },
-            combinada2: { titulo: 'Combinada 2 · Mejor Pago', unidades: 0.25, unidadesUnSoloDeporte: 0.5, probConjunta: 0, selecciones: [] },
+            dobleSegura: { titulo: 'Principal', unidades: 0.75, unidadesUnSoloDeporte: 1.5, probConjunta: 0, selecciones: [] },
+            combinada1: { titulo: 'Conservadora · Alta Prob.', unidades: 0.5, unidadesUnSoloDeporte: 1.0, probConjunta: 0, selecciones: [] },
+            combinada2: { titulo: 'Agresiva · Mejor Pago', unidades: 0.25, unidadesUnSoloDeporte: 0.5, probConjunta: 0, selecciones: [] },
             trampa: [],
           },
       parleySonador: data.parleySonador

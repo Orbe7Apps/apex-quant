@@ -60,20 +60,20 @@ export function BancaTab({
   const rows = useMemo(() => {
     if (modoExposicion === 'unico') {
       return [
-        { label: 'Doble Segura · 2 Jugadas', short: 'Doble', u: 1.5, color: 'text-[#38BDF8]', dot: 'bg-[#38BDF8]', hex: '#38BDF8' },
-        { label: 'Combinada 1 · La Más Segura', short: 'Comb. 1', u: 1.0, color: 'text-emerald-400', dot: 'bg-emerald-400', hex: '#34D399' },
-        { label: 'Combinada 2 · Mejor Pago', short: 'Comb. 2', u: 0.5, color: 'text-amber-400', dot: 'bg-amber-400', hex: '#FBBF24' },
+        { label: 'Principal · Base', short: 'Principal', u: 1.5, color: 'text-[#38BDF8]', dot: 'bg-[#38BDF8]', hex: '#38BDF8' },
+        { label: 'Conservadora · Alta Prob.', short: 'Conserv.', u: 1.0, color: 'text-emerald-400', dot: 'bg-emerald-400', hex: '#34D399' },
+        { label: 'Agresiva · Mejor Pago', short: 'Agresiva', u: 0.5, color: 'text-amber-400', dot: 'bg-amber-400', hex: '#FBBF24' },
         { label: 'Múltiple (tope estricto)', short: 'Múltiple', u: 0.25, color: 'text-purple-400', dot: 'bg-purple-400', hex: '#C084FC' },
         { label: 'Parley SGP (alto riesgo)', short: 'SGP', u: 0.1, color: 'text-rose-400', dot: 'bg-rose-400', hex: '#F43F5E' },
       ]
     }
     return [
-      { label: 'Fútbol · Doble Segura', short: 'Fútbol D.', u: 1.0, color: 'text-[#38BDF8]', dot: 'bg-[#38BDF8]', hex: '#38BDF8' },
-      { label: 'Fútbol · Combinada 1', short: 'Fútbol C1', u: 0.5, color: 'text-emerald-400', dot: 'bg-emerald-400', hex: '#34D399' },
-      { label: 'Fútbol · Combinada 2', short: 'Fútbol C2', u: 0.25, color: 'text-amber-400', dot: 'bg-amber-400', hex: '#FBBF24' },
-      { label: 'Basket · Doble Segura', short: 'Basket D.', u: 0.75, color: 'text-[#38BDF8]', dot: 'bg-[#38BDF8]', hex: '#38BDF8' },
-      { label: 'Basket · Combinada 1', short: 'Basket C1', u: 0.5, color: 'text-emerald-400', dot: 'bg-emerald-400', hex: '#34D399' },
-      { label: 'Basket · Combinada 2', short: 'Basket C2', u: 0.25, color: 'text-amber-400', dot: 'bg-amber-400', hex: '#FBBF24' },
+      { label: 'Fútbol · Principal', short: 'Fút. Princ.', u: 1.0, color: 'text-[#38BDF8]', dot: 'bg-[#38BDF8]', hex: '#38BDF8' },
+      { label: 'Fútbol · Conservadora', short: 'Fút. Cons.', u: 0.5, color: 'text-emerald-400', dot: 'bg-emerald-400', hex: '#34D399' },
+      { label: 'Fútbol · Agresiva', short: 'Fút. Agres.', u: 0.25, color: 'text-amber-400', dot: 'bg-amber-400', hex: '#FBBF24' },
+      { label: 'Basket · Principal', short: 'NBA Princ.', u: 0.75, color: 'text-[#38BDF8]', dot: 'bg-[#38BDF8]', hex: '#38BDF8' },
+      { label: 'Basket · Conservadora', short: 'NBA Cons.', u: 0.5, color: 'text-emerald-400', dot: 'bg-emerald-400', hex: '#34D399' },
+      { label: 'Basket · Agresiva', short: 'NBA Agres.', u: 0.25, color: 'text-amber-400', dot: 'bg-amber-400', hex: '#FBBF24' },
       { label: 'Múltiple Multi-Deporte', short: 'Múltiple', u: 0.25, color: 'text-purple-400', dot: 'bg-purple-400', hex: '#C084FC' },
       { label: 'Parley SGP (alto riesgo)', short: 'SGP', u: 0.1, color: 'text-rose-400', dot: 'bg-rose-400', hex: '#F43F5E' },
     ]
@@ -582,7 +582,7 @@ export function BancaTab({
             <div className="rounded-2xl bg-white/[0.03] p-3.5">
               <p className="font-bold text-white">3. Reparto por riesgo</p>
               <p className="mt-1 text-zinc-400">
-                La <strong className="text-[#7DD3FC]">Doble Segura</strong> lleva más peso porque exige mayor probabilidad. El <strong className="text-purple-300">Múltiple (0.25 U)</strong> y <strong className="text-rose-300">SGP (0.10 U)</strong> tienen tope estricto.
+                La <strong className="text-[#7DD3FC]">Principal</strong> lleva más peso porque exige mayor probabilidad. El <strong className="text-purple-300">Múltiple (0.25 U)</strong> y <strong className="text-rose-300">SGP (0.10 U)</strong> tienen tope estricto.
               </p>
             </div>
 
