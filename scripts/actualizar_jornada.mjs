@@ -943,6 +943,93 @@ const THE_ODDS_API_SPORT_MAP = {
   'EFL Cup': 'soccer_england_efl_cup',
 }
 
+async function fetchApiFootballSoccerInjuries(matches, dateStr) {
+  const apiKey = process.env.API_FOOTBALL_KEY
+  if (!apiKey) return new Map()
+  const soccerGames = matches.filter((m) => m.deporte === 'futbol')
+  if (soccerGames.length === 0) return new Map()
+
+  const headers = { 'x-apisports-key': apiKey }
+  let fixtures = []
+  try {
+    const res = await fetch(`https://v3.football.api-sports.io/fixtures?date=${encodeURIComponent(dateStr)}`, { headers })
+    if (!res.ok) {
+      console.warn(`   API-Football fixtures: HTTP ${res.status}`)
+      return new Map()
+    }
+    const json = await res.json()
+    if (Array.isArray(json?.response)) fixtures = json.response
+  } catch (err) {
+    console.warn(`   API-Football fixtures: ${err.message}`)
+    return new Map()
+  }
+
+  const out = new Map()
+  let calls = 0
+  for (const m of soccerGames) {
+    if (calls >= 15) break
+    const fx = fixtures.find(
+      (f) =>
+        (teamNamesMatch(f.teams?.home?.name, m.local?.nombre) && teamNamesMatch(f.teams?.away?.name, m.visitante?.nombre)) ||
+        (teamNamesMatch(f.teams?.home?.name, m.visitante?.nombre) && teamNamesMatch(f.teams?.away?.name, m.local?.nombre)),
+    )
+    const fixtureId = fx?.fixture?.id
+    if (!fixtureId) continue
+    calls += 1
+    try {
+      const rInj = await fetch(`https://v3.football.api-sports.io/injuries?fixture=${fixtureId}`, { headers })
+      if (!rInj.ok) continue
+      const jInj = await rInj.json()
+      const items = Array.isArray(jInj?.response) ? jInj.response : []
+      if (items.length === 0) continue
+
+      const homeMap = new Map()
+      const awayMap = new Map()
+      const homeText = []
+      const awayText = []
+
+      for (const it of items) {
+        const teamName = it.team?.name || ''
+        const isHome = teamNamesMatch(teamName, m.local?.nombre)
+        const pName = it.player?.name || 'Jugador'
+        const pReason = it.player?.reason || it.player?.type || 'Baja'
+        const pType = String(it.player?.type || '').toLowerCase()
+        const status = pType.includes('questionable') ? 'Duda' : 'Baja'
+        const entry = {
+          name: pName,
+          status,
+          detail: pReason,
+          headshot: it.player?.photo || '',
+        }
+        if (isHome) {
+          if (!homeMap.has(pName)) {
+            homeMap.set(pName, entry)
+            homeText.push(`${pName} (${status} · ${pReason})`)
+          }
+        } else {
+          if (!awayMap.has(pName)) {
+            awayMap.set(pName, entry)
+            awayText.push(`${pName} (${status} · ${pReason})`)
+          }
+        }
+      }
+
+      const uiGroups = []
+      if (homeMap.size > 0) uiGroups.push({ side: 'home', team: m.local?.nombre || 'Local', items: Array.from(homeMap.values()).slice(0, 8) })
+      if (awayMap.size > 0) uiGroups.push({ side: 'away', team: m.visitante?.nombre || 'Visita', items: Array.from(awayMap.values()).slice(0, 8) })
+
+      const promptGroups = []
+      if (homeText.length > 0) promptGroups.push({ equipo: m.local?.nombre || 'Local', jugadores: homeText.slice(0, 8) })
+      if (awayText.length > 0) promptGroups.push({ equipo: m.visitante?.nombre || 'Visita', jugadores: awayText.slice(0, 8) })
+
+      if (uiGroups.length > 0) out.set(m.id, { uiGroups, promptGroups })
+    } catch {
+      // ignorar fallo puntual sin cortar la corrida
+    }
+  }
+  return out
+}
+
 async function fetchTheOddsApiNbaOdds(matches) {
   const apiKey = process.env.THE_ODDS_API_KEY
   if (!apiKey) return new Map()
@@ -1822,6 +1909,11 @@ async function run() {
   if (nbaOddsApiMap.size > 0) {
     console.log(`   The Odds API: consenso real cargado para ${nbaOddsApiMap.size} partidos NBA`)
   }
+  const soccerInjuriesMap =
+    clock.horaNum < 15 ? await fetchApiFootballSoccerInjuries(prePartidos, clock.fecha) : new Map()
+  if (soccerInjuriesMap.size > 0) {
+    console.log(`   API-Football: bajas reales cargadas para ${soccerInjuriesMap.size} partidos de fútbol`)
+  }
   const enrichedMatches = await Promise.all(
     prePartidos.map(async (p) => {
       const extra = await fetchMatchSummaryContext(p, yesterdayNbaTeams)
@@ -1856,6 +1948,13 @@ async function run() {
           cuotaX2Am: extOdds.cuotaX2Am ?? extra.lineaMercado?.cuotaX2Am ?? null,
         }
       }
+      const apiInj = p.deporte === 'futbol' ? soccerInjuriesMap.get(p.id) : null
+      if (apiInj) {
+        p.bajasApi = apiInj.uiGroups
+        if (extra && (!Array.isArray(extra.bajas) || extra.bajas.length === 0)) {
+          extra.bajas = apiInj.promptGroups
+        }
+      }
       if (p.deporte === 'nba') {
         if (extra?.b2bLocal) p.b2bLocal = true
         if (extra?.b2bVisita) p.b2bVisita = true
@@ -1888,9 +1987,26 @@ async function run() {
   )
   const enrichedById = new Map()
   const deterministicTrampas = new Map()
+  const enEsperaParteMedico = []
   const compactMatches = enrichedMatches.map((em) => {
     enrichedById.set(em.id, em)
     const preMatch = prePartidos.find((p) => p.id === em.id)
+    if (em.deporte === 'nba') {
+      const topL = em.estrellasEstado?.local?.[0]
+      const topV = em.estrellasEstado?.visitante?.[0]
+      if (topL?.estado === 'GTD' || topV?.estado === 'GTD') {
+        const who = [
+          topL?.estado === 'GTD' ? `${topL.corto} (${preMatch?.local?.corto || em.local})` : null,
+          topV?.estado === 'GTD' ? `${topV.corto} (${preMatch?.visitante?.corto || em.visitante})` : null,
+        ].filter(Boolean).join(' · ')
+        enEsperaParteMedico.push({
+          partidoId: em.id,
+          matchup: `${em.local} vs ${em.visitante}`,
+          horaVet: em.horaVet,
+          motivo: `Esperando confirmación oficial de: ${who}`,
+        })
+      }
+    }
     const trampaMotivo = computeDeterministicTrampa(preMatch, em)
     if (trampaMotivo) {
       deterministicTrampas.set(em.id, trampaMotivo)
@@ -2005,71 +2121,66 @@ async function run() {
       ...(alertasResumen.length > 0 ? { alertasBajas: alertasResumen } : {}),
     }
 
-    // Si cambió una FIGURA CLAVE en un partido pre-partido, re-evaluar automáticamente ese partido puntual con Gemini
-    let finalWatchedNba = nextNba
-    const affectedPre = compactMatches.filter((m) => m.deporte === 'nba' && starFlippedIds.has(m.id))
-    if (affectedPre.length > 0) {
-      console.log(`🔄 [VIGILANTE 10:30 PM] Figura clave cambió en ${affectedPre.length} partido(s): re-evaluando automáticamente...`)
-      const stripAffected = (ticket) => {
-        if (!ticket?.selecciones?.length) return ticket
-        return {
-          ...ticket,
-          selecciones: ticket.selecciones.filter((s) => !starFlippedIds.has(s.partidoId)),
-        }
-      }
-      const baseNba = {
-        ...nextNba,
-        dobleSegura: stripAffected(nextNba.dobleSegura),
-        combinada1: stripAffected(nextNba.combinada1),
-        combinada2: stripAffected(nextNba.combinada2),
-      }
+    // Flujo "Retener → Emitir una sola vez": NUNCA reescribir picks ya publicados.
+    // Solo se desbloquean y emiten por primera vez los partidos en enEsperaParteMedico cuya figura #1 ya se confirmó.
+    let finalWatchedNba = { ...nextNba, enEsperaParteMedico }
+    const prevHeldIds = new Set((previousData?.nba?.enEsperaParteMedico || []).map((x) => x.partidoId))
+    const publishedIds = new Set([
+      ...(nextNba.dobleSegura?.selecciones || []).map((s) => s.partidoId),
+      ...(nextNba.combinada1?.selecciones || []).map((s) => s.partidoId),
+      ...(nextNba.combinada2?.selecciones || []).map((s) => s.partidoId),
+    ])
+    const nowConfirmed = compactMatches.filter((m) => {
+      if (m.deporte !== 'nba') return false
+      if (!prevHeldIds.has(m.id) || publishedIds.has(m.id)) return false
+      const topL = m.estrellasEstado?.local?.[0]
+      const topV = m.estrellasEstado?.visitante?.[0]
+      return topL?.estado !== 'GTD' && topV?.estado !== 'GTD'
+    })
+    if (nowConfirmed.length > 0) {
+      console.log(`🔓 [VIGILANTE 10:30 PM] ${nowConfirmed.length} partido(s) en espera ya confirmaron figura clave: emitiendo por primera vez...`)
       try {
-        const rePrompt = `
+        const unlockPrompt = `
 Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
-ALERTA DE ÚLTIMO MINUTO: cambió el parte médico de una figura clave en estos partidos NBA pre-partido. Re-evalúa ÚNICAMENTE estos juegos con todos los candados vigentes (si ahora no hay valor seguro, devuelve arrays vacíos).
+Estos partidos NBA estaban retenidos esperando confirmación médica y YA TIENEN parte definitivo. Evalúalos con todos los candados vigentes (si no hay valor seguro, devuelve arrays vacíos).
 
-Partidos actualizados:
-${JSON.stringify(affectedPre, null, 2)}
+Partidos confirmados:
+${JSON.stringify(nowConfirmed, null, 2)}
 
 Devuelve exactamente:
 {
-  "notaOperativa": "1 frase sobre el ajuste por baja/activación de figura clave",
+  "notaOperativa": "1 frase sobre la emisión tardía tras confirmación médica",
   "dobleSegura": { "selecciones": [] },
   "combinada1": { "selecciones": [] },
   "combinada2": { "selecciones": [] },
   "trampa": []
 }
 `.trim()
-        const reRes = await callGeminiJson({
+        const unRes = await callGeminiJson({
           systemInstruction: SYSTEM_NBA,
-          userPrompt: rePrompt,
+          userPrompt: unlockPrompt,
           candidateModels,
-          label: 'NBA-REVAL-1030',
+          label: 'NBA-UNLOCK-1030',
         })
-        const reSan = sanitizeOutput({ nba: reRes.parsed }, cartelera, enrichedById, deterministicTrampas)
-        const mergeRe = (prevTk, nextTk) => {
+        const unSan = sanitizeOutput({ nba: unRes.parsed }, cartelera, enrichedById, deterministicTrampas)
+        const appendUnique = (prevTk, nextTk) => {
           const prevSels = prevTk?.selecciones || []
-          const newSels = (nextTk?.selecciones || []).map((s) => ({
-            ...s,
-            reanalizadoPorBaja: true,
-            alertaBaja: cambios[s.partidoId] || undefined,
-          }))
-          return { ...(prevTk || nextTk), selecciones: [...prevSels, ...newSels] }
+          const seen = new Set(prevSels.map((s) => `${s.partidoId}::${s.mercado}`))
+          const addSels = (nextTk?.selecciones || [])
+            .filter((s) => !seen.has(`${s.partidoId}::${s.mercado}`))
+            .map((s) => ({ ...s, emitidoTrasParte: true }))
+          return { ...(prevTk || nextTk), selecciones: [...prevSels, ...addSels] }
         }
-        finalWatchedNba = {
-          ...baseNba,
-          dobleSegura: mergeRe(baseNba.dobleSegura, reSan.nba.dobleSegura),
-          combinada1: mergeRe(baseNba.combinada1, reSan.nba.combinada1),
-          combinada2: mergeRe(baseNba.combinada2, reSan.nba.combinada2),
-        }
-        console.log(`✅ [VIGILANTE 10:30 PM] Re-evaluación automática completada para ${affectedPre.length} partido(s).`)
-      } catch (err) {
-        console.warn(`⚠️ [VIGILANTE 10:30 PM] Error al re-evaluar (${err.message}); se retiraron picks afectados de Doble/C1 por seguridad.`)
         finalWatchedNba = {
           ...nextNba,
-          dobleSegura: stripAffected(nextNba.dobleSegura),
-          combinada1: stripAffected(nextNba.combinada1),
+          dobleSegura: appendUnique(nextNba.dobleSegura, unSan.nba.dobleSegura),
+          combinada1: appendUnique(nextNba.combinada1, unSan.nba.combinada1),
+          combinada2: appendUnique(nextNba.combinada2, unSan.nba.combinada2),
+          enEsperaParteMedico,
         }
+        console.log(`✅ [VIGILANTE 10:30 PM] Emisión de confirmados completada (${nowConfirmed.length} juego(s)).`)
+      } catch (err) {
+        console.warn(`⚠️ [VIGILANTE 10:30 PM] Error al emitir confirmados (${err.message}); se mantienen sin emitir por seguridad.`)
       }
     }
 
@@ -2083,9 +2194,7 @@ Devuelve exactamente:
     }
     await fs.writeFile(OUTPUT_PATH, JSON.stringify(watched, null, 2) + '\n', 'utf8')
     console.log(
-      alertasResumen.length > 0
-        ? `🚨 [VIGILANTE BAJAS 10:30 PM] ${alertasResumen.length} cambio(s) crítico(s) procesados (${affectedPre.length} re-evaluados).`
-        : '✅ [VIGILANTE BAJAS 10:30 PM] Sin cambios críticos de bajas respecto al parte de las 9:30 PM VET.',
+      `✅ [VIGILANTE 10:30 PM] Alertas en picks previos: ${alertasResumen.length} · Confirmados liberados: ${nowConfirmed.length} · Siguen en espera (GTD): ${enEsperaParteMedico.length}.`,
     )
     return
   }
@@ -2440,6 +2549,7 @@ Devuelve exactamente:
       estadoAnalisis: nbaEstadoAnalisis,
       parteMedicoHora: clock.horaVet,
       bajasSnapshot: finalBajasSnap,
+      enEsperaParteMedico,
       ...(nbaMensajePendiente ? { mensajePendiente: nbaMensajePendiente } : {}),
     },
     parleySonador: finalSonador,

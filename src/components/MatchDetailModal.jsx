@@ -1219,7 +1219,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const isBasketSport = String(match?.deporte || '').toLowerCase() === 'nba' || String(liga || '').toUpperCase() === 'NBA'
   const allStatsRows = buildStatsWithAverages(match, liveStats, local, visitante)
   const hasLineups = Array.isArray(liveStats?.lineups) && liveStats.lineups.some((l) => l.players?.length > 0)
-  const injuriesCount = (liveStats?.injuries || []).reduce((s, g) => s + (g.items?.length || 0), 0)
+  const effectiveInjuries =
+    Array.isArray(liveStats?.injuries) && liveStats.injuries.length > 0
+      ? liveStats.injuries
+      : Array.isArray(match?.bajasApi)
+        ? match.bajasApi
+        : []
+  const injuriesCount = effectiveInjuries.reduce((s, g) => s + (g.items?.length || 0), 0)
   const tabList = [
     { id: 'resumen', label: 'Resumen' },
     { id: 'stats', label: 'Stats' },
@@ -3226,13 +3232,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               ) : (
                 <>
-                  {liveStats?.injuries?.length > 0 ? (
+                  {effectiveInjuries.length > 0 ? (
                     <div className="space-y-4">
                       <p className="text-center text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">
-                        Bajas reportadas · {liveStats.injuries.reduce((s, g) => s + (g.items?.length || 0), 0)}
+                        Bajas reportadas · {effectiveInjuries.reduce((s, g) => s + (g.items?.length || 0), 0)}
                       </p>
                       <div className="grid gap-5 sm:grid-cols-2">
-                        {liveStats.injuries.map((group) => {
+                        {effectiveInjuries.map((group) => {
                           const isAway = group.side === 'away'
                           const gColor = isAway ? awayGlow : homeGlow
                           return (
