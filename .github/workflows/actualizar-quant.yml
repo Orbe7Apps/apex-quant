@@ -15,6 +15,15 @@ on:
     # 10:30 PM VET (02:30 UTC) - Vigilante rápido de bajas NBA (sin Gemini)
     - cron: '30 2 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modo de ejecución (auto = por horario VET, t60 = vigilante NBA de tarde)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - t60
 
 permissions:
   contents: write
@@ -48,7 +57,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          NBA_T60_CHECK: ${{ github.event.schedule == '0,30 16-22 * * *' && '1' || '' }}
+          NBA_T60_CHECK: ${{ (github.event.schedule == '0,30 16-22 * * *' || inputs.mode == 't60') && '1' || '' }}
         run: node scripts/actualizar_jornada.mjs
 
       - name: Guardar cambios en public/data/
