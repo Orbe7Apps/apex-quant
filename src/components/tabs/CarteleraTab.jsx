@@ -647,50 +647,70 @@ export function CarteleraTab({
                     </div>
 
                     {/* Hora / Marcador centrado vertical y horizontalmente en toda la cápsula */}
-                    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
+                    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-center">
                       {hasScore ? (
-                        <span
-                          className={`inline-flex items-center justify-center gap-1.5 font-mono-num text-[24px] font-black leading-none tracking-tight ${
-                            flashIds.has(match.id) ? 'gq-score-flash ' : ''
-                          }${isLive ? 'text-[#7DD3FC]' : 'text-white'}`}
-                        >
-                          <span>{match.scoreLocal}</span>
-                          <span className="inline-flex shrink-0 flex-col items-center justify-center gap-[4px]" aria-label=":">
-                            <span className="h-[3.5px] w-[3.5px] rounded-full bg-slate-500" />
-                            <span className="h-[3.5px] w-[3.5px] rounded-full bg-slate-500" />
+                        <div className="relative flex items-center justify-center">
+                          <span
+                            className={`inline-flex items-center justify-center gap-1.5 font-mono-num text-[24px] font-black leading-none tracking-tight ${
+                              flashIds.has(match.id) ? 'gq-score-flash ' : ''
+                            }${isLive ? 'text-[#7DD3FC]' : 'text-white'}`}
+                          >
+                            <span>{match.scoreLocal}</span>
+                            <span className="inline-flex shrink-0 flex-col items-center justify-center gap-[4px]" aria-label=":">
+                              <span className="h-[3.5px] w-[3.5px] rounded-full bg-slate-500" />
+                              <span className="h-[3.5px] w-[3.5px] rounded-full bg-slate-500" />
+                            </span>
+                            <span>{match.scoreVisitante}</span>
                           </span>
-                          <span>{match.scoreVisitante}</span>
-                        </span>
+                          {b2bTeams.length > 0 && (
+                            <span className="absolute top-full left-1/2 mt-1 -translate-x-1/2 whitespace-nowrap text-[9px] font-bold uppercase leading-none tracking-wider text-amber-300">
+                              B2B
+                            </span>
+                          )}
+                        </div>
                       ) : (() => {
                         const cd = !isLive && !isFinal ? getCountdownInfo(match, nowMs) : null
+                        const rawHora = String(match.horaVet || '').replace(/\s*VET/i, '').trim()
+                        const hmMatch = rawHora.match(/^(\d{1,2}:\d{2})\s*(AM|PM)?$/i)
+                        const timeMain = hmMatch ? hmMatch[1] : rawHora
+                        const timePeriod = hmMatch?.[2] ? hmMatch[2].toUpperCase() : ''
                         return (
-                          <>
-                            <span className="font-mono-num text-[14px] font-extrabold leading-none text-white">
-                              {match.horaVet.replace(' VET', '')}
+                          <div className="relative flex items-center justify-center">
+                            <span className="inline-flex items-baseline justify-center gap-0.5 whitespace-nowrap font-mono-num leading-none text-white">
+                              <span className="text-[24px] font-black tracking-tight">{timeMain}</span>
+                              {timePeriod && (
+                                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                                  {timePeriod}
+                                </span>
+                              )}
                             </span>
-                            {cd && (
-                              <span
-                                className={`mt-1 font-mono-num text-[9.5px] font-bold leading-none ${
-                                  cd.soon
-                                    ? isLightTheme
-                                      ? 'text-amber-600'
-                                      : 'text-amber-300'
-                                    : isLightTheme
-                                      ? 'text-slate-500'
-                                      : 'text-slate-400'
-                                }`}
-                              >
-                                {cd.label}
-                              </span>
+                            {(cd || (b2bTeams.length > 0 && isPick)) && (
+                              <div className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap">
+                                {cd && (
+                                  <span
+                                    className={`font-mono-num text-[9.5px] font-bold leading-none ${
+                                      cd.soon
+                                        ? isLightTheme
+                                          ? 'text-amber-600'
+                                          : 'text-amber-300'
+                                        : isLightTheme
+                                          ? 'text-slate-500'
+                                          : 'text-slate-400'
+                                    }`}
+                                  >
+                                    {cd.label}
+                                  </span>
+                                )}
+                                {!cd && b2bTeams.length > 0 && isPick && (
+                                  <span className="text-[9px] font-bold uppercase leading-none tracking-wider text-amber-300">
+                                    B2B
+                                  </span>
+                                )}
+                              </div>
                             )}
-                          </>
+                          </div>
                         )
                       })()}
-                      {b2bTeams.length > 0 && (isLive || isFinal || isPick) && (
-                        <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-amber-300">
-                          B2B
-                        </span>
-                      )}
                     </div>
 
                     {/* Layout Apple Sports simétrico 3 columnas */}
