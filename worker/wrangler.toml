@@ -1,0 +1,12 @@
+name = "apex-quant-access"
+main = "access-worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://orbe7apps.github.io"
+
+# Reemplaza <TU_KV_NAMESPACE_ID> tras crear el namespace en Cloudflare KV:
+# npx wrangler kv namespace create ACCESS_KEYS
+[[kv_namespaces]]
+binding = "ACCESS_KEYS"
+id = "<TU_KV_NAMESPACE_ID>"

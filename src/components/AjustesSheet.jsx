@@ -422,7 +422,7 @@ export function AjustesSheet({
                 onClick={onResetPrefs}
                 className="gq-tap inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.05] py-3 text-[12.5px] font-semibold text-zinc-400 transition hover:bg-white/[0.09] hover:text-white"
               >
-                <RotateCcw className="h-4 w-4" />
+                <RotateCcw className="h-4 w-4 shrink-0" />
                 Restablecer
               </button>
               <button
@@ -430,10 +430,26 @@ export function AjustesSheet({
                 onClick={hardReload}
                 className="gq-tap inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.05] py-3 text-[12.5px] font-semibold text-zinc-400 transition hover:bg-white/[0.09] hover:text-white"
               >
-                <RefreshCw className="h-4 w-4" />
+                <RefreshCw className="h-4 w-4 shrink-0" />
                 Limpiar caché
               </button>
             </div>
+            {import.meta.env.VITE_ACCESS_API_URL && (
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    localStorage.removeItem('aq_access_session')
+                  } catch {
+                    // ignorar
+                  }
+                  window.location.reload()
+                }}
+                className="gq-tap inline-flex w-full items-center justify-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/[0.08] py-3 text-[12.5px] font-semibold text-rose-300 transition hover:bg-rose-500/15"
+              >
+                Cerrar acceso
+              </button>
+            )}
           </div>
         </div>
       </div>

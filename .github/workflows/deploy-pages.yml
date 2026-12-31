@@ -41,6 +41,8 @@ jobs:
         run: npm run test:evaluador
 
       - name: Compilar aplicación
+        env:
+          VITE_ACCESS_API_URL: ${{ vars.VITE_ACCESS_API_URL || '' }}
         run: npm run build
 
       - name: Configurar Pages
