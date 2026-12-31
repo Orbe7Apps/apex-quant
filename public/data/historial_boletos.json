@@ -1,7 +1,7 @@
 [
   {
     "fecha": "2026-12-30",
-    "auditado": false,
+    "auditado": true,
     "actualizadoEn": "2026-12-31T01:30:59.686Z",
     "futbol": {
       "dobleSegura": {

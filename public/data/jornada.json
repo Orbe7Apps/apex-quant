@@ -1,7 +1,7 @@
 {
-  "actualizadoEn": "2026-12-31T01:30:59.686Z",
+  "actualizadoEn": "2026-12-31T08:31:34.063Z",
   "jornada": "2026-12-30",
-  "cicloActual": "Parte médico tardío NBA · Costa Oeste (9:30 PM VET)",
+  "cicloActual": "Auditoría post-jornada y calibración (3:00 AM VET)",
   "modoExposicion": "dividida",
   "notaOperativa": "NBA: Jornada nocturna con alta vulnerabilidad por estrellas en duda (Sengun) y múltiples bajas de peso, obligando a priorizar lectura de contexto y descanso.",
   "cartelera": [
@@ -1316,28 +1316,28 @@
         "muestra": 14
       },
       {
-        "mercado": "DNB",
-        "deporte": "Fútbol",
-        "acierto": 68,
-        "muestra": 19
-      },
-      {
         "mercado": "1X / X2",
         "deporte": "Fútbol",
         "acierto": 100,
-        "muestra": 13
+        "muestra": 15
       },
       {
         "mercado": "Goles +1.5",
         "deporte": "Fútbol",
-        "acierto": 86,
-        "muestra": 7
+        "acierto": 89,
+        "muestra": 9
       },
       {
         "mercado": "Gana / ML",
         "deporte": "Fútbol",
-        "acierto": 33,
-        "muestra": 3
+        "acierto": 60,
+        "muestra": 5
+      },
+      {
+        "mercado": "DNB",
+        "deporte": "Fútbol",
+        "acierto": 100,
+        "muestra": 2
       },
       {
         "mercado": "BTTS",
@@ -1354,20 +1354,20 @@
       {
         "mercado": "ML",
         "deporte": "NBA",
-        "acierto": 61,
-        "muestra": 18
+        "acierto": 63,
+        "muestra": 19
       },
       {
         "mercado": "Under/Over",
         "deporte": "NBA",
-        "acierto": 54,
-        "muestra": 13
+        "acierto": 56,
+        "muestra": 16
       },
       {
         "mercado": "1H (1ra Mitad)",
         "deporte": "NBA",
-        "acierto": 67,
-        "muestra": 3
+        "acierto": 80,
+        "muestra": 5
       }
     ],
     "radarDeportes": [
@@ -1442,9 +1442,24 @@
         "fecha": "29 Dic",
         "bankroll": 14553,
         "unidades": 111.91
+      },
+      {
+        "fecha": "30 Dic",
+        "bankroll": 14706,
+        "unidades": 113.09
       }
     ],
     "auditorias": [
+      {
+        "fecha": "2026-12-30",
+        "deporte": "Fútbol + NBA",
+        "dobleSegura": "Acertada (2/2)",
+        "combinada1": "Acertada (2/2)",
+        "combinada2": "Acertada (1/1)",
+        "sonador": "Fallada (2/3 patas)",
+        "sgp": "Fallada (5/6 patas)",
+        "ajuste": "Las apuestas principales y combinadas mantuvieron una alta rentabilidad, pero la lectura en los totales de la NBA (específicamente el Over en Pistons vs Pelicans) falló; se debe refinar el análisis de ritmo y eficiencia ofensiva en equipos con defensas permisivas."
+      },
       {
         "fecha": "2026-12-29",
         "deporte": "Fútbol + NBA",
@@ -1546,20 +1561,20 @@
       "NBA|ML": {
         "deporte": "NBA",
         "mercado": "ML",
-        "wins": 11,
-        "total": 18
+        "wins": 12,
+        "total": 19
       },
       "NBA|1H (1ra Mitad)": {
         "deporte": "NBA",
         "mercado": "1H (1ra Mitad)",
-        "wins": 2,
-        "total": 3
+        "wins": 4,
+        "total": 5
       },
       "NBA|Under/Over": {
         "deporte": "NBA",
         "mercado": "Under/Over",
-        "wins": 7,
-        "total": 13
+        "wins": 9,
+        "total": 16
       },
       "NBA|Spread": {
         "deporte": "NBA",
@@ -1570,26 +1585,32 @@
       "Fútbol|1X / X2": {
         "deporte": "Fútbol",
         "mercado": "1X / X2",
-        "wins": 13,
-        "total": 13
+        "wins": 15,
+        "total": 15
       },
       "Fútbol|Gana / ML": {
         "deporte": "Fútbol",
         "mercado": "Gana / ML",
-        "wins": 1,
-        "total": 3
+        "wins": 3,
+        "total": 5
       },
       "Fútbol|Goles +1.5": {
         "deporte": "Fútbol",
         "mercado": "Goles +1.5",
-        "wins": 6,
-        "total": 7
+        "wins": 8,
+        "total": 9
       },
       "Fútbol|BTTS": {
         "deporte": "Fútbol",
         "mercado": "BTTS",
         "wins": 1,
         "total": 1
+      },
+      "Fútbol|DNB": {
+        "deporte": "Fútbol",
+        "mercado": "DNB",
+        "wins": 2,
+        "total": 2
       }
     }
   }
