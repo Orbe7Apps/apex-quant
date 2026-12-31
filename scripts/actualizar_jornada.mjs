@@ -2672,6 +2672,7 @@ Devuelve exactamente:
         if (nbaEstadoAnalisis === 'pendiente-6pm' || nbaEstadoAnalisis === 'pendiente-930pm') {
           return []
         }
+        const analyzedNow = new Set([...prevAnalyzedIds, ...nbaToAnalyze.map((m) => m.id)])
         const heldIds = new Set(enEsperaParteMedico.map((e) => e.partidoId))
         const latePendingIds =
           nbaEstadoAnalisis === 'parcial-tardio'
@@ -2680,7 +2681,10 @@ Devuelve exactamente:
               ? new Set(nbaMatches.filter((m) => !m.esTempranoNba).map((m) => m.id))
               : new Set()
         return (finalNbaCore.descartados || []).filter(
-          (d) => !heldIds.has(d.partidoId) && !latePendingIds.has(d.partidoId),
+          (d) =>
+            analyzedNow.has(d.partidoId) &&
+            !heldIds.has(d.partidoId) &&
+            !latePendingIds.has(d.partidoId),
         )
       })(),
       ...(nbaMensajePendiente ? { mensajePendiente: nbaMensajePendiente } : {}),
