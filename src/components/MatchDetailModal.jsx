@@ -1996,9 +1996,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   {isLiveNow && <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />}
                   {isLiveNow ? (liveStats?.live?.detail || 'LIVE') : 'FT'}
                 </span>
-                <div className="flex items-center gap-2 font-mono-num text-[46px] font-black leading-none tracking-tight text-white">
+                <div className="flex items-center justify-center gap-2.5 font-mono-num text-[46px] font-black leading-none tracking-tight text-white">
                   <span>{liveStats.live.scoreHome}</span>
-                  <span className="text-[22px] font-light text-zinc-500">:</span>
+                  <span className="inline-flex shrink-0 flex-col items-center justify-center gap-2" aria-label=":">
+                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
+                  </span>
                   <span>{liveStats.live.scoreAway}</span>
                 </div>
                 <span className="mt-1.5 text-[9.5px] font-bold uppercase tracking-[0.18em] text-slate-400">

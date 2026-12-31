@@ -639,11 +639,16 @@ export function CarteleraTab({
                     <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
                       {hasScore ? (
                         <span
-                          className={`font-mono-num text-[24px] font-black leading-none tracking-tight ${
+                          className={`inline-flex items-center justify-center gap-1.5 font-mono-num text-[24px] font-black leading-none tracking-tight ${
                             flashIds.has(match.id) ? 'gq-score-flash ' : ''
                           }${isLive ? 'text-[#7DD3FC]' : 'text-white'}`}
                         >
-                          {match.scoreLocal} <span className="text-[14px] font-normal text-slate-500">:</span> {match.scoreVisitante}
+                          <span>{match.scoreLocal}</span>
+                          <span className="inline-flex shrink-0 flex-col items-center justify-center gap-[4px]" aria-label=":">
+                            <span className="h-[3.5px] w-[3.5px] rounded-full bg-slate-500" />
+                            <span className="h-[3.5px] w-[3.5px] rounded-full bg-slate-500" />
+                          </span>
+                          <span>{match.scoreVisitante}</span>
                         </span>
                       ) : (() => {
                         const cd = !isLive && !isFinal ? getCountdownInfo(match, nowMs) : null

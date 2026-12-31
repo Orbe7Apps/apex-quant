@@ -441,8 +441,13 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                     </div>
 
                     <div className="flex flex-col items-center px-2">
-                      <p className="font-mono-num text-[32px] font-black leading-none tracking-tight text-white">
-                        {scoreH} <span className="text-[18px] font-normal text-slate-500">:</span> {scoreA}
+                      <p className="inline-flex items-center justify-center gap-2 font-mono-num text-[32px] font-black leading-none tracking-tight text-white">
+                        <span>{scoreH}</span>
+                        <span className="inline-flex shrink-0 flex-col items-center justify-center gap-[5px]" aria-label=":">
+                          <span className="h-[5px] w-[5px] rounded-full bg-slate-500" />
+                          <span className="h-[5px] w-[5px] rounded-full bg-slate-500" />
+                        </span>
+                        <span>{scoreA}</span>
                       </p>
                     </div>
 
