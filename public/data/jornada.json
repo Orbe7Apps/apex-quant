@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-31T21:30:16.370Z",
+  "actualizadoEn": "2026-12-31T23:30:15.695Z",
   "jornada": "2026-12-31",
   "cicloActual": "Parte médico vespertino NBA (7:30 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada muy reducida con un único encuentro disponible, lo que obliga a extremar la selectividad y evitar forzar mercados con alta varianza en plantillas con múltiples bajas.",
+  "notaOperativa": "NBA: Jornada reducida donde se esquiva la trampa de bajas estructurales en OKC y se capitaliza la ventaja situacional de Lakers en primera mitad frente a New Orleans en B2B.",
   "cartelera": [
     {
       "id": "futbol-401931826",
@@ -146,15 +146,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "4:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Hawks",
         "corto": "ATL",
         "color": "#C8102E",
         "secundario": "#FDB927",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-        "record": "19-13"
+        "record": "20-13"
       },
       "visitante": {
         "nombre": "Bucks",
@@ -162,9 +162,9 @@
         "color": "#00471B",
         "secundario": "#EEE1C6",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-        "record": "5-29"
+        "record": "5-30"
       },
-      "contexto": "State Farm Arena · Récord 19-13 vs 5-29 · Marcador: 68-55",
+      "contexto": "State Farm Arena · Récord 20-13 vs 5-30 · Marcador: 128-111",
       "filtro": "bloqueado"
     },
     {
@@ -173,15 +173,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "4:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Cavaliers",
         "corto": "CLE",
         "color": "#860038",
         "secundario": "#BC945C",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-        "record": "15-18"
+        "record": "16-18"
       },
       "visitante": {
         "nombre": "Clippers",
@@ -189,9 +189,9 @@
         "color": "#12173F",
         "secundario": "#C8102E",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-        "record": "6-26"
+        "record": "6-27"
       },
-      "contexto": "Rocket Arena · Récord 15-18 vs 6-26 · Marcador: 75-67",
+      "contexto": "Rocket Arena · Récord 16-18 vs 6-27 · Marcador: 135-123",
       "filtro": "bloqueado"
     },
     {
@@ -200,15 +200,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "4:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Pacers",
         "corto": "IND",
         "color": "#0C2340",
         "secundario": "#FFD520",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-        "record": "15-18"
+        "record": "15-19"
       },
       "visitante": {
         "nombre": "Magic",
@@ -216,9 +216,9 @@
         "color": "#0150B5",
         "secundario": "#9CA0A3",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-        "record": "17-15"
+        "record": "18-15"
       },
-      "contexto": "Gainbridge Fieldhouse · Récord 15-18 vs 17-15 · Marcador: 57-80",
+      "contexto": "Gainbridge Fieldhouse · Récord 15-19 vs 18-15 · Marcador: 110-135",
       "filtro": "bloqueado"
     },
     {
@@ -245,7 +245,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
         "record": "18-13"
       },
-      "contexto": "Target Center · Récord 22-12 vs 18-13 · Marcador: 20-21",
+      "contexto": "Target Center · Récord 22-12 vs 18-13 · Marcador: 112-119",
       "filtro": "bloqueado"
     },
     {
@@ -254,8 +254,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "7:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Kings",
         "corto": "SAC",
@@ -272,9 +272,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
         "record": "12-21"
       },
-      "contexto": "Golden 1 Center · Récord 4-27 vs 12-21",
-      "filtro": "aprobado",
-      "linea": "BKN -5.5 · O/U 224.5"
+      "contexto": "Golden 1 Center · Récord 4-27 vs 12-21 · Marcador: 24-21",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910232",
@@ -303,7 +302,7 @@
       "contexto": "Smoothie King Center · Récord 8-27 vs 25-8",
       "filtro": "aprobado",
       "b2bLocal": true,
-      "linea": "LAL -10.5 · O/U 225.5"
+      "linea": "LAL -10.5 · O/U 226.5"
     },
     {
       "id": "nba-401910233",
@@ -330,7 +329,7 @@
         "record": "20-13"
       },
       "contexto": "Paycom Center · Récord 19-14 vs 20-13",
-      "filtro": "aprobado",
+      "filtro": "trampa",
       "linea": "OKC -2.5 · O/U 226.5"
     },
     {
@@ -361,7 +360,7 @@
       "filtro": "trampa",
       "b2bLocal": true,
       "b2bVisita": true,
-      "linea": "PHX -1.5 · O/U 211.5"
+      "linea": "PHX -1.5 · O/U 212.5"
     }
   ],
   "futbol": {
@@ -468,95 +467,43 @@
   },
   "nba": {
     "dobleSegura": {
-      "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selección única validada por descanso y métricas de rendimiento.",
+      "titulo": "Doble Segura · Selección Cuantitativa",
+      "subtitulo": "Enfoque de 1ra mitad protegiendo valor ante fatiga local y spread de doble dígito",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 68,
+      "probConjunta": 78,
       "selecciones": [
         {
-          "partidoId": "nba-401910227",
+          "partidoId": "nba-401910232",
           "liga": "NBA",
           "local": {
-            "nombre": "Hawks",
-            "corto": "ATL",
-            "color": "#C8102E",
+            "nombre": "Pelicans",
+            "corto": "NO",
+            "color": "#0A2240",
+            "secundario": "#B4975A",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+            "record": "8-27"
+          },
+          "visitante": {
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
             "secundario": "#FDB927",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-            "record": "19-13"
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "25-8"
           },
-          "visitante": {
-            "nombre": "Bucks",
-            "corto": "MIL",
-            "color": "#00471B",
-            "secundario": "#EEE1C6",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-            "record": "5-29"
-          },
-          "mercado": "1H Atlanta Hawks ML",
-          "probabilidad": 75,
-          "nota": "Atlanta Hawks (19-13 local 9-7) recibe a Milwaukee Bucks que acumula una racha de 11 derrotas consecutivas y un registro visitante de 1-16. Los Hawks cuentan con 2 días de descanso y con el liderazgo ofensivo de Nickeil Alexander-Walker (20.3 pts), aprovechando las múltiples bajas defensivas de los Bucks.",
-          "riesgo": "A pesar de la superioridad local, la ausencia por baja de Jalen Johnson limita la distribución de asistencias (6.2 ast), lo que podría ralentizar la ofensiva en el arranque.",
-          "edge": "La cuota y el mercado de 1H ML otorgan solidez ante un visitante con pésimo rendimiento en carretera (1-16) y hundido anímicamente.",
-          "tanda": "2:31 PM VET"
-        },
-        {
-          "partidoId": "nba-401910228",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Cavaliers",
-            "corto": "CLE",
-            "color": "#860038",
-            "secundario": "#BC945C",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-            "record": "15-18"
-          },
-          "visitante": {
-            "nombre": "Clippers",
-            "corto": "LAC",
-            "color": "#12173F",
-            "secundario": "#C8102E",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-            "record": "6-26"
-          },
-          "mercado": "1H Cleveland Cavaliers ML",
-          "probabilidad": 73,
-          "nota": "Cleveland Cavaliers (10-8 en casa) se enfrenta a LA Clippers, equipo que sufre un balance de 1-15 como visitante y no cuenta con Darius Garland (18.9 pts, 6.8 ast) por baja. Los Cavaliers descansaron 3 días y presentan a Donovan Mitchell (25.2 pts) en plena disposición para dominar el ritmo desde la primera mitad.",
-          "riesgo": "El equipo local muestra irregularidad defensiva permitiendo 117.0 puntos por encuentro en sus últimos compromisos.",
-          "edge": "Apostar en la primera mitad mitiga el riesgo de relajación o 'garbage time' en el último cuarto frente a un rival colista muy mermado.",
-          "tanda": "2:31 PM VET"
-        },
-        {
-          "partidoId": "nba-401910231",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Kings",
-            "corto": "SAC",
-            "color": "#5A2D81",
-            "secundario": "#6A7A82",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
-            "record": "4-27"
-          },
-          "visitante": {
-            "nombre": "Nets",
-            "corto": "BKN",
-            "color": "#000000",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-            "record": "12-21"
-          },
-          "mercado": "Brooklyn Nets ML",
-          "probabilidad": 68,
-          "nota": "Brooklyn llega con descanso óptimo de 2 días y un Julius Randle operativo (22.6 PPG), enfrentando a unos Kings con récord desastroso de 4-27 y múltiples bajas confirmadas (De'Andre Hunter y Ben Simmons). La defensa de Sacramento cede 119.1 puntos por encuentro, facilitando el control visitante.",
-          "riesgo": "Brooklyn registra una racha reciente de dos derrotas al hilo (L2) y su desempeño como visitante (7-10) muestra cierta irregularidad frente a rivales directos.",
-          "edge": "La cuota de -197 por el Moneyline de Brooklyn refleja el diferencial abismal entre ambos equipos, siendo superior al hándicap de -5.5 por el riesgo de relajación en el último cuarto.",
-          "tanda": "5:30 PM VET"
+          "mercado": "1H Los Angeles Lakers ML",
+          "probabilidad": 78,
+          "nota": "Pelicans llegan en noche consecutiva (B2B) sumergidos en racha de 9 derrotas (8-27 global, 1-9 en últimos 10) y permitiendo 118.1 pts en contra con su referente Zion Williamson de baja. Lakers registran un dominante 13-3 como visitantes con 48% TC y Luka Doncic plenamente descansado.",
+          "riesgo": "Un arranque de bajo acierto perimetral en los primeros minutos de visita o un empuje de orgullo inicial por parte del quinteto de New Orleans.",
+          "edge": "El ML de partido completo está vetado por valor (-524) y el spread de -10.5 queda expuesto a relajación en el 4to cuarto; la 1H ML asegura la diferencia de calidad antes de cualquier garbage time.",
+          "tanda": "7:30 PM VET"
         }
       ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Apuesta principal respaldada por el diferencial de temporada.",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
       "probConjunta": 0,
@@ -571,48 +518,6 @@
       "selecciones": []
     },
     "trampa": [
-      {
-        "partidoId": "nba-401910229",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Pacers",
-          "corto": "IND",
-          "color": "#0C2340",
-          "secundario": "#FFD520",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-          "record": "15-18"
-        },
-        "visitante": {
-          "nombre": "Magic",
-          "corto": "ORL",
-          "color": "#0150B5",
-          "secundario": "#9CA0A3",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-          "record": "17-15"
-        },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 2.5) con múltiples bajas confirmadas en ambos equipos (3 vs 5 Out)."
-      },
-      {
-        "partidoId": "nba-401910230",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Timberwolves",
-          "corto": "MIN",
-          "color": "#266092",
-          "secundario": "#79BC43",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-          "record": "22-12"
-        },
-        "visitante": {
-          "nombre": "Nuggets",
-          "corto": "DEN",
-          "color": "#0E2240",
-          "secundario": "#FEC524",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-          "record": "18-13"
-        },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 2.5) con múltiples bajas confirmadas en ambos equipos (5 vs 4 Out)."
-      },
       {
         "partidoId": "nba-401910234",
         "liga": "NBA",
@@ -635,319 +540,31 @@
         "motivo": "Filtro automático Anti-Trampa: doble B2B (ambos equipos jugaron ayer), alta fatiga y varianza de rotación."
       },
       {
-        "partidoId": "nba-401910226",
+        "partidoId": "nba-401910233",
         "liga": "NBA",
         "local": {
-          "nombre": "Hornets",
-          "corto": "CHA",
-          "color": "#008CA8",
-          "secundario": "#1D1060",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
-          "record": "14-18"
+          "nombre": "Thunder",
+          "corto": "OKC",
+          "color": "#007AC1",
+          "secundario": "#EF3B24",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "record": "19-14"
         },
         "visitante": {
-          "nombre": "Spurs",
-          "corto": "SA",
-          "color": "#000000",
-          "secundario": "#C4CED4",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-          "record": "29-6"
+          "nombre": "Heat",
+          "corto": "MIA",
+          "color": "#98002E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+          "record": "20-13"
         },
-        "motivo": "La cuota del Moneyline visitante (-372) supera el umbral de seguridad permitido de -350, lo que obliga a buscar alternativas en la primera mitad o usar mercados alternativos para evitar exposición innecesaria."
+        "motivo": "Thunder tiene fuera a piezas troncales de rotación y protección de aro (Chet Holmgren, Jalen Williams y Cason Wallace OUT). Pese al mal momento de Miami (L4), la presencia de Giannis Antetokounmpo sin oposición interior confiable genera una volatilidad extrema para el spread corto (-2.5) y el ML (-130)."
       }
     ],
     "descartados": [],
     "estadoAnalisis": "completo",
-    "parteMedicoHora": "17:30 VET",
+    "parteMedicoHora": "19:30 VET",
     "bajasSnapshot": {
-      "nba-401910226": [
-        {
-          "equipo": "Charlotte Hornets",
-          "nombre": "Grant Williams",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Charlotte Hornets",
-          "nombre": "Kon Knueppel",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Charlotte Hornets",
-          "nombre": "Coby White",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "San Antonio Spurs",
-          "nombre": "Jayden Quaintance",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "San Antonio Spurs",
-          "nombre": "Keldon Johnson",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "San Antonio Spurs",
-          "nombre": "Maliq Brown",
-          "estado": "Day-To-Day",
-          "estrella": false
-        },
-        {
-          "equipo": "San Antonio Spurs",
-          "nombre": "De'Aaron Fox",
-          "estado": "Out",
-          "estrella": false
-        }
-      ],
-      "nba-401910227": [
-        {
-          "equipo": "Atlanta Hawks",
-          "nombre": "Mouhamed Gueye",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Atlanta Hawks",
-          "nombre": "Aaron Wiggins",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Atlanta Hawks",
-          "nombre": "Jalen Johnson",
-          "estado": "Out",
-          "estrella": true
-        },
-        {
-          "equipo": "Atlanta Hawks",
-          "nombre": "Asa Newell",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Atlanta Hawks",
-          "nombre": "Henri Veesaar",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Milwaukee Bucks",
-          "nombre": "Ryan Rollins",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Milwaukee Bucks",
-          "nombre": "Kyle Kuzma",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Milwaukee Bucks",
-          "nombre": "Jaime Jaquez Jr.",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Milwaukee Bucks",
-          "nombre": "Myles Turner",
-          "estado": "Out",
-          "estrella": false
-        }
-      ],
-      "nba-401910228": [
-        {
-          "equipo": "Cleveland Cavaliers",
-          "nombre": "Jaylon Tyson",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Cleveland Cavaliers",
-          "nombre": "Nae'Qwan Tomlin",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "LA Clippers",
-          "nombre": "Baba Miller",
-          "estado": "Day-To-Day",
-          "estrella": false
-        },
-        {
-          "equipo": "LA Clippers",
-          "nombre": "Keaton Wagler",
-          "estado": "Day-To-Day",
-          "estrella": false
-        },
-        {
-          "equipo": "LA Clippers",
-          "nombre": "Darius Garland",
-          "estado": "Out",
-          "estrella": true
-        },
-        {
-          "equipo": "LA Clippers",
-          "nombre": "Bradley Beal",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "LA Clippers",
-          "nombre": "Jordan Miller",
-          "estado": "Out",
-          "estrella": false
-        }
-      ],
-      "nba-401910229": [
-        {
-          "equipo": "Indiana Pacers",
-          "nombre": "T.J. McConnell",
-          "estado": "Day-To-Day",
-          "estrella": false
-        },
-        {
-          "equipo": "Indiana Pacers",
-          "nombre": "Tyrese Haliburton",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Indiana Pacers",
-          "nombre": "Quenton Jackson",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Indiana Pacers",
-          "nombre": "Ben Sheppard",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Orlando Magic",
-          "nombre": "Franz Wagner",
-          "estado": "Out",
-          "estrella": true
-        },
-        {
-          "equipo": "Orlando Magic",
-          "nombre": "Noah Penda",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Orlando Magic",
-          "nombre": "Jonathan Isaac",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Orlando Magic",
-          "nombre": "Paolo Banchero",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Orlando Magic",
-          "nombre": "Goga Bitadze",
-          "estado": "Out",
-          "estrella": false
-        }
-      ],
-      "nba-401910230": [
-        {
-          "equipo": "Minnesota Timberwolves",
-          "nombre": "Jaylen Clark",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Minnesota Timberwolves",
-          "nombre": "Bones Hyland",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Minnesota Timberwolves",
-          "nombre": "Jonathan Kuminga",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Minnesota Timberwolves",
-          "nombre": "Joan Beringer",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Minnesota Timberwolves",
-          "nombre": "Terrence Shannon Jr.",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Denver Nuggets",
-          "nombre": "Rui Hachimura",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Denver Nuggets",
-          "nombre": "Derrick Jones Jr.",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Denver Nuggets",
-          "nombre": "Trevon Brazile",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Denver Nuggets",
-          "nombre": "Spencer Jones",
-          "estado": "Out",
-          "estrella": false
-        }
-      ],
-      "nba-401910231": [
-        {
-          "equipo": "Sacramento Kings",
-          "nombre": "De'Andre Hunter",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Sacramento Kings",
-          "nombre": "Leaky Black",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Sacramento Kings",
-          "nombre": "Gabe Vincent",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Sacramento Kings",
-          "nombre": "Ben Simmons",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Brooklyn Nets",
-          "nombre": "Nolan Traore",
-          "estado": "Out",
-          "estrella": false
-        }
-      ],
       "nba-401910232": [
         {
           "equipo": "New Orleans Pelicans",
@@ -976,7 +593,7 @@
         {
           "equipo": "Los Angeles Lakers",
           "nombre": "Walker Kessler",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": false
         },
         {
@@ -1082,7 +699,9 @@
       "nba-401910226",
       "nba-401910227",
       "nba-401910228",
-      "nba-401910231"
+      "nba-401910231",
+      "nba-401910232",
+      "nba-401910233"
     ],
     "enEsperaParteMedico": [
       {
@@ -1094,7 +713,7 @@
     ]
   },
   "parleySonador": {
-    "cintillo": "COMBINADO MULTI-DEPORTE",
+    "cintillo": "FÚTBOL",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
     "selecciones": [
@@ -1143,54 +762,6 @@
         },
         "mercado": "1X Al Kholood (Cuota 1.36)",
         "probabilidad": 75
-      },
-      {
-        "partidoId": "nba-401910227",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Hawks",
-          "corto": "ATL",
-          "color": "#C8102E",
-          "secundario": "#FDB927",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-          "record": "19-13"
-        },
-        "visitante": {
-          "nombre": "Bucks",
-          "corto": "MIL",
-          "color": "#00471B",
-          "secundario": "#EEE1C6",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-          "record": "5-29"
-        },
-        "mercado": "Under 229.5 pts",
-        "probabilidad": 62,
-        "tanda": "2:31 PM VET"
-      },
-      {
-        "partidoId": "nba-401910228",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Cavaliers",
-          "corto": "CLE",
-          "color": "#860038",
-          "secundario": "#BC945C",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-          "record": "15-18"
-        },
-        "visitante": {
-          "nombre": "Clippers",
-          "corto": "LAC",
-          "color": "#12173F",
-          "secundario": "#C8102E",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-          "record": "6-26"
-        },
-        "mercado": "Over 229.5 pts",
-        "probabilidad": 60,
-        "tanda": "2:31 PM VET"
       }
     ]
   },
