@@ -1462,8 +1462,10 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
       const mNoOdds = mRaw.replace(/\([+-]\d{3,4}\)/g, '')
       const isTot = /\b(over|under|m[aá]s\s+de|menos\s+de)\s*\d/i.test(mRaw)
       const isPureMl = /\b(ml|moneyline|a\s+ganar|gana)\b/i.test(mNoOdds) && !/\bspread\b/i.test(mNoOdds)
-      const hasSpreadNum = /([+-]\d+(?:\.\d+)?)/.test(mNoOdds)
-      if (!isTot && !isPureMl && (hasSpreadNum || /\bspread\b/i.test(mNoOdds))) {
+      const numMatch = mNoOdds.match(/([+-]\d+(?:\.\d+)?)/)
+      const hasSmallSpreadNum = numMatch ? Math.abs(Number(numMatch[1])) < 60 : false
+      const hasSpreadNum = Boolean(numMatch)
+      if (!isTot && (hasSmallSpreadNum || (!isPureMl && (hasSpreadNum || /\bspread\b/i.test(mNoOdds))))) {
         console.warn(`   [GUARDRAIL:${ticketLabel}:VETO-SPREAD-NBA] Rechazado ${s.partidoId} (${s.mercado}): Spread prohibido en boletos principales NBA.`)
         return false
       }
@@ -2068,7 +2070,6 @@ async function run() {
     const freshSnap = buildBajasSnapshot(compactMatches)
     const cambios = {}
     const alertasResumen = []
-    const starFlippedIds = new Set()
 
     for (const [pid, currList] of Object.entries(freshSnap)) {
       const prevList = prevSnap[pid]
@@ -2083,7 +2084,6 @@ async function run() {
           const entry = prevList.find((x) => `${x.equipo}::${x.nombre}`.toLowerCase() === k)
           const nombre = entry?.nombre || k
           const tag = entry?.estrella ? '[FIGURA CLAVE] ' : ''
-          if (entry?.estrella) starFlippedIds.add(pid)
           diffs.push(`${tag}${nombre}: ${prevEstado || 'Disponible'} → ${currEstado}`)
         }
       }
@@ -2191,6 +2191,10 @@ Devuelve exactamente:
       cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
       nba: finalWatchedNba,
       calibracion,
+    }
+    if (nowConfirmed.length > 0) {
+      historial = registrarBoletosJornada(historial, watched)
+      await saveHistorial(historial)
     }
     await fs.writeFile(OUTPUT_PATH, JSON.stringify(watched, null, 2) + '\n', 'utf8')
     console.log(
