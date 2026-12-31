@@ -602,10 +602,9 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - Rotación por competición: en copas ("copa") o <=3 días de descanso / doble torneo UEFA, asume equipo mixto y baja probabilidad o márcalo como "trampa".
    - Sé duro con las probabilidades (ej. 58–74%, sin inflar).
    - Marca en "trampa" partidos con paridad engañosa, copa de alto ruido o bajas ofensivas críticas. Cualquier partido con "trampaForzada" está BLOQUEADO.
-4. Regla híbrida de no repetición:
-   - Con 7+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
-   - Con 5–6 partidos limpios: "combinada1" NO repite partidos de "dobleSegura"; "combinada2" tampoco repite de "dobleSegura".
-   - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura"; "combinada2" NUNCA repite de "dobleSegura".
+4. Regla estricta de no repetición:
+   - NUNCA repitas ningún "partidoId" entre "dobleSegura" (Principal), "combinada1" (Conservadora) y "combinada2" (Agresiva).
+   - Si solo hay 1–2 partidos limpios, colócalos únicamente en "dobleSegura" y deja "combinada1"/"combinada2" vacías ([]).
 5. No inventes datos ni mezcles estadísticas de otros partidos. Respeta "leccionesPrevias" si viene incluido.
 `.trim()
 
@@ -646,10 +645,9 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - Tope ±4.5 pts en líneas alternativas de totales respecto al "overUnder" oficial.
    - Penaliza equipos en B2B (especialmente visitantes) o 3+ juegos en 4 días. Revisa SIEMPRE "estrellasEstado": si la figura #1 de un equipo está OUT, NO lo pongas a ganar en Doble Segura/Combinada 1; si está GTD/Questionable, evítalo o márcalo en "trampa".
    - Marca en "trampa" partidos con doble B2B, bajas múltiples en ambos lados o paridad ruidosa. Cualquier partido con "trampaForzada" está BLOQUEADO.
-5. Regla híbrida de no repetición:
-   - Con 7+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
-   - Con 5–6 partidos limpios: "combinada1" NO repite partidos de "dobleSegura"; "combinada2" tampoco repite de "dobleSegura".
-   - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura"; "combinada2" NUNCA repite de "dobleSegura".
+5. Regla estricta de no repetición:
+   - NUNCA repitas ningún "partidoId" entre "dobleSegura" (Principal), "combinada1" (Conservadora) y "combinada2" (Agresiva).
+   - Si solo hay 1–2 partidos limpios (ej. ventana T-60), colócalos únicamente en "dobleSegura" y deja "combinada1"/"combinada2" vacías ([]).
 6. No inventes datos ni mezcles estadísticas de otros partidos. Respeta "leccionesPrevias" si viene incluido.
 `.trim()
 
@@ -1556,10 +1554,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     )
     const dobleIds = new Set(dobleSegura.selecciones.map((s) => s.partidoId))
 
-    const comb1Overlap =
-      cleanCount >= 5
-        ? { forbiddenIds: dobleIds }
-        : { sharedFromDobleIds: dobleIds, maxShared: 1, sharedUsed: 0 }
+    const comb1Overlap = { forbiddenIds: dobleIds }
 
     const combinada1 = sanitizeTicket(
       rawSport?.combinada1,
@@ -1572,8 +1567,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     )
     const comb1Ids = new Set(combinada1.selecciones.map((s) => s.partidoId))
 
-    const comb2Forbidden =
-      cleanCount >= 7 ? new Set([...dobleIds, ...comb1Ids]) : dobleIds
+    const comb2Forbidden = new Set([...dobleIds, ...comb1Ids])
 
     const combinada2 = sanitizeTicket(
       rawSport?.combinada2,
