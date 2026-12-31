@@ -174,35 +174,8 @@
         "subtitulo": "Apuesta principal respaldada por el diferencial de temporada.",
         "unidades": 0.5,
         "unidadesUnSoloDeporte": 1,
-        "probConjunta": 68,
-        "selecciones": [
-          {
-            "partidoId": "nba-401910231",
-            "liga": "NBA",
-            "local": {
-              "nombre": "Kings",
-              "corto": "SAC",
-              "color": "#5A2D81",
-              "secundario": "#6A7A82",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
-              "record": "4-27"
-            },
-            "visitante": {
-              "nombre": "Nets",
-              "corto": "BKN",
-              "color": "#000000",
-              "secundario": "#FFFFFF",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-              "record": "12-21"
-            },
-            "mercado": "Brooklyn Nets ML",
-            "probabilidad": 68,
-            "nota": "Brooklyn cuenta con Julius Randle disponible (22.6 PPG) y un ataque que promedia 110.1 puntos, midiéndose ante un Sacramento que acumula cinco derrotas consecutivas y una pésima defensa local (2-16 en casa).",
-            "riesgo": "La fragilidad defensiva de los Nets (114.6 puntos en contra) podría permitir que Darius Acuff Jr. mantenga a los Kings en juego durante largos tramos.",
-            "edge": "El ML directo elimina el riesgo del spread corto de 5.5 puntos en un partido donde la diferencia de talento es notable.",
-            "tanda": "5:30 PM VET"
-          }
-        ]
+        "probConjunta": 0,
+        "selecciones": []
       },
       "combinada2": {
         "titulo": "Combinada 2 · Mejor Pago",
