@@ -1493,6 +1493,16 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
       console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): BTTS prohibido en Doble Segura.`)
       return false
     }
+    // Candado de claridad: nunca permitir ML / 1H ML / Moneyline / DNB / Gana sin nombre de equipo
+    const bareMarketCheck = String(s.mercado || '')
+      .replace(/\([^)]*\)/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (/^(?:(?:1h|2h|1q|1ra\s+mitad|primera\s+mitad)\s+)?(?:ml|moneyline|dnb|gana|a\s+ganar|victoria)$/i.test(bareMarketCheck)) {
+      console.warn(`   [GUARDRAIL:${ticketLabel}:SIN-EQUIPO] Rechazado ${s.partidoId} (${s.mercado}): falta el nombre del equipo en el mercado.`)
+      recordDiscardReason(s.partidoId, 'Descartado por control de calidad: la selección omitió el nombre del equipo.')
+      return false
+    }
     usedIds.add(s.partidoId)
     return true
   }
