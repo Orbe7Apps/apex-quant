@@ -69,7 +69,7 @@ function getVenezuelaClock() {
   const parts = Object.fromEntries(formatter.formatToParts(now).map((p) => [p.type, p.value]))
   const hora = Number(parts.hour)
   let ciclo = 'Estudio inicial y auditoría (7:00 AM VET)'
-  if (hora >= 15 && hora < 21) ciclo = 'Parte médico vespertino NBA (7:00 PM VET)'
+  if (hora >= 15 && hora < 21) ciclo = 'Parte médico vespertino NBA (7:30 PM VET)'
   else if (hora === 21) ciclo = 'Parte médico tardío NBA · Costa Oeste (9:30 PM VET)'
   else if (hora === 22) ciclo = 'Vigilante rápido de bajas NBA (10:30 PM VET)'
   else if (hora >= 23 || hora < 5) ciclo = 'Auditoría post-jornada y calibración (3:00 AM VET)'
@@ -1599,7 +1599,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
   const nbaTickets = sanitizeSportTickets(
     'nba',
     analysis.nba,
-    'Sin equipos en ajuste por traspasos · Revisar parte 7:00 PM VET',
+    'Sin equipos en ajuste por traspasos · Revisar parte 7:30 PM VET',
     'Protección 1ra Mitad y ritmo controlado',
     'Valor en splits y descanso',
     0.75,
@@ -2301,14 +2301,14 @@ Devuelve exactamente:
   let nbaMensajePendiente = null
   const notasDiagnostico = []
 
-  // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 7:00 PM VET)
+  // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 7:30 PM VET)
   let futbolPromise = null
   const isNbaOnlyWindow = isNbaEveningWindow || isNbaLateWindow
   if (isNbaOnlyWindow && previousData?.futbol) {
     console.log(
       isNbaLateWindow
         ? '⚽ [FÚTBOL] Tanda tardía NBA (9:30 PM VET): se conserva el análisis matutino de Fútbol sin cambios.'
-        : '⚽ [FÚTBOL] Ventana vespertina NBA (7:00 PM VET): se conserva el análisis matutino de Fútbol sin cambios.',
+        : '⚽ [FÚTBOL] Ventana vespertina NBA (7:30 PM VET): se conserva el análisis matutino de Fútbol sin cambios.',
     )
     futbolParsed = previousData.futbol
   } else if (futbolMatches.length > 0) {
@@ -2367,13 +2367,13 @@ Devuelve exactamente:
 
   // Motor independiente 2: NBA
   // - Mañana (< 3:00 PM VET): solo juegos tempranos (< 6:00 PM VET).
-  // - 7:00 PM VET: solo juegos antes de las 10:00 PM VET (difiere Costa Oeste a las 9:30 PM VET).
+  // - 7:30 PM VET: solo juegos antes de las 10:00 PM VET (difiere Costa Oeste a las 9:30 PM VET).
   // - 9:30 PM VET: analiza juegos tardíos (>= 10:00 PM VET) y los fusiona con los previos.
   let nbaPromise = null
   if (isBeforeEveningWindow && nbaMatches.length > 0 && earlyNbaMatches.length === 0) {
-    console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 7:00 PM VET (evita ruido).')
+    console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 7:30 PM VET (evita ruido).')
     nbaEstadoAnalisis = 'pendiente-6pm'
-    nbaMensajePendiente = 'Análisis NBA programado para las 7:00 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
+    nbaMensajePendiente = 'Análisis NBA programado para las 7:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
     nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   } else if (isNbaEveningWindow && nbaMatches.length > 0 && regularNbaMatches.length === 0) {
     console.log('🏀 [NBA] Todos los juegos NBA son >= 10:00 PM VET (Costa Oeste): diferidos al ciclo de las 9:30 PM VET.')
@@ -2394,7 +2394,7 @@ Devuelve exactamente:
   } else if (nbaToAnalyze.length > 0) {
     if (isBeforeEveningWindow && eveningNbaCount > 0) {
       nbaEstadoAnalisis = 'parcial-temprano'
-      nbaMensajePendiente = `Mostrando solo juegos NBA antes de las 6:00 PM VET. Los ${eveningNbaCount} nocturnos se analizan a las 7:00 PM VET.`
+      nbaMensajePendiente = `Mostrando solo juegos NBA antes de las 6:00 PM VET. Los ${eveningNbaCount} nocturnos se analizan a las 7:30 PM VET.`
     } else if (isNbaEveningWindow && lateNbaCount > 0) {
       nbaEstadoAnalisis = 'parcial-tardio'
       nbaMensajePendiente = `Mostrando juegos NBA antes de las 10:00 PM VET. Los ${lateNbaCount} de la Costa Oeste (≥ 10:00 PM VET) se analizan a las 9:30 PM VET.`
@@ -2511,7 +2511,7 @@ Devuelve exactamente:
 
   const finalFutbol = isNbaOnlyWindow && previousData?.futbol ? previousData.futbol : sanitized.futbol
 
-  const currentNbaTanda = isNbaLateWindow ? '9:30 PM VET · Costa Oeste' : '7:00 PM VET'
+  const currentNbaTanda = isNbaLateWindow ? '9:30 PM VET · Costa Oeste' : '7:30 PM VET'
   const tagTicketTanda = (ticket, fallbackTanda) => {
     if (!ticket?.selecciones?.length) return ticket
     return {
@@ -2526,7 +2526,7 @@ Devuelve exactamente:
     const merged = []
     const seen = new Set()
     for (const sel of [
-      ...prevTicket.selecciones.map((s) => (s?.tanda ? s : { ...s, tanda: '7:00 PM VET' })),
+      ...prevTicket.selecciones.map((s) => (s?.tanda ? s : { ...s, tanda: '7:30 PM VET' })),
       ...(taggedNext?.selecciones || []),
     ]) {
       const key = `${sel.partidoId || ''}::${String(sel.mercado || '').toLowerCase().trim()}`

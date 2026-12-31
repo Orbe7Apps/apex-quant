@@ -164,7 +164,7 @@
             "nota": "Boston llega en racha de 12 victorias y con 2 días de descanso, enfrentando a unos Bulls en segundo juego de B2B y permitiendo 118.5 puntos por encuentro. Los Celtics promedian un diferencial defensivo élite limitando rivales a 104.4 puntos, ideal para asegurar la primera mitad antes de posibles rotaciones.",
             "riesgo": "Desgaste acumulado de Chicago en su B2B y posible relajación en la segunda mitad si Boston saca ventaja temprana amplia.",
             "edge": "El mercado completo tiene un spread de -12.5 muy elevado para un visitante, por lo que la primera mitad mitiga el riesgo de garbage time en el 4Q.",
-            "tanda": "7:00 PM VET"
+            "tanda": "7:30 PM VET"
           },
           {
             "partidoId": "nba-401910220",
@@ -190,7 +190,7 @@
             "nota": "Detroit concede apenas 107.9 puntos por juego y enfrenta a unos Pelicans con ausencias sensibles (Saddiq Bey) y un bajo 33% en triples en sus últimos compromisos. New Orleans viene mostrando una ofensiva ineficiente con racha de 8 derrotas consecutivas.",
             "riesgo": "Variabilidad en la eficiencia de tiro de tres puntos de los Pistons y posibles faltas tardías que alarguen el marcador.",
             "edge": "La proyección combinada de puntos defensivos y ofensivos de ambos equipos se alinea correctamente por debajo de la línea establecida de 217.5 puntos.",
-            "tanda": "7:00 PM VET"
+            "tanda": "7:30 PM VET"
           },
           {
             "partidoId": "nba-401910224",
@@ -251,7 +251,7 @@
             "nota": "Boston domina ambos costados de la cancha y aprovecha el cansancio de Chicago en B2B para imponer condiciones desde el salto inicial.",
             "riesgo": "Ajustes tácticos de los Bulls en el inicio del segundo cuarto buscando reducir la desventaja.",
             "edge": "Evita el hándicap completo de -12.5 aprovechando la superioridad neta de los Celtics en los primeros dos cuartos.",
-            "tanda": "7:00 PM VET"
+            "tanda": "7:30 PM VET"
           },
           {
             "partidoId": "nba-401910224",
@@ -340,7 +340,7 @@
           },
           "mercado": "Over 217.5 (-113)",
           "probabilidad": 60,
-          "tanda": "7:00 PM VET"
+          "tanda": "7:30 PM VET"
         },
         {
           "partidoId": "nba-401910222",
@@ -364,7 +364,7 @@
           },
           "mercado": "Under 225.5 (-110)",
           "probabilidad": 58,
-          "tanda": "7:00 PM VET"
+          "tanda": "7:30 PM VET"
         }
       ]
     },
@@ -509,7 +509,7 @@
           },
           "mercado": "Over 217.5 (-113)",
           "probabilidad": 60,
-          "tanda": "7:00 PM VET"
+          "tanda": "7:30 PM VET"
         },
         {
           "partidoId": "nba-401910222",
@@ -533,7 +533,7 @@
           },
           "mercado": "Under 225.5 (-110)",
           "probabilidad": 58,
-          "tanda": "7:00 PM VET"
+          "tanda": "7:30 PM VET"
         }
       ],
       "cintillo": "COMBINADO MULTI-DEPORTE"

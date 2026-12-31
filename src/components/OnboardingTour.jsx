@@ -89,7 +89,7 @@ const TOUR_STEPS = [
     tab: 'nba',
     matchTab: null,
     title: 'Boletos · NBA',
-    desc: 'Dos tandas reales: 7:00 PM (tempranos) y 9:30 PM VET (Costa Oeste).',
+    desc: 'Dos tandas reales: 7:30 PM (tempranos) y 9:30 PM VET (Costa Oeste).',
   },
   {
     id: 'sonador',
@@ -128,7 +128,7 @@ const TOUR_STEPS = [
     matchTab: null,
     title: 'Agenda VET',
     desc: 'Cinco ciclos automáticos con vigilante de bajas NBA a las 10:30 PM.',
-    pills: ['7:30', '19:00', '21:30', '22:30', '03:00'],
+    pills: ['7:30', '19:30', '21:30', '22:30', '03:00'],
   },
   {
     id: 'siglas',

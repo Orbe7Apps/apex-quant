@@ -297,7 +297,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
             Jornada NBA pendiente
           </h3>
           <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-amber-100/85">
-            {data.mensajePendiente || 'Análisis programado para las 7:00 PM VET.'}
+            {data.mensajePendiente || 'Análisis programado para las 7:30 PM VET.'}
           </p>
         </section>
       )}
@@ -306,7 +306,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
         <div className="flex items-center gap-2.5 rounded-2xl border border-amber-400/25 bg-amber-500/[0.07] px-3.5 py-2.5 text-[11.5px] text-amber-100/90 backdrop-blur-xl">
           <Clock className="h-4 w-4 shrink-0 text-amber-300" />
           <p className="min-w-0 leading-snug">
-            {data.mensajePendiente || 'Solo juegos NBA antes de las 7:00 PM VET.'}
+            {data.mensajePendiente || 'Solo juegos NBA antes de las 7:30 PM VET.'}
           </p>
         </div>
       )}
@@ -350,7 +350,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
 
           const tandaOrder = (label) => {
             const s = String(label || '').toLowerCase()
-            if (s.includes('6:30') || s.includes('7:00') || s.includes('principal') || s.includes('tempran')) return 1
+            if (s.includes('6:30') || s.includes('7:00') || s.includes('7:30') || s.includes('principal') || s.includes('tempran')) return 1
             if (s.includes('9:30') || s.includes('costa oeste') || s.includes('tard')) return 2
             if (s.includes('10:30') || s.includes('vigilante')) return 3
             return 4
