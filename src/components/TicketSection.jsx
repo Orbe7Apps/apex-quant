@@ -400,12 +400,14 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
             return (
               <div key={tandaLabel} className={tIdx > 0 ? 'space-y-3.5 pt-2' : 'space-y-3.5'}>
                 <div className="flex items-center gap-2.5 px-0.5">
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[10.5px] font-bold uppercase leading-none tracking-[0.1em] text-slate-200 backdrop-blur-md">
+                  <span className="inline-flex h-[26px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] px-2.5 text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-slate-200 backdrop-blur-md">
                     <Clock className="h-3 w-3 shrink-0 text-[#7DD3FC]" />
-                    <span>Corrida {tandaLabel}</span>
+                    <span className="inline-block translate-y-[0.5px]">
+                      {String(tandaLabel).replace(/\s*VET/gi, '').trim()}
+                    </span>
                   </span>
-                  <div className="h-px min-w-0 flex-1 bg-white/[0.08]" />
-                  <span className="shrink-0 font-mono-num text-[10.5px] font-semibold text-slate-400">
+                  <div className="h-px min-w-[16px] flex-1 bg-white/[0.08]" />
+                  <span className="inline-flex shrink-0 items-center font-mono-num text-[10.5px] font-semibold leading-none text-slate-400">
                     {groupPicks} {groupPicks === 1 ? 'jugada' : 'jugadas'}
                   </span>
                 </div>
@@ -436,12 +438,12 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
           <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-2">
               <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${BLOCK_STYLES.trampa.dot}`} />
-              <h3 className="flex min-w-0 items-center gap-1.5 truncate text-[13px] font-bold tracking-tight text-rose-100 sm:text-base">
+              <h3 className="flex min-w-0 items-center gap-1.5 truncate text-[13px] font-bold leading-none tracking-tight text-rose-100 sm:text-base">
                 <ShieldAlert className="h-4 w-4 shrink-0 text-rose-400" />
-                No Tocar · Trampa
+                <span className="truncate">No Tocar · Trampa</span>
               </h3>
             </div>
-            <span className="shrink-0 whitespace-nowrap rounded-full border border-rose-400/25 bg-rose-500/12 px-2.5 py-1 font-mono-num text-[10.5px] font-semibold text-rose-200">
+            <span className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-rose-400/25 bg-rose-500/12 px-2.5 py-1 font-mono-num text-[10.5px] font-semibold leading-none text-rose-200">
               0.00 U
             </span>
           </div>
