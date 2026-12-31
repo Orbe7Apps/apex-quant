@@ -4,8 +4,10 @@ on:
   schedule:
     # 3:00 AM VET (07:00 UTC) - Solo auditoría post-jornada y calibración
     - cron: '0 7 * * *'
-    # 7:30 AM VET (11:30 UTC) - Estudio inicial Fútbol (+ NBA temprana)
+    # 7:30 AM VET (11:30 UTC) - Estudio inicial Fútbol
     - cron: '30 11 * * *'
+    # 12:00 PM - 6:30 PM VET (16:00-22:30 UTC, c/30 min) - Vigilante T-60 min para NBA de tarde
+    - cron: '0,30 16-22 * * *'
     # 7:30 PM VET (23:30 UTC) - Parte médico oficial NBA (juegos < 10:00 PM VET)
     - cron: '30 23 * * *'
     # 9:30 PM VET (01:30 UTC) - Parte médico tardío NBA (Costa Oeste >= 10:00 PM VET)
@@ -46,6 +48,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          NBA_T60_CHECK: ${{ github.event.schedule == '0,30 16-22 * * *' && '1' || '' }}
         run: node scripts/actualizar_jornada.mjs
 
       - name: Guardar cambios en public/data/

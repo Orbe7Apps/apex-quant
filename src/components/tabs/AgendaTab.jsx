@@ -11,6 +11,14 @@ const SCHEDULE = [
     color: 'border-[#00C8FF]/45 text-[#00C8FF]',
   },
   {
+    horaVet: '12:00 – 6:30 PM',
+    utc: '16:00–22:30 UTC',
+    cron: '0,30 16-22 * * *',
+    titulo: 'Vigilante T-60 · NBA de Tarde',
+    desc: 'Revisa cada 30 min y solo activa el análisis cuando un juego NBA de tarde está a 10–95 min de empezar (con parte médico oficial).',
+    color: 'border-emerald-400/45 text-emerald-400',
+  },
+  {
     horaVet: '7:30 PM VET',
     utc: '23:30 UTC',
     cron: '30 23 * * *',

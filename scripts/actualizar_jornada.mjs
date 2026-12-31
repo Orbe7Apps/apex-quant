@@ -2080,9 +2080,10 @@ async function run() {
 
   const sameDayAsPrevious = previousData?.jornada === clock.fecha
   const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 21
-  const isNbaLateWindow = sameDayAsPrevious && clock.horaNum === 21
-  const isInjuryWatchWindow = sameDayAsPrevious && clock.horaNum === 22
-  const isBeforeEveningWindow = clock.horaNum >= 6 && clock.horaNum < 15
+  const isNbaT60Check = process.env.NBA_T60_CHECK === '1' && sameDayAsPrevious
+  const isNbaLateWindow = !isNbaT60Check && sameDayAsPrevious && clock.horaNum === 21
+  const isInjuryWatchWindow = !isNbaT60Check && sameDayAsPrevious && clock.horaNum === 22
+  const isBeforeEveningWindow = !isNbaT60Check && clock.horaNum >= 6 && clock.horaNum < 15
 
   const buildBajasSnapshot = (matches) => {
     const snap = {}
@@ -2280,19 +2281,49 @@ Devuelve exactamente:
 
   const futbolMatches = compactMatches.filter((m) => m.deporte === 'futbol' && m.region === 'europa')
   const intlMatches = compactMatches.filter((m) => m.deporte === 'futbol' && (m.region === 'arabe' || m.region === 'america'))
+  const prevAnalyzedIds = new Set([
+    ...(previousData?.nba?.analyzedIds || []),
+    ...(previousData?.nba?.dobleSegura?.selecciones || []).map((x) => x.partidoId),
+    ...(previousData?.nba?.combinada1?.selecciones || []).map((x) => x.partidoId),
+    ...(previousData?.nba?.combinada2?.selecciones || []).map((x) => x.partidoId),
+    ...(previousData?.nba?.trampa || []).map((x) => x.partidoId),
+    ...(previousData?.nba?.enEsperaParteMedico || []).map((x) => x.partidoId),
+    ...(previousData?.nba?.descartados || []).map((x) => x.partidoId),
+  ].filter(Boolean))
+  const nowMsT60 = Date.now()
+  const carteleraHoraMap = new Map(cartelera.map((c) => [c.id, c.horaUtc]))
   const nbaMatches = compactMatches.filter((m) => m.deporte === 'nba')
   const earlyNbaMatches = nbaMatches.filter((m) => m.esTempranoNba)
-  const regularNbaMatches = nbaMatches.filter((m) => !m.esTardioNba)
-  const lateNbaMatches = nbaMatches.filter((m) => m.esTardioNba)
+  const regularNbaMatches = nbaMatches.filter((m) => !m.esTardioNba && !prevAnalyzedIds.has(m.id))
+  const lateNbaMatches = nbaMatches.filter((m) => m.esTardioNba && !prevAnalyzedIds.has(m.id))
+  const dueT60NbaMatches = isNbaT60Check
+    ? nbaMatches.filter((m) => {
+        if (prevAnalyzedIds.has(m.id)) return false
+        const utcStr = m.horaUtc || carteleraHoraMap.get(m.id)
+        const ts = utcStr ? Date.parse(utcStr) : NaN
+        if (!Number.isFinite(ts)) return false
+        const diffMin = (ts - nowMsT60) / 60000
+        return diffMin >= 10 && diffMin <= 95
+      })
+    : []
+  if (isNbaT60Check && dueT60NbaMatches.length === 0) {
+    console.log('⏱️ [T-60 NBA] Ningún juego NBA pendiente en ventana (10–95 min antes del salto inicial). Salida rápida sin gastar Gemini ni Odds API.')
+    return
+  }
+  if (isNbaT60Check) {
+    console.log(`🎯 [T-60 NBA] ${dueT60NbaMatches.length} juego(s) NBA entrando en ventana previa (10–95 min): ${dueT60NbaMatches.map((m) => m.local?.nombre + ' vs ' + m.visitante?.nombre).join(', ')}`)
+  }
   const eveningNbaCount = nbaMatches.length - earlyNbaMatches.length
   const lateNbaCount = lateNbaMatches.length
-  const nbaToAnalyze = isBeforeEveningWindow
-    ? earlyNbaMatches
-    : isNbaLateWindow
-      ? lateNbaMatches
-      : isNbaEveningWindow
-        ? regularNbaMatches
-        : nbaMatches
+  const nbaToAnalyze = isNbaT60Check
+    ? dueT60NbaMatches
+    : isBeforeEveningWindow
+      ? []
+      : isNbaLateWindow
+        ? lateNbaMatches
+        : isNbaEveningWindow
+          ? regularNbaMatches
+          : nbaMatches
 
   let futbolParsed = null
   let nbaParsed = null
@@ -2304,7 +2335,7 @@ Devuelve exactamente:
 
   // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 7:30 PM VET)
   let futbolPromise = null
-  const isNbaOnlyWindow = isNbaEveningWindow || isNbaLateWindow
+  const isNbaOnlyWindow = isNbaEveningWindow || isNbaLateWindow || isNbaT60Check
   if (isNbaOnlyWindow && previousData?.futbol) {
     console.log(
       isNbaLateWindow
@@ -2371,10 +2402,12 @@ Devuelve exactamente:
   // - 7:30 PM VET: solo juegos antes de las 10:00 PM VET (difiere Costa Oeste a las 9:30 PM VET).
   // - 9:30 PM VET: analiza juegos tardíos (>= 10:00 PM VET) y los fusiona con los previos.
   let nbaPromise = null
-  if (isBeforeEveningWindow && nbaMatches.length > 0 && earlyNbaMatches.length === 0) {
-    console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 7:30 PM VET (evita ruido).')
+  if (isBeforeEveningWindow && nbaMatches.length > 0) {
+    console.log(`🏀 [NBA] Mañana: ${nbaMatches.length} juego(s) diferidos a su ventana de parte médico oficial (~30–60 min antes en juegos de tarde; 7:30 PM y 9:30 PM VET nocturnos).`) 
     nbaEstadoAnalisis = 'pendiente-6pm'
-    nbaMensajePendiente = 'Análisis NBA programado para las 7:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
+    nbaMensajePendiente = earlyNbaMatches.length > 0
+      ? `${earlyNbaMatches.length} juego(s) NBA de tarde se analizan automáticamente ~30–60 min antes del salto inicial · Nocturnos a las 7:30 PM VET · Costa Oeste a las 9:30 PM VET.`
+      : 'Análisis NBA programado para las 7:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
     nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   } else if (isNbaEveningWindow && nbaMatches.length > 0 && regularNbaMatches.length === 0) {
     console.log('🏀 [NBA] Todos los juegos NBA son >= 10:00 PM VET (Costa Oeste): diferidos al ciclo de las 9:30 PM VET.')
@@ -2512,7 +2545,15 @@ Devuelve exactamente:
 
   const finalFutbol = isNbaOnlyWindow && previousData?.futbol ? previousData.futbol : sanitized.futbol
 
-  const currentNbaTanda = isNbaLateWindow ? '9:30 PM VET · Costa Oeste' : '7:30 PM VET'
+  const formatVetTanda = () => {
+    try {
+      return new Date().toLocaleTimeString('en-US', { timeZone: 'America/Caracas', hour: 'numeric', minute: '2-digit', hour12: true }) + ' VET'
+    } catch {
+      return 'Tarde VET'
+    }
+  }
+  const shouldMergeNba = isNbaLateWindow || isNbaT60Check
+  const currentNbaTanda = isNbaT60Check ? formatVetTanda() : isNbaLateWindow ? '9:30 PM VET · Costa Oeste' : '7:30 PM VET'
   const tagTicketTanda = (ticket, fallbackTanda) => {
     if (!ticket?.selecciones?.length) return ticket
     return {
@@ -2523,7 +2564,7 @@ Devuelve exactamente:
 
   const mergeTicketSels = (prevTicket, nextTicket) => {
     const taggedNext = tagTicketTanda(nextTicket, currentNbaTanda)
-    if (!isNbaLateWindow || !prevTicket?.selecciones?.length) return taggedNext
+    if (!shouldMergeNba || !prevTicket?.selecciones?.length) return taggedNext
     const merged = []
     const seen = new Set()
     for (const sel of [
@@ -2542,7 +2583,7 @@ Devuelve exactamente:
   }
 
   const mergeNbaLate = (prevNba, nextNba) => {
-    if (!isNbaLateWindow || !prevNba) {
+    if (!shouldMergeNba || !prevNba) {
       return {
         ...nextNba,
         dobleSegura: tagTicketTanda(nextNba.dobleSegura, currentNbaTanda),
@@ -2573,10 +2614,10 @@ Devuelve exactamente:
       const dep = String(s?.deporte || '').toLowerCase()
       return pid.startsWith('futbol-') || dep.includes('fút') || dep.includes('fut')
     }
-    const keptPrev = isNbaLateWindow
+    const keptPrev = shouldMergeNba
       ? prevTicket.selecciones
       : prevTicket.selecciones.filter(isFutbolSel)
-    const newLegs = (isNbaLateWindow
+    const newLegs = (shouldMergeNba
       ? (nextTicket?.selecciones || [])
       : (nextTicket?.selecciones || []).filter((s) => !isFutbolSel(s))
     ).map((s) => (isFutbolSel(s) || s?.tanda ? s : { ...s, tanda: currentNbaTanda }))
@@ -2600,7 +2641,7 @@ Devuelve exactamente:
 
   const finalNbaCore = mergeNbaLate(previousData?.nba, sanitized.nba)
   const freshBajasSnap = buildBajasSnapshot(compactMatches)
-  const finalBajasSnap = isNbaLateWindow
+  const finalBajasSnap = shouldMergeNba
     ? { ...(previousData?.nba?.bajasSnapshot || {}), ...freshBajasSnap }
     : freshBajasSnap
 
@@ -2625,6 +2666,7 @@ Devuelve exactamente:
       estadoAnalisis: nbaEstadoAnalisis,
       parteMedicoHora: clock.horaVet,
       bajasSnapshot: finalBajasSnap,
+      analyzedIds: Array.from(new Set([...prevAnalyzedIds, ...nbaToAnalyze.map((m) => m.id)])),
       enEsperaParteMedico,
       descartados: (() => {
         if (nbaEstadoAnalisis === 'pendiente-6pm' || nbaEstadoAnalisis === 'pendiente-930pm') {
