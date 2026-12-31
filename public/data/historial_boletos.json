@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-30",
     "auditado": false,
-    "actualizadoEn": "2026-12-30T20:53:59.242Z",
+    "actualizadoEn": "2026-12-31T01:30:59.686Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -135,10 +135,10 @@
     "nba": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
-        "subtitulo": "Selecciones con alta probabilidad y control de variables críticas",
+        "subtitulo": "Selección filtrada bajo criterios estrictos de descanso y ausencia de trampas B2B.",
         "unidades": 0.75,
         "unidadesUnSoloDeporte": 1.5,
-        "probConjunta": 38.8,
+        "probConjunta": 67,
         "selecciones": [
           {
             "partidoId": "nba-401910222",
@@ -189,15 +189,40 @@
             "nota": "Detroit concede apenas 107.9 puntos por juego y enfrenta a unos Pelicans con ausencias sensibles (Saddiq Bey) y un bajo 33% en triples en sus últimos compromisos. New Orleans viene mostrando una ofensiva ineficiente con racha de 8 derrotas consecutivas.",
             "riesgo": "Variabilidad en la eficiencia de tiro de tres puntos de los Pistons y posibles faltas tardías que alarguen el marcador.",
             "edge": "La proyección combinada de puntos defensivos y ofensivos de ambos equipos se alinea correctamente por debajo de la línea establecida de 217.5 puntos."
+          },
+          {
+            "partidoId": "nba-401910224",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Jazz",
+              "corto": "UTA",
+              "color": "#4E008E",
+              "secundario": "#79A3DC",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+              "record": "9-24"
+            },
+            "visitante": {
+              "nombre": "Knicks",
+              "corto": "NY",
+              "color": "#1D428A",
+              "secundario": "#F58426",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+              "record": "16-16"
+            },
+            "mercado": "ML",
+            "probabilidad": 67,
+            "nota": "Los Knicks llegan con 3 días de descanso completo y una sólida defensa que permite 106.8 puntos por partido, enfrentando a unos Jazz con récord de 3-13 en casa y múltiples bajas sensibles en la pintura como Jusuf Nurkic. Jalen Brunson lidera a Nueva York (25.7 pts) ante un rival que encaja 117.3 puntos por noche.",
+            "riesgo": "Utah muestra capacidad ofensiva esporádica liderada por Keyonte George (20.2 pts), lo que podría mantener el marcador cerrado si la visita arranca fría.",
+            "edge": "La cuota -213 refleja la superioridad táctica y de salud de los Knicks frente a un Jazz con rotación limitada y 3 días de inactividad visitante bien administrados."
           }
         ]
       },
       "combinada1": {
         "titulo": "Combinada 1 · La Más Segura",
-        "subtitulo": "Acumulada balanceada maximizando el mercado de 1H y Totales",
+        "subtitulo": "Apuesta orientada a la solidez del visitante descansado.",
         "unidades": 0.5,
         "unidadesUnSoloDeporte": 1,
-        "probConjunta": 68,
+        "probConjunta": 69,
         "selecciones": [
           {
             "partidoId": "nba-401910222",
@@ -223,6 +248,31 @@
             "nota": "Boston domina ambos costados de la cancha y aprovecha el cansancio de Chicago en B2B para imponer condiciones desde el salto inicial.",
             "riesgo": "Ajustes tácticos de los Bulls en el inicio del segundo cuarto buscando reducir la desventaja.",
             "edge": "Evita el hándicap completo de -12.5 aprovechando la superioridad neta de los Celtics en los primeros dos cuartos."
+          },
+          {
+            "partidoId": "nba-401910224",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Jazz",
+              "corto": "UTA",
+              "color": "#4E008E",
+              "secundario": "#79A3DC",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+              "record": "9-24"
+            },
+            "visitante": {
+              "nombre": "Knicks",
+              "corto": "NY",
+              "color": "#1D428A",
+              "secundario": "#F58426",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+              "record": "16-16"
+            },
+            "mercado": "1H ML",
+            "probabilidad": 69,
+            "nota": "New York controla los primeros parciales gracias a su disciplina defensiva y a la eficiencia de Jalen Brunson, aprovechando los 3 días de descanso frente a un Jazz diezmado por ausencias como Jaxson Hayes y Jusuf Nurkic.",
+            "riesgo": "Utah suele promediar buenos arranques en su pabellón antes de ceder el fondo físico en la segunda mitad.",
+            "edge": "Asegurar la primera mitad mitiga cualquier reacción tardía del local y maximiza el valor frente a la cuota visitante."
           }
         ]
       },
