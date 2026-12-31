@@ -633,12 +633,13 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - "nota": tesis estadística concisa (2 frases) con 2–3 datos REALES recibidos (splits, pts favor/contra, TC%/3P%, pérdidas, rebotes, bajas, B2B). PROHIBIDO citar como arma ofensiva, referente activo o disponible a cualquier jugador que esté en "bajas" como Out/Doubtful o marcado con "[BAJA - NO JUEGA]" en "lideres" (si está de baja, solo menciónalo como ausencia en "riesgo").
    - "riesgo": contra-análisis CRÍTICO (1–2 frases) con el riesgo real (varianza de triples, desgaste B2B, garbage time en 4Q, dependencia de una estrella).
    - "edge": lectura crítica frente a "lineaMercado" (spread/total/ML) explicando por qué este mercado es superior a otras opciones.
-3. Árbol de decisión obligatorio de mercado NBA (CALIBRADO CON ACIERTO REAL: ML 63%, 1H 67%, Under/Over 55%, Spread 37%):
-   - "ML" (Moneyline): PRIORIZAR SIEMPRE que el favorito tenga spread moderado (-1.5 a -7.5) y cuota ML >= -350 (ej. -130 a -260). Es mucho más rentable y seguro que cubrir spreads (63% vs 37%).
-   - "1H" (1ra Mitad): OBLIGATORIO cuando |spread| >= 8.0 o haya riesgo de garbage time / desgaste B2B en el 4.º cuarto.
-   - "Totales (Más de / Menos de)": EVALUAR comparando "avgPoints" + "avgPointsAgainst" contra "overUnder" oficial (tope ±4.5 pts) y considerando "turnovers", "totalRebounds", "threePointFieldGoalPct" y B2B.
-   - "Spread completo": PROHIBIDO si |spread| >= 8.0 (será rechazado por código). Usar SOLO spreads cortos (< 8.0) cuando no haya mejor opción en ML o 1H.
-   - Diversifica mercados cuando haya oportunidad real (ML + 1H + Totales).
+3. Árbol de decisión obligatorio de mercado NBA (CALIBRADO CON ACIERTO REAL: 1H 67%, ML 61%, Under/Over 54%, Spread 35%):
+   - "dobleSegura": EXCLUSIVAMENTE "ML" o "1H ML" de favorito descansado (figura #1 OK, sin B2B en contra, cuota jugable -115 a -320). PROHIBIDO por código "Spread" y "Over/Under" en "dobleSegura".
+   - "combinada1": PRIORIZAR "ML" o "1H ML". PROHIBIDO por código "Spread". Solo usar "Over/Under" si ambos equipos coinciden en ritmo extremo y sin bajas ofensivas clave.
+   - "combinada2": único boleto donde se permite "Spread" corto (< 8.0), siempre sin estrella GTD/OUT ni doble B2B.
+   - "ML" (Moneyline): priorizar cuando el favorito tenga cuota entre -115 y -320.
+   - "1H ML" (1ra Mitad): preferir cuando |spread| >= 8.0 o haya riesgo de garbage time / desgaste en el 4.º cuarto.
+   - Calidad sobre cantidad: si una noche solo tiene 1–2 jugadas realmente limpias, devuelve solo esas (o vacío), nunca rellenes.
 4. Veto estricto de valor y seguridad:
    - Piso mínimo (-350): PROHIBIDO recomendar "ML" puro cuando el equipo tenga cuota <= -350 (mega-favorito). Usa 1H o alternativa con valor, o descarta el partido.
    - Tope ±4.5 pts en líneas alternativas de totales respecto al "overUnder" oficial.
@@ -1289,6 +1290,26 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     if (altTotalErr) {
       console.warn(`   [GUARDRAIL:${ticketLabel}] ${altTotalErr}`)
       return false
+    }
+    // Candado NBA 1: Veto duro a Spread en Doble Segura y Combinada 1 (acierto real 35%)
+    if (
+      m.deporte === 'nba' &&
+      (ticketLabel === 'dobleSegura' || ticketLabel === 'combinada1')
+    ) {
+      const mRaw = String(s.mercado || '')
+      const mNoOdds = mRaw.replace(/\([+-]\d{3,4}\)/g, '')
+      const isTot = /\b(over|under|m[aá]s\s+de|menos\s+de)\s*\d/i.test(mRaw)
+      const isPureMl = /\b(ml|moneyline|a\s+ganar|gana)\b/i.test(mNoOdds) && !/\bspread\b/i.test(mNoOdds)
+      const hasSpreadNum = /([+-]\d+(?:\.\d+)?)/.test(mNoOdds)
+      if (!isTot && !isPureMl && (hasSpreadNum || /\bspread\b/i.test(mNoOdds))) {
+        console.warn(`   [GUARDRAIL:${ticketLabel}:VETO-SPREAD-NBA] Rechazado ${s.partidoId} (${s.mercado}): Spread prohibido en boletos principales NBA.`)
+        return false
+      }
+      // Candado NBA 2: Veto duro a Over/Under en Doble Segura (acierto real 54%)
+      if (ticketLabel === 'dobleSegura' && isTot) {
+        console.warn(`   [GUARDRAIL:dobleSegura:VETO-TOTAL-NBA] Rechazado ${s.partidoId} (${s.mercado}): Totales Over/Under prohibidos en Doble Segura NBA.`)
+        return false
+      }
     }
     const heavySpreadErr = isHeavyNbaSpread(m, s.mercado)
     if (heavySpreadErr) {
