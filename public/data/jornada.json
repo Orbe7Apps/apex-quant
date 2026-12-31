@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-31T14:59:20.325Z",
+  "actualizadoEn": "2026-12-31T16:58:28.966Z",
   "jornada": "2026-12-31",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "Árabe/América: Enfoque riguroso en selecciones con respaldo estadístico real, evitando el hándicap -1.5 y filtrando mercados con cuotas inferiores al piso mínimo operativo. · NBA: Jornada selectiva con claros contrastes donde los favoritos descansados en casa y visitantes con gran solidez dominan los mercados principales.",
+  "notaOperativa": "NBA: Jornada muy reducida con un solo encuentro disponible, lo que obliga a enfocar las selecciones con máxima selectividad y precaución.",
   "cartelera": [
     {
       "id": "futbol-401931826",
@@ -38,15 +38,15 @@
       "region": "arabe",
       "liga": "Saudi Pro League",
       "horaVet": "9:10 AM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Al Ettifaq",
         "corto": "ETT",
         "color": "#00B32C",
         "secundario": "#E40010",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-        "record": "6-4-6"
+        "record": "7-4-6"
       },
       "visitante": {
         "nombre": "Al Fayha",
@@ -54,9 +54,9 @@
         "color": "#FA8228",
         "secundario": "#0000FF",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-        "record": "3-6-7"
+        "record": "3-6-8"
       },
-      "contexto": "Prince Mohammed Bin Fahd Stadium · Récord 6-4-6 vs 3-6-7 · Marcador: 2-0",
+      "contexto": "Prince Mohammed Bin Fahd Stadium · Récord 7-4-6 vs 3-6-8 · Marcador: 2-1",
       "filtro": "bloqueado"
     },
     {
@@ -65,8 +65,8 @@
       "region": "arabe",
       "liga": "Saudi Pro League",
       "horaVet": "11:10 AM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Al Kholood",
         "corto": "KHO",
@@ -83,9 +83,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
         "record": "3-4-9"
       },
-      "contexto": "Al-Hazm Club Stadium · Récord 6-5-5 vs 3-4-9",
-      "filtro": "aprobado",
-      "linea": "KHO +105 · O/U 2.5 · 1X 1.34 · X2 1.81"
+      "contexto": "Al-Hazm Club Stadium · Récord 6-5-5 vs 3-4-9 · Marcador: 1-2",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401900843",
@@ -112,8 +111,8 @@
         "record": "2-6-8"
       },
       "contexto": "Prince Abdullah Al-Faisal Stadium · Récord 9-6-1 vs 2-6-8",
-      "filtro": "aprobado",
-      "linea": "ITT -210 · O/U 3.5 · 1X 1.14 · X2 2.75"
+      "filtro": "trampa",
+      "linea": "ITT -210 · O/U 3.5 · 1X 1.14 · X2 2.66"
     },
     {
       "id": "nba-401910226",
@@ -140,8 +139,8 @@
         "record": "29-6"
       },
       "contexto": "Spectrum Center · Récord 14-18 vs 29-6",
-      "filtro": "aprobado",
-      "linea": "SA -8.5 · O/U 205.5"
+      "filtro": "trampa",
+      "linea": "SA -9.5 · O/U 205.5"
     },
     {
       "id": "nba-401910227",
@@ -224,7 +223,7 @@
         "record": "17-15"
       },
       "contexto": "Gainbridge Fieldhouse · Récord 15-18 vs 17-15",
-      "filtro": "aprobado",
+      "filtro": "trampa",
       "linea": "IND -2.5 · O/U 217.5"
     },
     {
@@ -252,7 +251,7 @@
         "record": "18-13"
       },
       "contexto": "Target Center · Récord 22-12 vs 18-13",
-      "filtro": "aprobado",
+      "filtro": "trampa",
       "linea": "DEN -2.5 · O/U 230.5"
     },
     {
@@ -310,7 +309,7 @@
       "contexto": "Smoothie King Center · Récord 8-27 vs 25-8",
       "filtro": "aprobado",
       "b2bLocal": true,
-      "linea": "LAL -12.5 · O/U 226.5"
+      "linea": "LAL -10.5 · O/U 226.5"
     },
     {
       "id": "nba-401910233",
@@ -338,7 +337,7 @@
       },
       "contexto": "Paycom Center · Récord 19-14 vs 20-13",
       "filtro": "aprobado",
-      "linea": "OKC -2.5 · O/U 228.5"
+      "linea": "OKC -2.5 · O/U 226.5"
     },
     {
       "id": "nba-401910234",
@@ -365,10 +364,10 @@
         "record": "17-16"
       },
       "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16",
-      "filtro": "aprobado",
+      "filtro": "trampa",
       "b2bLocal": true,
       "b2bVisita": true,
-      "linea": "NY -2.5 · O/U 214.5"
+      "linea": "NY -2.5 · O/U 213.5"
     }
   ],
   "futbol": {
@@ -561,13 +560,151 @@
           "record": "17-16"
         },
         "motivo": "Filtro automático Anti-Trampa: doble B2B (ambos equipos jugaron ayer), alta fatiga y varianza de rotación."
+      },
+      {
+        "partidoId": "nba-401910226",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Hornets",
+          "corto": "CHA",
+          "color": "#008CA8",
+          "secundario": "#1D1060",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+          "record": "14-18"
+        },
+        "visitante": {
+          "nombre": "Spurs",
+          "corto": "SA",
+          "color": "#000000",
+          "secundario": "#C4CED4",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "record": "29-6"
+        },
+        "motivo": "La cuota del Moneyline visitante (-372) supera el umbral de seguridad permitido de -350, lo que obliga a buscar alternativas en la primera mitad o usar mercados alternativos para evitar exposición innecesaria."
       }
     ],
-    "descartados": [],
-    "estadoAnalisis": "parcial-temprano",
-    "parteMedicoHora": "07:49 VET",
+    "descartados": [
+      {
+        "partidoId": "nba-401910227",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Hawks",
+          "corto": "ATL",
+          "color": "#C8102E",
+          "secundario": "#FDB927",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+          "record": "19-13"
+        },
+        "visitante": {
+          "nombre": "Bucks",
+          "corto": "MIL",
+          "color": "#00471B",
+          "secundario": "#EEE1C6",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+          "record": "5-29"
+        },
+        "horaVet": "4:00 PM VET",
+        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
+      },
+      {
+        "partidoId": "nba-401910228",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Cavaliers",
+          "corto": "CLE",
+          "color": "#860038",
+          "secundario": "#BC945C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+          "record": "15-18"
+        },
+        "visitante": {
+          "nombre": "Clippers",
+          "corto": "LAC",
+          "color": "#12173F",
+          "secundario": "#C8102E",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+          "record": "6-26"
+        },
+        "horaVet": "4:00 PM VET",
+        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
+      },
+      {
+        "partidoId": "nba-401910231",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Kings",
+          "corto": "SAC",
+          "color": "#5A2D81",
+          "secundario": "#6A7A82",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+          "record": "4-27"
+        },
+        "visitante": {
+          "nombre": "Nets",
+          "corto": "BKN",
+          "color": "#000000",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+          "record": "12-21"
+        },
+        "horaVet": "7:00 PM VET",
+        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
+      },
+      {
+        "partidoId": "nba-401910232",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Pelicans",
+          "corto": "NO",
+          "color": "#0A2240",
+          "secundario": "#B4975A",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+          "record": "8-27"
+        },
+        "visitante": {
+          "nombre": "Lakers",
+          "corto": "LAL",
+          "color": "#552583",
+          "secundario": "#FDB927",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+          "record": "25-8"
+        },
+        "horaVet": "9:00 PM VET",
+        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
+      },
+      {
+        "partidoId": "nba-401910233",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Thunder",
+          "corto": "OKC",
+          "color": "#007AC1",
+          "secundario": "#EF3B24",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "record": "19-14"
+        },
+        "visitante": {
+          "nombre": "Heat",
+          "corto": "MIA",
+          "color": "#98002E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+          "record": "20-13"
+        },
+        "horaVet": "9:00 PM VET",
+        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
+      }
+    ],
+    "estadoAnalisis": "completo",
+    "parteMedicoHora": "12:58 VET",
     "bajasSnapshot": {
       "nba-401910226": [
+        {
+          "equipo": "Charlotte Hornets",
+          "nombre": "Grant Williams",
+          "estado": "Out",
+          "estrella": false
+        },
         {
           "equipo": "Charlotte Hornets",
           "nombre": "Kon Knueppel",
@@ -706,6 +843,12 @@
         }
       ],
       "nba-401910229": [
+        {
+          "equipo": "Indiana Pacers",
+          "nombre": "T.J. McConnell",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
         {
           "equipo": "Indiana Pacers",
           "nombre": "Tyrese Haliburton",
@@ -940,11 +1083,16 @@
         }
       ]
     },
-    "enEsperaParteMedico": [],
-    "mensajePendiente": "Mostrando solo juegos NBA antes de las 6:00 PM VET. Los 4 nocturnos se analizan a las 7:30 PM VET."
+    "analyzedIds": [
+      "nba-401910229",
+      "nba-401910230",
+      "nba-401910234",
+      "nba-401910226"
+    ],
+    "enEsperaParteMedico": []
   },
   "parleySonador": {
-    "cintillo": "FÚTBOL EUROPEO",
+    "cintillo": "FÚTBOL",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
     "selecciones": [
@@ -1046,7 +1194,8 @@
         "mercado": "Más de 1.5 Goles",
         "probabilidad": 74
       }
-    ]
+    ],
+    "cintillo": "FÚTBOL"
   },
   "calibracion": {
     "aciertoPorMercado": [

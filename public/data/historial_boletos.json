@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-31",
     "auditado": false,
-    "actualizadoEn": "2026-12-31T11:49:01.995Z",
+    "actualizadoEn": "2026-12-31T16:58:28.966Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -108,7 +108,7 @@
       }
     },
     "parleySonador": {
-      "cintillo": "FÚTBOL EUROPEO",
+      "cintillo": "FÚTBOL",
       "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
       "unidades": 0.25,
       "selecciones": [
@@ -212,7 +212,8 @@
           "mercado": "Más de 1.5 Goles",
           "probabilidad": 74
         }
-      ]
+      ],
+      "cintillo": "FÚTBOL"
     }
   },
   {
