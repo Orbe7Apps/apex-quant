@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { X, ChevronLeft, ShieldAlert, Clock, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
+import { X, ChevronLeft, ShieldAlert, Clock, Ban, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
 import { TeamBadge } from './TeamBadge'
 import { LeagueBadge } from './LeagueBadge'
 import { SoccerBallIcon } from './Icons'
@@ -1030,9 +1030,43 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     collect(data.parleySonador, 'Múltiple', 'text-purple-300')
   }
   const trampaInfo = data?.futbol?.trampa?.find((t) => t.partidoId === partidoId) || data?.nba?.trampa?.find((t) => t.partidoId === partidoId) || null
-  const local = match?.local || picks[0]?.local || trampaInfo?.local
-  const visitante = match?.visitante || picks[0]?.visitante || trampaInfo?.visitante
-  const liga = match?.liga || picks[0]?.liga || trampaInfo?.liga || ''
+  const esperaInfo =
+    data?.nba?.enEsperaParteMedico?.find((t) => t.partidoId === partidoId) || null
+  const isNbaMatch = String(match?.deporte || '').toLowerCase() === 'nba' || String(match?.liga || '').toUpperCase() === 'NBA'
+  const descartadoRaw =
+    data?.futbol?.descartados?.find((t) => t.partidoId === partidoId) ||
+    data?.nba?.descartados?.find((t) => t.partidoId === partidoId) ||
+    null
+  const isDeferredNba =
+    !trampaInfo &&
+    !esperaInfo &&
+    picks.length === 0 &&
+    isNbaMatch &&
+    match?.estado === 'pre-partido' &&
+    (data?.nba?.estadoAnalisis === 'pendiente-6pm' || data?.nba?.estadoAnalisis === 'pendiente-930pm')
+  const effectiveEsperaInfo =
+    esperaInfo ||
+    (isDeferredNba
+      ? {
+          partidoId,
+          motivo:
+            data?.nba?.mensajePendiente ||
+            'Retenido hasta el próximo corte para confirmar el parte médico oficial.',
+        }
+      : null)
+  const descartadoInfo =
+    !trampaInfo && !effectiveEsperaInfo && picks.length === 0
+      ? descartadoRaw ||
+        (match?.estado === 'pre-partido'
+          ? {
+              partidoId,
+              motivo: 'Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día.',
+            }
+          : null)
+      : null
+  const local = match?.local || picks[0]?.local || trampaInfo?.local || descartadoInfo?.local
+  const visitante = match?.visitante || picks[0]?.visitante || trampaInfo?.visitante || descartadoInfo?.visitante
+  const liga = match?.liga || picks[0]?.liga || trampaInfo?.liga || descartadoInfo?.liga || ''
 
   useEffect(() => {
     if (open) {
@@ -1891,6 +1925,22 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   </span>
                 </div>
               )}
+              {!trampaInfo && effectiveEsperaInfo && (
+                <div className="mt-1.5 flex justify-center">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/18 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30 backdrop-blur-md">
+                    <Clock className="h-3 w-3" />
+                    Esperando Parte
+                  </span>
+                </div>
+              )}
+              {!trampaInfo && !effectiveEsperaInfo && descartadoInfo && (
+                <div className="mt-1.5 flex justify-center">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/20 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-slate-200 ring-1 ring-white/20 backdrop-blur-md">
+                    <Ban className="h-3 w-3" />
+                    Descartado
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="flex shrink-0 items-center">
@@ -2465,6 +2515,44 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     <ShieldAlert className="h-3.5 w-3.5" /> No Tocar · Trampa
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-zinc-200">{trampaInfo.motivo}</p>
+                </div>
+              )}
+
+              {/* 6b. Tarjeta encapsulada Esperando Parte (NBA GTD / diferido) */}
+              {!trampaInfo && effectiveEsperaInfo && (
+                <div
+                  className="space-y-1.5 rounded-2xl border p-3.5 backdrop-blur-[18px] saturate-[1.4]"
+                  style={{
+                    backgroundColor: isLightTheme ? 'rgba(254, 243, 199, 0.78)' : 'rgba(245, 158, 11, 0.08)',
+                    borderColor: isLightTheme ? 'rgba(245, 158, 11, 0.28)' : 'rgba(255, 255, 255, 0.13)',
+                    boxShadow: isLightTheme
+                      ? '0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(217, 119, 6, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90)'
+                      : '0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
+                  }}
+                >
+                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-amber-300">
+                    <Clock className="h-3.5 w-3.5" /> Esperando Parte Médico
+                  </p>
+                  <p className="text-[11.5px] leading-relaxed text-zinc-200">{effectiveEsperaInfo.motivo}</p>
+                </div>
+              )}
+
+              {/* 6c. Tarjeta encapsulada Descartado (mismo estilo que Trampa) */}
+              {!trampaInfo && !effectiveEsperaInfo && descartadoInfo && (
+                <div
+                  className="space-y-1.5 rounded-2xl border p-3.5 backdrop-blur-[18px] saturate-[1.4]"
+                  style={{
+                    backgroundColor: isLightTheme ? 'rgba(241, 245, 249, 0.85)' : 'rgba(148, 163, 184, 0.08)',
+                    borderColor: isLightTheme ? 'rgba(100, 116, 139, 0.22)' : 'rgba(255, 255, 255, 0.13)',
+                    boxShadow: isLightTheme
+                      ? '0 10px 24px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92)'
+                      : '0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
+                  }}
+                >
+                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-300">
+                    <Ban className="h-3.5 w-3.5" /> Descartado · Sin Boleto
+                  </p>
+                  <p className="text-[11.5px] leading-relaxed text-zinc-200">{descartadoInfo.motivo}</p>
                 </div>
               )}
 

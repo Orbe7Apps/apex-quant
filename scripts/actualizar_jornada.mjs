@@ -1400,6 +1400,11 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
   const nbaTrampa = sanitizeTrampa('nba', analysis.nba?.trampa)
   const trampaIds = new Set([...futbolTrampa, ...nbaTrampa].map((t) => t.partidoId))
 
+  const guardrailReasons = new Map()
+  const recordDiscardReason = (pid, reason) => {
+    if (!pid || !reason || guardrailReasons.has(pid)) return
+    guardrailReasons.set(pid, reason)
+  }
   const isPickAllowed = (s, usedIds, allowRepeatPartido, ticketLabel, overlapOpts = null) => {
     if (!s || !preIds.has(s.partidoId)) return false
     if (trampaIds.has(s.partidoId)) {
@@ -1439,6 +1444,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
           console.warn(
             `   [GUARDRAIL:${ticketLabel}:ESTRELLA-OUT] Rechazado ${s.partidoId} (${s.mercado}): figura #1 ${star.corto} está OUT.`,
           )
+          recordDiscardReason(s.partidoId, `Descartado en boletos principales: figura #1 ${star.corto} confirmada OUT.`)
           return false
         }
       }
@@ -1446,6 +1452,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     const lowValErr = isBannedLowValueMarket(m, s.mercado, extra, isAccumulator ? 1.30 : 1.40)
     if (lowValErr) {
       console.warn(`   [GUARDRAIL:${ticketLabel}] ${lowValErr}`)
+      recordDiscardReason(s.partidoId, `Descartado por filtro de valor: ${lowValErr.replace(/^[^:]+:\s*/, '')}`)
       return false
     }
     const altTotalErr = isExtremeAltTotal(m, s.mercado, extra)
@@ -1467,11 +1474,13 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
       const hasSpreadNum = Boolean(numMatch)
       if (!isTot && (hasSmallSpreadNum || (!isPureMl && (hasSpreadNum || /\bspread\b/i.test(mNoOdds))))) {
         console.warn(`   [GUARDRAIL:${ticketLabel}:VETO-SPREAD-NBA] Rechazado ${s.partidoId} (${s.mercado}): Spread prohibido en boletos principales NBA.`)
+        recordDiscardReason(s.partidoId, 'Descartado por filtro NBA: Spread prohibido en boletos principales (prioridad ML / 1H ML).')
         return false
       }
       // Candado NBA 2: Veto duro a Over/Under en Doble Segura (acierto real 54%)
       if (ticketLabel === 'dobleSegura' && isTot) {
         console.warn(`   [GUARDRAIL:dobleSegura:VETO-TOTAL-NBA] Rechazado ${s.partidoId} (${s.mercado}): Totales Over/Under prohibidos en Doble Segura NBA.`)
+        recordDiscardReason(s.partidoId, 'Descartado en Doble Segura NBA: totales Over/Under reservados solo fuera de Doble Segura.')
         return false
       }
     }
@@ -1734,14 +1743,45 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
         ? 'NBA'
         : 'COMBINADO MULTI-DEPORTE'
 
+  const activePickIds = new Set([
+    ...(futbolTickets.dobleSegura?.selecciones || []).map((s) => s.partidoId),
+    ...(futbolTickets.combinada1?.selecciones || []).map((s) => s.partidoId),
+    ...(futbolTickets.combinada2?.selecciones || []).map((s) => s.partidoId),
+    ...(nbaTickets.dobleSegura?.selecciones || []).map((s) => s.partidoId),
+    ...(nbaTickets.combinada1?.selecciones || []).map((s) => s.partidoId),
+    ...(nbaTickets.combinada2?.selecciones || []).map((s) => s.partidoId),
+    ...sonadorSels.map((s) => s.partidoId),
+    ...sonadorCombinadoSels.map((s) => s.partidoId),
+  ])
+  const allTrampaIds = new Set([
+    ...futbolTrampa.map((t) => t.partidoId),
+    ...nbaTrampa.map((t) => t.partidoId),
+  ])
+  const buildDescartados = (deporteKey) =>
+    cartelera
+      .filter((m) => m.deporte === deporteKey && m.estado === 'pre-partido')
+      .filter((m) => !activePickIds.has(m.id) && !allTrampaIds.has(m.id))
+      .map((m) => ({
+        partidoId: m.id,
+        liga: m.liga,
+        local: m.local,
+        visitante: m.visitante,
+        horaVet: m.horaVet,
+        motivo:
+          guardrailReasons.get(m.id) ||
+          'Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día.',
+      }))
+
   return {
     futbol: {
       ...futbolTickets,
       trampa: futbolTrampa,
+      descartados: buildDescartados('futbol'),
     },
     nba: {
       ...nbaTickets,
       trampa: nbaTrampa,
+      descartados: buildDescartados('nba'),
     },
     parleySonador: {
       cintillo,
@@ -2554,6 +2594,9 @@ Devuelve exactamente:
       parteMedicoHora: clock.horaVet,
       bajasSnapshot: finalBajasSnap,
       enEsperaParteMedico,
+      descartados: (finalNbaCore.descartados || []).filter(
+        (d) => !enEsperaParteMedico.some((e) => e.partidoId === d.partidoId),
+      ),
       ...(nbaMensajePendiente ? { mensajePendiente: nbaMensajePendiente } : {}),
     },
     parleySonador: finalSonador,

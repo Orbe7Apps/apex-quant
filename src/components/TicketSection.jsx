@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ShieldAlert, ChevronRight, ChevronDown, Clock, Share2 } from 'lucide-react'
+import { ShieldAlert, Ban, ChevronRight, ChevronDown, Clock, Share2 } from 'lucide-react'
 import { MatchupBadges } from './TeamBadge'
 import { formatPct, formatStakeAmount, getMinEvOdds } from '../utils/format'
 import { shareTicketAsImage } from '../utils/shareTicket'
@@ -265,10 +265,12 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
     data.dobleSegura.selecciones.length +
     data.combinada1.selecciones.length +
     data.combinada2.selecciones.length
+  const [showDescartados, setShowDescartados] = useState(false)
   const totalTrampas = data.trampa.length
+  const descartados = Array.isArray(data.descartados) ? data.descartados : []
 
-  const isPending = data?.estadoAnalisis === 'pendiente-6pm'
-  const isPartialEarly = data?.estadoAnalisis === 'parcial-temprano'
+  const isPending = data?.estadoAnalisis === 'pendiente-6pm' || data?.estadoAnalisis === 'pendiente-930pm'
+  const isPartialEarly = data?.estadoAnalisis === 'parcial-temprano' || data?.estadoAnalisis === 'parcial-tardio'
 
   return (
     <div className="mx-auto max-w-4xl space-y-3.5">
@@ -405,6 +407,59 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
             )}
           </div>
         </div>
+
+        {descartados.length > 0 && (
+          <div className="gq-card overflow-hidden rounded-[22px]">
+            <button
+              type="button"
+              onClick={() => setShowDescartados((v) => !v)}
+              className="flex w-full items-center justify-between gap-2 px-4 py-3.5 text-left transition hover:bg-white/[0.03] sm:px-5"
+              aria-expanded={showDescartados}
+            >
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-400" />
+                <h3 className="flex min-w-0 items-center gap-1.5 truncate text-[13px] font-bold tracking-tight text-slate-200 sm:text-base">
+                  <Ban className="h-4 w-4 shrink-0 text-slate-400" />
+                  Partidos Descartados
+                </h3>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-0.5 font-mono-num text-[10.5px] font-semibold text-slate-300">
+                  {descartados.length}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${showDescartados ? 'rotate-180' : ''}`}
+                />
+              </div>
+            </button>
+
+            {showDescartados && (
+              <div className="space-y-1 border-t border-white/[0.06] px-2 py-2 sm:px-3">
+                {descartados.map((item, idx) => (
+                  <button
+                    key={`${item.partidoId}-${idx}`}
+                    type="button"
+                    onClick={() => onSelectMatch?.(item.partidoId)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-2.5 py-3 text-left transition hover:bg-white/[0.05] sm:px-3"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <MatchupBadges local={item.local} visitante={item.visitante} size="md" />
+                      <div className="min-w-0">
+                        <p className="truncate text-[13.5px] font-semibold text-white">
+                          {item.local.nombre} vs {item.visitante.nombre}
+                        </p>
+                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-400">
+                          {item.motivo}
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
         </>
       )}
