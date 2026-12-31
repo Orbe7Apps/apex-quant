@@ -1,5 +1,244 @@
 [
   {
+    "fecha": "2026-12-31",
+    "auditado": false,
+    "actualizadoEn": "2026-12-31T11:49:01.995Z",
+    "futbol": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 1,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
+        "subtitulo": "Selecciones sólidas complementarias",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 75,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401900842",
+            "liga": "Saudi Pro League",
+            "local": {
+              "nombre": "Al Kholood",
+              "corto": "KHO",
+              "color": "#008000",
+              "secundario": "#C60000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
+              "record": "6-5-5"
+            },
+            "visitante": {
+              "nombre": "Al Hazem",
+              "corto": "HAZ",
+              "color": "#FFD700",
+              "secundario": "#CCCCCC",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
+              "record": "3-4-9"
+            },
+            "mercado": "Más de 1.5 goles",
+            "probabilidad": 75,
+            "nota": "Al Kholood y Al Hazem registran defensas permisivas con 32 y 31 goles concedidos respectivamente en la temporada.",
+            "riesgo": "Bajo",
+            "edge": "Promedio ofensivo combinado y fragilidad defensiva que aseguran un umbral bajo de goles superable."
+          }
+        ]
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
+        "subtitulo": "Valor matemático controlado (+EV)",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 70,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401900844",
+            "liga": "Saudi Pro League",
+            "local": {
+              "nombre": "Al Ettifaq",
+              "corto": "ETT",
+              "color": "#00B32C",
+              "secundario": "#E40010",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+              "record": "6-4-6"
+            },
+            "visitante": {
+              "nombre": "Al Fayha",
+              "corto": "FAY",
+              "color": "#FA8228",
+              "secundario": "#0000FF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+              "record": "3-6-7"
+            },
+            "mercado": "DNB Local (Al Ettifaq)",
+            "probabilidad": 70,
+            "nota": "Al Ettifaq recibe a Al Fayha que arrastra un registro pobre de 3-6-7 y menor consistencia en sus líneas.",
+            "riesgo": "Medio",
+            "edge": "Protección de empate con cuota favorable basada en la localía y enfrentamientos directos previos."
+          }
+        ]
+      }
+    },
+    "nba": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.75,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 0,
+        "selecciones": []
+      }
+    },
+    "parleySonador": {
+      "cintillo": "FÚTBOL EUROPEO",
+      "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+      "unidades": 0.25,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401900844",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Al Ettifaq",
+            "corto": "ETT",
+            "color": "#00B32C",
+            "secundario": "#E40010",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+            "record": "6-4-6"
+          },
+          "visitante": {
+            "nombre": "Al Fayha",
+            "corto": "FAY",
+            "color": "#FA8228",
+            "secundario": "#0000FF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+            "record": "3-6-7"
+          },
+          "mercado": "DNB Al Ettifaq (Cuota 1.50)",
+          "probabilidad": 72,
+          "cuotaDecimal": 1.5
+        },
+        {
+          "partidoId": "futbol-401900842",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Al Kholood",
+            "corto": "KHO",
+            "color": "#008000",
+            "secundario": "#C60000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
+            "record": "6-5-5"
+          },
+          "visitante": {
+            "nombre": "Al Hazem",
+            "corto": "HAZ",
+            "color": "#FFD700",
+            "secundario": "#CCCCCC",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
+            "record": "3-4-9"
+          },
+          "mercado": "1X Al Kholood (Cuota 1.36)",
+          "probabilidad": 75,
+          "cuotaDecimal": 1.36
+        }
+      ]
+    },
+    "parleySonadorCombinado": {
+      "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
+      "unidades": 0.1,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401900844",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Al Ettifaq",
+            "corto": "ETT",
+            "color": "#00B32C",
+            "secundario": "#E40010",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+            "record": "6-4-6"
+          },
+          "visitante": {
+            "nombre": "Al Fayha",
+            "corto": "FAY",
+            "color": "#FA8228",
+            "secundario": "#0000FF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+            "record": "3-6-7"
+          },
+          "mercado": "Al Ettifaq Cuota 1X (Cuota 1.30)",
+          "probabilidad": 76
+        },
+        {
+          "partidoId": "futbol-401900844",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Al Ettifaq",
+            "corto": "ETT",
+            "color": "#00B32C",
+            "secundario": "#E40010",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+            "record": "6-4-6"
+          },
+          "visitante": {
+            "nombre": "Al Fayha",
+            "corto": "FAY",
+            "color": "#FA8228",
+            "secundario": "#0000FF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+            "record": "3-6-7"
+          },
+          "mercado": "Más de 1.5 Goles",
+          "probabilidad": 74
+        },
+        {
+          "partidoId": "nba-401910226",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Hornets",
+            "corto": "CHA",
+            "color": "#008CA8",
+            "secundario": "#1D1060",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+            "record": "14-18"
+          },
+          "visitante": {
+            "nombre": "Spurs",
+            "corto": "SA",
+            "color": "#000000",
+            "secundario": "#C4CED4",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+            "record": "29-6"
+          },
+          "mercado": "Más de 201.0 Puntos",
+          "probabilidad": 68
+        }
+      ]
+    }
+  },
+  {
     "fecha": "2026-12-30",
     "auditado": true,
     "actualizadoEn": "2026-12-31T01:30:59.686Z",
