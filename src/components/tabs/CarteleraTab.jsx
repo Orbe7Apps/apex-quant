@@ -173,6 +173,9 @@ function getCountdownInfo(match, nowMs) {
 export function CarteleraTab({
   cartelera,
   pickMatchIds,
+  trampaMatchIds,
+  descartadoMatchIds,
+  esperaMatchIds,
   onSelectMatch,
   onLiveCountChange,
   onOpenLive,
@@ -554,8 +557,10 @@ export function CarteleraTab({
 
             <div className="gq-stagger-fast space-y-2.5">
               {items.map((match) => {
-                const isTrampa = match.filtro === 'trampa'
+                const isTrampa = match.filtro === 'trampa' || Boolean(trampaMatchIds?.has(match.id))
                 const isPick = Boolean(pickMatchIds?.has(match.id))
+                const isDescartado = !isTrampa && !isPick && Boolean(descartadoMatchIds?.has(match.id))
+                const isEspera = !isTrampa && !isPick && !isDescartado && Boolean(esperaMatchIds?.has(match.id))
                 const b2bTeams = [
                   match.b2bLocal ? match.local?.nombre : null,
                   match.b2bVisita ? match.visitante?.nombre : null,
@@ -567,6 +572,8 @@ export function CarteleraTab({
                   !isFinal &&
                   !isTrampa &&
                   !isPick &&
+                  !isDescartado &&
+                  !isEspera &&
                   /revisar|pendiente|an[aá]lisis/i.test(String(match.estadoTexto || ''))
                 const hasScore =
                   (isLive || isFinal) &&
@@ -585,11 +592,15 @@ export function CarteleraTab({
                       ? 'TRAMPA'
                       : isPick
                         ? 'PICK ACTIVO'
-                        : b2bTeams.length > 0
-                          ? 'B2B'
-                          : isEnAnalisis
-                            ? 'EN ANÁLISIS'
-                            : ''
+                        : isDescartado
+                          ? 'DESCARTADO'
+                          : isEspera
+                            ? 'PARTE MÉDICO'
+                            : b2bTeams.length > 0
+                              ? 'B2B'
+                              : isEnAnalisis
+                                ? 'EN ANÁLISIS'
+                                : ''
                 const statusCls = isLive
                   ? 'text-[#7DD3FC]'
                   : isFinal
@@ -598,9 +609,13 @@ export function CarteleraTab({
                       ? 'text-rose-300'
                       : isPick
                         ? 'text-[#7DD3FC]'
-                        : b2bTeams.length > 0
-                          ? 'text-amber-300'
-                          : 'text-slate-400'
+                        : isDescartado
+                          ? 'text-slate-400'
+                          : isEspera
+                            ? 'text-amber-300'
+                            : b2bTeams.length > 0
+                              ? 'text-amber-300'
+                              : 'text-slate-400'
 
                 const isLightTheme =
                   typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'

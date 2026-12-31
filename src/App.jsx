@@ -346,6 +346,39 @@ export default function App() {
     return ids
   }, [filteredData])
 
+  const trampaMatchIds = useMemo(() => {
+    const ids = new Set()
+    if (!filteredData) return ids
+    for (const list of [filteredData.futbol?.trampa, filteredData.nba?.trampa]) {
+      for (const item of list || []) {
+        if (item?.partidoId) ids.add(item.partidoId)
+      }
+    }
+    return ids
+  }, [filteredData])
+
+  const descartadoMatchIds = useMemo(() => {
+    const ids = new Set()
+    if (!filteredData) return ids
+    for (const list of [filteredData.futbol?.descartados, filteredData.nba?.descartados]) {
+      for (const item of list || []) {
+        if (item?.partidoId) ids.add(item.partidoId)
+      }
+    }
+    return ids
+  }, [filteredData])
+
+  const esperaMatchIds = useMemo(() => {
+    const ids = new Set()
+    if (!filteredData) return ids
+    for (const list of [filteredData.futbol?.enEsperaParteMedico, filteredData.nba?.enEsperaParteMedico]) {
+      for (const item of list || []) {
+        if (item?.partidoId) ids.add(item.partidoId)
+      }
+    }
+    return ids
+  }, [filteredData])
+
   return (
     <div className="min-h-screen flex flex-col">
       <SplashScreen ready={Boolean(data) || Boolean(error)} motion={prefs.motion} />
@@ -484,6 +517,9 @@ export default function App() {
                 <CarteleraTab
                   cartelera={filteredData.cartelera}
                   pickMatchIds={pickMatchIds}
+                  trampaMatchIds={trampaMatchIds}
+                  descartadoMatchIds={descartadoMatchIds}
+                  esperaMatchIds={esperaMatchIds}
                   onSelectMatch={setSelectedMatchId}
                   onLiveCountChange={setLiveCount}
                   onOpenLive={() => handleSelectTab('live')}
