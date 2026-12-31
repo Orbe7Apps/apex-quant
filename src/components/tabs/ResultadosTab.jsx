@@ -573,7 +573,42 @@ export function ResultadosTab({
         ]
       })(),
     ]
+    const tandaOrder = (label) => {
+      const s = String(label || '').toLowerCase()
+      if (s.includes('6:30') || s.includes('7:00') || s.includes('7:30') || s.includes('principal') || s.includes('tempran')) return 1
+      if (s.includes('9:30') || s.includes('costa oeste') || s.includes('tard')) return 2
+      if (s.includes('10:30') || s.includes('vigilante')) return 3
+      return 4
+    }
+    const shortTanda = (label) =>
+      String(label || '')
+        .replace(/\s*VET/gi, '')
+        .replace(/\s*·\s*Costa Oeste/gi, '')
+        .replace(/\s*·\s*Vigilante/gi, ' · Vig.')
+        .trim()
+    const splitByTanda = (def) => {
+      const sels = Array.isArray(def.ticket?.selecciones) ? def.ticket.selecciones : []
+      if (sels.length === 0) return []
+      const tandas = Array.from(new Set(sels.map((s) => s?.tanda).filter(Boolean))).sort(
+        (a, b) => tandaOrder(a) - tandaOrder(b) || a.localeCompare(b),
+      )
+      if (tandas.length < 2) return [def]
+      return tandas
+        .map((tandaLabel, idx) => {
+          const items = sels.filter((s) => (s?.tanda || tandas[0]) === tandaLabel)
+          if (items.length === 0) return null
+          return {
+            ...def,
+            key: `${def.key}-t${idx}`,
+            title: `${def.title} · ${shortTanda(tandaLabel)}`,
+            ticket: { ...def.ticket, selecciones: items },
+          }
+        })
+        .filter(Boolean)
+    }
+
     return defs
+      .flatMap(splitByTanda)
       .filter((d) => d.ticket?.selecciones?.length > 0)
       .map((d) => {
         const evals = d.ticket.selecciones.map((sel) =>
