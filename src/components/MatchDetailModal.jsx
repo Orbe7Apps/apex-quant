@@ -2007,7 +2007,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               </div>
             ) : (
               <div className="flex flex-col items-center px-2">
-                <span className="mb-1 rounded-full bg-white/[0.08] px-3 py-1 font-mono-num text-[10.5px] font-bold uppercase tracking-wider text-[#7DD3FC]">
+                <span className="mb-1 inline-flex items-center justify-center rounded-full bg-white/[0.08] px-3 py-1 font-mono-num text-[10.5px] font-bold uppercase leading-none tracking-wider text-[#7DD3FC]">
                   {match?.horaVet ? match.horaVet.replace(' VET', '') : 'HOY'}
                 </span>
                 <span className="font-mono-num text-[26px] font-extrabold tracking-[0.14em] text-slate-200">
@@ -2169,7 +2169,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
                     {/* Etiqueta estática centrada arriba */}
                     <div className="relative z-10 mb-2.5 flex justify-center">
-                      <span className="inline-flex items-center rounded-full bg-white/[0.08] px-3 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-zinc-200 ring-1 ring-white/[0.08]">
+                      <span className="inline-flex items-center justify-center rounded-full bg-white/[0.08] px-3 py-1 text-[10px] font-black uppercase leading-none tracking-[0.16em] text-zinc-200 ring-1 ring-white/[0.08]">
                         Líderes del partido
                       </span>
                     </div>
@@ -2652,7 +2652,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               {statsLoading ? (
                 <div className="space-y-2.5 px-1 pt-4">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[#7DD3FC]">
-                    <span className="inline-flex items-center gap-2"><Loader2 className="h-3.5 w-3.5 animate-spin" />Cargando métricas…</span>
+                    <span className="inline-flex items-center gap-2"><Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />Cargando métricas…</span>
                     <span className="font-mono-num text-[9.5px] uppercase text-slate-400">DATA</span>
                   </div>
                   <div className="relative h-1 w-full overflow-hidden rounded-full bg-white/10">
@@ -3027,11 +3027,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 {(activeTeam.formation || activeTeam.isProjected || !isBasketSport) && (
                   <div className="flex flex-col items-center gap-1 text-center">
                     {activeTeam.isProjected ? (
-                      <span className="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                      <span className="inline-flex items-center justify-center rounded-full border border-amber-400/30 bg-amber-500/12 px-2.5 py-1 text-[10px] font-bold uppercase leading-none tracking-wider text-amber-300">
                         Probable
                       </span>
                     ) : !isBasketSport ? (
-                      <span className="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                      <span className="inline-flex items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-1 text-[10px] font-bold uppercase leading-none tracking-wider text-emerald-300">
                         Oficial
                       </span>
                     ) : null}
@@ -3091,7 +3091,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                         className={`flex h-4.5 w-4.5 items-center justify-center rounded-full ${badgeSurface} ${idx > 0 ? '-ml-2.5' : ''}`}
                                         style={{ zIndex: idx + 1 }}
                                       >
-                                        <SoccerBallIcon className="h-3 w-3 text-emerald-400" />
+                                        <SoccerBallIcon className="h-3 w-3 shrink-0 text-emerald-400" />
                                       </span>
                                     ))}
                                   </span>
@@ -3263,7 +3263,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                           className={`inline-flex rounded-full ${badgeSurface} ${idx > 0 ? '-ml-1.5' : ''}`}
                                           style={{ zIndex: idx + 1 }}
                                         >
-                                          <SoccerBallIcon className="h-3 w-3 text-emerald-400" />
+                                          <SoccerBallIcon className="h-3 w-3 shrink-0 text-emerald-400" />
                                         </span>
                                       ))}
                                     </span>
@@ -3293,12 +3293,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                   )}
                                   {icons.subbedIn && (
                                     <span className="inline-flex shrink-0 items-center text-emerald-400" title="Entró de cambio" aria-label="Entra">
-                                      <SubInIcon className="h-3 w-3" />
+                                      <SubInIcon className="h-3 w-3 shrink-0" />
                                     </span>
                                   )}
                                   {icons.subbedOut && (
                                     <span className="inline-flex shrink-0 items-center text-rose-400" title="Sustituido (sale)" aria-label="Sale">
-                                      <SubOutIcon className="h-3 w-3" />
+                                      <SubOutIcon className="h-3 w-3 shrink-0" />
                                     </span>
                                   )}
                                 </p>
