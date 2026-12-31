@@ -1933,30 +1933,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   match?.horaVet ? match.horaVet.replace(' VET', '') : null,
                 ].filter(Boolean).join(' · ')}
               </p>
-              {trampaInfo && (
-                <div className="mt-1.5 flex justify-center">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/18 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-md">
-                    <ShieldAlert className="h-3 w-3 shrink-0" />
-                    Trampa
-                  </span>
-                </div>
-              )}
-              {!trampaInfo && effectiveEsperaInfo && (
-                <div className="mt-1.5 flex justify-center">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/18 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30 backdrop-blur-md">
-                    <Clock className="h-3 w-3 shrink-0" />
-                    {effectiveEsperaInfo.esCorridaPendiente ? 'Pendiente' : 'Esperando Parte'}
-                  </span>
-                </div>
-              )}
-              {!trampaInfo && !effectiveEsperaInfo && descartadoInfo && (
-                <div className="mt-1.5 flex justify-center">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/20 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-slate-200 ring-1 ring-white/20 backdrop-blur-md">
-                    <CircleMinus className="h-3 w-3 shrink-0" />
-                    Descartado
-                  </span>
-                </div>
-              )}
             </div>
 
             <div className="flex shrink-0 items-center">
@@ -1970,6 +1946,30 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               </button>
             </div>
           </div>
+
+          {/* Píldora de estado (fila propia, centrada y sin desalinear la barra superior) */}
+          {(trampaInfo || effectiveEsperaInfo || descartadoInfo) && (
+            <div className="mt-2.5 flex justify-center">
+              {trampaInfo && (
+                <span className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-rose-500/18 px-3 py-1 text-[9.5px] font-bold uppercase leading-none tracking-[0.1em] text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-md">
+                  <ShieldAlert className="h-3 w-3 shrink-0" />
+                  <span>Trampa</span>
+                </span>
+              )}
+              {!trampaInfo && effectiveEsperaInfo && (
+                <span className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-amber-500/18 px-3 py-1 text-[9.5px] font-bold uppercase leading-none tracking-[0.1em] text-amber-300 ring-1 ring-amber-400/30 backdrop-blur-md">
+                  <Clock className="h-3 w-3 shrink-0" />
+                  <span>{effectiveEsperaInfo.esCorridaPendiente ? 'Pendiente' : 'Esperando Parte'}</span>
+                </span>
+              )}
+              {!trampaInfo && !effectiveEsperaInfo && descartadoInfo && (
+                <span className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-slate-500/20 px-3 py-1 text-[9.5px] font-bold uppercase leading-none tracking-[0.1em] text-slate-200 ring-1 ring-white/20 backdrop-blur-md">
+                  <CircleMinus className="h-3 w-3 shrink-0" />
+                  <span>Descartado</span>
+                </span>
+              )}
+            </div>
+          )}
 
           {/* Scoreboard frameless (sin caja) */}
           <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-1">
@@ -2527,8 +2527,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       : '0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
                   }}
                 >
-                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-rose-300">
-                    <ShieldAlert className="h-3.5 w-3.5 shrink-0" /> No Tocar · Trampa
+                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase leading-none tracking-[0.14em] text-rose-300">
+                    <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+                    <span>No Tocar · Trampa</span>
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-zinc-200">{trampaInfo.motivo}</p>
                 </div>
@@ -2546,9 +2547,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       : '0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
                   }}
                 >
-                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-amber-300">
-                    <Clock className="h-3.5 w-3.5 shrink-0" />{' '}
-                    {effectiveEsperaInfo.esCorridaPendiente ? 'Pendiente de Análisis' : 'Esperando Parte Médico'}
+                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase leading-none tracking-[0.14em] text-amber-300">
+                    <Clock className="h-3.5 w-3.5 shrink-0" />
+                    <span>{effectiveEsperaInfo.esCorridaPendiente ? 'Pendiente de Análisis' : 'Esperando Parte Médico'}</span>
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-zinc-200">{effectiveEsperaInfo.motivo}</p>
                 </div>
@@ -2566,8 +2567,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       : '0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
                   }}
                 >
-                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-slate-300">
-                    <CircleMinus className="h-3.5 w-3.5 shrink-0" /> Descartado · Sin Boleto
+                  <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase leading-none tracking-[0.14em] text-slate-300">
+                    <CircleMinus className="h-3.5 w-3.5 shrink-0" />
+                    <span>Descartado · Sin Boleto</span>
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-zinc-200">{descartadoInfo.motivo}</p>
                 </div>
