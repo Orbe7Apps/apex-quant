@@ -512,7 +512,18 @@ export function CarteleraTab({
       <div key={deporteFiltro} className="space-y-4 !mt-2.5">
       {GROUPS.map((group) => {
         if (deporteFiltro !== 'todos' && deporteFiltro !== group.key) return null
-        const items = filtered.filter((p) => p.deporte === group.key)
+        const statusRank = (estado) =>
+          estado === 'en-curso' ? 0 : estado === 'pre-partido' ? 1 : 2
+        const items = filtered
+          .filter((p) => p.deporte === group.key)
+          .slice()
+          .sort((a, b) => {
+            const ra = statusRank(a.estado)
+            const rb = statusRank(b.estado)
+            if (ra !== rb) return ra - rb
+            if (a.startTs && b.startTs && a.startTs !== b.startTs) return a.startTs - b.startTs
+            return 0
+          })
         if (items.length === 0) return null
         const groupLiveCount = items.filter((p) => p.estado === 'en-curso').length
 
