@@ -943,6 +943,81 @@ const THE_ODDS_API_SPORT_MAP = {
   'EFL Cup': 'soccer_england_efl_cup',
 }
 
+async function fetchTheOddsApiNbaOdds(matches) {
+  const apiKey = process.env.THE_ODDS_API_KEY
+  if (!apiKey) return new Map()
+  const nbaGames = matches.filter((m) => m.deporte === 'nba')
+  if (nbaGames.length === 0) return new Map()
+
+  let events = []
+  try {
+    const url = `https://api.the-odds-api.com/v4/sports/basketball_nba/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=us&markets=h2h,spreads,totals&oddsFormat=american`
+    const res = await fetch(url)
+    if (!res.ok) {
+      console.warn(`   The Odds API basketball_nba: HTTP ${res.status}`)
+      return new Map()
+    }
+    const json = await res.json()
+    if (Array.isArray(json)) events = json
+  } catch (err) {
+    console.warn(`   The Odds API basketball_nba: ${err.message}`)
+    return new Map()
+  }
+
+  const PREFERRED_BOOKS = ['pinnacle', 'draftkings', 'fanduel', 'betmgm']
+  const out = new Map()
+
+  for (const m of nbaGames) {
+    const ev = events.find(
+      (e) =>
+        (teamNamesMatch(e.home_team, m.local?.nombre) && teamNamesMatch(e.away_team, m.visitante?.nombre)) ||
+        (teamNamesMatch(e.home_team, m.visitante?.nombre) && teamNamesMatch(e.away_team, m.local?.nombre)),
+    )
+    if (!ev?.bookmakers?.length) continue
+
+    const sortedBooks = [...ev.bookmakers].sort((a, b) => {
+      const ia = PREFERRED_BOOKS.indexOf(a.key)
+      const ib = PREFERRED_BOOKS.indexOf(b.key)
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)
+    })
+    const book = sortedBooks[0]
+    const h2h = book.markets?.find((mk) => mk.key === 'h2h')
+    const spreads = book.markets?.find((mk) => mk.key === 'spreads')
+    const totals = book.markets?.find((mk) => mk.key === 'totals')
+    if (!h2h && !spreads && !totals) continue
+
+    let homeMoneyLine = null
+    let awayMoneyLine = null
+    for (const o of h2h?.outcomes || []) {
+      if (teamNamesMatch(o.name, m.local?.nombre)) homeMoneyLine = Number(o.price)
+      else if (teamNamesMatch(o.name, m.visitante?.nombre)) awayMoneyLine = Number(o.price)
+    }
+
+    let spread = null
+    for (const o of spreads?.outcomes || []) {
+      if (teamNamesMatch(o.name, m.local?.nombre) && Number.isFinite(Number(o.point))) {
+        spread = Number(o.point)
+        break
+      }
+    }
+
+    const overOut = totals?.outcomes?.find((o) => String(o.name || '').toLowerCase() === 'over')
+    const underOut = totals?.outcomes?.find((o) => String(o.name || '').toLowerCase() === 'under')
+
+    out.set(m.id, {
+      proveedor: book.title || book.key,
+      casasConsenso: ev.bookmakers.length,
+      homeMoneyLine,
+      awayMoneyLine,
+      spread,
+      overUnder: overOut ? Number(overOut.point) : null,
+      overOdds: overOut ? Number(overOut.price) : null,
+      underOdds: underOut ? Number(underOut.price) : null,
+    })
+  }
+  return out
+}
+
 async function fetchTheOddsApiSoccerOdds(matches) {
   const apiKey = process.env.THE_ODDS_API_KEY
   if (!apiKey) return new Map()
@@ -1743,9 +1818,27 @@ async function run() {
   if (oddsApiMap.size > 0) {
     console.log(`   The Odds API: cuotas reales cargadas para ${oddsApiMap.size} partidos de fútbol`)
   }
+  const nbaOddsApiMap = await fetchTheOddsApiNbaOdds(prePartidos)
+  if (nbaOddsApiMap.size > 0) {
+    console.log(`   The Odds API: consenso real cargado para ${nbaOddsApiMap.size} partidos NBA`)
+  }
   const enrichedMatches = await Promise.all(
     prePartidos.map(async (p) => {
       const extra = await fetchMatchSummaryContext(p, yesterdayNbaTeams)
+      const extNbaOdds = p.deporte === 'nba' ? nbaOddsApiMap.get(p.id) : null
+      if (extNbaOdds && extra) {
+        extra.lineaMercado = {
+          ...(extra.lineaMercado || {}),
+          proveedor: extra.lineaMercado?.proveedor || extNbaOdds.proveedor,
+          casasConsenso: extNbaOdds.casasConsenso,
+          homeMoneyLine: extNbaOdds.homeMoneyLine ?? extra.lineaMercado?.homeMoneyLine ?? null,
+          awayMoneyLine: extNbaOdds.awayMoneyLine ?? extra.lineaMercado?.awayMoneyLine ?? null,
+          spread: extNbaOdds.spread ?? extra.lineaMercado?.spread ?? null,
+          overUnder: extNbaOdds.overUnder ?? extra.lineaMercado?.overUnder ?? null,
+          overOdds: extNbaOdds.overOdds ?? extra.lineaMercado?.overOdds ?? null,
+          underOdds: extNbaOdds.underOdds ?? extra.lineaMercado?.underOdds ?? null,
+        }
+      }
       const extOdds = oddsApiMap.get(p.id)
       if (extOdds && extra) {
         extra.lineaMercado = {
@@ -1859,6 +1952,7 @@ async function run() {
     const freshSnap = buildBajasSnapshot(compactMatches)
     const cambios = {}
     const alertasResumen = []
+    const starFlippedIds = new Set()
 
     for (const [pid, currList] of Object.entries(freshSnap)) {
       const prevList = prevSnap[pid]
@@ -1873,6 +1967,7 @@ async function run() {
           const entry = prevList.find((x) => `${x.equipo}::${x.nombre}`.toLowerCase() === k)
           const nombre = entry?.nombre || k
           const tag = entry?.estrella ? '[FIGURA CLAVE] ' : ''
+          if (entry?.estrella) starFlippedIds.add(pid)
           diffs.push(`${tag}${nombre}: ${prevEstado || 'Disponible'} → ${currEstado}`)
         }
       }
@@ -1910,18 +2005,86 @@ async function run() {
       ...(alertasResumen.length > 0 ? { alertasBajas: alertasResumen } : {}),
     }
 
+    // Si cambió una FIGURA CLAVE en un partido pre-partido, re-evaluar automáticamente ese partido puntual con Gemini
+    let finalWatchedNba = nextNba
+    const affectedPre = compactMatches.filter((m) => m.deporte === 'nba' && starFlippedIds.has(m.id))
+    if (affectedPre.length > 0) {
+      console.log(`🔄 [VIGILANTE 10:30 PM] Figura clave cambió en ${affectedPre.length} partido(s): re-evaluando automáticamente...`)
+      const stripAffected = (ticket) => {
+        if (!ticket?.selecciones?.length) return ticket
+        return {
+          ...ticket,
+          selecciones: ticket.selecciones.filter((s) => !starFlippedIds.has(s.partidoId)),
+        }
+      }
+      const baseNba = {
+        ...nextNba,
+        dobleSegura: stripAffected(nextNba.dobleSegura),
+        combinada1: stripAffected(nextNba.combinada1),
+        combinada2: stripAffected(nextNba.combinada2),
+      }
+      try {
+        const rePrompt = `
+Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
+ALERTA DE ÚLTIMO MINUTO: cambió el parte médico de una figura clave en estos partidos NBA pre-partido. Re-evalúa ÚNICAMENTE estos juegos con todos los candados vigentes (si ahora no hay valor seguro, devuelve arrays vacíos).
+
+Partidos actualizados:
+${JSON.stringify(affectedPre, null, 2)}
+
+Devuelve exactamente:
+{
+  "notaOperativa": "1 frase sobre el ajuste por baja/activación de figura clave",
+  "dobleSegura": { "selecciones": [] },
+  "combinada1": { "selecciones": [] },
+  "combinada2": { "selecciones": [] },
+  "trampa": []
+}
+`.trim()
+        const reRes = await callGeminiJson({
+          systemInstruction: SYSTEM_NBA,
+          userPrompt: rePrompt,
+          candidateModels,
+          label: 'NBA-REVAL-1030',
+        })
+        const reSan = sanitizeOutput({ nba: reRes.parsed }, cartelera, enrichedById, deterministicTrampas)
+        const mergeRe = (prevTk, nextTk) => {
+          const prevSels = prevTk?.selecciones || []
+          const newSels = (nextTk?.selecciones || []).map((s) => ({
+            ...s,
+            reanalizadoPorBaja: true,
+            alertaBaja: cambios[s.partidoId] || undefined,
+          }))
+          return { ...(prevTk || nextTk), selecciones: [...prevSels, ...newSels] }
+        }
+        finalWatchedNba = {
+          ...baseNba,
+          dobleSegura: mergeRe(baseNba.dobleSegura, reSan.nba.dobleSegura),
+          combinada1: mergeRe(baseNba.combinada1, reSan.nba.combinada1),
+          combinada2: mergeRe(baseNba.combinada2, reSan.nba.combinada2),
+        }
+        console.log(`✅ [VIGILANTE 10:30 PM] Re-evaluación automática completada para ${affectedPre.length} partido(s).`)
+      } catch (err) {
+        console.warn(`⚠️ [VIGILANTE 10:30 PM] Error al re-evaluar (${err.message}); se retiraron picks afectados de Doble/C1 por seguridad.`)
+        finalWatchedNba = {
+          ...nextNba,
+          dobleSegura: stripAffected(nextNba.dobleSegura),
+          combinada1: stripAffected(nextNba.combinada1),
+        }
+      }
+    }
+
     const watched = {
       ...(previousData || {}),
       actualizadoEn: clock.nowIso,
       cicloActual: clock.ciclo,
       cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
-      nba: nextNba,
+      nba: finalWatchedNba,
       calibracion,
     }
     await fs.writeFile(OUTPUT_PATH, JSON.stringify(watched, null, 2) + '\n', 'utf8')
     console.log(
       alertasResumen.length > 0
-        ? `🚨 [VIGILANTE BAJAS 10:30 PM] ${alertasResumen.length} cambio(s) crítico(s) detectado(s) y marcados en los picks NBA.`
+        ? `🚨 [VIGILANTE BAJAS 10:30 PM] ${alertasResumen.length} cambio(s) crítico(s) procesados (${affectedPre.length} re-evaluados).`
         : '✅ [VIGILANTE BAJAS 10:30 PM] Sin cambios críticos de bajas respecto al parte de las 9:30 PM VET.',
     )
     return

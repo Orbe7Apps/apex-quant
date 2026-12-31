@@ -30,8 +30,8 @@ const SCHEDULE = [
     horaVet: '10:30 PM VET',
     utc: '02:30 UTC',
     cron: '30 2 * * *',
-    titulo: 'Vigilante Rápido de Bajas · NBA',
-    desc: 'Compara el estado actual en ESPN contra la foto de las 9:30 PM (sin llamar a Gemini). Si cambia una baja clave, marca alerta en la jugada.',
+    titulo: 'Vigilante Inteligente de Bajas · NBA',
+    desc: 'Compara ESPN contra la foto de las 9:30 PM (sin gastar IA si no cambia nada). Si una figura clave cambia de estado, re-evalúa ese partido automáticamente.',
     color: 'border-rose-400/45 text-rose-400',
   },
   {
