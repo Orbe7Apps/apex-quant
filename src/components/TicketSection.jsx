@@ -403,7 +403,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
                   <span className="inline-flex h-[26px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] px-2.5 text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-slate-200 backdrop-blur-md">
                     <Clock className="h-3 w-3 shrink-0 text-[#7DD3FC]" />
                     <span className="inline-block translate-y-[0.5px]">
-                      {String(tandaLabel).replace(/\s*VET/gi, '').trim()}
+                      Análisis {String(tandaLabel).replace(/\s*VET/gi, '').trim()}
                     </span>
                   </span>
                   <div className="h-px min-w-[16px] flex-1 bg-white/[0.08]" />

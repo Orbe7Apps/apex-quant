@@ -1065,9 +1065,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           esCorridaPendiente: true,
           motivo:
             nbaEstado === 'parcial-tardio'
-              ? 'Aún no analizado: partido de la Costa Oeste (≥ 10:00 PM VET), se evalúa en la corrida de las 9:30 PM VET.'
+              ? 'Aún no analizado: partido de la Costa Oeste (≥ 10:00 PM VET), se evalúa en el análisis de las 9:30 PM VET.'
               : data?.nba?.mensajePendiente ||
-                'Aún no analizado: pendiente de su corrida programada para confirmar el parte médico oficial.',
+                'Aún no analizado: pendiente de su análisis programado para confirmar el parte médico oficial.',
         }
       : null)
   const descartadoInfo =
