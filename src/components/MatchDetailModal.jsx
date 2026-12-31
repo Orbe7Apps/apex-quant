@@ -1028,6 +1028,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     collect(data.nba?.combinada1, 'NBA · Combinada 1', 'text-emerald-300')
     collect(data.nba?.combinada2, 'NBA · Combinada 2', 'text-amber-300')
     collect(data.parleySonador, 'Múltiple', 'text-purple-300')
+    collect(data.parleySonadorCombinado, 'SGP (Alto Riesgo)', 'text-rose-300')
   }
   const trampaInfo = data?.futbol?.trampa?.find((t) => t.partidoId === partidoId) || data?.nba?.trampa?.find((t) => t.partidoId === partidoId) || null
   const esperaInfo =

@@ -639,6 +639,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - "combinada2": único boleto donde se permite "Spread" corto (< 8.0), siempre sin estrella GTD/OUT ni doble B2B.
    - "ML" (Moneyline): priorizar cuando el favorito tenga cuota entre -115 y -320.
    - "1H ML" (1ra Mitad): preferir cuando |spread| >= 8.0 o haya riesgo de garbage time / desgaste en el 4.º cuarto.
+   - OBLIGATORIO en "mercado": escribe SIEMPRE el nombre del equipo junto a ML o 1H ML (ej: "Boston Celtics ML", "1H Cleveland Cavaliers ML"). NUNCA escribas solo "ML" o "1H ML" sin equipo porque el sistema lo descarta.
    - Calidad sobre cantidad: si una noche solo tiene 1–2 jugadas realmente limpias, devuelve solo esas (o vacío), nunca rellenes.
 4. Veto estricto de valor y seguridad:
    - Piso mínimo (-350): PROHIBIDO recomendar "ML" puro cuando el equipo tenga cuota <= -350 (mega-favorito). Usa 1H o alternativa con valor, o descarta el partido.
