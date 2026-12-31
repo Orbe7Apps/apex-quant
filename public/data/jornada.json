@@ -593,7 +593,8 @@
           "probabilidad": 68,
           "nota": "Boston llega en racha de 12 victorias y con 2 días de descanso, enfrentando a unos Bulls en segundo juego de B2B y permitiendo 118.5 puntos por encuentro. Los Celtics promedian un diferencial defensivo élite limitando rivales a 104.4 puntos, ideal para asegurar la primera mitad antes de posibles rotaciones.",
           "riesgo": "Desgaste acumulado de Chicago en su B2B y posible relajación en la segunda mitad si Boston saca ventaja temprana amplia.",
-          "edge": "El mercado completo tiene un spread de -12.5 muy elevado para un visitante, por lo que la primera mitad mitiga el riesgo de garbage time en el 4Q."
+          "edge": "El mercado completo tiene un spread de -12.5 muy elevado para un visitante, por lo que la primera mitad mitiga el riesgo de garbage time en el 4Q.",
+          "tanda": "6:30 PM VET"
         },
         {
           "partidoId": "nba-401910220",
@@ -618,7 +619,8 @@
           "probabilidad": 57,
           "nota": "Detroit concede apenas 107.9 puntos por juego y enfrenta a unos Pelicans con ausencias sensibles (Saddiq Bey) y un bajo 33% en triples en sus últimos compromisos. New Orleans viene mostrando una ofensiva ineficiente con racha de 8 derrotas consecutivas.",
           "riesgo": "Variabilidad en la eficiencia de tiro de tres puntos de los Pistons y posibles faltas tardías que alarguen el marcador.",
-          "edge": "La proyección combinada de puntos defensivos y ofensivos de ambos equipos se alinea correctamente por debajo de la línea establecida de 217.5 puntos."
+          "edge": "La proyección combinada de puntos defensivos y ofensivos de ambos equipos se alinea correctamente por debajo de la línea establecida de 217.5 puntos.",
+          "tanda": "6:30 PM VET"
         },
         {
           "partidoId": "nba-401910224",
@@ -643,7 +645,8 @@
           "probabilidad": 67,
           "nota": "Los Knicks llegan con 3 días de descanso completo y una sólida defensa que permite 106.8 puntos por partido, enfrentando a unos Jazz con récord de 3-13 en casa y múltiples bajas sensibles en la pintura como Jusuf Nurkic. Jalen Brunson lidera a Nueva York (25.7 pts) ante un rival que encaja 117.3 puntos por noche.",
           "riesgo": "Utah muestra capacidad ofensiva esporádica liderada por Keyonte George (20.2 pts), lo que podría mantener el marcador cerrado si la visita arranca fría.",
-          "edge": "La cuota -213 refleja la superioridad táctica y de salud de los Knicks frente a un Jazz con rotación limitada y 3 días de inactividad visitante bien administrados."
+          "edge": "La cuota -213 refleja la superioridad táctica y de salud de los Knicks frente a un Jazz con rotación limitada y 3 días de inactividad visitante bien administrados.",
+          "tanda": "9:30 PM VET · Costa Oeste"
         }
       ]
     },
@@ -677,7 +680,8 @@
           "probabilidad": 68,
           "nota": "Boston domina ambos costados de la cancha y aprovecha el cansancio de Chicago en B2B para imponer condiciones desde el salto inicial.",
           "riesgo": "Ajustes tácticos de los Bulls en el inicio del segundo cuarto buscando reducir la desventaja.",
-          "edge": "Evita el hándicap completo de -12.5 aprovechando la superioridad neta de los Celtics en los primeros dos cuartos."
+          "edge": "Evita el hándicap completo de -12.5 aprovechando la superioridad neta de los Celtics en los primeros dos cuartos.",
+          "tanda": "6:30 PM VET"
         },
         {
           "partidoId": "nba-401910224",
@@ -702,7 +706,8 @@
           "probabilidad": 69,
           "nota": "New York controla los primeros parciales gracias a su disciplina defensiva y a la eficiencia de Jalen Brunson, aprovechando los 3 días de descanso frente a un Jazz diezmado por ausencias como Jaxson Hayes y Jusuf Nurkic.",
           "riesgo": "Utah suele promediar buenos arranques en su pabellón antes de ceder el fondo físico en la segunda mitad.",
-          "edge": "Asegurar la primera mitad mitiga cualquier reacción tardía del local y maximiza el valor frente a la cuota visitante."
+          "edge": "Asegurar la primera mitad mitiga cualquier reacción tardía del local y maximiza el valor frente a la cuota visitante.",
+          "tanda": "9:30 PM VET · Costa Oeste"
         }
       ]
     },
@@ -1097,7 +1102,8 @@
           "record": "8-26"
         },
         "mercado": "Over 217.5 (-113)",
-        "probabilidad": 60
+        "probabilidad": 60,
+        "tanda": "6:30 PM VET"
       },
       {
         "partidoId": "nba-401910222",
@@ -1120,7 +1126,8 @@
           "record": "24-8"
         },
         "mercado": "Under 225.5 (-110)",
-        "probabilidad": 58
+        "probabilidad": 58,
+        "tanda": "6:30 PM VET"
       }
     ]
   },
@@ -1264,7 +1271,8 @@
           "record": "8-26"
         },
         "mercado": "Over 217.5 (-113)",
-        "probabilidad": 60
+        "probabilidad": 60,
+        "tanda": "6:30 PM VET"
       },
       {
         "partidoId": "nba-401910222",
@@ -1287,7 +1295,8 @@
           "record": "24-8"
         },
         "mercado": "Under 225.5 (-110)",
-        "probabilidad": 58
+        "probabilidad": 58,
+        "tanda": "6:30 PM VET"
       }
     ],
     "cintillo": "COMBINADO MULTI-DEPORTE"

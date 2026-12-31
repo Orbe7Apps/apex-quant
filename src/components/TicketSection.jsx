@@ -326,42 +326,111 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
       </div>
 
       <div className="gq-stagger-fast space-y-4">
-        <TicketCard
-          ticket={data.dobleSegura}
-          shortTitle={`Doble Segura · ${shortSport || title}`}
-          fecha={fecha}
-          theme={theme}
-          variant="doble"
-          showNoteMobile={showNoteMobile}
-          bankroll={bankroll}
-          bankrollCurrency={bankrollCurrency}
-          onSelectMatch={onSelectMatch}
-          onToast={onToast}
-        />
-        <TicketCard
-          ticket={data.combinada1}
-          shortTitle="Combinada 1 · Segura"
-          fecha={fecha}
-          theme={theme}
-          variant="comb1"
-          showNoteMobile={showNoteMobile}
-          bankroll={bankroll}
-          bankrollCurrency={bankrollCurrency}
-          onSelectMatch={onSelectMatch}
-          onToast={onToast}
-        />
-        <TicketCard
-          ticket={data.combinada2}
-          shortTitle="Combinada 2 · Mejor Pago"
-          fecha={fecha}
-          theme={theme}
-          variant="comb2"
-          showNoteMobile={showNoteMobile}
-          bankroll={bankroll}
-          bankrollCurrency={bankrollCurrency}
-          onSelectMatch={onSelectMatch}
-          onToast={onToast}
-        />
+        {(() => {
+          const allDefs = [
+            {
+              key: 'doble',
+              ticket: data.dobleSegura,
+              shortTitle: `Doble Segura · ${shortSport || title}`,
+              variant: 'doble',
+            },
+            {
+              key: 'comb1',
+              ticket: data.combinada1,
+              shortTitle: 'Combinada 1 · Segura',
+              variant: 'comb1',
+            },
+            {
+              key: 'comb2',
+              ticket: data.combinada2,
+              shortTitle: 'Combinada 2 · Mejor Pago',
+              variant: 'comb2',
+            },
+          ]
+
+          const tandaOrder = (label) => {
+            const s = String(label || '').toLowerCase()
+            if (s.includes('6:30') || s.includes('7:00') || s.includes('principal') || s.includes('tempran')) return 1
+            if (s.includes('9:30') || s.includes('costa oeste') || s.includes('tard')) return 2
+            if (s.includes('10:30') || s.includes('vigilante')) return 3
+            return 4
+          }
+
+          const uniqueTandas = Array.from(
+            new Set(
+              allDefs.flatMap((d) =>
+                (d.ticket?.selecciones || []).map((s) => s?.tanda).filter(Boolean),
+              ),
+            ),
+          ).sort((a, b) => tandaOrder(a) - tandaOrder(b) || a.localeCompare(b))
+
+          // Si solo hay una tanda (o no hay etiquetas), renderizado clásico sin cambios
+          if (uniqueTandas.length < 2) {
+            return allDefs.map((d) => (
+              <TicketCard
+                key={d.key}
+                ticket={d.ticket}
+                shortTitle={d.shortTitle}
+                fecha={fecha}
+                theme={theme}
+                variant={d.variant}
+                showNoteMobile={showNoteMobile}
+                bankroll={bankroll}
+                bankrollCurrency={bankrollCurrency}
+                onSelectMatch={onSelectMatch}
+                onToast={onToast}
+              />
+            ))
+          }
+
+          // Múltiples corridas: bloques independientes por tanda con divisor editorial limpio
+          return uniqueTandas.map((tandaLabel, tIdx) => {
+            const groupDefs = allDefs
+              .map((d) => {
+                const filtered = (d.ticket?.selecciones || []).filter(
+                  (s) => (s?.tanda || uniqueTandas[0]) === tandaLabel,
+                )
+                return { ...d, ticket: { ...d.ticket, selecciones: filtered } }
+              })
+              .filter((d) => d.ticket.selecciones.length > 0)
+
+            const groupPicks = groupDefs.reduce((acc, d) => acc + d.ticket.selecciones.length, 0)
+            if (groupPicks === 0) return null
+
+            return (
+              <div key={tandaLabel} className={tIdx > 0 ? 'space-y-3.5 pt-2' : 'space-y-3.5'}>
+                <div className="flex items-center gap-2.5 px-0.5">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[10.5px] font-bold uppercase leading-none tracking-[0.1em] text-slate-200 backdrop-blur-md">
+                    <Clock className="h-3 w-3 shrink-0 text-[#7DD3FC]" />
+                    <span>Corrida {tandaLabel}</span>
+                  </span>
+                  <div className="h-px min-w-0 flex-1 bg-white/[0.08]" />
+                  <span className="shrink-0 font-mono-num text-[10.5px] font-semibold text-slate-400">
+                    {groupPicks} {groupPicks === 1 ? 'jugada' : 'jugadas'}
+                  </span>
+                </div>
+
+                <div className="space-y-3.5">
+                  {groupDefs.map((d) => (
+                    <TicketCard
+                      key={`${tandaLabel}-${d.key}`}
+                      ticket={d.ticket}
+                      shortTitle={d.shortTitle}
+                      fecha={fecha}
+                      theme={theme}
+                      variant={d.variant}
+                      showNoteMobile={showNoteMobile}
+                      bankroll={bankroll}
+                      bankrollCurrency={bankrollCurrency}
+                      onSelectMatch={onSelectMatch}
+                      onToast={onToast}
+                    />
+                  ))}
+                </div>
+              </div>
+            )
+          })
+        })()}
 
         <div className="gq-card gq-glass-rose overflow-hidden rounded-[22px]">
           <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">

@@ -2218,7 +2218,7 @@ Devuelve exactamente:
           const seen = new Set(prevSels.map((s) => `${s.partidoId}::${s.mercado}`))
           const addSels = (nextTk?.selecciones || [])
             .filter((s) => !seen.has(`${s.partidoId}::${s.mercado}`))
-            .map((s) => ({ ...s, emitidoTrasParte: true }))
+            .map((s) => ({ ...s, emitidoTrasParte: true, tanda: '10:30 PM VET · Vigilante' }))
           return { ...(prevTk || nextTk), selecciones: [...prevSels, ...addSels] }
         }
         finalWatchedNba = {
@@ -2511,24 +2511,44 @@ Devuelve exactamente:
 
   const finalFutbol = isNbaOnlyWindow && previousData?.futbol ? previousData.futbol : sanitized.futbol
 
+  const currentNbaTanda = isNbaLateWindow ? '9:30 PM VET · Costa Oeste' : '7:00 PM VET'
+  const tagTicketTanda = (ticket, fallbackTanda) => {
+    if (!ticket?.selecciones?.length) return ticket
+    return {
+      ...ticket,
+      selecciones: ticket.selecciones.map((s) => (s?.tanda ? s : { ...s, tanda: fallbackTanda })),
+    }
+  }
+
   const mergeTicketSels = (prevTicket, nextTicket) => {
-    if (!isNbaLateWindow || !prevTicket?.selecciones?.length) return nextTicket
+    const taggedNext = tagTicketTanda(nextTicket, currentNbaTanda)
+    if (!isNbaLateWindow || !prevTicket?.selecciones?.length) return taggedNext
     const merged = []
     const seen = new Set()
-    for (const sel of [...prevTicket.selecciones, ...(nextTicket?.selecciones || [])]) {
+    for (const sel of [
+      ...prevTicket.selecciones.map((s) => (s?.tanda ? s : { ...s, tanda: '7:00 PM VET' })),
+      ...(taggedNext?.selecciones || []),
+    ]) {
       const key = `${sel.partidoId || ''}::${String(sel.mercado || '').toLowerCase().trim()}`
       if (seen.has(key)) continue
       seen.add(key)
       merged.push(sel)
     }
     return {
-      ...(nextTicket || prevTicket),
+      ...(taggedNext || prevTicket),
       selecciones: merged,
     }
   }
 
   const mergeNbaLate = (prevNba, nextNba) => {
-    if (!isNbaLateWindow || !prevNba) return nextNba
+    if (!isNbaLateWindow || !prevNba) {
+      return {
+        ...nextNba,
+        dobleSegura: tagTicketTanda(nextNba.dobleSegura, currentNbaTanda),
+        combinada1: tagTicketTanda(nextNba.combinada1, currentNbaTanda),
+        combinada2: tagTicketTanda(nextNba.combinada2, currentNbaTanda),
+      }
+    }
     const trampas = []
     const seenT = new Set()
     for (const t of [...(prevNba.trampa || []), ...(nextNba.trampa || [])]) {
@@ -2555,9 +2575,10 @@ Devuelve exactamente:
     const keptPrev = isNbaLateWindow
       ? prevTicket.selecciones
       : prevTicket.selecciones.filter(isFutbolSel)
-    const newLegs = isNbaLateWindow
+    const newLegs = (isNbaLateWindow
       ? (nextTicket?.selecciones || [])
       : (nextTicket?.selecciones || []).filter((s) => !isFutbolSel(s))
+    ).map((s) => (isFutbolSel(s) || s?.tanda ? s : { ...s, tanda: currentNbaTanda }))
     const merged = []
     const seen = new Set()
     for (const sel of [...keptPrev, ...newLegs]) {
