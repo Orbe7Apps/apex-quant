@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-31T18:54:19.920Z",
+  "actualizadoEn": "2026-12-31T21:30:16.370Z",
   "jornada": "2026-12-31",
-  "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
+  "cicloActual": "Parte médico vespertino NBA (7:30 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada enfocada en favoritos de local con amplio descanso y rivales colistas con bajas críticas.",
+  "notaOperativa": "NBA: Jornada muy reducida con un único encuentro disponible, lo que obliga a extremar la selectividad y evitar forzar mercados con alta varianza en plantillas con múltiples bajas.",
   "cartelera": [
     {
       "id": "futbol-401931826",
@@ -92,15 +92,15 @@
       "region": "arabe",
       "liga": "Saudi Pro League",
       "horaVet": "1:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Al Ittihad",
         "corto": "ITT",
         "color": "#FFFF00",
         "secundario": "#000000",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-        "record": "9-6-1"
+        "record": "9-7-1"
       },
       "visitante": {
         "nombre": "Al Taawoun",
@@ -108,10 +108,10 @@
         "color": "#EEF209",
         "secundario": "#000000",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-        "record": "2-6-8"
+        "record": "2-7-8"
       },
-      "contexto": "Prince Abdullah Al-Faisal Stadium · Récord 9-6-1 vs 2-6-8 · Marcador: 2-1",
-      "filtro": "bloqueado"
+      "contexto": "Prince Abdullah Al-Faisal Stadium · Récord 9-7-1 vs 2-7-8 · Marcador: 2-2",
+      "filtro": "trampa"
     },
     {
       "id": "nba-401910226",
@@ -119,15 +119,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "2:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Hornets",
         "corto": "CHA",
         "color": "#008CA8",
         "secundario": "#1D1060",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
-        "record": "14-18"
+        "record": "14-19"
       },
       "visitante": {
         "nombre": "Spurs",
@@ -135,9 +135,9 @@
         "color": "#000000",
         "secundario": "#C4CED4",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-        "record": "29-6"
+        "record": "30-6"
       },
-      "contexto": "Spectrum Center · Récord 14-18 vs 29-6 · Marcador: 40-39",
+      "contexto": "Spectrum Center · Récord 14-19 vs 30-6 · Marcador: 93-115",
       "filtro": "bloqueado"
     },
     {
@@ -146,8 +146,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "4:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Hawks",
         "corto": "ATL",
@@ -164,9 +164,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
         "record": "5-29"
       },
-      "contexto": "State Farm Arena · Récord 19-13 vs 5-29",
-      "filtro": "aprobado",
-      "linea": "ATL -10.5 · O/U 229.5"
+      "contexto": "State Farm Arena · Récord 19-13 vs 5-29 · Marcador: 68-55",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910228",
@@ -174,8 +173,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "4:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Cavaliers",
         "corto": "CLE",
@@ -192,9 +191,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
         "record": "6-26"
       },
-      "contexto": "Rocket Arena · Récord 15-18 vs 6-26",
-      "filtro": "aprobado",
-      "linea": "CLE -11.5 · O/U 229.5"
+      "contexto": "Rocket Arena · Récord 15-18 vs 6-26 · Marcador: 75-67",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910229",
@@ -202,8 +200,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "4:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Pacers",
         "corto": "IND",
@@ -220,9 +218,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
         "record": "17-15"
       },
-      "contexto": "Gainbridge Fieldhouse · Récord 15-18 vs 17-15",
-      "filtro": "aprobado",
-      "linea": "IND -1.5 · O/U 216.5"
+      "contexto": "Gainbridge Fieldhouse · Récord 15-18 vs 17-15 · Marcador: 57-80",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910230",
@@ -230,8 +227,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "5:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Timberwolves",
         "corto": "MIN",
@@ -248,9 +245,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
         "record": "18-13"
       },
-      "contexto": "Target Center · Récord 22-12 vs 18-13",
-      "filtro": "aprobado",
-      "linea": "DEN -1.5 · O/U 230.5"
+      "contexto": "Target Center · Récord 22-12 vs 18-13 · Marcador: 20-21",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910231",
@@ -278,7 +274,7 @@
       },
       "contexto": "Golden 1 Center · Récord 4-27 vs 12-21",
       "filtro": "aprobado",
-      "linea": "BKN -4.5 · O/U 224.5"
+      "linea": "BKN -5.5 · O/U 224.5"
     },
     {
       "id": "nba-401910232",
@@ -307,7 +303,7 @@
       "contexto": "Smoothie King Center · Récord 8-27 vs 25-8",
       "filtro": "aprobado",
       "b2bLocal": true,
-      "linea": "LAL -10.5 · O/U 226.5"
+      "linea": "LAL -10.5 · O/U 225.5"
     },
     {
       "id": "nba-401910233",
@@ -335,7 +331,7 @@
       },
       "contexto": "Paycom Center · Récord 19-14 vs 20-13",
       "filtro": "aprobado",
-      "linea": "OKC -2.5 · O/U 227.5"
+      "linea": "OKC -2.5 · O/U 226.5"
     },
     {
       "id": "nba-401910234",
@@ -362,10 +358,10 @@
         "record": "17-16"
       },
       "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16",
-      "filtro": "aprobado",
+      "filtro": "trampa",
       "b2bLocal": true,
       "b2bVisita": true,
-      "linea": "NY -2.5 · O/U 213.5"
+      "linea": "PHX -1.5 · O/U 211.5"
     }
   ],
   "futbol": {
@@ -473,10 +469,10 @@
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selecciones de alta fiabilidad en 1H ML y ML con favoritos descansados",
+      "subtitulo": "Selección única validada por descanso y métricas de rendimiento.",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 54.8,
+      "probConjunta": 68,
       "selecciones": [
         {
           "partidoId": "nba-401910227",
@@ -529,16 +525,69 @@
           "riesgo": "El equipo local muestra irregularidad defensiva permitiendo 117.0 puntos por encuentro en sus últimos compromisos.",
           "edge": "Apostar en la primera mitad mitiga el riesgo de relajación o 'garbage time' en el último cuarto frente a un rival colista muy mermado.",
           "tanda": "2:31 PM VET"
+        },
+        {
+          "partidoId": "nba-401910231",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Kings",
+            "corto": "SAC",
+            "color": "#5A2D81",
+            "secundario": "#6A7A82",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+            "record": "4-27"
+          },
+          "visitante": {
+            "nombre": "Nets",
+            "corto": "BKN",
+            "color": "#000000",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+            "record": "12-21"
+          },
+          "mercado": "Brooklyn Nets ML",
+          "probabilidad": 68,
+          "nota": "Brooklyn llega con descanso óptimo de 2 días y un Julius Randle operativo (22.6 PPG), enfrentando a unos Kings con récord desastroso de 4-27 y múltiples bajas confirmadas (De'Andre Hunter y Ben Simmons). La defensa de Sacramento cede 119.1 puntos por encuentro, facilitando el control visitante.",
+          "riesgo": "Brooklyn registra una racha reciente de dos derrotas al hilo (L2) y su desempeño como visitante (7-10) muestra cierta irregularidad frente a rivales directos.",
+          "edge": "La cuota de -197 por el Moneyline de Brooklyn refleja el diferencial abismal entre ambos equipos, siendo superior al hándicap de -5.5 por el riesgo de relajación en el último cuarto.",
+          "tanda": "5:30 PM VET"
         }
       ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "subtitulo": "Apuesta principal respaldada por el diferencial de temporada.",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 68,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910231",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Kings",
+            "corto": "SAC",
+            "color": "#5A2D81",
+            "secundario": "#6A7A82",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+            "record": "4-27"
+          },
+          "visitante": {
+            "nombre": "Nets",
+            "corto": "BKN",
+            "color": "#000000",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+            "record": "12-21"
+          },
+          "mercado": "Brooklyn Nets ML",
+          "probabilidad": 68,
+          "nota": "Brooklyn cuenta con Julius Randle disponible (22.6 PPG) y un ataque que promedia 110.1 puntos, midiéndose ante un Sacramento que acumula cinco derrotas consecutivas y una pésima defensa local (2-16 en casa).",
+          "riesgo": "La fragilidad defensiva de los Nets (114.6 puntos en contra) podría permitir que Darius Acuff Jr. mantenga a los Kings en juego durante largos tramos.",
+          "edge": "El ML directo elimina el riesgo del spread corto de 5.5 puntos en un partido donde la diferencia de talento es notable.",
+          "tanda": "5:30 PM VET"
+        }
+      ]
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
@@ -636,7 +685,7 @@
     ],
     "descartados": [],
     "estadoAnalisis": "completo",
-    "parteMedicoHora": "14:30 VET",
+    "parteMedicoHora": "17:30 VET",
     "bajasSnapshot": {
       "nba-401910226": [
         {
@@ -929,9 +978,15 @@
       "nba-401910232": [
         {
           "equipo": "New Orleans Pelicans",
-          "nombre": "Michael Porter Jr.",
+          "nombre": "Herbert Jones",
           "estado": "Day-To-Day",
           "estrella": false
+        },
+        {
+          "equipo": "New Orleans Pelicans",
+          "nombre": "Zion Williamson",
+          "estado": "Out",
+          "estrella": true
         },
         {
           "equipo": "New Orleans Pelicans",
@@ -940,14 +995,20 @@
           "estrella": false
         },
         {
-          "equipo": "Los Angeles Lakers",
-          "nombre": "Chris Manon",
+          "equipo": "New Orleans Pelicans",
+          "nombre": "Michael Porter Jr.",
           "estado": "Day-To-Day",
           "estrella": false
         },
         {
           "equipo": "Los Angeles Lakers",
-          "nombre": "Cameron Carr",
+          "nombre": "Walker Kessler",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Los Angeles Lakers",
+          "nombre": "Chris Manon",
           "estado": "Day-To-Day",
           "estrella": false
         }
@@ -1011,6 +1072,24 @@
         },
         {
           "equipo": "New York Knicks",
+          "nombre": "Landry Shamet",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "New York Knicks",
+          "nombre": "Jalen Brunson",
+          "estado": "Day-To-Day",
+          "estrella": true
+        },
+        {
+          "equipo": "New York Knicks",
+          "nombre": "OG Anunoby",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "New York Knicks",
           "nombre": "Miles McBride",
           "estado": "Out",
           "estrella": false
@@ -1019,12 +1098,6 @@
           "equipo": "New York Knicks",
           "nombre": "Mohamed Diawara",
           "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "New York Knicks",
-          "nombre": "Tyler Nickel",
-          "estado": "Day-To-Day",
           "estrella": false
         }
       ]
@@ -1035,9 +1108,17 @@
       "nba-401910234",
       "nba-401910226",
       "nba-401910227",
-      "nba-401910228"
+      "nba-401910228",
+      "nba-401910231"
     ],
-    "enEsperaParteMedico": []
+    "enEsperaParteMedico": [
+      {
+        "partidoId": "nba-401910234",
+        "matchup": "Suns vs Knicks",
+        "horaVet": "10:00 PM VET",
+        "motivo": "Esperando confirmación oficial de: J. Brunson (NY)"
+      }
+    ]
   },
   "parleySonador": {
     "cintillo": "COMBINADO MULTI-DEPORTE",

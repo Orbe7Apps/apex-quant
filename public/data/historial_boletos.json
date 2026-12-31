@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-31",
     "auditado": false,
-    "actualizadoEn": "2026-12-31T18:54:19.920Z",
+    "actualizadoEn": "2026-12-31T21:30:16.370Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -84,10 +84,10 @@
     "nba": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
-        "subtitulo": "Selecciones de alta fiabilidad en 1H ML y ML con favoritos descansados",
+        "subtitulo": "Selección única validada por descanso y métricas de rendimiento.",
         "unidades": 0.75,
         "unidadesUnSoloDeporte": 1.5,
-        "probConjunta": 54.8,
+        "probConjunta": 68,
         "selecciones": [
           {
             "partidoId": "nba-401910227",
@@ -140,16 +140,69 @@
             "riesgo": "El equipo local muestra irregularidad defensiva permitiendo 117.0 puntos por encuentro en sus últimos compromisos.",
             "edge": "Apostar en la primera mitad mitiga el riesgo de relajación o 'garbage time' en el último cuarto frente a un rival colista muy mermado.",
             "tanda": "2:31 PM VET"
+          },
+          {
+            "partidoId": "nba-401910231",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Kings",
+              "corto": "SAC",
+              "color": "#5A2D81",
+              "secundario": "#6A7A82",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+              "record": "4-27"
+            },
+            "visitante": {
+              "nombre": "Nets",
+              "corto": "BKN",
+              "color": "#000000",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+              "record": "12-21"
+            },
+            "mercado": "Brooklyn Nets ML",
+            "probabilidad": 68,
+            "nota": "Brooklyn llega con descanso óptimo de 2 días y un Julius Randle operativo (22.6 PPG), enfrentando a unos Kings con récord desastroso de 4-27 y múltiples bajas confirmadas (De'Andre Hunter y Ben Simmons). La defensa de Sacramento cede 119.1 puntos por encuentro, facilitando el control visitante.",
+            "riesgo": "Brooklyn registra una racha reciente de dos derrotas al hilo (L2) y su desempeño como visitante (7-10) muestra cierta irregularidad frente a rivales directos.",
+            "edge": "La cuota de -197 por el Moneyline de Brooklyn refleja el diferencial abismal entre ambos equipos, siendo superior al hándicap de -5.5 por el riesgo de relajación en el último cuarto.",
+            "tanda": "5:30 PM VET"
           }
         ]
       },
       "combinada1": {
         "titulo": "Combinada 1 · La Más Segura",
-        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "subtitulo": "Apuesta principal respaldada por el diferencial de temporada.",
         "unidades": 0.5,
         "unidadesUnSoloDeporte": 1,
-        "probConjunta": 0,
-        "selecciones": []
+        "probConjunta": 68,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910231",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Kings",
+              "corto": "SAC",
+              "color": "#5A2D81",
+              "secundario": "#6A7A82",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+              "record": "4-27"
+            },
+            "visitante": {
+              "nombre": "Nets",
+              "corto": "BKN",
+              "color": "#000000",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+              "record": "12-21"
+            },
+            "mercado": "Brooklyn Nets ML",
+            "probabilidad": 68,
+            "nota": "Brooklyn cuenta con Julius Randle disponible (22.6 PPG) y un ataque que promedia 110.1 puntos, midiéndose ante un Sacramento que acumula cinco derrotas consecutivas y una pésima defensa local (2-16 en casa).",
+            "riesgo": "La fragilidad defensiva de los Nets (114.6 puntos en contra) podría permitir que Darius Acuff Jr. mantenga a los Kings en juego durante largos tramos.",
+            "edge": "El ML directo elimina el riesgo del spread corto de 5.5 puntos en un partido donde la diferencia de talento es notable.",
+            "tanda": "5:30 PM VET"
+          }
+        ]
       },
       "combinada2": {
         "titulo": "Combinada 2 · Mejor Pago",
