@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-31",
     "auditado": false,
-    "actualizadoEn": "2026-12-31T17:17:15.283Z",
+    "actualizadoEn": "2026-12-31T18:30:40.182Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -84,11 +84,64 @@
     "nba": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
-        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "subtitulo": "Selecciones de alta fiabilidad en 1H ML y ML con favoritos descansados",
         "unidades": 0.75,
         "unidadesUnSoloDeporte": 1.5,
-        "probConjunta": 0,
-        "selecciones": []
+        "probConjunta": 54.8,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910227",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Hawks",
+              "corto": "ATL",
+              "color": "#C8102E",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+              "record": "19-13"
+            },
+            "visitante": {
+              "nombre": "Bucks",
+              "corto": "MIL",
+              "color": "#00471B",
+              "secundario": "#EEE1C6",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+              "record": "5-29"
+            },
+            "mercado": "1H Atlanta Hawks ML",
+            "probabilidad": 75,
+            "nota": "Atlanta Hawks (19-13 local 9-7) recibe a Milwaukee Bucks que acumula una racha de 11 derrotas consecutivas y un registro visitante de 1-16. Los Hawks cuentan con 2 días de descanso y con el liderazgo ofensivo de Nickeil Alexander-Walker (20.3 pts), aprovechando las múltiples bajas defensivas de los Bucks.",
+            "riesgo": "A pesar de la superioridad local, la ausencia por baja de Jalen Johnson limita la distribución de asistencias (6.2 ast), lo que podría ralentizar la ofensiva en el arranque.",
+            "edge": "La cuota y el mercado de 1H ML otorgan solidez ante un visitante con pésimo rendimiento en carretera (1-16) y hundido anímicamente.",
+            "tanda": "2:31 PM VET"
+          },
+          {
+            "partidoId": "nba-401910228",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Cavaliers",
+              "corto": "CLE",
+              "color": "#860038",
+              "secundario": "#BC945C",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+              "record": "15-18"
+            },
+            "visitante": {
+              "nombre": "Clippers",
+              "corto": "LAC",
+              "color": "#12173F",
+              "secundario": "#C8102E",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+              "record": "6-26"
+            },
+            "mercado": "1H Cleveland Cavaliers ML",
+            "probabilidad": 73,
+            "nota": "Cleveland Cavaliers (10-8 en casa) se enfrenta a LA Clippers, equipo que sufre un balance de 1-15 como visitante y no cuenta con Darius Garland (18.9 pts, 6.8 ast) por baja. Los Cavaliers descansaron 3 días y presentan a Donovan Mitchell (25.2 pts) en plena disposición para dominar el ritmo desde la primera mitad.",
+            "riesgo": "El equipo local muestra irregularidad defensiva permitiendo 117.0 puntos por encuentro en sus últimos compromisos.",
+            "edge": "Apostar en la primera mitad mitiga el riesgo de relajación o 'garbage time' en el último cuarto frente a un rival colista muy mermado.",
+            "tanda": "2:31 PM VET"
+          }
+        ]
       },
       "combinada1": {
         "titulo": "Combinada 1 · La Más Segura",
@@ -108,7 +161,7 @@
       }
     },
     "parleySonador": {
-      "cintillo": "FÚTBOL",
+      "cintillo": "COMBINADO MULTI-DEPORTE",
       "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
       "unidades": 0.25,
       "selecciones": [
@@ -159,6 +212,54 @@
           "mercado": "1X Al Kholood (Cuota 1.36)",
           "probabilidad": 75,
           "cuotaDecimal": 1.36
+        },
+        {
+          "partidoId": "nba-401910227",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Hawks",
+            "corto": "ATL",
+            "color": "#C8102E",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+            "record": "19-13"
+          },
+          "visitante": {
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-29"
+          },
+          "mercado": "Under 229.5 pts",
+          "probabilidad": 62,
+          "tanda": "2:31 PM VET"
+        },
+        {
+          "partidoId": "nba-401910228",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Cavaliers",
+            "corto": "CLE",
+            "color": "#860038",
+            "secundario": "#BC945C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+            "record": "15-18"
+          },
+          "visitante": {
+            "nombre": "Clippers",
+            "corto": "LAC",
+            "color": "#12173F",
+            "secundario": "#C8102E",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+            "record": "6-26"
+          },
+          "mercado": "Over 229.5 pts",
+          "probabilidad": 60,
+          "tanda": "2:31 PM VET"
         }
       ]
     },
