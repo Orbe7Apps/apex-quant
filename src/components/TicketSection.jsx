@@ -138,9 +138,15 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
 
       <div className="gq-stagger-fast space-y-1 px-2 pb-2 sm:px-3">
         {ticket.selecciones.length === 0 ? (
-          <p className="px-3 py-6 text-center text-xs text-slate-400">
-            Sin jugadas de valor hoy tras aplicar filtros de calidad.
-          </p>
+          <div className="mx-1 mb-1 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-5 text-center">
+            <p className="inline-flex items-center justify-center gap-1.5 text-[10.5px] font-extrabold uppercase leading-none tracking-[0.12em] text-slate-300">
+              <CircleMinus className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <span>Sin jugadas · Protección de banca</span>
+            </p>
+            <p className="mx-auto mt-2 max-w-md text-[11.5px] leading-relaxed text-slate-400">
+              Ningún partido cumplió hoy los filtros de valor esperado (+EV), bajas y riesgo para este boleto. Priorizamos proteger la banca antes que forzar jugadas.
+            </p>
+          </div>
         ) : (
           ticket.selecciones.map((sel, idx) => {
             const noteKey = `${sel.partidoId}-${idx}`

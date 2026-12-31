@@ -235,8 +235,13 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
 
             <div className="gq-stagger-fast space-y-3">
               {grouped.length === 0 ? (
-                <div className="rounded-[22px] bg-white/[0.03] px-4 py-8 text-center text-xs text-zinc-400">
-                  Sin selecciones limpias hoy para el Múltiple.
+                <div className="rounded-[22px] border border-white/[0.08] bg-white/[0.03] px-4 py-7 text-center">
+                  <p className="text-[10.5px] font-extrabold uppercase leading-none tracking-[0.12em] text-slate-300">
+                    Sin jugadas · Protección de banca
+                  </p>
+                  <p className="mx-auto mt-2 max-w-md text-[11.5px] leading-relaxed text-zinc-400">
+                    Ninguna selección cumplió hoy los filtros de valor esperado (+EV), bajas y riesgo para el Múltiple. Priorizamos proteger la banca antes que forzar jugadas.
+                  </p>
                 </div>
               ) : (
                 grouped.map((group) => {
