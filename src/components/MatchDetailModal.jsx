@@ -1039,16 +1039,17 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     data?.nba?.descartados?.find((t) => t.partidoId === partidoId) ||
     null
   const nbaEstado = data?.nba?.estadoAnalisis
-  const isLateNbaHour = (() => {
-    if (match?.esTardioNba === true) return true
+  const nbaHourVet = (() => {
     const m = String(match?.horaVet || '').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i)
-    if (!m) return false
+    if (!m) return null
     let h = parseInt(m[1], 10)
     const ampm = m[3].toUpperCase()
     if (ampm === 'PM' && h < 12) h += 12
     if (ampm === 'AM' && h === 12) h = 0
-    return h >= 22 || h < 4
+    return h
   })()
+  const isLateNbaHour = match?.esTardioNba === true || (nbaHourVet !== null && (nbaHourVet >= 22 || nbaHourVet < 4))
+  const isEveningOrLateNbaHour = isLateNbaHour || (nbaHourVet !== null && nbaHourVet >= 18)
   const isDeferredNba =
     !trampaInfo &&
     !esperaInfo &&
@@ -1057,6 +1058,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     match?.estado === 'pre-partido' &&
     (nbaEstado === 'pendiente-6pm' ||
       nbaEstado === 'pendiente-930pm' ||
+      (nbaEstado === 'parcial-temprano' && isEveningOrLateNbaHour) ||
       (nbaEstado === 'parcial-tardio' && isLateNbaHour))
   const effectiveEsperaInfo =
     esperaInfo ||
@@ -1067,8 +1069,10 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           motivo:
             nbaEstado === 'parcial-tardio'
               ? 'Aún no analizado: partido de la Costa Oeste (≥ 10:00 PM VET), se evalúa en el análisis de las 9:30 PM VET.'
-              : data?.nba?.mensajePendiente ||
-                'Aún no analizado: pendiente de su análisis programado para confirmar el parte médico oficial.',
+              : nbaEstado === 'parcial-temprano'
+                ? 'Aún no analizado: partido nocturno, se evalúa en el análisis de las 7:30 PM VET.'
+                : data?.nba?.mensajePendiente ||
+                  'Aún no analizado: pendiente de su análisis programado para confirmar el parte médico oficial.',
         }
       : null)
   const descartadoInfo =

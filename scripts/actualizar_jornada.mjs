@@ -2676,7 +2676,9 @@ Devuelve exactamente:
         const latePendingIds =
           nbaEstadoAnalisis === 'parcial-tardio'
             ? new Set(lateNbaMatches.map((m) => m.id))
-            : new Set()
+            : nbaEstadoAnalisis === 'parcial-temprano'
+              ? new Set(nbaMatches.filter((m) => !m.esTempranoNba).map((m) => m.id))
+              : new Set()
         return (finalNbaCore.descartados || []).filter(
           (d) => !heldIds.has(d.partidoId) && !latePendingIds.has(d.partidoId),
         )
