@@ -216,7 +216,8 @@
             "nota": "Los Knicks llegan con 3 días de descanso completo y una sólida defensa que permite 106.8 puntos por partido, enfrentando a unos Jazz con récord de 3-13 en casa y múltiples bajas sensibles en la pintura como Jusuf Nurkic. Jalen Brunson lidera a Nueva York (25.7 pts) ante un rival que encaja 117.3 puntos por noche.",
             "riesgo": "Utah muestra capacidad ofensiva esporádica liderada por Keyonte George (20.2 pts), lo que podría mantener el marcador cerrado si la visita arranca fría.",
             "edge": "La cuota -213 refleja la superioridad táctica y de salud de los Knicks frente a un Jazz con rotación limitada y 3 días de inactividad visitante bien administrados.",
-            "tanda": "9:30 PM VET · Costa Oeste"
+            "tanda": "9:30 PM VET · Costa Oeste",
+            "cuotaDecimal": 1.47
           }
         ]
       },
@@ -316,7 +317,8 @@
             "record": "6-8-3"
           },
           "mercado": "Brentford DNB (Cuota 1.34)",
-          "probabilidad": 75
+          "probabilidad": 75,
+          "cuotaDecimal": 1.34
         },
         {
           "partidoId": "nba-401910220",
@@ -340,7 +342,8 @@
           },
           "mercado": "Over 217.5 (-113)",
           "probabilidad": 60,
-          "tanda": "7:30 PM VET"
+          "tanda": "7:30 PM VET",
+          "cuotaDecimal": 1.88
         },
         {
           "partidoId": "nba-401910222",
@@ -364,7 +367,8 @@
           },
           "mercado": "Under 225.5 (-110)",
           "probabilidad": 58,
-          "tanda": "7:30 PM VET"
+          "tanda": "7:30 PM VET",
+          "cuotaDecimal": 1.91
         }
       ]
     },
@@ -509,7 +513,8 @@
           },
           "mercado": "Over 217.5 (-113)",
           "probabilidad": 60,
-          "tanda": "7:30 PM VET"
+          "tanda": "7:30 PM VET",
+          "cuotaDecimal": 1.88
         },
         {
           "partidoId": "nba-401910222",
@@ -533,7 +538,8 @@
           },
           "mercado": "Under 225.5 (-110)",
           "probabilidad": 58,
-          "tanda": "7:30 PM VET"
+          "tanda": "7:30 PM VET",
+          "cuotaDecimal": 1.91
         }
       ],
       "cintillo": "COMBINADO MULTI-DEPORTE"
@@ -720,7 +726,8 @@
             "probabilidad": 65,
             "nota": "Houston visita a los Lakers con un excelente registro de 22-9 y un promedio ofensivo de 117.7 puntos por partido con un 49% en TC. A pesar de la presencia estelar de L. Doncic en los Lakers, la duda física del esloveno y la solidez colectiva de los Rockets bajo la conducción de A. Sengun inclinan la balanza.",
             "riesgo": "Los Lakers juegan en casa con un sólido 11-5 y una ofensiva de 116.5 puntos, lo que convierte este duelo en uno de los más cerrados de la jornada.",
-            "edge": "Tomar a Houston como visitante a cuota -125 representa un valor excelente frente a la incertidumbre física de la estrella local."
+            "edge": "Tomar a Houston como visitante a cuota -125 representa un valor excelente frente a la incertidumbre física de la estrella local.",
+            "cuotaDecimal": 1.8
           }
         ]
       }
@@ -797,7 +804,8 @@
             "record": "13-18"
           },
           "mercado": "Atlanta Hawks -5.5 (-112)",
-          "probabilidad": 68
+          "probabilidad": 68,
+          "cuotaDecimal": 1.89
         }
       ]
     },
@@ -895,7 +903,8 @@
             "record": "5-28"
           },
           "mercado": "Under 226.5 pts (-112)",
-          "probabilidad": 67
+          "probabilidad": 67,
+          "cuotaDecimal": 1.89
         },
         {
           "partidoId": "nba-401910218",
@@ -918,7 +927,8 @@
             "record": "21-11"
           },
           "mercado": "Over 227.5 pts (-108)",
-          "probabilidad": 65
+          "probabilidad": 65,
+          "cuotaDecimal": 1.93
         }
       ],
       "cintillo": "COMBINADO MULTI-DEPORTE"
@@ -1232,7 +1242,8 @@
             "record": "8-25"
           },
           "mercado": "Toronto Raptors ML (-179)",
-          "probabilidad": 65
+          "probabilidad": 65,
+          "cuotaDecimal": 1.56
         },
         {
           "partidoId": "nba-401910208",
@@ -1255,7 +1266,8 @@
             "record": "15-17"
           },
           "mercado": "Boston Celtics ML (-405)",
-          "probabilidad": 78
+          "probabilidad": 78,
+          "cuotaDecimal": 1.25
         },
         {
           "partidoId": "nba-401910209",
@@ -1278,7 +1290,8 @@
             "record": "16-16"
           },
           "mercado": "Phoenix Suns ML (-372)",
-          "probabilidad": 67
+          "probabilidad": 67,
+          "cuotaDecimal": 1.27
         }
       ]
     },
@@ -2059,7 +2072,8 @@
             "probabilidad": 75,
             "nota": "Memphis domina con un 71.6% de probabilidad proyectada por el predictor y un diferencial de 115.5 puntos a favor contra una defensiva de Clippers que permite 115.8 puntos por noche.",
             "riesgo": "La cuota elevada requiere combinarse cuidadosamente, y el exceso de confianza fuera de casa ante planteles urgidos puede generar baches temporales.",
-            "edge": "Ancla perfecta para una combinada gracias a la superioridad abrumadora en los splits de carretera (12-3) frente a los locales (5-9)."
+            "edge": "Ancla perfecta para una combinada gracias a la superioridad abrumadora en los splits de carretera (12-3) frente a los locales (5-9).",
+            "cuotaDecimal": 1.27
           }
         ]
       },
@@ -2319,7 +2333,8 @@
             "probabilidad": 67,
             "nota": "Los Lakers presentan un sólido récord en casa de 10-4 frente a unos 76ers que sufren fuera de su feudo (8-5) y arrastran una racha negativa reciente de 3-7 en sus últimos diez encuentros. A pesar de la ausencia de Luka Doncic, el peso de la localía y la profundidad en rotación respaldan el triunfo simple.",
             "riesgo": "La dependencia del rendimiento colectivo ante la ausencia de su máxima figura puede generar baches ofensivos prolongados en la segunda mitad.",
-            "edge": "La cuota ML de -122 ofrece un gran margen de seguridad al no exigir cubrir el hándicap corto de -1.5, beneficiando una victoria por cualquier diferencia."
+            "edge": "La cuota ML de -122 ofrece un gran margen de seguridad al no exigir cubrir el hándicap corto de -1.5, beneficiando una victoria por cualquier diferencia.",
+            "cuotaDecimal": 1.82
           }
         ]
       },
@@ -2358,7 +2373,8 @@
             "record": "26-6"
           },
           "mercado": "San Antonio Spurs ML (-204)",
-          "probabilidad": 60
+          "probabilidad": 60,
+          "cuotaDecimal": 1.49
         },
         {
           "partidoId": "nba-401909098",
@@ -2381,7 +2397,8 @@
             "record": "20-10"
           },
           "mercado": "Boston Celtics ML (-230)",
-          "probabilidad": 73
+          "probabilidad": 73,
+          "cuotaDecimal": 1.43
         }
       ]
     },
@@ -2545,7 +2562,8 @@
             "probabilidad": 74,
             "nota": "Houston (21-8, 118.0 pts a favor, 49% TC) enfrenta a unos 76ers mermados por las bajas confirmadas de Joel Embiid y LeBron James. Con Alperen Sengun (22.3 pts, 7.4 ast) dominando la pintura, los Rockets deben imponerse ante un Philadelphia que ha perdido 4 de sus últimos 5 juegos.",
             "riesgo": "Houston registra 7-6 fuera de casa y Tyrese Maxey (24.3 pts) puede sostener rachas anotadoras si la defensa tejana comete pérdidas no forzadas.",
-            "edge": "La línea oficial exige Houston -5.5; tomar la Moneyline directa (-218) elimina la varianza del clutch y activa la protección de Pago Anticipado."
+            "edge": "La línea oficial exige Houston -5.5; tomar la Moneyline directa (-218) elimina la varianza del clutch y activa la protección de Pago Anticipado.",
+            "cuotaDecimal": 1.46
           },
           {
             "partidoId": "nba-401910184",
@@ -2604,7 +2622,8 @@
             "probabilidad": 73,
             "nota": "Memphis (20-11) llega con 2 días completos de descanso frente a unos Raptors (12-17) en B2B visitante y con Scottie Barnes (28.0 pts) confirmado fuera por lesión. Ty Jerome (21.9 pts) y el ataque de 114.7 pts de Grizzlies castigarán el cansancio de la rotación canadiense.",
             "riesgo": "Toronto ganó 2 de sus últimos 3 partidos y Memphis tiene un registro irregular de 8-8 en su estadio si su triple (37%) entra frío.",
-            "edge": "El mercado exige Memphis -6.5; optar por la Moneyline (-251) neutraliza cualquier intento de remontada tardía en 4Q por rotación de banquillo."
+            "edge": "El mercado exige Memphis -6.5; optar por la Moneyline (-251) neutraliza cualquier intento de remontada tardía en 4Q por rotación de banquillo.",
+            "cuotaDecimal": 1.4
           },
           {
             "partidoId": "nba-401910175",
@@ -2663,7 +2682,8 @@
             "probabilidad": 69,
             "nota": "Los Knicks (15-14) reciben a un Utah Jazz en caída libre (7-23, racha de 5 derrotas y 4-11 fuera), que tolera 117.4 pts por encuentro. Con la defensa local concediendo solo 106.6 pts, New York tiene un diferencial estructural insalvable para el rival.",
             "riesgo": "Jalen Brunson aparece Day-To-Day y New York viene de dos tropiezos consecutivos donde le costó superar la centena de puntos.",
-            "edge": "El spread pide cubrir -6.5 puntos; ante la duda física de Brunson, la Moneyline (-242) es la vía prudente frente a un rival que no sabe cerrar partidos."
+            "edge": "El spread pide cubrir -6.5 puntos; ante la duda física de Brunson, la Moneyline (-242) es la vía prudente frente a un rival que no sabe cerrar partidos.",
+            "cuotaDecimal": 1.41
           },
           {
             "partidoId": "nba-401910183",
@@ -2688,7 +2708,8 @@
             "probabilidad": 67,
             "nota": "Phoenix ostenta 5 victorias al hilo con Devin Booker (26.5 pts, 5.1 ast) encendido y un 47% de campo colectivo. Chocan con unos Pacers (12-17, 6-9 de visita) lastrados por 4 jugadores en Day-To-Day y una defensa que permite 113.8 pts.",
             "riesgo": "Los Suns tienen balance de 7-8 en casa y Pascal Siakam (22.0 pts) puede castigar la pintura ante la baja de Dillon Brooks.",
-            "edge": "Cuota de alto valor (-124) en un spread mínimo de -1.5 donde la probabilidad de victoria directa (62.4%) respalda al equipo más en forma de la contienda."
+            "edge": "Cuota de alto valor (-124) en un spread mínimo de -1.5 donde la probabilidad de victoria directa (62.4%) respalda al equipo más en forma de la contienda.",
+            "cuotaDecimal": 1.81
           },
           {
             "partidoId": "nba-401910176",

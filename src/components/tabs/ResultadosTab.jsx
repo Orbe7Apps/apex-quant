@@ -248,10 +248,10 @@ function LegBadge({ evaluation }) {
   )
 }
 
-function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text-white', ticket, scoresMap, bankroll = 0, bankrollCurrency = 'USD' }) {
+function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text-white', ticket, scoresMap, bankroll = 0, bankrollCurrency = 'USD', unitPct = 1 }) {
   if (!ticket?.selecciones?.length) return null
   const units = Number(ticket.unidades) || 0
-  const stakeLabel = formatStakeAmount(units, bankroll, bankrollCurrency)
+  const stakeLabel = formatStakeAmount(units, bankroll, bankrollCurrency, unitPct)
 
   const evals = ticket.selecciones.map((sel) => evaluateSelection(sel, scoresMap.get(sel.partidoId)))
   const ticketState = getTicketStatus(evals)
@@ -357,6 +357,7 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
 export function ResultadosTab({
   bankroll = 0,
   bankrollCurrency = 'USD',
+  unitPct = 1,
   theme = 'dark',
   onToast,
   auditorias = [],
@@ -916,6 +917,7 @@ export function ResultadosTab({
               scoresMap={scoresMap}
               bankroll={bankroll}
               bankrollCurrency={bankrollCurrency}
+              unitPct={unitPct}
             />
           ))}
         </div>

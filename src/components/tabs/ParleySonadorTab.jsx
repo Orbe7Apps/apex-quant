@@ -27,7 +27,7 @@ const SPORT_GROUPS = [
   },
 ]
 
-export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankroll = 0, bankrollCurrency = 'USD', onSelectMatch }) {
+export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankroll = 0, bankrollCurrency = 'USD', unitPct = 1, onSelectMatch }) {
   const [viewMode, setViewMode] = useState('estandar')
   const [modeExiting, setModeExiting] = useState(false)
   const [hasSwitchedMode, setHasSwitchedMode] = useState(false)
@@ -46,8 +46,8 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
   const units = Math.min(0.25, Number(sonador.unidades) || 0.25)
 
   const comboUnits = Math.min(0.15, Number(sonadorCombinado?.unidades) || 0.1)
-  const stdStake = formatStakeAmount(units, bankroll, bankrollCurrency)
-  const comboStake = formatStakeAmount(comboUnits, bankroll, bankrollCurrency)
+  const stdStake = formatStakeAmount(units, bankroll, bankrollCurrency, unitPct)
+  const comboStake = formatStakeAmount(comboUnits, bankroll, bankrollCurrency, unitPct)
   const comboSels = Array.isArray(sonadorCombinado?.selecciones)
     ? sonadorCombinado.selecciones
     : []

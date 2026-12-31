@@ -445,7 +445,9 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
             {kpis.roiPct.toFixed(1)}%
           </p>
           <p className="font-mono-num text-[10px] text-zinc-500">
-            Base {kpis.uInicial.toFixed(1)} U → {kpis.uFinal.toFixed(1)} U
+            {calibracion.roiReal?.boletosReales > 0
+              ? `ROI real ${calibracion.roiReal.yieldPct >= 0 ? '+' : ''}${calibracion.roiReal.yieldPct.toFixed(1)}% · ${calibracion.roiReal.boletosReales} bol.`
+              : `Base ${kpis.uInicial.toFixed(1)} U → ${kpis.uFinal.toFixed(1)} U`}
           </p>
         </div>
 

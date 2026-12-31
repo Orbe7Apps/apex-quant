@@ -514,6 +514,7 @@ export default function App() {
                     showNoteMobile={prefs.showNoteMobile}
                     bankroll={prefs.bankroll}
                     bankrollCurrency={prefs.bankrollCurrency}
+                    unitPct={Number(prefs.unitPct) || 1}
                     onSelectMatch={setSelectedMatchId}
                     onToast={showToast}
                   />
@@ -527,6 +528,7 @@ export default function App() {
                     showNoteMobile={prefs.showNoteMobile}
                     bankroll={prefs.bankroll}
                     bankrollCurrency={prefs.bankrollCurrency}
+                    unitPct={Number(prefs.unitPct) || 1}
                     onSelectMatch={setSelectedMatchId}
                     onToast={showToast}
                   />
@@ -536,6 +538,7 @@ export default function App() {
                     trampaIds={trampaIds}
                     bankroll={prefs.bankroll}
                     bankrollCurrency={prefs.bankrollCurrency}
+                    unitPct={Number(prefs.unitPct) || 1}
                     onSelectMatch={setSelectedMatchId}
                   />
                 </div>
@@ -551,6 +554,7 @@ export default function App() {
                   showNoteMobile={prefs.showNoteMobile}
                   bankroll={prefs.bankroll}
                   bankrollCurrency={prefs.bankrollCurrency}
+                  unitPct={Number(prefs.unitPct) || 1}
                   onSelectMatch={setSelectedMatchId}
                   onToast={showToast}
                 />
@@ -566,6 +570,7 @@ export default function App() {
                   showNoteMobile={prefs.showNoteMobile}
                   bankroll={prefs.bankroll}
                   bankrollCurrency={prefs.bankrollCurrency}
+                  unitPct={Number(prefs.unitPct) || 1}
                   onSelectMatch={setSelectedMatchId}
                   onToast={showToast}
                 />
@@ -577,6 +582,7 @@ export default function App() {
                   trampaIds={trampaIds}
                   bankroll={prefs.bankroll}
                   bankrollCurrency={prefs.bankrollCurrency}
+                  unitPct={Number(prefs.unitPct) || 1}
                   onSelectMatch={setSelectedMatchId}
                 />
               )}
@@ -584,6 +590,7 @@ export default function App() {
                 <ResultadosTab
                   bankroll={prefs.bankroll}
                   bankrollCurrency={prefs.bankrollCurrency}
+                  unitPct={Number(prefs.unitPct) || 1}
                   theme={prefs.theme}
                   onToast={showToast}
                   auditorias={data.calibracion?.auditorias}

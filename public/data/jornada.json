@@ -646,7 +646,8 @@
           "nota": "Los Knicks llegan con 3 días de descanso completo y una sólida defensa que permite 106.8 puntos por partido, enfrentando a unos Jazz con récord de 3-13 en casa y múltiples bajas sensibles en la pintura como Jusuf Nurkic. Jalen Brunson lidera a Nueva York (25.7 pts) ante un rival que encaja 117.3 puntos por noche.",
           "riesgo": "Utah muestra capacidad ofensiva esporádica liderada por Keyonte George (20.2 pts), lo que podría mantener el marcador cerrado si la visita arranca fría.",
           "edge": "La cuota -213 refleja la superioridad táctica y de salud de los Knicks frente a un Jazz con rotación limitada y 3 días de inactividad visitante bien administrados.",
-          "tanda": "9:30 PM VET · Costa Oeste"
+          "tanda": "9:30 PM VET · Costa Oeste",
+          "cuotaDecimal": 1.47
         }
       ]
     },
@@ -1079,7 +1080,8 @@
           "record": "6-8-3"
         },
         "mercado": "Brentford DNB (Cuota 1.34)",
-        "probabilidad": 75
+        "probabilidad": 75,
+        "cuotaDecimal": 1.34
       },
       {
         "partidoId": "nba-401910220",
@@ -1103,7 +1105,8 @@
         },
         "mercado": "Over 217.5 (-113)",
         "probabilidad": 60,
-        "tanda": "7:30 PM VET"
+        "tanda": "7:30 PM VET",
+        "cuotaDecimal": 1.88
       },
       {
         "partidoId": "nba-401910222",
@@ -1127,7 +1130,8 @@
         },
         "mercado": "Under 225.5 (-110)",
         "probabilidad": 58,
-        "tanda": "7:30 PM VET"
+        "tanda": "7:30 PM VET",
+        "cuotaDecimal": 1.91
       }
     ]
   },
@@ -1272,7 +1276,8 @@
         },
         "mercado": "Over 217.5 (-113)",
         "probabilidad": 60,
-        "tanda": "7:30 PM VET"
+        "tanda": "7:30 PM VET",
+        "cuotaDecimal": 1.88
       },
       {
         "partidoId": "nba-401910222",
@@ -1296,7 +1301,8 @@
         },
         "mercado": "Under 225.5 (-110)",
         "probabilidad": 58,
-        "tanda": "7:30 PM VET"
+        "tanda": "7:30 PM VET",
+        "cuotaDecimal": 1.91
       }
     ],
     "cintillo": "COMBINADO MULTI-DEPORTE"

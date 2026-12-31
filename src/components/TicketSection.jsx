@@ -31,13 +31,13 @@ const BLOCK_STYLES = {
   },
 }
 
-function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNoteMobile = true, bankroll = 0, bankrollCurrency = 'USD', onSelectMatch, onToast }) {
+function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNoteMobile = true, bankroll = 0, bankrollCurrency = 'USD', unitPct = 1, onSelectMatch, onToast }) {
   const [sharing, setSharing] = useState(false)
   const [shareMenuOpen, setShareMenuOpen] = useState(false)
   const [expandedNotes, setExpandedNotes] = useState(() => new Set())
   const style = BLOCK_STYLES[variant]
   const units = Number(ticket.unidades) || 0
-  const stakeLabel = formatStakeAmount(units, bankroll, bankrollCurrency)
+  const stakeLabel = formatStakeAmount(units, bankroll, bankrollCurrency, unitPct)
 
   const toggleNote = (noteKey, e) => {
     e.stopPropagation()
@@ -266,12 +266,12 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
   )
 }
 
-export function SportTicketsView({ title, shortSport, subtitle, icon, data, fecha, theme = 'dark', showNoteMobile = true, bankroll = 0, bankrollCurrency = 'USD', onSelectMatch, onToast }) {
+export function SportTicketsView({ title, shortSport, subtitle, icon, data, fecha, theme = 'dark', showNoteMobile = true, bankroll = 0, bankrollCurrency = 'USD', unitPct = 1, onSelectMatch, onToast }) {
   const totalU =
     (Number(data.dobleSegura.unidades) || 0) +
     (Number(data.combinada1.unidades) || 0) +
     (Number(data.combinada2.unidades) || 0)
-  const totalStakeLabel = formatStakeAmount(totalU, bankroll, bankrollCurrency)
+  const totalStakeLabel = formatStakeAmount(totalU, bankroll, bankrollCurrency, unitPct)
 
   const totalPicks =
     data.dobleSegura.selecciones.length +
@@ -389,6 +389,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
                 showNoteMobile={showNoteMobile}
                 bankroll={bankroll}
                 bankrollCurrency={bankrollCurrency}
+                unitPct={unitPct}
                 onSelectMatch={onSelectMatch}
                 onToast={onToast}
               />
@@ -435,6 +436,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
                       showNoteMobile={showNoteMobile}
                       bankroll={bankroll}
                       bankrollCurrency={bankrollCurrency}
+                      unitPct={unitPct}
                       onSelectMatch={onSelectMatch}
                       onToast={onToast}
                     />

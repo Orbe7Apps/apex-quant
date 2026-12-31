@@ -31,6 +31,45 @@ function keepNonEmptyTicket(nextTicket, prevTicket) {
   return nextTicket || prevTicket || null
 }
 
+function americanToDecimal(us) {
+  const n = Number(us)
+  if (!Number.isFinite(n) || n === 0) return null
+  if (n > 0) return Number((1 + n / 100).toFixed(2))
+  return Number((1 + 100 / Math.abs(n)).toFixed(2))
+}
+
+export function extractDecimalOdds(sel) {
+  if (!sel || typeof sel !== 'object') return null
+  const existing = Number(sel.cuotaDecimal)
+  if (Number.isFinite(existing) && existing >= 1.01 && existing <= 50) return existing
+  const sources = [sel.mercado, sel.edge, sel.nota].filter(Boolean).map(String)
+  for (const txt of sources) {
+    const decM = txt.match(/(?:cuota|@)\s*(\d+(?:\.\d{1,3})?)/i)
+    if (decM) {
+      const val = Number(decM[1])
+      if (Number.isFinite(val) && val >= 1.01 && val <= 50) return Number(val.toFixed(2))
+    }
+    const amM = txt.match(/\(([+-]\d{3,4})\)/) || txt.match(/(?:cuota|ml|l[ií]nea)\s*([+-]\d{3,4})/i)
+    if (amM) {
+      const dec = americanToDecimal(amM[1])
+      if (dec && dec >= 1.01 && dec <= 50) return dec
+    }
+  }
+  return null
+}
+
+function enrichTicketOdds(ticket) {
+  if (!ticket || !Array.isArray(ticket.selecciones)) return ticket
+  return {
+    ...ticket,
+    selecciones: ticket.selecciones.map((s) => {
+      if (s?.cuotaDecimal) return s
+      const dec = extractDecimalOdds(s)
+      return dec ? { ...s, cuotaDecimal: dec } : s
+    }),
+  }
+}
+
 export function registrarBoletosJornada(historial, jornadaData) {
   if (!jornadaData?.jornada) return historial
   const exists = historial.findIndex((h) => h.fecha === jornadaData.jornada)
@@ -48,17 +87,17 @@ export function registrarBoletosJornada(historial, jornadaData) {
     auditado: prev ? prev.auditado : false,
     actualizadoEn: jornadaData.actualizadoEn,
     futbol: {
-      dobleSegura: keepNonEmptyTicket(jornadaData.futbol?.dobleSegura, prev?.futbol?.dobleSegura),
-      combinada1: keepNonEmptyTicket(jornadaData.futbol?.combinada1, prev?.futbol?.combinada1),
-      combinada2: keepNonEmptyTicket(jornadaData.futbol?.combinada2, prev?.futbol?.combinada2),
+      dobleSegura: enrichTicketOdds(keepNonEmptyTicket(jornadaData.futbol?.dobleSegura, prev?.futbol?.dobleSegura)),
+      combinada1: enrichTicketOdds(keepNonEmptyTicket(jornadaData.futbol?.combinada1, prev?.futbol?.combinada1)),
+      combinada2: enrichTicketOdds(keepNonEmptyTicket(jornadaData.futbol?.combinada2, prev?.futbol?.combinada2)),
     },
     nba: {
-      dobleSegura: keepNonEmptyTicket(jornadaData.nba?.dobleSegura, prev?.nba?.dobleSegura),
-      combinada1: keepNonEmptyTicket(jornadaData.nba?.combinada1, prev?.nba?.combinada1),
-      combinada2: keepNonEmptyTicket(jornadaData.nba?.combinada2, prev?.nba?.combinada2),
+      dobleSegura: enrichTicketOdds(keepNonEmptyTicket(jornadaData.nba?.dobleSegura, prev?.nba?.dobleSegura)),
+      combinada1: enrichTicketOdds(keepNonEmptyTicket(jornadaData.nba?.combinada1, prev?.nba?.combinada1)),
+      combinada2: enrichTicketOdds(keepNonEmptyTicket(jornadaData.nba?.combinada2, prev?.nba?.combinada2)),
     },
-    parleySonador: keepNonEmptyTicket(jornadaData.parleySonador, prev?.parleySonador),
-    parleySonadorCombinado: keepNonEmptyTicket(jornadaData.parleySonadorCombinado, prev?.parleySonadorCombinado),
+    parleySonador: enrichTicketOdds(keepNonEmptyTicket(jornadaData.parleySonador, prev?.parleySonador)),
+    parleySonadorCombinado: enrichTicketOdds(keepNonEmptyTicket(jornadaData.parleySonadorCombinado, prev?.parleySonadorCombinado)),
   }
   if (exists >= 0) {
     if (!prev.auditado) {
@@ -586,13 +625,38 @@ export async function auditarPendientes({ historial, calibracion, feeds, fechaHo
       const evs = tk.selecciones.map((sel) => evaluateSelection(sel, scoresMap.get(sel.partidoId)))
       if (evs.some((e) => e.status === 'unknown')) continue
       gradedTickets += 1
+      const legOdds = tk.selecciones.map((sel) => extractDecimalOdds(sel))
+      const hasAllRealOdds = legOdds.every((o) => Number.isFinite(o) && o >= 1.01)
+      const realComboDec = hasAllRealOdds
+        ? Number(legOdds.reduce((acc, o) => acc * o, 1).toFixed(2))
+        : null
+      if (hasAllRealOdds) {
+        if (!calibracion.roiReal) {
+          calibracion.roiReal = { apostadoU: 0, ganadoU: 0, boletosReales: 0, yieldPct: 0 }
+        }
+        calibracion.roiReal.apostadoU = Number((calibracion.roiReal.apostadoU + units).toFixed(2))
+        calibracion.roiReal.boletosReales += 1
+      }
       if (evs.some((e) => e.status === 'loss')) {
         netUnits -= units
+        if (hasAllRealOdds) {
+          calibracion.roiReal.ganadoU = Number((calibracion.roiReal.ganadoU - units).toFixed(2))
+        }
       } else if (evs.every((e) => e.status === 'win' || e.status === 'push')) {
         if (evs.every((e) => e.status === 'push')) continue
         const p = Number(tk.probConjunta)
         const fairDec = Number.isFinite(p) && p > 5 && p < 95 ? 100 / p : 1.9
-        netUnits += units * Math.max(0.25, Math.min(8, fairDec - 1))
+        const useDec = realComboDec ?? fairDec
+        const profitU = units * Math.max(0.25, Math.min(15, useDec - 1))
+        netUnits += profitU
+        if (hasAllRealOdds) {
+          calibracion.roiReal.ganadoU = Number((calibracion.roiReal.ganadoU + profitU).toFixed(2))
+        }
+      }
+      if (calibracion.roiReal && calibracion.roiReal.apostadoU > 0) {
+        calibracion.roiReal.yieldPct = Number(
+          ((calibracion.roiReal.ganadoU / calibracion.roiReal.apostadoU) * 100).toFixed(1),
+        )
       }
     }
     if (gradedTickets > 0) {
