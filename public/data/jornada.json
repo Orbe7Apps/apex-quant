@@ -1,7 +1,7 @@
 {
-  "actualizadoEn": "2027-01-01T01:30:18.024Z",
+  "actualizadoEn": "2027-01-01T02:30:16.080Z",
   "jornada": "2026-12-31",
-  "cicloActual": "Parte médico tardío NBA · Costa Oeste (9:30 PM VET)",
+  "cicloActual": "Vigilante rápido de bajas NBA (10:30 PM VET)",
   "modoExposicion": "dividida",
   "notaOperativa": "NBA: Jornada reducida donde se esquiva la trampa de bajas estructurales en OKC y se capitaliza la ventaja situacional de Lakers en primera mitad frente a New Orleans en B2B.",
   "cartelera": [
@@ -299,7 +299,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
         "record": "25-8"
       },
-      "contexto": "Smoothie King Center · Récord 8-27 vs 25-8 · Marcador: 21-28",
+      "contexto": "Smoothie King Center · Récord 8-27 vs 25-8 · Marcador: 65-78",
       "filtro": "bloqueado"
     },
     {
@@ -326,7 +326,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
         "record": "20-13"
       },
-      "contexto": "Paycom Center · Récord 19-14 vs 20-13 · Marcador: 21-15",
+      "contexto": "Paycom Center · Récord 19-14 vs 20-13 · Marcador: 66-59",
       "filtro": "bloqueado"
     },
     {
@@ -335,8 +335,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "10:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Suns",
         "corto": "PHX",
@@ -353,11 +353,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
         "record": "17-16"
       },
-      "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16",
-      "filtro": "aprobado",
-      "b2bLocal": true,
-      "b2bVisita": true,
-      "linea": "NY -1.5 · O/U 215.5"
+      "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16 · Marcador: 20-21",
+      "filtro": "bloqueado"
     }
   ],
   "futbol": {
