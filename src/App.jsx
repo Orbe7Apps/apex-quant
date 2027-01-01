@@ -516,6 +516,7 @@ export default function App() {
               {activeTab === 'cartelera' && (
                 <CarteleraTab
                   cartelera={filteredData.cartelera}
+                  jornada={filteredData.jornada}
                   pickMatchIds={pickMatchIds}
                   trampaMatchIds={trampaMatchIds}
                   descartadoMatchIds={descartadoMatchIds}

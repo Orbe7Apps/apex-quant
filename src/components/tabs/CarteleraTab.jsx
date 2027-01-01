@@ -172,6 +172,7 @@ function getCountdownInfo(match, nowMs) {
 
 export function CarteleraTab({
   cartelera,
+  jornada,
   pickMatchIds,
   trampaMatchIds,
   descartadoMatchIds,
@@ -206,7 +207,10 @@ export function CarteleraTab({
 
   const refreshLiveStatus = useCallback(async () => {
     setRefreshing(true)
-    const compact = getTodayCompactVet()
+    const jornadaCompact = /^\d{4}-\d{2}-\d{2}$/.test(String(jornada || ''))
+      ? String(jornada).replace(/-/g, '')
+      : ''
+    const compact = jornadaCompact || getTodayCompactVet()
     const map = new Map()
     await Promise.all(
       LIVE_FEEDS.map(async (f) => {
@@ -252,7 +256,7 @@ export function CarteleraTab({
     }
     setNowMs(Date.now())
     setRefreshing(false)
-  }, [])
+  }, [jornada])
 
   useEffect(() => {
     refreshLiveStatus()
