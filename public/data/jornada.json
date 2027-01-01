@@ -1,133 +1,169 @@
 {
-  "actualizadoEn": "2027-01-01T08:52:12.694Z",
-  "jornada": "2026-12-31",
-  "cicloActual": "Auditoría post-jornada y calibración (3:00 AM VET)",
+  "actualizadoEn": "2027-01-01T10:03:36.739Z",
+  "jornada": "2027-01-01",
+  "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada reducida donde se esquiva la trampa de bajas estructurales en OKC y se capitaliza la ventaja situacional de Lakers en primera mitad frente a New Orleans en B2B.",
+  "notaOperativa": "Fútbol: Jornada de Premier League con alta exigencia física tras 3 días de descanso donde priorizamos la solidez defensiva y superioridad de local de Leeds frente a un Everton vulnerable. · Árabe/América: Priorizamos la consistencia ofensiva de Al Ahli y la ventaja de descanso de Al Hilal en el clásico saudí, vetando cuotas menores a 1.40 y eludiendo el duelo de sotaneros.",
   "cartelera": [
     {
-      "id": "futbol-401931826",
+      "id": "futbol-401900845",
+      "deporte": "futbol",
+      "region": "arabe",
+      "liga": "Saudi Pro League",
+      "horaVet": "8:50 AM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Abha",
+        "corto": "ABH",
+        "color": "#AED6F1",
+        "secundario": "#0D47A1",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+        "record": "0-5-11"
+      },
+      "visitante": {
+        "nombre": "Al Fateh",
+        "corto": "FAT",
+        "color": "#26BA09",
+        "secundario": "#0999BA",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+        "record": "2-3-11"
+      },
+      "contexto": "Prince Sultan bin Abdulaziz Sports City Stadium · Récord 0-5-11 vs 2-3-11",
+      "filtro": "trampa",
+      "linea": "ABH +120 · O/U 2.5 · 1X 1.35 · X2 1.73"
+    },
+    {
+      "id": "futbol-401900838",
+      "deporte": "futbol",
+      "region": "arabe",
+      "liga": "Saudi Pro League",
+      "horaVet": "10:00 AM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Neom SC",
+        "corto": "NEO",
+        "color": "#259EEE",
+        "secundario": "#FF9300",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+        "record": "7-2-7"
+      },
+      "visitante": {
+        "nombre": "Al Ahli",
+        "corto": "AHL",
+        "color": "#078543",
+        "secundario": "#193B67",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+        "record": "11-1-4"
+      },
+      "contexto": "King Khalid Sport City Stadium · Récord 7-2-7 vs 11-1-4",
+      "filtro": "aprobado",
+      "linea": "AHL +125 · O/U 2.5 · 1X 1.61 · X2 1.45"
+    },
+    {
+      "id": "futbol-401900840",
+      "deporte": "futbol",
+      "region": "arabe",
+      "liga": "Saudi Pro League",
+      "horaVet": "12:30 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Al Nassr",
+        "corto": "NSR",
+        "color": "#F7F316",
+        "secundario": "#1C31CE",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+        "record": "13-1-2"
+      },
+      "visitante": {
+        "nombre": "Al Hilal",
+        "corto": "HIL",
+        "color": "#1C31CE",
+        "secundario": "#E3E4ED",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+        "record": "14-1-1"
+      },
+      "contexto": "Al-Awwal Park · Récord 13-1-2 vs 14-1-1",
+      "filtro": "aprobado",
+      "linea": "HIL -110 · O/U 3.5 · 1X 1.89 · X2 1.3"
+    },
+    {
+      "id": "futbol-401879182",
       "deporte": "futbol",
       "region": "europa",
-      "liga": "Taça de Portugal",
-      "horaVet": "7:00 AM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
+      "liga": "Premier League",
+      "horaVet": "4:00 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
       "local": {
-        "nombre": "Felgueiras",
-        "corto": "FEL",
-        "color": "#000000",
-        "secundario": "#C60000",
-        "logo": "",
-        "record": ""
+        "nombre": "Leeds",
+        "corto": "LEE",
+        "color": "#FFFFFF",
+        "secundario": "#FFCD00",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+        "record": "8-6-4"
       },
       "visitante": {
-        "nombre": "Estrela",
-        "corto": "EST",
-        "color": "#3B8132",
-        "secundario": "#DE0A26",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
-        "record": ""
+        "nombre": "Everton",
+        "corto": "EVE",
+        "color": "#0606FA",
+        "secundario": "#FFFFFF",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+        "record": "4-7-7"
       },
-      "contexto": "Estádio Dr. Machado de Matos · Marcador: 2-0",
-      "filtro": "bloqueado"
+      "contexto": "Elland Road · Récord 8-6-4 vs 4-7-7",
+      "filtro": "aprobado",
+      "bajasApi": [
+        {
+          "side": "home",
+          "team": "Leeds",
+          "items": [
+            {
+              "name": "B. Aaronson",
+              "status": "Baja",
+              "detail": "Foot Injury",
+              "headshot": "https://media.api-sports.io/football/players/50739.png"
+            },
+            {
+              "name": "M. Joseph",
+              "status": "Baja",
+              "detail": "Knee Injury - ACL",
+              "headshot": "https://media.api-sports.io/football/players/313059.png"
+            }
+          ]
+        },
+        {
+          "side": "away",
+          "team": "Everton",
+          "items": [
+            {
+              "name": "C. Norgaard",
+              "status": "Baja",
+              "detail": "Achilles Tendon Injury",
+              "headshot": "https://media.api-sports.io/football/players/30407.png"
+            }
+          ]
+        }
+      ],
+      "linea": "LEE -120 · O/U 2.5 · 1X 1.21 · X2 2.02"
     },
     {
-      "id": "futbol-401900844",
-      "deporte": "futbol",
-      "region": "arabe",
-      "liga": "Saudi Pro League",
-      "horaVet": "9:10 AM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Al Ettifaq",
-        "corto": "ETT",
-        "color": "#00B32C",
-        "secundario": "#E40010",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-        "record": "7-4-6"
-      },
-      "visitante": {
-        "nombre": "Al Fayha",
-        "corto": "FAY",
-        "color": "#FA8228",
-        "secundario": "#0000FF",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-        "record": "3-6-8"
-      },
-      "contexto": "Prince Mohammed Bin Fahd Stadium · Récord 7-4-6 vs 3-6-8 · Marcador: 2-1",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "futbol-401900842",
-      "deporte": "futbol",
-      "region": "arabe",
-      "liga": "Saudi Pro League",
-      "horaVet": "11:10 AM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Al Kholood",
-        "corto": "KHO",
-        "color": "#008000",
-        "secundario": "#C60000",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-        "record": "6-5-6"
-      },
-      "visitante": {
-        "nombre": "Al Hazem",
-        "corto": "HAZ",
-        "color": "#FFD700",
-        "secundario": "#CCCCCC",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-        "record": "4-4-9"
-      },
-      "contexto": "Al-Hazm Club Stadium · Récord 6-5-6 vs 4-4-9 · Marcador: 1-3",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "futbol-401900843",
-      "deporte": "futbol",
-      "region": "arabe",
-      "liga": "Saudi Pro League",
-      "horaVet": "1:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Al Ittihad",
-        "corto": "ITT",
-        "color": "#FFFF00",
-        "secundario": "#000000",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-        "record": "9-7-1"
-      },
-      "visitante": {
-        "nombre": "Al Taawoun",
-        "corto": "TAA",
-        "color": "#EEF209",
-        "secundario": "#000000",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-        "record": "2-7-8"
-      },
-      "contexto": "Prince Abdullah Al-Faisal Stadium · Récord 9-7-1 vs 2-7-8 · Marcador: 2-2",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "nba-401910226",
+      "id": "nba-401910235",
       "deporte": "nba",
       "region": "nba",
       "liga": "NBA",
-      "horaVet": "2:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
+      "horaVet": "6:00 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
       "local": {
-        "nombre": "Hornets",
-        "corto": "CHA",
-        "color": "#008CA8",
-        "secundario": "#1D1060",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
-        "record": "14-19"
+        "nombre": "Wizards",
+        "corto": "WSH",
+        "color": "#E31837",
+        "secundario": "#002B5C",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+        "record": "12-22"
       },
       "visitante": {
         "nombre": "Spurs",
@@ -137,78 +173,26 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
         "record": "30-6"
       },
-      "contexto": "Spectrum Center · Récord 14-19 vs 30-6 · Marcador: 93-115",
-      "filtro": "bloqueado"
+      "contexto": "Capital One Arena · Récord 12-22 vs 30-6",
+      "filtro": "aprobado",
+      "b2bVisita": true,
+      "linea": "SA -12.5 · O/U 217.5"
     },
     {
-      "id": "nba-401910227",
+      "id": "nba-401910236",
       "deporte": "nba",
       "region": "nba",
       "liga": "NBA",
-      "horaVet": "4:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
+      "horaVet": "8:30 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
       "local": {
-        "nombre": "Hawks",
-        "corto": "ATL",
-        "color": "#C8102E",
-        "secundario": "#FDB927",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-        "record": "20-13"
-      },
-      "visitante": {
-        "nombre": "Bucks",
-        "corto": "MIL",
-        "color": "#00471B",
-        "secundario": "#EEE1C6",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-        "record": "5-30"
-      },
-      "contexto": "State Farm Arena · Récord 20-13 vs 5-30 · Marcador: 128-111",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "nba-401910228",
-      "deporte": "nba",
-      "region": "nba",
-      "liga": "NBA",
-      "horaVet": "4:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Cavaliers",
-        "corto": "CLE",
-        "color": "#860038",
-        "secundario": "#BC945C",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-        "record": "16-18"
-      },
-      "visitante": {
-        "nombre": "Clippers",
-        "corto": "LAC",
-        "color": "#12173F",
+        "nombre": "Pistons",
+        "corto": "DET",
+        "color": "#1D428A",
         "secundario": "#C8102E",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-        "record": "6-27"
-      },
-      "contexto": "Rocket Arena · Récord 16-18 vs 6-27 · Marcador: 135-123",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "nba-401910229",
-      "deporte": "nba",
-      "region": "nba",
-      "liga": "NBA",
-      "horaVet": "4:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Pacers",
-        "corto": "IND",
-        "color": "#0C2340",
-        "secundario": "#FFD520",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-        "record": "15-19"
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+        "record": "20-13"
       },
       "visitante": {
         "nombre": "Magic",
@@ -218,358 +202,183 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
         "record": "18-15"
       },
-      "contexto": "Gainbridge Fieldhouse · Récord 15-19 vs 18-15 · Marcador: 110-135",
-      "filtro": "bloqueado"
+      "contexto": "Little Caesars Arena · Récord 20-13 vs 18-15",
+      "filtro": "aprobado",
+      "b2bVisita": true,
+      "linea": "DET -7.5 · O/U 210.5"
     },
     {
-      "id": "nba-401910230",
+      "id": "nba-401910237",
       "deporte": "nba",
       "region": "nba",
       "liga": "NBA",
-      "horaVet": "5:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
+      "horaVet": "8:30 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
       "local": {
-        "nombre": "Timberwolves",
-        "corto": "MIN",
-        "color": "#266092",
-        "secundario": "#79BC43",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-        "record": "22-13"
-      },
-      "visitante": {
-        "nombre": "Nuggets",
-        "corto": "DEN",
-        "color": "#0E2240",
-        "secundario": "#FEC524",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-        "record": "19-13"
-      },
-      "contexto": "Target Center · Récord 22-13 vs 19-13 · Marcador: 114-123",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "nba-401910231",
-      "deporte": "nba",
-      "region": "nba",
-      "liga": "NBA",
-      "horaVet": "7:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Kings",
-        "corto": "SAC",
-        "color": "#5A2D81",
-        "secundario": "#6A7A82",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
-        "record": "4-28"
-      },
-      "visitante": {
-        "nombre": "Nets",
-        "corto": "BKN",
-        "color": "#000000",
-        "secundario": "#FFFFFF",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-        "record": "13-21"
-      },
-      "contexto": "Golden 1 Center · Récord 4-28 vs 13-21 · Marcador: 105-129",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "nba-401910232",
-      "deporte": "nba",
-      "region": "nba",
-      "liga": "NBA",
-      "horaVet": "9:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Pelicans",
-        "corto": "NO",
-        "color": "#0A2240",
-        "secundario": "#B4975A",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-        "record": "8-28"
-      },
-      "visitante": {
-        "nombre": "Lakers",
-        "corto": "LAL",
-        "color": "#552583",
-        "secundario": "#FDB927",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-        "record": "26-8"
-      },
-      "contexto": "Smoothie King Center · Récord 8-28 vs 26-8 · Marcador: 111-116",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "nba-401910233",
-      "deporte": "nba",
-      "region": "nba",
-      "liga": "NBA",
-      "horaVet": "9:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Thunder",
-        "corto": "OKC",
-        "color": "#007AC1",
-        "secundario": "#EF3B24",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
-        "record": "20-14"
-      },
-      "visitante": {
-        "nombre": "Heat",
-        "corto": "MIA",
-        "color": "#98002E",
+        "nombre": "Raptors",
+        "corto": "TOR",
+        "color": "#D91244",
         "secundario": "#000000",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-        "record": "20-14"
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+        "record": "14-19"
       },
-      "contexto": "Paycom Center · Récord 20-14 vs 20-14 · Marcador: 114-109",
-      "filtro": "bloqueado"
+      "visitante": {
+        "nombre": "Clippers",
+        "corto": "LAC",
+        "color": "#12173F",
+        "secundario": "#C8102E",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+        "record": "6-27"
+      },
+      "contexto": "Scotiabank Arena · Récord 14-19 vs 6-27",
+      "filtro": "aprobado",
+      "b2bVisita": true,
+      "linea": "TOR -8.5 · O/U 217.5"
     },
     {
-      "id": "nba-401910234",
+      "id": "nba-401910238",
       "deporte": "nba",
       "region": "nba",
       "liga": "NBA",
-      "horaVet": "10:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "horaVet": "9:00 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
       "local": {
-        "nombre": "Suns",
-        "corto": "PHX",
-        "color": "#29127A",
-        "secundario": "#E56020",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
-        "record": "17-16"
+        "nombre": "Bucks",
+        "corto": "MIL",
+        "color": "#00471B",
+        "secundario": "#EEE1C6",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+        "record": "5-30"
       },
       "visitante": {
-        "nombre": "Knicks",
-        "corto": "NY",
+        "nombre": "76ers",
+        "corto": "PHI",
         "color": "#1D428A",
-        "secundario": "#F58426",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-        "record": "17-16"
+        "secundario": "#E01234",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+        "record": "22-12"
       },
-      "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16 · Marcador: 88-73",
-      "filtro": "bloqueado"
+      "contexto": "Fiserv Forum · Récord 5-30 vs 22-12",
+      "filtro": "aprobado",
+      "b2bLocal": true,
+      "linea": "PHI -11.5 · O/U 226.5"
+    },
+    {
+      "id": "nba-401910239",
+      "deporte": "nba",
+      "region": "nba",
+      "liga": "NBA",
+      "horaVet": "9:30 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "local": {
+        "nombre": "Rockets",
+        "corto": "HOU",
+        "color": "#CE0E2D",
+        "secundario": "#000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+        "record": "22-11"
+      },
+      "visitante": {
+        "nombre": "Mavericks",
+        "corto": "DAL",
+        "color": "#0064B1",
+        "secundario": "#BBC4CA",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+        "record": "20-11"
+      },
+      "contexto": "Toyota Center (Houston) · Récord 22-11 vs 20-11",
+      "filtro": "trampa",
+      "linea": "HOU -14.5 · O/U 220.5"
+    },
+    {
+      "id": "nba-401910240",
+      "deporte": "nba",
+      "region": "nba",
+      "liga": "NBA",
+      "horaVet": "10:30 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "local": {
+        "nombre": "Jazz",
+        "corto": "UTA",
+        "color": "#4E008E",
+        "secundario": "#79A3DC",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+        "record": "9-25"
+      },
+      "visitante": {
+        "nombre": "Celtics",
+        "corto": "BOS",
+        "color": "#008348",
+        "secundario": "#FFFFFF",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+        "record": "25-8"
+      },
+      "contexto": "Delta Center · Récord 9-25 vs 25-8",
+      "filtro": "trampa",
+      "linea": "BOS -8.5 · O/U 225.5"
     }
   ],
   "futbol": {
     "dobleSegura": {
-      "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "titulo": "Doble Segura · Selección Principal",
+      "subtitulo": "Ventaja local y diferencial de gol respaldan a Leeds",
       "unidades": 1,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 0,
-      "selecciones": []
-    },
-    "combinada1": {
-      "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
-      "subtitulo": "Selecciones sólidas complementarias",
-      "unidades": 0.5,
-      "unidadesUnSoloDeporte": 1,
-      "probConjunta": 75,
+      "probConjunta": 46,
       "selecciones": [
         {
-          "partidoId": "futbol-401900842",
-          "liga": "Saudi Pro League",
+          "partidoId": "futbol-401879182",
+          "liga": "Premier League",
           "local": {
-            "nombre": "Al Kholood",
-            "corto": "KHO",
-            "color": "#008000",
-            "secundario": "#C60000",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-            "record": "6-5-5"
+            "nombre": "Leeds",
+            "corto": "LEE",
+            "color": "#FFFFFF",
+            "secundario": "#FFCD00",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+            "record": "8-6-4"
           },
           "visitante": {
-            "nombre": "Al Hazem",
-            "corto": "HAZ",
-            "color": "#FFD700",
-            "secundario": "#CCCCCC",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-            "record": "3-4-9"
-          },
-          "mercado": "Más de 1.5 goles",
-          "probabilidad": 75,
-          "nota": "Al Kholood y Al Hazem registran defensas permisivas con 32 y 31 goles concedidos respectivamente en la temporada.",
-          "riesgo": "Bajo",
-          "edge": "Promedio ofensivo combinado y fragilidad defensiva que aseguran un umbral bajo de goles superable."
-        }
-      ]
-    },
-    "combinada2": {
-      "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
-      "subtitulo": "Valor matemático controlado (+EV)",
-      "unidades": 0.25,
-      "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 70,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401900844",
-          "liga": "Saudi Pro League",
-          "local": {
-            "nombre": "Al Ettifaq",
-            "corto": "ETT",
-            "color": "#00B32C",
-            "secundario": "#E40010",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-            "record": "6-4-6"
-          },
-          "visitante": {
-            "nombre": "Al Fayha",
-            "corto": "FAY",
-            "color": "#FA8228",
-            "secundario": "#0000FF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-            "record": "3-6-7"
-          },
-          "mercado": "DNB Local (Al Ettifaq)",
-          "probabilidad": 70,
-          "nota": "Al Ettifaq recibe a Al Fayha que arrastra un registro pobre de 3-6-7 y menor consistencia en sus líneas.",
-          "riesgo": "Medio",
-          "edge": "Protección de empate con cuota favorable basada en la localía y enfrentamientos directos previos."
-        }
-      ]
-    },
-    "trampa": [
-      {
-        "partidoId": "futbol-401900843",
-        "liga": "Saudi Pro League",
-        "local": {
-          "nombre": "Al Ittihad",
-          "corto": "ITT",
-          "color": "#FFFF00",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-          "record": "9-6-1"
-        },
-        "visitante": {
-          "nombre": "Al Taawoun",
-          "corto": "TAA",
-          "color": "#EEF209",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-          "record": "2-6-8"
-        },
-        "motivo": "Bloqueado el mercado de hándicap -1.5 para Al Ittihad debido al veto estricto impuesto por las reglas operativas y los recientes empates abultados del local."
-      }
-    ],
-    "descartados": []
-  },
-  "nba": {
-    "dobleSegura": {
-      "titulo": "Doble Segura · Selección Cuantitativa",
-      "subtitulo": "Enfoque de 1ra mitad protegiendo valor ante fatiga local y spread de doble dígito",
-      "unidades": 0.75,
-      "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 78,
-      "selecciones": [
-        {
-          "partidoId": "nba-401910227",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Hawks",
-            "corto": "ATL",
-            "color": "#C8102E",
-            "secundario": "#FDB927",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-            "record": "19-13"
-          },
-          "visitante": {
-            "nombre": "Bucks",
-            "corto": "MIL",
-            "color": "#00471B",
-            "secundario": "#EEE1C6",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-            "record": "5-29"
-          },
-          "mercado": "1H Atlanta Hawks ML",
-          "probabilidad": 75,
-          "nota": "Atlanta Hawks (19-13 local 9-7) recibe a Milwaukee Bucks que acumula una racha de 11 derrotas consecutivas y un registro visitante de 1-16. Los Hawks cuentan con 2 días de descanso y con el liderazgo ofensivo de Nickeil Alexander-Walker (20.3 pts), aprovechando las múltiples bajas defensivas de los Bucks.",
-          "riesgo": "A pesar de la superioridad local, la ausencia por baja de Jalen Johnson limita la distribución de asistencias (6.2 ast), lo que podría ralentizar la ofensiva en el arranque.",
-          "edge": "La cuota y el mercado de 1H ML otorgan solidez ante un visitante con pésimo rendimiento en carretera (1-16) y hundido anímicamente.",
-          "tanda": "2:31 PM VET"
-        },
-        {
-          "partidoId": "nba-401910228",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Cavaliers",
-            "corto": "CLE",
-            "color": "#860038",
-            "secundario": "#BC945C",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-            "record": "15-18"
-          },
-          "visitante": {
-            "nombre": "Clippers",
-            "corto": "LAC",
-            "color": "#12173F",
-            "secundario": "#C8102E",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-            "record": "6-26"
-          },
-          "mercado": "1H Cleveland Cavaliers ML",
-          "probabilidad": 73,
-          "nota": "Cleveland Cavaliers (10-8 en casa) se enfrenta a LA Clippers, equipo que sufre un balance de 1-15 como visitante y no cuenta con Darius Garland (18.9 pts, 6.8 ast) por baja. Los Cavaliers descansaron 3 días y presentan a Donovan Mitchell (25.2 pts) en plena disposición para dominar el ritmo desde la primera mitad.",
-          "riesgo": "El equipo local muestra irregularidad defensiva permitiendo 117.0 puntos por encuentro en sus últimos compromisos.",
-          "edge": "Apostar en la primera mitad mitiga el riesgo de relajación o 'garbage time' en el último cuarto frente a un rival colista muy mermado.",
-          "tanda": "2:31 PM VET"
-        },
-        {
-          "partidoId": "nba-401910231",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Kings",
-            "corto": "SAC",
-            "color": "#5A2D81",
-            "secundario": "#6A7A82",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
-            "record": "4-27"
-          },
-          "visitante": {
-            "nombre": "Nets",
-            "corto": "BKN",
-            "color": "#000000",
+            "nombre": "Everton",
+            "corto": "EVE",
+            "color": "#0606FA",
             "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-            "record": "12-21"
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+            "record": "4-7-7"
           },
-          "mercado": "Brooklyn Nets ML",
-          "probabilidad": 68,
-          "nota": "Brooklyn llega con descanso óptimo de 2 días y un Julius Randle operativo (22.6 PPG), enfrentando a unos Kings con récord desastroso de 4-27 y múltiples bajas confirmadas (De'Andre Hunter y Ben Simmons). La defensa de Sacramento cede 119.1 puntos por encuentro, facilitando el control visitante.",
-          "riesgo": "Brooklyn registra una racha reciente de dos derrotas al hilo (L2) y su desempeño como visitante (7-10) muestra cierta irregularidad frente a rivales directos.",
-          "edge": "La cuota de -197 por el Moneyline de Brooklyn refleja el diferencial abismal entre ambos equipos, siendo superior al hándicap de -5.5 por el riesgo de relajación en el último cuarto.",
-          "tanda": "5:30 PM VET"
+          "mercado": "Leeds a Ganar (ML)",
+          "probabilidad": 63,
+          "nota": "Leeds registra 30 puntos con balance de 8-6-4, diferencial de +13 y solo 14 goles concedidos en 18 fechas tras imponerse 5-0 en su última presentación. Everton apenas suma 19 puntos (4-7-7) con 25 tantos recibidos y un registro adverso de solo una victoria en sus últimos 5 juegos de liga.",
+          "riesgo": "Ambos equipos compiten con solo 3 días de descanso acumulado; un bloque bajo cerrado de Everton buscando amarrar el empate podría ralentizar la producción ofensiva local.",
+          "edge": "Con 1X (-476) y DNB (-294) castigados por debajo del piso de valor 1.40, el ML a -120 ofrece un precio competitivo para respaldar a un Leeds que concede menos de un gol por partido."
         },
         {
-          "partidoId": "nba-401910232",
-          "liga": "NBA",
+          "partidoId": "futbol-401900838",
+          "liga": "Saudi Pro League",
           "local": {
-            "nombre": "Pelicans",
-            "corto": "NO",
-            "color": "#0A2240",
-            "secundario": "#B4975A",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-            "record": "8-27"
+            "nombre": "Neom SC",
+            "corto": "NEO",
+            "color": "#259EEE",
+            "secundario": "#FF9300",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+            "record": "7-2-7"
           },
           "visitante": {
-            "nombre": "Lakers",
-            "corto": "LAL",
-            "color": "#552583",
-            "secundario": "#FDB927",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-            "record": "25-8"
+            "nombre": "Al Ahli",
+            "corto": "AHL",
+            "color": "#078543",
+            "secundario": "#193B67",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+            "record": "11-1-4"
           },
-          "mercado": "1H Los Angeles Lakers ML",
-          "probabilidad": 78,
-          "nota": "Pelicans llegan en noche consecutiva (B2B) sumergidos en racha de 9 derrotas (8-27 global, 1-9 en últimos 10) y permitiendo 118.1 pts en contra con su referente Zion Williamson de baja. Lakers registran un dominante 13-3 como visitantes con 48% TC y Luka Doncic plenamente descansado.",
-          "riesgo": "Un arranque de bajo acierto perimetral en los primeros minutos de visita o un empuje de orgullo inicial por parte del quinteto de New Orleans.",
-          "edge": "El ML de partido completo está vetado por valor (-524) y el spread de -10.5 queda expuesto a relajación en el 4to cuarto; la 1H ML asegura la diferencia de calidad antes de cualquier garbage time.",
-          "tanda": "7:30 PM VET"
+          "mercado": "Doble Oportunidad: Al Ahli o Empate (X2)",
+          "probabilidad": 73,
+          "nota": "Al Ahli marcha con balance de 11-1-4 y 40 goles en 16 fechas, encadenando 4 victorias y 1 empate en sus últimos 5 cotejos con I. Toney en gran momento (20 goles).",
+          "riesgo": "Neom SC compite en casa con registro global de 7-2-7, pese a que atraviesa un bache reciente de 3 derrotas en sus últimos 4 partidos.",
+          "edge": "Cuota 1.45 (-222) supera el piso de valor establecido de 1.40, capitalizando la diferencia de gol de +16 de los visitantes frente a +3 del local."
         }
       ]
     },
@@ -583,6 +392,82 @@
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
+      "subtitulo": "Sin eventos disponibles para conformar una combinada de cuota alta sin repetir selecciones",
+      "unidades": 0.25,
+      "unidadesUnSoloDeporte": 0.5,
+      "probConjunta": 65,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401900840",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Al Nassr",
+            "corto": "NSR",
+            "color": "#F7F316",
+            "secundario": "#1C31CE",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+            "record": "13-1-2"
+          },
+          "visitante": {
+            "nombre": "Al Hilal",
+            "corto": "HIL",
+            "color": "#1C31CE",
+            "secundario": "#E3E4ED",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+            "record": "14-1-1"
+          },
+          "mercado": "Empate No Válido (DNB): Al Hilal",
+          "probabilidad": 65,
+          "nota": "Al Hilal es líder con récord de 14-1-1 y +33 de gol diferencia, contando con 11 días de descanso contra solo 5 de Al Nassr, que viene de perder 2-1 en la AFC Champions League Elite.",
+          "riesgo": "Al Nassr es local y cuenta con alto poder de fuego con Cristiano Ronaldo (12 goles) y Joao Félix (8 asistencias).",
+          "edge": "Cuota 1.47 (-213) supera el umbral de 1.40 y refleja la mejor defensa de la liga (12 goles recibidos en 16 fechas) ante un rival con mayor desgaste físico."
+        }
+      ]
+    },
+    "trampa": [
+      {
+        "partidoId": "futbol-401900845",
+        "liga": "Saudi Pro League",
+        "local": {
+          "nombre": "Abha",
+          "corto": "ABH",
+          "color": "#AED6F1",
+          "secundario": "#0D47A1",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+          "record": "0-5-11"
+        },
+        "visitante": {
+          "nombre": "Al Fateh",
+          "corto": "FAT",
+          "color": "#26BA09",
+          "secundario": "#0999BA",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+          "record": "2-3-11"
+        },
+        "motivo": "Abha aparece como favorito en cuota (+120) pese a un récord de 0-5-11 sin victorias en la temporada y con apenas 9 goles anotados; duelo de baja calidad entre los dos peores clasificados que carece de valor analítico."
+      }
+    ],
+    "descartados": []
+  },
+  "nba": {
+    "dobleSegura": {
+      "titulo": "Doble Segura · 2 Jugadas",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "unidades": 0.75,
+      "unidadesUnSoloDeporte": 1.5,
+      "probConjunta": 0,
+      "selecciones": []
+    },
+    "combinada1": {
+      "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "unidades": 0.5,
+      "unidadesUnSoloDeporte": 1,
+      "probConjunta": 0,
+      "selecciones": []
+    },
+    "combinada2": {
+      "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
       "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
@@ -591,239 +476,350 @@
     },
     "trampa": [
       {
-        "partidoId": "nba-401910229",
+        "partidoId": "nba-401910239",
         "liga": "NBA",
         "local": {
-          "nombre": "Pacers",
-          "corto": "IND",
-          "color": "#0C2340",
-          "secundario": "#FFD520",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-          "record": "15-18"
-        },
-        "visitante": {
-          "nombre": "Magic",
-          "corto": "ORL",
-          "color": "#0150B5",
-          "secundario": "#9CA0A3",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-          "record": "17-15"
-        },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 2.5) con múltiples bajas confirmadas en ambos equipos (3 vs 5 Out)."
-      },
-      {
-        "partidoId": "nba-401910230",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Timberwolves",
-          "corto": "MIN",
-          "color": "#266092",
-          "secundario": "#79BC43",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-          "record": "22-12"
-        },
-        "visitante": {
-          "nombre": "Nuggets",
-          "corto": "DEN",
-          "color": "#0E2240",
-          "secundario": "#FEC524",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-          "record": "18-13"
-        },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 2.5) con múltiples bajas confirmadas en ambos equipos (5 vs 4 Out)."
-      },
-      {
-        "partidoId": "nba-401910234",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Suns",
-          "corto": "PHX",
-          "color": "#29127A",
-          "secundario": "#E56020",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
-          "record": "17-16"
-        },
-        "visitante": {
-          "nombre": "Knicks",
-          "corto": "NY",
-          "color": "#1D428A",
-          "secundario": "#F58426",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-          "record": "17-16"
-        },
-        "motivo": "Filtro automático Anti-Trampa: doble B2B (ambos equipos jugaron ayer), alta fatiga y varianza de rotación."
-      },
-      {
-        "partidoId": "nba-401910226",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Hornets",
-          "corto": "CHA",
-          "color": "#008CA8",
-          "secundario": "#1D1060",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
-          "record": "14-18"
-        },
-        "visitante": {
-          "nombre": "Spurs",
-          "corto": "SA",
-          "color": "#000000",
-          "secundario": "#C4CED4",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-          "record": "29-6"
-        },
-        "motivo": "La cuota del Moneyline visitante (-372) supera el umbral de seguridad permitido de -350, lo que obliga a buscar alternativas en la primera mitad o usar mercados alternativos para evitar exposición innecesaria."
-      },
-      {
-        "partidoId": "nba-401910233",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Thunder",
-          "corto": "OKC",
-          "color": "#007AC1",
-          "secundario": "#EF3B24",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
-          "record": "19-14"
-        },
-        "visitante": {
-          "nombre": "Heat",
-          "corto": "MIA",
-          "color": "#98002E",
+          "nombre": "Rockets",
+          "corto": "HOU",
+          "color": "#CE0E2D",
           "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-          "record": "20-13"
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+          "record": "22-11"
         },
-        "motivo": "Thunder tiene fuera a piezas troncales de rotación y protección de aro (Chet Holmgren, Jalen Williams y Cason Wallace OUT). Pese al mal momento de Miami (L4), la presencia de Giannis Antetokounmpo sin oposición interior confiable genera una volatilidad extrema para el spread corto (-2.5) y el ML (-130)."
+        "visitante": {
+          "nombre": "Mavericks",
+          "corto": "DAL",
+          "color": "#0064B1",
+          "secundario": "#BBC4CA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+          "record": "20-11"
+        },
+        "motivo": "Filtro automático Estrella GTD: C. Flagg (DAL) está en duda (Questionable/GTD); esperar confirmación oficial antes de entrar."
+      },
+      {
+        "partidoId": "nba-401910240",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Jazz",
+          "corto": "UTA",
+          "color": "#4E008E",
+          "secundario": "#79A3DC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+          "record": "9-25"
+        },
+        "visitante": {
+          "nombre": "Celtics",
+          "corto": "BOS",
+          "color": "#008348",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+          "record": "25-8"
+        },
+        "motivo": "Filtro automático Estrella GTD: J. Tatum (BOS) está en duda (Questionable/GTD); esperar confirmación oficial antes de entrar."
       }
     ],
     "descartados": [],
-    "estadoAnalisis": "completo",
-    "parteMedicoHora": "19:30 VET",
+    "estadoAnalisis": "pendiente-6pm",
+    "parteMedicoHora": "06:03 VET",
     "bajasSnapshot": {
-      "nba-401910232": [
+      "nba-401910235": [
         {
-          "equipo": "New Orleans Pelicans",
-          "nombre": "Herbert Jones",
+          "equipo": "Washington Wizards",
+          "nombre": "Draymond Green",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Washington Wizards",
+          "nombre": "Tristan Vukcevic",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Washington Wizards",
+          "nombre": "Kristaps Porzingis",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Washington Wizards",
+          "nombre": "Will Riley",
           "estado": "Day-To-Day",
           "estrella": false
         },
         {
-          "equipo": "New Orleans Pelicans",
-          "nombre": "Zion Williamson",
+          "equipo": "Washington Wizards",
+          "nombre": "Alex Sarr",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "San Antonio Spurs",
+          "nombre": "Jayden Quaintance",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "San Antonio Spurs",
+          "nombre": "Keldon Johnson",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "San Antonio Spurs",
+          "nombre": "Maliq Brown",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "San Antonio Spurs",
+          "nombre": "De'Aaron Fox",
+          "estado": "Out",
+          "estrella": false
+        }
+      ],
+      "nba-401910236": [
+        {
+          "equipo": "Detroit Pistons",
+          "nombre": "Ugonna Onyenso",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Detroit Pistons",
+          "nombre": "John Collins",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Detroit Pistons",
+          "nombre": "Taurean Prince",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Detroit Pistons",
+          "nombre": "Cade Cunningham",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Orlando Magic",
+          "nombre": "Franz Wagner",
           "estado": "Out",
           "estrella": true
         },
         {
-          "equipo": "New Orleans Pelicans",
-          "nombre": "Saddiq Bey",
-          "estado": "Day-To-Day",
-          "estrella": false
-        },
-        {
-          "equipo": "New Orleans Pelicans",
-          "nombre": "Michael Porter Jr.",
-          "estado": "Day-To-Day",
-          "estrella": false
-        },
-        {
-          "equipo": "Los Angeles Lakers",
-          "nombre": "Walker Kessler",
+          "equipo": "Orlando Magic",
+          "nombre": "Noah Penda",
           "estado": "Out",
           "estrella": false
         },
         {
-          "equipo": "Los Angeles Lakers",
-          "nombre": "Chris Manon",
-          "estado": "Day-To-Day",
+          "equipo": "Orlando Magic",
+          "nombre": "Jonathan Isaac",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Orlando Magic",
+          "nombre": "Paolo Banchero",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Orlando Magic",
+          "nombre": "Goga Bitadze",
+          "estado": "Out",
           "estrella": false
         }
       ],
-      "nba-401910233": [
+      "nba-401910237": [
         {
-          "equipo": "Oklahoma City Thunder",
-          "nombre": "Chet Holmgren",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Oklahoma City Thunder",
-          "nombre": "Ajay Mitchell",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Oklahoma City Thunder",
-          "nombre": "Jalen Williams",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Oklahoma City Thunder",
-          "nombre": "Thomas Sorber",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Oklahoma City Thunder",
-          "nombre": "Cason Wallace",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Miami Heat",
-          "nombre": "Tim Hardaway Jr.",
+          "equipo": "Toronto Raptors",
+          "nombre": "Jakob Poeltl",
           "estado": "Day-To-Day",
           "estrella": false
-        }
-      ],
-      "nba-401910234": [
-        {
-          "equipo": "Phoenix Suns",
-          "nombre": "Koa Peat",
-          "estado": "Out",
-          "estrella": false
         },
         {
-          "equipo": "Phoenix Suns",
-          "nombre": "Dillon Brooks",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "Phoenix Suns",
-          "nombre": "Mark Williams",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "New York Knicks",
-          "nombre": "Landry Shamet",
-          "estado": "Out",
-          "estrella": false
-        },
-        {
-          "equipo": "New York Knicks",
-          "nombre": "Jalen Brunson",
+          "equipo": "Toronto Raptors",
+          "nombre": "Immanuel Quickley",
           "estado": "Day-To-Day",
           "estrella": true
         },
         {
-          "equipo": "New York Knicks",
-          "nombre": "OG Anunoby",
+          "equipo": "Toronto Raptors",
+          "nombre": "Scottie Barnes",
+          "estado": "Out",
+          "estrella": true
+        },
+        {
+          "equipo": "Toronto Raptors",
+          "nombre": "Trayce Jackson-Davis",
           "estado": "Out",
           "estrella": false
         },
         {
-          "equipo": "New York Knicks",
-          "nombre": "Miles McBride",
+          "equipo": "Toronto Raptors",
+          "nombre": "Kawhi Leonard",
           "estado": "Out",
           "estrella": false
         },
         {
-          "equipo": "New York Knicks",
-          "nombre": "Mohamed Diawara",
+          "equipo": "LA Clippers",
+          "nombre": "Baba Miller",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "LA Clippers",
+          "nombre": "Bradley Beal",
           "estado": "Out",
           "estrella": false
+        },
+        {
+          "equipo": "LA Clippers",
+          "nombre": "Jordan Miller",
+          "estado": "Out",
+          "estrella": false
+        }
+      ],
+      "nba-401910238": [
+        {
+          "equipo": "Milwaukee Bucks",
+          "nombre": "Ryan Rollins",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Milwaukee Bucks",
+          "nombre": "Kyle Kuzma",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Milwaukee Bucks",
+          "nombre": "Jaime Jaquez Jr.",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Milwaukee Bucks",
+          "nombre": "Myles Turner",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Philadelphia 76ers",
+          "nombre": "Kentavious Caldwell-Pope",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Philadelphia 76ers",
+          "nombre": "VJ Edgecombe",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Philadelphia 76ers",
+          "nombre": "Ariel Hukporti",
+          "estado": "Out",
+          "estrella": false
+        }
+      ],
+      "nba-401910239": [
+        {
+          "equipo": "Houston Rockets",
+          "nombre": "Tari Eason",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Houston Rockets",
+          "nombre": "Julian Phillips",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Dallas Mavericks",
+          "nombre": "Tobi Lawal",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Dallas Mavericks",
+          "nombre": "Cooper Flagg",
+          "estado": "Day-To-Day",
+          "estrella": true
+        },
+        {
+          "equipo": "Dallas Mavericks",
+          "nombre": "Caleb Martin",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Dallas Mavericks",
+          "nombre": "Daniel Gafford",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Dallas Mavericks",
+          "nombre": "Kyrie Irving",
+          "estado": "Out",
+          "estrella": false
+        }
+      ],
+      "nba-401910240": [
+        {
+          "equipo": "Utah Jazz",
+          "nombre": "Josh Green",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Utah Jazz",
+          "nombre": "Ace Bailey",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Utah Jazz",
+          "nombre": "Jaxson Hayes",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Utah Jazz",
+          "nombre": "Jusuf Nurkic",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Utah Jazz",
+          "nombre": "Chucky Hepburn",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Boston Celtics",
+          "nombre": "Mitchell Robinson",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Boston Celtics",
+          "nombre": "Devin Carter",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
+        {
+          "equipo": "Boston Celtics",
+          "nombre": "Jayson Tatum",
+          "estado": "Day-To-Day",
+          "estrella": true
         }
       ]
     },
@@ -840,111 +836,93 @@
     ],
     "enEsperaParteMedico": [
       {
-        "partidoId": "nba-401910234",
-        "matchup": "Suns vs Knicks",
-        "horaVet": "10:00 PM VET",
-        "motivo": "Esperando confirmación oficial de: J. Brunson (NY)"
+        "partidoId": "nba-401910239",
+        "matchup": "Rockets vs Mavericks",
+        "horaVet": "9:30 PM VET",
+        "motivo": "Esperando confirmación oficial de: C. Flagg (DAL)"
+      },
+      {
+        "partidoId": "nba-401910240",
+        "matchup": "Jazz vs Celtics",
+        "horaVet": "10:30 PM VET",
+        "motivo": "Esperando confirmación oficial de: J. Tatum (BOS)"
       }
-    ]
+    ],
+    "mensajePendiente": "Análisis NBA programado para las 7:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido)."
   },
   "parleySonador": {
-    "cintillo": "COMBINADO MULTI-DEPORTE",
+    "cintillo": "FÚTBOL EUROPEO",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
     "selecciones": [
       {
-        "partidoId": "futbol-401900844",
+        "partidoId": "futbol-401900838",
         "deporte": "Fútbol",
         "liga": "Saudi Pro League",
         "local": {
-          "nombre": "Al Ettifaq",
-          "corto": "ETT",
-          "color": "#00B32C",
-          "secundario": "#E40010",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-          "record": "6-4-6"
+          "nombre": "Neom SC",
+          "corto": "NEO",
+          "color": "#259EEE",
+          "secundario": "#FF9300",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+          "record": "7-2-7"
         },
         "visitante": {
-          "nombre": "Al Fayha",
-          "corto": "FAY",
-          "color": "#FA8228",
-          "secundario": "#0000FF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-          "record": "3-6-7"
+          "nombre": "Al Ahli",
+          "corto": "AHL",
+          "color": "#078543",
+          "secundario": "#193B67",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+          "record": "11-1-4"
         },
-        "mercado": "DNB Al Ettifaq (Cuota 1.50)",
-        "probabilidad": 72
+        "mercado": "Al Ahli Empate No Acción (DNB)",
+        "probabilidad": 68
       },
       {
-        "partidoId": "futbol-401900842",
+        "partidoId": "futbol-401900840",
         "deporte": "Fútbol",
         "liga": "Saudi Pro League",
         "local": {
-          "nombre": "Al Kholood",
-          "corto": "KHO",
-          "color": "#008000",
-          "secundario": "#C60000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-          "record": "6-5-5"
+          "nombre": "Al Nassr",
+          "corto": "NSR",
+          "color": "#F7F316",
+          "secundario": "#1C31CE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "record": "13-1-2"
         },
         "visitante": {
-          "nombre": "Al Hazem",
-          "corto": "HAZ",
-          "color": "#FFD700",
-          "secundario": "#CCCCCC",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-          "record": "3-4-9"
+          "nombre": "Al Hilal",
+          "corto": "HIL",
+          "color": "#1C31CE",
+          "secundario": "#E3E4ED",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+          "record": "14-1-1"
         },
-        "mercado": "1X Al Kholood (Cuota 1.36)",
-        "probabilidad": 75
+        "mercado": "Al Hilal Empate No Acción (DNB)",
+        "probabilidad": 65
       },
       {
-        "partidoId": "nba-401910227",
-        "deporte": "NBA",
-        "liga": "NBA",
+        "partidoId": "futbol-401879182",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
         "local": {
-          "nombre": "Hawks",
-          "corto": "ATL",
-          "color": "#C8102E",
-          "secundario": "#FDB927",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-          "record": "19-13"
+          "nombre": "Leeds",
+          "corto": "LEE",
+          "color": "#FFFFFF",
+          "secundario": "#FFCD00",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "record": "8-6-4"
         },
         "visitante": {
-          "nombre": "Bucks",
-          "corto": "MIL",
-          "color": "#00471B",
-          "secundario": "#EEE1C6",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-          "record": "5-29"
+          "nombre": "Everton",
+          "corto": "EVE",
+          "color": "#0606FA",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "record": "4-7-7"
         },
-        "mercado": "Under 229.5 pts",
-        "probabilidad": 62,
-        "tanda": "2:31 PM VET"
-      },
-      {
-        "partidoId": "nba-401910228",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Cavaliers",
-          "corto": "CLE",
-          "color": "#860038",
-          "secundario": "#BC945C",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-          "record": "15-18"
-        },
-        "visitante": {
-          "nombre": "Clippers",
-          "corto": "LAC",
-          "color": "#12173F",
-          "secundario": "#C8102E",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-          "record": "6-26"
-        },
-        "mercado": "Over 229.5 pts",
-        "probabilidad": 60,
-        "tanda": "2:31 PM VET"
+        "mercado": "Leeds Empate No Acción (DNB)",
+        "probabilidad": 74
       }
     ]
   },
@@ -953,53 +931,144 @@
     "unidades": 0.1,
     "selecciones": [
       {
-        "partidoId": "futbol-401900844",
+        "partidoId": "futbol-401900838",
         "deporte": "Fútbol",
         "liga": "Saudi Pro League",
         "local": {
-          "nombre": "Al Ettifaq",
-          "corto": "ETT",
-          "color": "#00B32C",
-          "secundario": "#E40010",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-          "record": "6-4-6"
+          "nombre": "Neom SC",
+          "corto": "NEO",
+          "color": "#259EEE",
+          "secundario": "#FF9300",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+          "record": "7-2-7"
         },
         "visitante": {
-          "nombre": "Al Fayha",
-          "corto": "FAY",
-          "color": "#FA8228",
-          "secundario": "#0000FF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-          "record": "3-6-7"
+          "nombre": "Al Ahli",
+          "corto": "AHL",
+          "color": "#078543",
+          "secundario": "#193B67",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+          "record": "11-1-4"
         },
-        "mercado": "Al Ettifaq Cuota 1X (Cuota 1.30)",
+        "mercado": "Al Ahli o Empate (X2)",
+        "probabilidad": 72
+      },
+      {
+        "partidoId": "futbol-401900838",
+        "deporte": "Fútbol",
+        "liga": "Saudi Pro League",
+        "local": {
+          "nombre": "Neom SC",
+          "corto": "NEO",
+          "color": "#259EEE",
+          "secundario": "#FF9300",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+          "record": "7-2-7"
+        },
+        "visitante": {
+          "nombre": "Al Ahli",
+          "corto": "AHL",
+          "color": "#078543",
+          "secundario": "#193B67",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+          "record": "11-1-4"
+        },
+        "mercado": "Total del Partido Más de 2.5 Goles",
+        "probabilidad": 64
+      },
+      {
+        "partidoId": "futbol-401900840",
+        "deporte": "Fútbol",
+        "liga": "Saudi Pro League",
+        "local": {
+          "nombre": "Al Nassr",
+          "corto": "NSR",
+          "color": "#F7F316",
+          "secundario": "#1C31CE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "record": "13-1-2"
+        },
+        "visitante": {
+          "nombre": "Al Hilal",
+          "corto": "HIL",
+          "color": "#1C31CE",
+          "secundario": "#E3E4ED",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+          "record": "14-1-1"
+        },
+        "mercado": "Al Hilal o Empate (X2)",
         "probabilidad": 76
       },
       {
-        "partidoId": "futbol-401900844",
+        "partidoId": "futbol-401900840",
         "deporte": "Fútbol",
         "liga": "Saudi Pro League",
         "local": {
-          "nombre": "Al Ettifaq",
-          "corto": "ETT",
-          "color": "#00B32C",
-          "secundario": "#E40010",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-          "record": "6-4-6"
+          "nombre": "Al Nassr",
+          "corto": "NSR",
+          "color": "#F7F316",
+          "secundario": "#1C31CE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "record": "13-1-2"
         },
         "visitante": {
-          "nombre": "Al Fayha",
-          "corto": "FAY",
-          "color": "#FA8228",
-          "secundario": "#0000FF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-          "record": "3-6-7"
+          "nombre": "Al Hilal",
+          "corto": "HIL",
+          "color": "#1C31CE",
+          "secundario": "#E3E4ED",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+          "record": "14-1-1"
         },
-        "mercado": "Más de 1.5 Goles",
-        "probabilidad": 74
+        "mercado": "Total del Partido Más de 2.5 Goles",
+        "probabilidad": 69
+      },
+      {
+        "partidoId": "futbol-401879182",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Leeds",
+          "corto": "LEE",
+          "color": "#FFFFFF",
+          "secundario": "#FFCD00",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "record": "8-6-4"
+        },
+        "visitante": {
+          "nombre": "Everton",
+          "corto": "EVE",
+          "color": "#0606FA",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "record": "4-7-7"
+        },
+        "mercado": "Leeds a Ganar (Moneyline)",
+        "probabilidad": 57
+      },
+      {
+        "partidoId": "futbol-401879182",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Leeds",
+          "corto": "LEE",
+          "color": "#FFFFFF",
+          "secundario": "#FFCD00",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "record": "8-6-4"
+        },
+        "visitante": {
+          "nombre": "Everton",
+          "corto": "EVE",
+          "color": "#0606FA",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "record": "4-7-7"
+        },
+        "mercado": "Total del Partido Menos de 3.5 Goles",
+        "probabilidad": 75
       }
-    ],
-    "cintillo": "FÚTBOL"
+    ]
   },
   "calibracion": {
     "aciertoPorMercado": [

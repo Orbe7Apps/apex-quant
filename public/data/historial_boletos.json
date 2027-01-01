@@ -1,5 +1,362 @@
 [
   {
+    "fecha": "2027-01-01",
+    "auditado": false,
+    "actualizadoEn": "2027-01-01T10:03:36.739Z",
+    "futbol": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · Selección Principal",
+        "subtitulo": "Ventaja local y diferencial de gol respaldan a Leeds",
+        "unidades": 1,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 46,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401879182",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Leeds",
+              "corto": "LEE",
+              "color": "#FFFFFF",
+              "secundario": "#FFCD00",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+              "record": "8-6-4"
+            },
+            "visitante": {
+              "nombre": "Everton",
+              "corto": "EVE",
+              "color": "#0606FA",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+              "record": "4-7-7"
+            },
+            "mercado": "Leeds a Ganar (ML)",
+            "probabilidad": 63,
+            "nota": "Leeds registra 30 puntos con balance de 8-6-4, diferencial de +13 y solo 14 goles concedidos en 18 fechas tras imponerse 5-0 en su última presentación. Everton apenas suma 19 puntos (4-7-7) con 25 tantos recibidos y un registro adverso de solo una victoria en sus últimos 5 juegos de liga.",
+            "riesgo": "Ambos equipos compiten con solo 3 días de descanso acumulado; un bloque bajo cerrado de Everton buscando amarrar el empate podría ralentizar la producción ofensiva local.",
+            "edge": "Con 1X (-476) y DNB (-294) castigados por debajo del piso de valor 1.40, el ML a -120 ofrece un precio competitivo para respaldar a un Leeds que concede menos de un gol por partido.",
+            "cuotaDecimal": 1.21
+          },
+          {
+            "partidoId": "futbol-401900838",
+            "liga": "Saudi Pro League",
+            "local": {
+              "nombre": "Neom SC",
+              "corto": "NEO",
+              "color": "#259EEE",
+              "secundario": "#FF9300",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+              "record": "7-2-7"
+            },
+            "visitante": {
+              "nombre": "Al Ahli",
+              "corto": "AHL",
+              "color": "#078543",
+              "secundario": "#193B67",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+              "record": "11-1-4"
+            },
+            "mercado": "Doble Oportunidad: Al Ahli o Empate (X2)",
+            "probabilidad": 73,
+            "nota": "Al Ahli marcha con balance de 11-1-4 y 40 goles en 16 fechas, encadenando 4 victorias y 1 empate en sus últimos 5 cotejos con I. Toney en gran momento (20 goles).",
+            "riesgo": "Neom SC compite en casa con registro global de 7-2-7, pese a que atraviesa un bache reciente de 3 derrotas en sus últimos 4 partidos.",
+            "edge": "Cuota 1.45 (-222) supera el piso de valor establecido de 1.40, capitalizando la diferencia de gol de +16 de los visitantes frente a +3 del local.",
+            "cuotaDecimal": 1.45
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Sin eventos disponibles para conformar una combinada de cuota alta sin repetir selecciones",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 65,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401900840",
+            "liga": "Saudi Pro League",
+            "local": {
+              "nombre": "Al Nassr",
+              "corto": "NSR",
+              "color": "#F7F316",
+              "secundario": "#1C31CE",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+              "record": "13-1-2"
+            },
+            "visitante": {
+              "nombre": "Al Hilal",
+              "corto": "HIL",
+              "color": "#1C31CE",
+              "secundario": "#E3E4ED",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+              "record": "14-1-1"
+            },
+            "mercado": "Empate No Válido (DNB): Al Hilal",
+            "probabilidad": 65,
+            "nota": "Al Hilal es líder con récord de 14-1-1 y +33 de gol diferencia, contando con 11 días de descanso contra solo 5 de Al Nassr, que viene de perder 2-1 en la AFC Champions League Elite.",
+            "riesgo": "Al Nassr es local y cuenta con alto poder de fuego con Cristiano Ronaldo (12 goles) y Joao Félix (8 asistencias).",
+            "edge": "Cuota 1.47 (-213) supera el umbral de 1.40 y refleja la mejor defensa de la liga (12 goles recibidos en 16 fechas) ante un rival con mayor desgaste físico.",
+            "cuotaDecimal": 1.47
+          }
+        ]
+      }
+    },
+    "nba": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.75,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 0,
+        "selecciones": []
+      }
+    },
+    "parleySonador": {
+      "cintillo": "FÚTBOL EUROPEO",
+      "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+      "unidades": 0.25,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401900838",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Neom SC",
+            "corto": "NEO",
+            "color": "#259EEE",
+            "secundario": "#FF9300",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+            "record": "7-2-7"
+          },
+          "visitante": {
+            "nombre": "Al Ahli",
+            "corto": "AHL",
+            "color": "#078543",
+            "secundario": "#193B67",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+            "record": "11-1-4"
+          },
+          "mercado": "Al Ahli Empate No Acción (DNB)",
+          "probabilidad": 68
+        },
+        {
+          "partidoId": "futbol-401900840",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Al Nassr",
+            "corto": "NSR",
+            "color": "#F7F316",
+            "secundario": "#1C31CE",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+            "record": "13-1-2"
+          },
+          "visitante": {
+            "nombre": "Al Hilal",
+            "corto": "HIL",
+            "color": "#1C31CE",
+            "secundario": "#E3E4ED",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+            "record": "14-1-1"
+          },
+          "mercado": "Al Hilal Empate No Acción (DNB)",
+          "probabilidad": 65
+        },
+        {
+          "partidoId": "futbol-401879182",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Leeds",
+            "corto": "LEE",
+            "color": "#FFFFFF",
+            "secundario": "#FFCD00",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+            "record": "8-6-4"
+          },
+          "visitante": {
+            "nombre": "Everton",
+            "corto": "EVE",
+            "color": "#0606FA",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+            "record": "4-7-7"
+          },
+          "mercado": "Leeds Empate No Acción (DNB)",
+          "probabilidad": 74
+        }
+      ]
+    },
+    "parleySonadorCombinado": {
+      "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
+      "unidades": 0.1,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401900838",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Neom SC",
+            "corto": "NEO",
+            "color": "#259EEE",
+            "secundario": "#FF9300",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+            "record": "7-2-7"
+          },
+          "visitante": {
+            "nombre": "Al Ahli",
+            "corto": "AHL",
+            "color": "#078543",
+            "secundario": "#193B67",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+            "record": "11-1-4"
+          },
+          "mercado": "Al Ahli o Empate (X2)",
+          "probabilidad": 72
+        },
+        {
+          "partidoId": "futbol-401900838",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Neom SC",
+            "corto": "NEO",
+            "color": "#259EEE",
+            "secundario": "#FF9300",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+            "record": "7-2-7"
+          },
+          "visitante": {
+            "nombre": "Al Ahli",
+            "corto": "AHL",
+            "color": "#078543",
+            "secundario": "#193B67",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+            "record": "11-1-4"
+          },
+          "mercado": "Total del Partido Más de 2.5 Goles",
+          "probabilidad": 64
+        },
+        {
+          "partidoId": "futbol-401900840",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Al Nassr",
+            "corto": "NSR",
+            "color": "#F7F316",
+            "secundario": "#1C31CE",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+            "record": "13-1-2"
+          },
+          "visitante": {
+            "nombre": "Al Hilal",
+            "corto": "HIL",
+            "color": "#1C31CE",
+            "secundario": "#E3E4ED",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+            "record": "14-1-1"
+          },
+          "mercado": "Al Hilal o Empate (X2)",
+          "probabilidad": 76
+        },
+        {
+          "partidoId": "futbol-401900840",
+          "deporte": "Fútbol",
+          "liga": "Saudi Pro League",
+          "local": {
+            "nombre": "Al Nassr",
+            "corto": "NSR",
+            "color": "#F7F316",
+            "secundario": "#1C31CE",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+            "record": "13-1-2"
+          },
+          "visitante": {
+            "nombre": "Al Hilal",
+            "corto": "HIL",
+            "color": "#1C31CE",
+            "secundario": "#E3E4ED",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+            "record": "14-1-1"
+          },
+          "mercado": "Total del Partido Más de 2.5 Goles",
+          "probabilidad": 69
+        },
+        {
+          "partidoId": "futbol-401879182",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Leeds",
+            "corto": "LEE",
+            "color": "#FFFFFF",
+            "secundario": "#FFCD00",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+            "record": "8-6-4"
+          },
+          "visitante": {
+            "nombre": "Everton",
+            "corto": "EVE",
+            "color": "#0606FA",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+            "record": "4-7-7"
+          },
+          "mercado": "Leeds a Ganar (Moneyline)",
+          "probabilidad": 57
+        },
+        {
+          "partidoId": "futbol-401879182",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Leeds",
+            "corto": "LEE",
+            "color": "#FFFFFF",
+            "secundario": "#FFCD00",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+            "record": "8-6-4"
+          },
+          "visitante": {
+            "nombre": "Everton",
+            "corto": "EVE",
+            "color": "#0606FA",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+            "record": "4-7-7"
+          },
+          "mercado": "Total del Partido Menos de 3.5 Goles",
+          "probabilidad": 75
+        }
+      ]
+    }
+  },
+  {
     "fecha": "2026-12-31",
     "auditado": true,
     "actualizadoEn": "2027-01-01T03:57:16.260Z",
