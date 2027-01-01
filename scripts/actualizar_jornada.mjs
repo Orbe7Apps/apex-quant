@@ -2297,15 +2297,15 @@ Devuelve exactamente:
         const ts = utcStr ? Date.parse(utcStr) : NaN
         if (!Number.isFinite(ts)) return false
         const diffMin = (ts - nowMsT60) / 60000
-        return diffMin >= 10 && diffMin <= 95
+        return diffMin >= 10 && diffMin <= 45
       })
     : []
   if (isNbaT60Check && dueT60NbaMatches.length === 0) {
-    console.log('⏱️ [T-60 NBA] Ningún juego NBA pendiente en ventana (10–95 min antes del salto inicial). Salida rápida sin gastar Gemini ni Odds API.')
+    console.log('⏱️ [T-45 NBA] Ningún juego NBA pendiente en ventana (10–45 min antes del salto inicial). Salida rápida sin gastar Gemini ni Odds API.')
     return
   }
   if (isNbaT60Check) {
-    console.log(`🎯 [T-60 NBA] ${dueT60NbaMatches.length} juego(s) NBA entrando en ventana previa (10–95 min): ${dueT60NbaMatches.map((m) => m.local?.nombre + ' vs ' + m.visitante?.nombre).join(', ')}`)
+    console.log(`🎯 [T-45 NBA] ${dueT60NbaMatches.length} juego(s) NBA entrando en ventana previa (10–45 min): ${dueT60NbaMatches.map((m) => m.local?.nombre + ' vs ' + m.visitante?.nombre).join(', ')}`)
   }
   const eveningNbaCount = nbaMatches.length - earlyNbaMatches.length
   const lateNbaCount = lateNbaMatches.length

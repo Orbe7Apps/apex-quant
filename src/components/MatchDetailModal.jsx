@@ -1074,7 +1074,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               : nbaEstado === 'parcial-temprano'
                 ? 'Aún no analizado: partido nocturno, se evalúa en el análisis de las 7:30 PM VET.'
                 : nbaEstado === 'completo'
-                  ? 'Aún no analizado: pendiente de su ventana de análisis previa (T-60 min) para confirmar bajas y cuotas.'
+                  ? 'Aún no analizado: pendiente de su ventana de análisis previa (30–45 min antes) para confirmar bajas y cuotas.'
                   : data?.nba?.mensajePendiente ||
                     'Aún no analizado: pendiente de su análisis programado para confirmar el parte médico oficial.',
         }
