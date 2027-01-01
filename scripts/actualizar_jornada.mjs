@@ -2546,7 +2546,7 @@ Devuelve exactamente:
       return 'Tarde VET'
     }
   }
-  const shouldMergeNba = isNbaLateWindow || isNbaT60Check
+  const shouldMergeNba = isNbaEveningWindow || isNbaLateWindow || isNbaT60Check
   const currentNbaTanda = isNbaT60Check ? formatVetTanda() : isNbaLateWindow ? '9:30 PM VET · Costa Oeste' : '7:30 PM VET'
   const tagTicketTanda = (ticket, fallbackTanda) => {
     if (!ticket?.selecciones?.length) return ticket
