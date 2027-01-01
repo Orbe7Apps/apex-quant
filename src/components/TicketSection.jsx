@@ -309,7 +309,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
             Jornada NBA pendiente
           </h3>
           <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-amber-100/85">
-            {data.mensajePendiente || 'Análisis programado para las 7:30 PM VET.'}
+            {data.mensajePendiente || 'Cada partido NBA se analiza 30–45 min antes de su hora de inicio.'}
           </p>
         </section>
       )}
@@ -318,7 +318,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
         <div className="flex items-center gap-2.5 rounded-2xl border border-amber-400/25 bg-amber-500/[0.07] px-3.5 py-2.5 text-[11.5px] text-amber-100/90 backdrop-blur-xl">
           <Clock className="h-4 w-4 shrink-0 text-amber-300" />
           <p className="min-w-0 leading-snug">
-            {data.mensajePendiente || 'Solo juegos NBA antes de las 7:30 PM VET.'}
+            {data.mensajePendiente || 'Los demás partidos NBA se analizarán 30–45 min antes de empezar.'}
           </p>
         </div>
       )}

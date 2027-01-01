@@ -89,7 +89,7 @@ const TOUR_STEPS = [
     tab: 'nba',
     matchTab: null,
     title: 'Boletos · NBA',
-    desc: 'Dos tandas reales: 7:30 PM (tempranos) y 9:30 PM VET (Costa Oeste).',
+    desc: 'Análisis dinámico 30–45 min antes de cada partido con parte médico y cuotas frescas.',
   },
   {
     id: 'sonador',
@@ -127,8 +127,8 @@ const TOUR_STEPS = [
     tab: 'agenda',
     matchTab: null,
     title: 'Agenda VET',
-    desc: 'Cinco ciclos automáticos con vigilante de bajas NBA a las 10:30 PM.',
-    pills: ['7:30', '19:30', '21:30', '22:30', '03:00'],
+    desc: 'Fútbol 7:30 AM, motor NBA dinámico cada 30 min (T-45) y auditoría 3:00 AM.',
+    pills: ['7:30 AM', 'T-45 NBA', '3:00 AM'],
   },
   {
     id: 'siglas',

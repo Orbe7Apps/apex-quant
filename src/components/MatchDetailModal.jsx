@@ -1070,13 +1070,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           esCorridaPendiente: true,
           motivo:
             nbaEstado === 'parcial-tardio'
-              ? 'Aún no analizado: partido de la Costa Oeste (≥ 10:00 PM VET), se evalúa en el análisis de las 9:30 PM VET.'
+              ? 'Aún no analizado: se evalúa automáticamente 30–45 min antes del salto inicial con parte médico actualizado.'
               : nbaEstado === 'parcial-temprano'
-                ? 'Aún no analizado: partido nocturno, se evalúa en el análisis de las 7:30 PM VET.'
+                ? 'Aún no analizado: se evalúa automáticamente 30–45 min antes del salto inicial con bajas y cuotas frescas.'
                 : nbaEstado === 'completo'
                   ? 'Aún no analizado: pendiente de su ventana de análisis previa (30–45 min antes) para confirmar bajas y cuotas.'
                   : data?.nba?.mensajePendiente ||
-                    'Aún no analizado: pendiente de su análisis programado para confirmar el parte médico oficial.',
+                    'Aún no analizado: pendiente de su análisis automático (30–45 min antes) para confirmar el parte médico oficial.',
         }
       : null)
   const descartadoInfo =
