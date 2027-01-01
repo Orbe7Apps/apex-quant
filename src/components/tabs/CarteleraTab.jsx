@@ -102,8 +102,13 @@ const NEXT_DAY_FEEDS = [
   { deporte: 'nba', liga: 'NBA', url: 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard' },
 ]
 
-function getNextDayVet() {
-  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000)
+function getNextDayVet(jornada) {
+  const todayCompact = getTodayCompactVet()
+  const jornadaCompact = /^\d{4}-\d{2}-\d{2}$/.test(String(jornada || ''))
+    ? String(jornada).replace(/-/g, '')
+    : ''
+  const useToday = Boolean(jornadaCompact && jornadaCompact < todayCompact)
+  const target = useToday ? new Date() : new Date(Date.now() + 24 * 60 * 60 * 1000)
   try {
     const parts = Object.fromEntries(
       new Intl.DateTimeFormat('es-VE', {
@@ -112,18 +117,24 @@ function getNextDayVet() {
         month: '2-digit',
         day: '2-digit',
       })
-        .formatToParts(tomorrow)
+        .formatToParts(target)
         .map((p) => [p.type, p.value]),
     )
-    const label = tomorrow.toLocaleDateString('es-VE', {
+    const label = target.toLocaleDateString('es-VE', {
       timeZone: 'America/Caracas',
       weekday: 'short',
       day: 'numeric',
       month: 'short',
     })
-    return { compact: `${parts.year}${parts.month}${parts.day}`, label }
+    return {
+      compact: `${parts.year}${parts.month}${parts.day}`,
+      label: useToday ? `Hoy · ${label}` : label,
+    }
   } catch {
-    return { compact: tomorrow.toISOString().slice(0, 10).replaceAll('-', ''), label: 'Mañana' }
+    return {
+      compact: target.toISOString().slice(0, 10).replaceAll('-', ''),
+      label: useToday ? 'Hoy' : 'Mañana',
+    }
   }
 }
 
@@ -411,7 +422,7 @@ export function CarteleraTab({
     return () => {
       cancelled = true
     }
-  }, [filtered.length, searchQuery, deporteFiltro])
+  }, [filtered.length, searchQuery, deporteFiltro, jornada])
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
