@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2027-01-01T02:30:16.080Z",
+  "actualizadoEn": "2027-01-01T02:33:22.697Z",
   "jornada": "2026-12-31",
   "cicloActual": "Vigilante rápido de bajas NBA (10:30 PM VET)",
   "modoExposicion": "dividida",
@@ -326,7 +326,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
         "record": "20-13"
       },
-      "contexto": "Paycom Center · Récord 19-14 vs 20-13 · Marcador: 66-59",
+      "contexto": "Paycom Center · Récord 19-14 vs 20-13 · Marcador: 67-62",
       "filtro": "bloqueado"
     },
     {
@@ -353,7 +353,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
         "record": "17-16"
       },
-      "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16 · Marcador: 20-21",
+      "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16 · Marcador: 28-21",
       "filtro": "bloqueado"
     }
   ],
