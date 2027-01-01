@@ -286,14 +286,22 @@ export function CarteleraTab({
     })
   }, [cartelera, liveMap])
 
+  const allFinished = useMemo(
+    () =>
+      enrichedCartelera.length > 0 &&
+      enrichedCartelera.every((p) => p.estado === 'finalizado'),
+    [enrichedCartelera],
+  )
+
   const filtered = useMemo(() => {
+    if (allFinished && !searchQuery.trim()) return []
     return enrichedCartelera.filter((p) => {
       if (deporteFiltro !== 'todos' && p.deporte !== deporteFiltro) return false
       if (soloPrepartido && p.estado !== 'pre-partido') return false
       if (searchQuery.trim() && !matchesSearchQuery(p, searchQuery)) return false
       return true
     })
-  }, [enrichedCartelera, deporteFiltro, soloPrepartido, searchQuery])
+  }, [enrichedCartelera, allFinished, deporteFiltro, soloPrepartido, searchQuery])
 
   const liveCount = useMemo(
     () => enrichedCartelera.filter((p) => p.estado === 'en-curso').length,
@@ -305,6 +313,9 @@ export function CarteleraTab({
   }, [liveCount, onLiveCountChange])
 
   const filterCounts = useMemo(() => {
+    if (allFinished && !searchQuery.trim()) {
+      return { todos: 0, futbol: 0, nba: 0, lvbp: 0 }
+    }
     const base = soloPrepartido
       ? enrichedCartelera.filter((p) => p.estado === 'pre-partido')
       : enrichedCartelera
@@ -314,7 +325,7 @@ export function CarteleraTab({
       nba: base.filter((p) => p.deporte === 'nba').length,
       lvbp: base.filter((p) => p.deporte === 'lvbp').length,
     }
-  }, [enrichedCartelera, soloPrepartido])
+  }, [enrichedCartelera, allFinished, soloPrepartido, searchQuery])
 
   useEffect(() => {
     if (filtered.length > 0 || searchQuery.trim()) {
@@ -434,28 +445,46 @@ export function CarteleraTab({
       </div>
 
       {filtered.length === 0 && (
-        <div className="gq-card rounded-[22px] border border-white/10 px-5 py-10 text-center">
-          <Filter className="mx-auto mb-2.5 h-5 w-5 text-slate-400" />
-          <p className="text-sm font-semibold text-white">
-            {searchQuery.trim()
-              ? `Sin resultados para "${searchQuery.trim()}"`
-              : 'No hay partidos para este filtro hoy'}
-          </p>
-          <p className="mt-1 text-xs text-slate-400">
-            {searchQuery.trim()
-              ? 'Prueba con otro equipo, liga o limpia la búsqueda.'
-              : 'Cambia a todos los deportes o desactiva el filtro pre-partido.'}
-          </p>
-          {(deporteFiltro !== 'todos' || soloPrepartido || searchQuery.trim()) && (
-            <button
-              type="button"
-              onClick={() => { setDeporteFiltro('todos'); setSoloPrepartido(false); setSearchQuery('') }}
-              className="mt-3.5 inline-flex items-center rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-4 py-1.5 text-xs font-semibold text-[#7DD3FC] transition active:scale-95"
-            >
-              Ver todos los partidos
-            </button>
-          )}
-        </div>
+        allFinished && !searchQuery.trim() ? (
+          <div className="gq-card rounded-[22px] border border-[#38BDF8]/20 px-5 py-8 text-center">
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-[#38BDF8]/25 bg-[#00C8FF]/12 text-[#7DD3FC]">
+              <CalendarClock className="h-5 w-5 shrink-0" />
+            </div>
+            <p className="text-[15px] font-bold tracking-tight text-white">
+              Jornada finalizada
+            </p>
+            <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-slate-400">
+              Todos los partidos de hoy ya terminaron. Puedes revisar los marcadores finales y resultados en la pestaña <strong className="text-slate-200">Resultados</strong>.
+            </p>
+            <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#00C8FF]/12 px-3.5 py-1.5 text-[11px] font-semibold leading-none text-[#7DD3FC]">
+              <Clock className="h-3.5 w-3.5 shrink-0" />
+              <span>Próxima cartelera · 7:30 AM VET</span>
+            </div>
+          </div>
+        ) : (
+          <div className="gq-card rounded-[22px] border border-white/10 px-5 py-10 text-center">
+            <Filter className="mx-auto mb-2.5 h-5 w-5 text-slate-400" />
+            <p className="text-sm font-semibold text-white">
+              {searchQuery.trim()
+                ? `Sin resultados para "${searchQuery.trim()}"`
+                : 'No hay partidos para este filtro hoy'}
+            </p>
+            <p className="mt-1 text-xs text-slate-400">
+              {searchQuery.trim()
+                ? 'Prueba con otro equipo, liga o limpia la búsqueda.'
+                : 'Cambia a todos los deportes o desactiva el filtro pre-partido.'}
+            </p>
+            {(deporteFiltro !== 'todos' || soloPrepartido || searchQuery.trim()) && (
+              <button
+                type="button"
+                onClick={() => { setDeporteFiltro('todos'); setSoloPrepartido(false); setSearchQuery('') }}
+                className="mt-3.5 inline-flex items-center rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-4 py-1.5 text-xs font-semibold text-[#7DD3FC] transition active:scale-95"
+              >
+                Ver todos los partidos
+              </button>
+            )}
+          </div>
+        )
       )}
 
       {filtered.length === 0 && !searchQuery.trim() && nextDay.status !== 'idle' && (
