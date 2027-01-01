@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2027-01-01T15:29:34.752Z",
+  "actualizadoEn": "2027-01-01T18:56:48.991Z",
   "jornada": "2027-01-01",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
@@ -38,15 +38,15 @@
       "region": "arabe",
       "liga": "Saudi Pro League",
       "horaVet": "10:00 AM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Neom SC",
         "corto": "NEO",
         "color": "#259EEE",
         "secundario": "#FF9300",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
-        "record": "7-2-7"
+        "record": "7-3-7"
       },
       "visitante": {
         "nombre": "Al Ahli",
@@ -54,9 +54,9 @@
         "color": "#078543",
         "secundario": "#193B67",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
-        "record": "11-1-4"
+        "record": "11-2-4"
       },
-      "contexto": "King Khalid Sport City Stadium · Récord 7-2-7 vs 11-1-4 · Marcador: 1-2",
+      "contexto": "King Khalid Sport City Stadium · Récord 7-3-7 vs 11-2-4 · Marcador: 2-2",
       "filtro": "bloqueado"
     },
     {
@@ -65,15 +65,15 @@
       "region": "arabe",
       "liga": "Saudi Pro League",
       "horaVet": "12:30 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Al Nassr",
         "corto": "NSR",
         "color": "#F7F316",
         "secundario": "#1C31CE",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
-        "record": "13-1-2"
+        "record": "13-1-3"
       },
       "visitante": {
         "nombre": "Al Hilal",
@@ -81,11 +81,10 @@
         "color": "#1C31CE",
         "secundario": "#E3E4ED",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-        "record": "14-1-1"
+        "record": "15-1-1"
       },
-      "contexto": "Al-Awwal Park · Récord 13-1-2 vs 14-1-1",
-      "filtro": "aprobado",
-      "linea": "HIL -125 · O/U 3.5 · 1X 2.05 · X2 1.25"
+      "contexto": "Al-Awwal Park · Récord 13-1-3 vs 15-1-1 · Marcador: 0-1",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401879182",
@@ -145,7 +144,7 @@
           ]
         }
       ],
-      "linea": "LEE -120 · O/U 2.5 · 1X 1.21 · X2 2"
+      "linea": "LEE -120 · O/U 2.5 · 1X 1.2 · X2 2.02"
     },
     {
       "id": "nba-401910235",
@@ -174,7 +173,7 @@
       "contexto": "Capital One Arena · Récord 12-22 vs 30-6",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "SA -12.5 · O/U 217.5"
+      "linea": "SA -12.5 · O/U 216.5"
     },
     {
       "id": "nba-401910236",
@@ -203,7 +202,7 @@
       "contexto": "Little Caesars Arena · Récord 20-13 vs 18-15",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "DET -7.5 · O/U 211.5"
+      "linea": "DET -6.5 · O/U 212.5"
     },
     {
       "id": "nba-401910237",
@@ -232,7 +231,7 @@
       "contexto": "Scotiabank Arena · Récord 14-19 vs 6-27",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "TOR -9.5 · O/U 219.5"
+      "linea": "TOR -9.5 · O/U 218.5"
     },
     {
       "id": "nba-401910238",
@@ -261,7 +260,7 @@
       "contexto": "Fiserv Forum · Récord 5-30 vs 22-12",
       "filtro": "aprobado",
       "b2bLocal": true,
-      "linea": "PHI -12.5 · O/U 228.5"
+      "linea": "PHI -13.5 · O/U 229.5"
     },
     {
       "id": "nba-401910239",
@@ -289,7 +288,7 @@
       },
       "contexto": "Toyota Center (Houston) · Récord 22-11 vs 20-11",
       "filtro": "aprobado",
-      "linea": "HOU -13.5 · O/U 221.5"
+      "linea": "HOU -13.5 · O/U 219.5"
     },
     {
       "id": "nba-401910240",
