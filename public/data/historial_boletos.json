@@ -1,8 +1,8 @@
 [
   {
     "fecha": "2026-12-31",
-    "auditado": false,
-    "actualizadoEn": "2027-01-01T02:33:22.697Z",
+    "auditado": true,
+    "actualizadoEn": "2027-01-01T03:57:16.260Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",

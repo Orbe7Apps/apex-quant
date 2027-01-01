@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2027-01-01T03:57:16.260Z",
+  "actualizadoEn": "2027-01-01T07:00:20.300Z",
   "jornada": "2026-12-31",
   "cicloActual": "Auditoría post-jornada y calibración (3:00 AM VET)",
   "modoExposicion": "dividida",
@@ -1018,14 +1018,14 @@
       {
         "mercado": "1X / X2",
         "deporte": "Fútbol",
-        "acierto": 100,
-        "muestra": 15
+        "acierto": 94,
+        "muestra": 17
       },
       {
         "mercado": "Goles +1.5",
         "deporte": "Fútbol",
-        "acierto": 89,
-        "muestra": 9
+        "acierto": 91,
+        "muestra": 11
       },
       {
         "mercado": "Gana / ML",
@@ -1037,7 +1037,7 @@
         "mercado": "DNB",
         "deporte": "Fútbol",
         "acierto": 100,
-        "muestra": 2
+        "muestra": 4
       },
       {
         "mercado": "BTTS",
@@ -1054,20 +1054,20 @@
       {
         "mercado": "ML",
         "deporte": "NBA",
-        "acierto": 63,
-        "muestra": 19
+        "acierto": 65,
+        "muestra": 20
       },
       {
         "mercado": "Under/Over",
         "deporte": "NBA",
         "acierto": 56,
-        "muestra": 16
+        "muestra": 18
       },
       {
         "mercado": "1H (1ra Mitad)",
         "deporte": "NBA",
-        "acierto": 80,
-        "muestra": 5
+        "acierto": 88,
+        "muestra": 8
       }
     ],
     "radarDeportes": [
@@ -1147,9 +1147,24 @@
         "fecha": "30 Dic",
         "bankroll": 14706,
         "unidades": 113.09
+      },
+      {
+        "fecha": "31 Dic",
+        "bankroll": 14749,
+        "unidades": 113.42
       }
     ],
     "auditorias": [
+      {
+        "fecha": "2026-12-31",
+        "deporte": "Fútbol + NBA",
+        "dobleSegura": "Acertada (1/1)",
+        "combinada1": "Acertada (1/1)",
+        "combinada2": "Acertada (1/1)",
+        "sonador": "Fallada (2/4 patas)",
+        "sgp": "Acertada (2/2 patas)",
+        "ajuste": "Gran efectividad en mercados de primera mitad (1H) de la NBA y líneas de goles en fútbol, debiendo evitar los totales Under en duelos de ritmo elevado como Hawks-Bucks y ser más selectivos al respaldar doble oportunidad en ligas volátiles como la saudí."
+      },
       {
         "fecha": "2026-12-30",
         "deporte": "Fútbol + NBA",
@@ -1261,20 +1276,20 @@
       "NBA|ML": {
         "deporte": "NBA",
         "mercado": "ML",
-        "wins": 12,
-        "total": 19
+        "wins": 13,
+        "total": 20
       },
       "NBA|1H (1ra Mitad)": {
         "deporte": "NBA",
         "mercado": "1H (1ra Mitad)",
-        "wins": 4,
-        "total": 5
+        "wins": 7,
+        "total": 8
       },
       "NBA|Under/Over": {
         "deporte": "NBA",
         "mercado": "Under/Over",
-        "wins": 9,
-        "total": 16
+        "wins": 10,
+        "total": 18
       },
       "NBA|Spread": {
         "deporte": "NBA",
@@ -1285,8 +1300,8 @@
       "Fútbol|1X / X2": {
         "deporte": "Fútbol",
         "mercado": "1X / X2",
-        "wins": 15,
-        "total": 15
+        "wins": 16,
+        "total": 17
       },
       "Fútbol|Gana / ML": {
         "deporte": "Fútbol",
@@ -1297,8 +1312,8 @@
       "Fútbol|Goles +1.5": {
         "deporte": "Fútbol",
         "mercado": "Goles +1.5",
-        "wins": 8,
-        "total": 9
+        "wins": 10,
+        "total": 11
       },
       "Fútbol|BTTS": {
         "deporte": "Fútbol",
@@ -1309,8 +1324,8 @@
       "Fútbol|DNB": {
         "deporte": "Fútbol",
         "mercado": "DNB",
-        "wins": 2,
-        "total": 2
+        "wins": 4,
+        "total": 4
       }
     }
   }
