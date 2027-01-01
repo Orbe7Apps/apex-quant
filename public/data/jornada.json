@@ -1,7 +1,7 @@
 {
-  "actualizadoEn": "2027-01-01T02:33:22.697Z",
+  "actualizadoEn": "2027-01-01T03:57:16.260Z",
   "jornada": "2026-12-31",
-  "cicloActual": "Vigilante rápido de bajas NBA (10:30 PM VET)",
+  "cicloActual": "Auditoría post-jornada y calibración (3:00 AM VET)",
   "modoExposicion": "dividida",
   "notaOperativa": "NBA: Jornada reducida donde se esquiva la trampa de bajas estructurales en OKC y se capitaliza la ventaja situacional de Lakers en primera mitad frente a New Orleans en B2B.",
   "cartelera": [
@@ -281,15 +281,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "9:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Pelicans",
         "corto": "NO",
         "color": "#0A2240",
         "secundario": "#B4975A",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-        "record": "8-27"
+        "record": "8-28"
       },
       "visitante": {
         "nombre": "Lakers",
@@ -297,9 +297,9 @@
         "color": "#552583",
         "secundario": "#FDB927",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-        "record": "25-8"
+        "record": "26-8"
       },
-      "contexto": "Smoothie King Center · Récord 8-27 vs 25-8 · Marcador: 65-78",
+      "contexto": "Smoothie King Center · Récord 8-28 vs 26-8 · Marcador: 111-116",
       "filtro": "bloqueado"
     },
     {
@@ -308,15 +308,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "9:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Thunder",
         "corto": "OKC",
         "color": "#007AC1",
         "secundario": "#EF3B24",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
-        "record": "19-14"
+        "record": "20-14"
       },
       "visitante": {
         "nombre": "Heat",
@@ -324,9 +324,9 @@
         "color": "#98002E",
         "secundario": "#000000",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-        "record": "20-13"
+        "record": "20-14"
       },
-      "contexto": "Paycom Center · Récord 19-14 vs 20-13 · Marcador: 67-62",
+      "contexto": "Paycom Center · Récord 20-14 vs 20-14 · Marcador: 114-109",
       "filtro": "bloqueado"
     },
     {
@@ -353,7 +353,7 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
         "record": "17-16"
       },
-      "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16 · Marcador: 28-21",
+      "contexto": "Mortgage Matchup Center · Récord 17-16 vs 17-16 · Marcador: 88-73",
       "filtro": "bloqueado"
     }
   ],

@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-31",
     "auditado": false,
-    "actualizadoEn": "2027-01-01T02:30:16.080Z",
+    "actualizadoEn": "2027-01-01T02:33:22.697Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -214,7 +214,7 @@
       }
     },
     "parleySonador": {
-      "cintillo": "FÚTBOL",
+      "cintillo": "COMBINADO MULTI-DEPORTE",
       "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
       "unidades": 0.25,
       "selecciones": [
@@ -239,7 +239,8 @@
             "record": "3-6-7"
           },
           "mercado": "DNB Al Ettifaq (Cuota 1.50)",
-          "probabilidad": 72
+          "probabilidad": 72,
+          "cuotaDecimal": 1.5
         },
         {
           "partidoId": "futbol-401900842",
@@ -262,7 +263,8 @@
             "record": "3-4-9"
           },
           "mercado": "1X Al Kholood (Cuota 1.36)",
-          "probabilidad": 75
+          "probabilidad": 75,
+          "cuotaDecimal": 1.36
         },
         {
           "partidoId": "nba-401910227",
