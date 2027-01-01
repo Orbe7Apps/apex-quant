@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2027-01-01T18:56:48.991Z",
+  "actualizadoEn": "2027-01-01T20:30:14.965Z",
   "jornada": "2027-01-01",
-  "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
+  "cicloActual": "Parte médico vespertino NBA (7:30 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "Fútbol: Jornada de Premier League con alta exigencia física tras 3 días de descanso donde priorizamos la solidez defensiva y superioridad de local de Leeds frente a un Everton vulnerable. · Árabe/América: Priorizamos la consistencia ofensiva de Al Ahli y la ventaja de descanso de Al Hilal en el clásico saudí, vetando cuotas menores a 1.40 y eludiendo el duelo de sotaneros.",
+  "notaOperativa": "NBA: Jornada selectiva con San Antonio visitando a Washington en condiciones de B2B y múltiples bajas de rotación.",
   "cartelera": [
     {
       "id": "futbol-401900845",
@@ -30,7 +30,7 @@
         "record": "2-3-12"
       },
       "contexto": "Prince Sultan bin Abdulaziz Sports City Stadium · Récord 1-5-11 vs 2-3-12 · Marcador: 2-0",
-      "filtro": "bloqueado"
+      "filtro": "trampa"
     },
     {
       "id": "futbol-401900838",
@@ -92,8 +92,8 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "4:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Leeds",
         "corto": "LEE",
@@ -110,41 +110,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
         "record": "4-7-7"
       },
-      "contexto": "Elland Road · Récord 8-6-4 vs 4-7-7",
-      "filtro": "aprobado",
-      "bajasApi": [
-        {
-          "side": "home",
-          "team": "Leeds",
-          "items": [
-            {
-              "name": "B. Aaronson",
-              "status": "Baja",
-              "detail": "Foot Injury",
-              "headshot": "https://media.api-sports.io/football/players/50739.png"
-            },
-            {
-              "name": "M. Joseph",
-              "status": "Baja",
-              "detail": "Knee Injury - ACL",
-              "headshot": "https://media.api-sports.io/football/players/313059.png"
-            }
-          ]
-        },
-        {
-          "side": "away",
-          "team": "Everton",
-          "items": [
-            {
-              "name": "C. Norgaard",
-              "status": "Baja",
-              "detail": "Achilles Tendon Injury",
-              "headshot": "https://media.api-sports.io/football/players/30407.png"
-            }
-          ]
-        }
-      ],
-      "linea": "LEE -120 · O/U 2.5 · 1X 1.2 · X2 2.02"
+      "contexto": "Elland Road · Récord 8-6-4 vs 4-7-7 · Marcador: 2-0",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910235",
@@ -171,7 +138,7 @@
         "record": "30-6"
       },
       "contexto": "Capital One Arena · Récord 12-22 vs 30-6",
-      "filtro": "aprobado",
+      "filtro": "trampa",
       "b2bVisita": true,
       "linea": "SA -12.5 · O/U 216.5"
     },
@@ -202,7 +169,7 @@
       "contexto": "Little Caesars Arena · Récord 20-13 vs 18-15",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "DET -6.5 · O/U 212.5"
+      "linea": "DET -6.5 · O/U 213.5"
     },
     {
       "id": "nba-401910237",
@@ -231,7 +198,7 @@
       "contexto": "Scotiabank Arena · Récord 14-19 vs 6-27",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "TOR -9.5 · O/U 218.5"
+      "linea": "TOR -9.5 · O/U 217.5"
     },
     {
       "id": "nba-401910238",
@@ -260,7 +227,7 @@
       "contexto": "Fiserv Forum · Récord 5-30 vs 22-12",
       "filtro": "aprobado",
       "b2bLocal": true,
-      "linea": "PHI -13.5 · O/U 229.5"
+      "linea": "PHI -12.5 · O/U 229.5"
     },
     {
       "id": "nba-401910239",
@@ -287,7 +254,7 @@
         "record": "20-11"
       },
       "contexto": "Toyota Center (Houston) · Récord 22-11 vs 20-11",
-      "filtro": "aprobado",
+      "filtro": "trampa",
       "linea": "HOU -13.5 · O/U 219.5"
     },
     {
@@ -316,7 +283,7 @@
       },
       "contexto": "Delta Center · Récord 9-25 vs 25-8",
       "filtro": "aprobado",
-      "linea": "BOS -8.5 · O/U 225.5"
+      "linea": "BOS -8.5 · O/U 224.5"
     }
   ],
   "futbol": {
@@ -456,7 +423,7 @@
       "selecciones": []
     },
     "combinada1": {
-      "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
+      "titulo": "Combinada 1 · La Más Segura",
       "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
@@ -464,7 +431,7 @@
       "selecciones": []
     },
     "combinada2": {
-      "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
+      "titulo": "Combinada 2 · Mejor Pago",
       "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
@@ -513,11 +480,55 @@
           "record": "25-8"
         },
         "motivo": "Filtro automático Estrella GTD: J. Tatum (BOS) está en duda (Questionable/GTD); esperar confirmación oficial antes de entrar."
+      },
+      {
+        "partidoId": "nba-401910235",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Wizards",
+          "corto": "WSH",
+          "color": "#E31837",
+          "secundario": "#002B5C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+          "record": "12-22"
+        },
+        "visitante": {
+          "nombre": "Spurs",
+          "corto": "SA",
+          "color": "#000000",
+          "secundario": "#C4CED4",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "record": "30-6"
+        },
+        "motivo": "San Antonio Spurs llega en situación de B2B, con la baja confirmada de Stephon Castle y ausencias complementarias importantes como Keldon Johnson, lo que sumado a un hándicap elevado de -12.5 reduce el valor directo del spread y convierte el partido en una opción de alta varianza."
       }
     ],
-    "descartados": [],
-    "estadoAnalisis": "pendiente-6pm",
-    "parteMedicoHora": "06:03 VET",
+    "descartados": [
+      {
+        "partidoId": "nba-401910240",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Jazz",
+          "corto": "UTA",
+          "color": "#4E008E",
+          "secundario": "#79A3DC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+          "record": "9-25"
+        },
+        "visitante": {
+          "nombre": "Celtics",
+          "corto": "BOS",
+          "color": "#008348",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+          "record": "25-8"
+        },
+        "horaVet": "10:30 PM VET",
+        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
+      }
+    ],
+    "estadoAnalisis": "completo",
+    "parteMedicoHora": "16:30 VET",
     "bajasSnapshot": {
       "nba-401910235": [
         {
@@ -552,7 +563,7 @@
         },
         {
           "equipo": "San Antonio Spurs",
-          "nombre": "Jayden Quaintance",
+          "nombre": "Julian Champagnie",
           "estado": "Out",
           "estrella": false
         },
@@ -564,14 +575,20 @@
         },
         {
           "equipo": "San Antonio Spurs",
-          "nombre": "Maliq Brown",
-          "estado": "Day-To-Day",
+          "nombre": "Stephon Castle",
+          "estado": "Out",
+          "estrella": true
+        },
+        {
+          "equipo": "San Antonio Spurs",
+          "nombre": "Jayden Quaintance",
+          "estado": "Out",
           "estrella": false
         },
         {
           "equipo": "San Antonio Spurs",
-          "nombre": "De'Aaron Fox",
-          "estado": "Out",
+          "nombre": "Maliq Brown",
+          "estado": "Day-To-Day",
           "estrella": false
         }
       ],
@@ -665,8 +682,14 @@
         {
           "equipo": "LA Clippers",
           "nombre": "Baba Miller",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": false
+        },
+        {
+          "equipo": "LA Clippers",
+          "nombre": "Darius Garland",
+          "estado": "Out",
+          "estrella": true
         },
         {
           "equipo": "LA Clippers",
@@ -726,6 +749,12 @@
         }
       ],
       "nba-401910239": [
+        {
+          "equipo": "Houston Rockets",
+          "nombre": "Marcus Smart",
+          "estado": "Day-To-Day",
+          "estrella": false
+        },
         {
           "equipo": "Houston Rockets",
           "nombre": "Tari Eason",
@@ -802,20 +831,20 @@
         },
         {
           "equipo": "Boston Celtics",
-          "nombre": "Mitchell Robinson",
-          "estado": "Day-To-Day",
+          "nombre": "Devin Carter",
+          "estado": "Out",
           "estrella": false
         },
         {
           "equipo": "Boston Celtics",
-          "nombre": "Devin Carter",
-          "estado": "Day-To-Day",
+          "nombre": "Mitchell Robinson",
+          "estado": "Out",
           "estrella": false
         },
         {
           "equipo": "Boston Celtics",
           "nombre": "Jayson Tatum",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": true
         }
       ]
@@ -829,7 +858,10 @@
       "nba-401910228",
       "nba-401910231",
       "nba-401910232",
-      "nba-401910233"
+      "nba-401910233",
+      "nba-401910239",
+      "nba-401910240",
+      "nba-401910235"
     ],
     "enEsperaParteMedico": [
       {
@@ -837,18 +869,11 @@
         "matchup": "Rockets vs Mavericks",
         "horaVet": "9:30 PM VET",
         "motivo": "Esperando confirmación oficial de: C. Flagg (DAL)"
-      },
-      {
-        "partidoId": "nba-401910240",
-        "matchup": "Jazz vs Celtics",
-        "horaVet": "10:30 PM VET",
-        "motivo": "Esperando confirmación oficial de: J. Tatum (BOS)"
       }
-    ],
-    "mensajePendiente": "Análisis NBA programado para las 7:30 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido)."
+    ]
   },
   "parleySonador": {
-    "cintillo": "FÚTBOL EUROPEO",
+    "cintillo": "FÚTBOL",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
     "selecciones": [
@@ -1065,7 +1090,8 @@
         "mercado": "Total del Partido Menos de 3.5 Goles",
         "probabilidad": 75
       }
-    ]
+    ],
+    "cintillo": "FÚTBOL"
   },
   "calibracion": {
     "aciertoPorMercado": [
