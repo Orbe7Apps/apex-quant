@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2027-01-01T20:30:14.965Z",
+  "actualizadoEn": "2027-01-02T00:26:40.444Z",
   "jornada": "2027-01-01",
   "cicloActual": "Parte médico vespertino NBA (7:30 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada selectiva con San Antonio visitando a Washington en condiciones de B2B y múltiples bajas de rotación.",
+  "notaOperativa": "NBA: Jornada muy reducida con un único partido disponible que presenta un diferencial drástico de récords y dinámicas en la Conferencia.",
   "cartelera": [
     {
       "id": "futbol-401900845",
@@ -92,15 +92,15 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "4:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Leeds",
         "corto": "LEE",
         "color": "#FFFFFF",
         "secundario": "#FFCD00",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-        "record": "8-6-4"
+        "record": "9-6-4"
       },
       "visitante": {
         "nombre": "Everton",
@@ -108,9 +108,9 @@
         "color": "#0606FA",
         "secundario": "#FFFFFF",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-        "record": "4-7-7"
+        "record": "4-7-8"
       },
-      "contexto": "Elland Road · Récord 8-6-4 vs 4-7-7 · Marcador: 2-0",
+      "contexto": "Elland Road · Récord 9-6-4 vs 4-7-8 · Marcador: 3-1",
       "filtro": "bloqueado"
     },
     {
@@ -119,15 +119,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "6:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Wizards",
         "corto": "WSH",
         "color": "#E31837",
         "secundario": "#002B5C",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-        "record": "12-22"
+        "record": "12-23"
       },
       "visitante": {
         "nombre": "Spurs",
@@ -135,12 +135,10 @@
         "color": "#000000",
         "secundario": "#C4CED4",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-        "record": "30-6"
+        "record": "31-6"
       },
-      "contexto": "Capital One Arena · Récord 12-22 vs 30-6",
-      "filtro": "trampa",
-      "b2bVisita": true,
-      "linea": "SA -12.5 · O/U 216.5"
+      "contexto": "Capital One Arena · Récord 12-23 vs 31-6 · Marcador: 101-120",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910236",
@@ -198,7 +196,7 @@
       "contexto": "Scotiabank Arena · Récord 14-19 vs 6-27",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "TOR -9.5 · O/U 217.5"
+      "linea": "TOR -9.5 · O/U 219.5"
     },
     {
       "id": "nba-401910238",
@@ -225,9 +223,9 @@
         "record": "22-12"
       },
       "contexto": "Fiserv Forum · Récord 5-30 vs 22-12",
-      "filtro": "aprobado",
+      "filtro": "trampa",
       "b2bLocal": true,
-      "linea": "PHI -12.5 · O/U 229.5"
+      "linea": "PHI -11.5 · O/U 229.5"
     },
     {
       "id": "nba-401910239",
@@ -254,7 +252,7 @@
         "record": "20-11"
       },
       "contexto": "Toyota Center (Houston) · Récord 22-11 vs 20-11",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "HOU -13.5 · O/U 219.5"
     },
     {
@@ -283,7 +281,7 @@
       },
       "contexto": "Delta Center · Récord 9-25 vs 25-8",
       "filtro": "aprobado",
-      "linea": "BOS -8.5 · O/U 224.5"
+      "linea": "BOS -8.5 · O/U 223.5"
     }
   ],
   "futbol": {
@@ -501,9 +499,52 @@
           "record": "30-6"
         },
         "motivo": "San Antonio Spurs llega en situación de B2B, con la baja confirmada de Stephon Castle y ausencias complementarias importantes como Keldon Johnson, lo que sumado a un hándicap elevado de -12.5 reduce el valor directo del spread y convierte el partido en una opción de alta varianza."
+      },
+      {
+        "partidoId": "nba-401910238",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Bucks",
+          "corto": "MIL",
+          "color": "#00471B",
+          "secundario": "#EEE1C6",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+          "record": "5-30"
+        },
+        "visitante": {
+          "nombre": "76ers",
+          "corto": "PHI",
+          "color": "#1D428A",
+          "secundario": "#E01234",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+          "record": "22-12"
+        },
+        "motivo": "A pesar de la enorme superioridad de Philadelphia, la línea de spread en -11.5 es excesivamente alta y riesgosa debido a posibles relajaciones en el último cuarto, por lo que se desaconseja jugar hándicaps amplios."
       }
     ],
     "descartados": [
+      {
+        "partidoId": "nba-401910239",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Rockets",
+          "corto": "HOU",
+          "color": "#CE0E2D",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+          "record": "22-11"
+        },
+        "visitante": {
+          "nombre": "Mavericks",
+          "corto": "DAL",
+          "color": "#0064B1",
+          "secundario": "#BBC4CA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+          "record": "20-11"
+        },
+        "horaVet": "9:30 PM VET",
+        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
+      },
       {
         "partidoId": "nba-401910240",
         "liga": "NBA",
@@ -528,7 +569,7 @@
       }
     ],
     "estadoAnalisis": "completo",
-    "parteMedicoHora": "16:30 VET",
+    "parteMedicoHora": "20:26 VET",
     "bajasSnapshot": {
       "nba-401910235": [
         {
@@ -652,14 +693,8 @@
         {
           "equipo": "Toronto Raptors",
           "nombre": "Jakob Poeltl",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": false
-        },
-        {
-          "equipo": "Toronto Raptors",
-          "nombre": "Immanuel Quickley",
-          "estado": "Day-To-Day",
-          "estrella": true
         },
         {
           "equipo": "Toronto Raptors",
@@ -708,7 +743,7 @@
         {
           "equipo": "Milwaukee Bucks",
           "nombre": "Ryan Rollins",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": false
         },
         {
@@ -732,13 +767,13 @@
         {
           "equipo": "Philadelphia 76ers",
           "nombre": "Kentavious Caldwell-Pope",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": false
         },
         {
           "equipo": "Philadelphia 76ers",
           "nombre": "VJ Edgecombe",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": false
         },
         {
@@ -752,13 +787,7 @@
         {
           "equipo": "Houston Rockets",
           "nombre": "Marcus Smart",
-          "estado": "Day-To-Day",
-          "estrella": false
-        },
-        {
-          "equipo": "Houston Rockets",
-          "nombre": "Tari Eason",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": false
         },
         {
@@ -769,26 +798,26 @@
         },
         {
           "equipo": "Dallas Mavericks",
-          "nombre": "Tobi Lawal",
+          "nombre": "Caleb Martin",
+          "estado": "Out",
+          "estrella": false
+        },
+        {
+          "equipo": "Dallas Mavericks",
+          "nombre": "Daniel Gafford",
           "estado": "Out",
           "estrella": false
         },
         {
           "equipo": "Dallas Mavericks",
           "nombre": "Cooper Flagg",
-          "estado": "Day-To-Day",
+          "estado": "Out",
           "estrella": true
         },
         {
           "equipo": "Dallas Mavericks",
-          "nombre": "Caleb Martin",
-          "estado": "Day-To-Day",
-          "estrella": false
-        },
-        {
-          "equipo": "Dallas Mavericks",
-          "nombre": "Daniel Gafford",
-          "estado": "Day-To-Day",
+          "nombre": "Tobi Lawal",
+          "estado": "Out",
           "estrella": false
         },
         {
@@ -861,16 +890,10 @@
       "nba-401910233",
       "nba-401910239",
       "nba-401910240",
-      "nba-401910235"
+      "nba-401910235",
+      "nba-401910238"
     ],
-    "enEsperaParteMedico": [
-      {
-        "partidoId": "nba-401910239",
-        "matchup": "Rockets vs Mavericks",
-        "horaVet": "9:30 PM VET",
-        "motivo": "Esperando confirmación oficial de: C. Flagg (DAL)"
-      }
-    ]
+    "enEsperaParteMedico": []
   },
   "parleySonador": {
     "cintillo": "FÚTBOL",
