@@ -2535,7 +2535,14 @@ Devuelve exactamente:
     parleySonador: sonadorParsed.parleySonador,
     parleySonadorCombinado: sonadorParsed.parleySonadorCombinado,
   }
-  const sanitized = sanitizeOutput(combinedParsed, cartelera, enrichedById, deterministicTrampas)
+  const activeDeterministicTrampas = new Map(
+    [...deterministicTrampas.entries()].filter(([id]) => {
+      const m = compactMatches.find((x) => x.id === id)
+      if (m?.deporte === 'nba') return analyzedNbaIds.has(id)
+      return true
+    }),
+  )
+  const sanitized = sanitizeOutput(combinedParsed, cartelera, enrichedById, activeDeterministicTrampas)
 
   const finalFutbol = isNbaOnlyWindow && previousData?.futbol ? previousData.futbol : sanitized.futbol
 
@@ -2661,7 +2668,10 @@ Devuelve exactamente:
       parteMedicoHora: clock.horaVet,
       bajasSnapshot: finalBajasSnap,
       analyzedIds: Array.from(new Set([...prevAnalyzedIds, ...nbaToAnalyze.map((m) => m.id)])),
-      enEsperaParteMedico,
+      enEsperaParteMedico: enEsperaParteMedico.filter((e) => {
+        const analyzedNow = new Set([...prevAnalyzedIds, ...nbaToAnalyze.map((m) => m.id)])
+        return analyzedNow.has(e.partidoId)
+      }),
       descartados: (() => {
         if (nbaEstadoAnalisis === 'pendiente-6pm' || nbaEstadoAnalisis === 'pendiente-930pm') {
           return []

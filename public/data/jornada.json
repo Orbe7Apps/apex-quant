@@ -438,48 +438,6 @@
     },
     "trampa": [
       {
-        "partidoId": "nba-401910239",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Rockets",
-          "corto": "HOU",
-          "color": "#CE0E2D",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
-          "record": "22-11"
-        },
-        "visitante": {
-          "nombre": "Mavericks",
-          "corto": "DAL",
-          "color": "#0064B1",
-          "secundario": "#BBC4CA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-          "record": "20-11"
-        },
-        "motivo": "Filtro automático Estrella GTD: C. Flagg (DAL) está en duda (Questionable/GTD); esperar confirmación oficial antes de entrar."
-      },
-      {
-        "partidoId": "nba-401910240",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Jazz",
-          "corto": "UTA",
-          "color": "#4E008E",
-          "secundario": "#79A3DC",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
-          "record": "9-25"
-        },
-        "visitante": {
-          "nombre": "Celtics",
-          "corto": "BOS",
-          "color": "#008348",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-          "record": "25-8"
-        },
-        "motivo": "Filtro automático Estrella GTD: J. Tatum (BOS) está en duda (Questionable/GTD); esperar confirmación oficial antes de entrar."
-      },
-      {
         "partidoId": "nba-401910235",
         "liga": "NBA",
         "local": {
@@ -564,52 +522,7 @@
         "motivo": "Filtro de valor y bajas (8:30 PM VET): Toronto ML (-392) rompe el piso de seguridad (-350), spread amplio (-9.5) y bajas masivas en ambos lados (4 vs 4 Out: S. Barnes, K. Leonard y J. Poeltl Out en Raptors; D. Garland y B. Beal Out en Clippers). Alta varianza."
       }
     ],
-    "descartados": [
-      {
-        "partidoId": "nba-401910239",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Rockets",
-          "corto": "HOU",
-          "color": "#CE0E2D",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
-          "record": "22-11"
-        },
-        "visitante": {
-          "nombre": "Mavericks",
-          "corto": "DAL",
-          "color": "#0064B1",
-          "secundario": "#BBC4CA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-          "record": "20-11"
-        },
-        "horaVet": "9:30 PM VET",
-        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
-      },
-      {
-        "partidoId": "nba-401910240",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Jazz",
-          "corto": "UTA",
-          "color": "#4E008E",
-          "secundario": "#79A3DC",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
-          "record": "9-25"
-        },
-        "visitante": {
-          "nombre": "Celtics",
-          "corto": "BOS",
-          "color": "#008348",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-          "record": "25-8"
-        },
-        "horaVet": "10:30 PM VET",
-        "motivo": "Evaluado y descartado: sin ventaja clara en cuota ni encaje para los boletos del día."
-      }
-    ],
+    "descartados": [],
     "estadoAnalisis": "completo",
     "parteMedicoHora": "20:26 VET",
     "bajasSnapshot": {
@@ -930,8 +843,6 @@
       "nba-401910231",
       "nba-401910232",
       "nba-401910233",
-      "nba-401910239",
-      "nba-401910240",
       "nba-401910235",
       "nba-401910238"
     ],
