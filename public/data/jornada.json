@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2027-01-02T03:30:13.723Z",
+  "actualizadoEn": "2027-01-02T07:00:17.787Z",
   "jornada": "2027-01-01",
   "cicloActual": "Auditoría post-jornada y calibración (3:00 AM VET)",
   "modoExposicion": "dividida",
@@ -1124,26 +1124,26 @@
       {
         "mercado": "1X / X2",
         "deporte": "Fútbol",
-        "acierto": 94,
-        "muestra": 17
+        "acierto": 95,
+        "muestra": 20
       },
       {
         "mercado": "Goles +1.5",
         "deporte": "Fútbol",
-        "acierto": 91,
-        "muestra": 11
+        "acierto": 79,
+        "muestra": 14
       },
       {
         "mercado": "Gana / ML",
         "deporte": "Fútbol",
-        "acierto": 60,
-        "muestra": 5
+        "acierto": 71,
+        "muestra": 7
       },
       {
         "mercado": "DNB",
         "deporte": "Fútbol",
         "acierto": 100,
-        "muestra": 4
+        "muestra": 7
       },
       {
         "mercado": "BTTS",
@@ -1258,9 +1258,24 @@
         "fecha": "31 Dic",
         "bankroll": 14749,
         "unidades": 113.42
+      },
+      {
+        "fecha": "01 Ene",
+        "bankroll": 14878,
+        "unidades": 114.41
       }
     ],
     "auditorias": [
+      {
+        "fecha": "2027-01-01",
+        "deporte": "Fútbol",
+        "dobleSegura": "Acertada (1/1)",
+        "combinada1": "Sin jugadas",
+        "combinada2": "Acertada (1/1)",
+        "sonador": "Acertada (2/2 patas)",
+        "sgp": "Fallada (4/6 patas)",
+        "ajuste": "Las lecturas de ganador y doble oportunidad tuvieron una efectividad perfecta, pero las líneas estrictas de totales comprometieron el SGP; conviene evitar forzar líneas de goles cerradas cuando la ventaja principal radica en los mercados de resultado."
+      },
       {
         "fecha": "2026-12-31",
         "deporte": "Fútbol + NBA",
@@ -1406,20 +1421,20 @@
       "Fútbol|1X / X2": {
         "deporte": "Fútbol",
         "mercado": "1X / X2",
-        "wins": 16,
-        "total": 17
+        "wins": 19,
+        "total": 20
       },
       "Fútbol|Gana / ML": {
         "deporte": "Fútbol",
         "mercado": "Gana / ML",
-        "wins": 3,
-        "total": 5
+        "wins": 5,
+        "total": 7
       },
       "Fútbol|Goles +1.5": {
         "deporte": "Fútbol",
         "mercado": "Goles +1.5",
-        "wins": 10,
-        "total": 11
+        "wins": 11,
+        "total": 14
       },
       "Fútbol|BTTS": {
         "deporte": "Fútbol",
@@ -1430,9 +1445,15 @@
       "Fútbol|DNB": {
         "deporte": "Fútbol",
         "mercado": "DNB",
-        "wins": 4,
-        "total": 4
+        "wins": 7,
+        "total": 7
       }
+    },
+    "roiReal": {
+      "apostadoU": 1.25,
+      "ganadoU": 0.87,
+      "boletosReales": 2,
+      "yieldPct": 69.6
     }
   }
 }

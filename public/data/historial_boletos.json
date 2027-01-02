@@ -1,8 +1,8 @@
 [
   {
     "fecha": "2027-01-01",
-    "auditado": false,
-    "actualizadoEn": "2027-01-02T03:00:16.314Z",
+    "auditado": true,
+    "actualizadoEn": "2027-01-02T03:30:13.723Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · Selección Principal",
